@@ -29,7 +29,7 @@ export function runGrowthLoop(paths: LoopPaths): LoopResult {
   if (errors.length) return { gap: '', question: '', reason: errors.join('; ') };
   const gap = rankGaps(register)[0];
   if (!gap) return { gap: '', question: '', reason: 'no output gap is open' };
-  const date = new Date(paths.now).toISOString().slice(0, 10);
+  const date = new Date(paths.now + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const name = `operator-to-researcher-${date}-growth-${gap.id}.md`;
   const target = path.join(paths.queueDir, name);
   let next = 28;
