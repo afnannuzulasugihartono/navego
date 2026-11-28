@@ -1,0 +1,55 @@
+// @last-edited: 2026-11-29 UTC+7.
+// @title: growth loop - the audit gap becomes a research ticket automatically.
+// @state: failing before scripts/dev/agent-fleet/growth-loop.ts exists, passing after.
+// @dependencies: node:test, node:assert, scripts/dev/agent-fleet/growth-loop.ts.
+
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { runGrowthLoop, type LoopPaths } from '../../scripts/dev/agent-fleet/growth-loop.ts';
+
+const register = {
+  schema: 'navego-audit-v1',
+  updated_at: '2026-11-29',
+  rule: 'output only',
+  output_metrics: ['visitors'],
+  dimensions: [
+    { id: 'revenue', name: 'money', source: 'docs/economy.json', last_value: 0, target: 1, weight: 5, next_question: 'Why has nobody paid?' },
+    { id: 'site_trust', name: 'site', source: 'docs/proof/traffic-trend.md', last_value: 10, target: 35, weight: 4, next_question: 'Why do visitors not reach pricing?' },
+    { id: 'product', name: 'product', source: 'docs/economy.json', last_value: 0, target: 0, weight: 3, next_question: 'none' },
+    { id: 'agents', name: 'agents', source: 'docs/agent-roles/loop/outcomes.json', last_value: 0, target: 0, weight: 2, next_question: 'none' },
+    { id: 'architecture', name: 'architecture', source: 'gates.lock', last_value: 0, target: 0, weight: 1, next_question: 'none' },
+    { id: 'feedback', name: 'feedback', source: 'docs/proof/outreach/', last_value: 0, target: 0, weight: 3, next_question: 'none' }
+  ]
+};
+
+function paths(): LoopPaths {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'growth-loop-'));
+  const queue = path.join(root, 'queue');
+  const audits = path.join(root, 'audits');
+  fs.mkdirSync(queue, { recursive: true });
+  fs.mkdirSync(audits, { recursive: true });
+  fs.writeFileSync(path.join(audits, 'register.json'), JSON.stringify(register));
+  return { root, queueDir: queue, auditsDir: audits, now: Date.parse('2026-11-29T00:00:00Z') };
+}
+
+test('the highest output gap becomes one research ticket', () => {
+  const p = paths();
+  const result = runGrowthLoop(p);
+  assert.equal(result.gap, 'revenue');
+  assert.ok(result.ticket);
+  const text = fs.readFileSync(String(result.ticket), 'utf8');
+  assert.match(text, /decision-change:/);
+  assert.match(text, /Why has nobody paid\?/);
+  assert.match(text, /outreach: no/);
+});
+
+test('a second run does not create another ticket for the same gap', () => {
+  const p = paths();
+  const first = runGrowthLoop(p);
+  const second = runGrowthLoop(p);
+  assert.equal(second.ticket, first.ticket);
+  assert.equal(fs.readdirSync(p.queueDir).length, 1);
+});

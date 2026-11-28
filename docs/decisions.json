@@ -1960,6 +1960,16 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'kenapa harus pakai waktu bukan ketika tasks selesai langsung masuk tasks baru? misal trigger mulai operator ... engineer selesai kasih ke operator operator mulai lagi'"
       }
+    },
+    {
+      "id": "site-many-languages-01",
+      "scope": "site/app",
+      "file": "site/app/lib/languages.ts",
+      "decision": "The public site defaults to seven widely used languages — Indonesian, English, Arabic, Spanish, French, German and Portuguese — with Arabic right-to-left. The growth loop is wired into the hourly automation so the highest output gap becomes one research ticket without an owner request.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-29: 'semuanya multi bahasa' and 'yang aku sarankan bahasa inggris bahasa arab bahasa banyak dipakai' and 'alurnya kenapa gak ada yang lihat website ... research kasih solusi review'"
+      }
     }
   ]
 }

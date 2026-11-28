@@ -1,5 +1,5 @@
 // @last-edited: 2026-11-16 UTC+7.
-// @title: site — the rebuilt Navego site, gated on its own build.
+// @title: site â€” the rebuilt Navego site, gated on its own build.
 // @state: builds the site, type-checks it, then parses build/client for the per-page contract.
 // @dependencies: site/ (React Router v7 + TypeScript), node:test, node:child_process.
 
@@ -199,7 +199,7 @@ test('every page that carries the header may prove and renew the session', () =>
   }
 });
 
-// the shape changed: the .html and pretty duals of one page used to be two routes with distinct ids, and serving the prerendered .html file under the pretty URL hydrated against the wrong id — React error #418 on every visit.
+// the shape changed: the .html and pretty duals of one page used to be two routes with distinct ids, and serving the prerendered .html file under the pretty URL hydrated against the wrong id â€” React error #418 on every visit.
 // The flat .html file still exists for Pages to serve, but the worker answers the .html URL with a 301 to the pretty path, so the client router only knows the pretty routes and the two can never split again.
 
 test('the client router answers every pretty URL, and the .html aliases are edge 301s', () => {
@@ -238,7 +238,7 @@ test('the sitemap names exactly the public routes (404, unknowns and the signed-
   const sitemap = fs.readFileSync(path.join(client, 'sitemap.xml'), 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => String(m[1]).replace('https://navego.pages.dev', ''));
   // docs-seo-01: /akun and /dashboard are signed-in app screens, not public content, so robots disallows them and the sitemap must not offer them.
-  const expected = ['/en', '/fitur', '/harga', '/unduh', '/masuk', '/panduan-mcp-chrome-login', '/docs', '/mcp', '/dukungan', '/bandingkan', '/changelog', '/faq', '/keamanan', '/metodologi', '/privasi', '/syarat', '/artikel', '/artikel/ai-browser-indonesia', '/oauth/consent', '/'];
+  const expected = ['/en', '/en/harga', '/en/unduh', '/ar', '/es', '/fr', '/de', '/pt', '/fitur', '/harga', '/unduh', '/masuk', '/panduan-mcp-chrome-login', '/docs', '/mcp', '/dukungan', '/bandingkan', '/changelog', '/faq', '/keamanan', '/metodologi', '/privasi', '/syarat', '/artikel', '/artikel/ai-browser-indonesia', '/oauth/consent', '/'];
   assert.deepEqual([...locs].sort(), [...expected].sort());
 });
 

@@ -44,7 +44,7 @@ export default function English() {
                 Navego is an AI agent in a real browser: it opens portals, fills forms, downloads data, and saves the result as Excel, Word, or PowerPoint. Local, no scripts, no eval.
               </p>
               <div className="hero-cta">
-                <Link className="btn btn-solid" to="/unduh">Start free</Link>
+                <Link className="btn btn-solid" to="/en/unduh">Start free</Link>
                 <Link className="btn btn-ghost" to="/docs">Read the docs</Link>
               </div>
               <div className="hero-proof" aria-label="Product proof">
@@ -126,7 +126,7 @@ export default function English() {
               <div>
                 <h2 id="english-price" className="section-title">Try first. Pay if it earns its place.</h2>
               </div>
-              <p className="section-note">From $1. No subscription. <Link to="/harga">See every plan →</Link></p>
+              <p className="section-note">From $1. No subscription. <Link to="/en/harga">See every plan →</Link></p>
             </div>
             <div className="plans">
               <div className="card plan">
@@ -167,7 +167,7 @@ export default function English() {
               <h2 className="section-title">One task. One real file.</h2>
               <p>Start from a tab you already have open.</p>
               <div className="hero-cta">
-                <Link className="btn btn-solid" to="/unduh">Install free</Link>
+                <Link className="btn btn-solid" to="/en/unduh">Install free</Link>
                 <Link className="btn btn-ghost" to="/docs">Read the docs</Link>
               </div>
             </div>
