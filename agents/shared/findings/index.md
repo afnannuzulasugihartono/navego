@@ -27,5 +27,6 @@ Every lane writes dated findings here. A finding is evidence for a decision, not
 | RF-021 | RF-021-2026-11-28-growth-research-loop.md | what makes a growth research loop effective | 7 public sources |
 | RF-023 | RF-023-2026-11-28-self-forming-growth-loop.md | how the agent names its own problem and judges its own result | 7 public sources |
 | RF-025 | RF-025-2026-11-28-search-console.md | whether Search Console can diagnose zero indexed pages | 3 public sources |
+| RF-026 | RF-026-2026-11-28-is-automation-effective.md | whether the fleet automation is effective | 6 public sources + own run counts |
 
 Rules: a URL must open; a claim must be quoted or measured; no personal contact data; no outreach from a finding. Long-running evidence stays in docs/proof and docs/research; these files are the shared summary for every lane.
