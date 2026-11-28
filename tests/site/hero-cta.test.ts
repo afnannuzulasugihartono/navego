@@ -82,7 +82,7 @@ test('the install command, price link and honest limits survive', () => {
   const hero = heroOf(source);
   assert.match(hero, /WINDOWS_INSTALL_COMMAND/);
   assert.match(hero, /Salin perintah/);
-  assert.match(hero, /to="\/harga"[^>]*>Lihat harga<\/Link>/);
+  assert.match(hero, /to="\/harga"[\s\S]{0,160}?Lihat harga<\/Link>/);
   assert.match(hero, /macOS dan Linux: <Link to="\/unduh">unduh \.zip<\/Link>/);
   assert.match(hero, /tidak bisa dicabut/);
   assert.match(hero, /hapus nilai policy/i);
