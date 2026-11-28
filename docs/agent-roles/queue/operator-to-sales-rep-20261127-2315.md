@@ -23,7 +23,7 @@ The need is real and stated by them: persistent authenticated browser sessions. 
 
 Use the form once, with truthful identity values and this note:
 
-> Navego is a local MCP server plus an MV3 extension that drives the user's own signed-in Chrome. For a Steel workflow that must act inside a person's existing session, an agent can hand that final step to Navego and receive a checked local file instead of exporting the session into a cloud profile. We are not asking for a customer relationship; if this is not useful, no reply needed. Disclosure: I maintain Navego. Price: https://navego.pages.dev/harga, from $1 one payment.
+> Navego is a local MCP server plus an MV3 extension that drives the person's own signed-in Chrome. A Steel workflow that must act inside an existing session can hand that final step to Navego and receive a checked local file instead of exporting the session into a cloud profile. Price: https://navego.pages.dev/harga, from $1 for one month. Disclosure: I maintain Navego. If you want to test it against one provider, reply with the provider name; otherwise I will not follow up.
 
 Do not add a testimonial, a customer claim, a benchmark result, or a store-review claim.
 
