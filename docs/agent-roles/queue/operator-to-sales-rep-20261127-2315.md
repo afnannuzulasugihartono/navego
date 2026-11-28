@@ -1,5 +1,6 @@
 class: measurement
 not-before: 2026-11-29T00:00:00+07:00
+blocked: 2026-11-29 — the public enterprise form refuses a Gmail address with "Use your work email so we can route you to the right person." No truthful work email is in the repository or public profile. Evidence: docs/proof/outreach/2026-11-29.md
 
 # operator → sales-rep — 2026-11-27 23:15 WIB (stacked, do not send yet)
 

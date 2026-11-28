@@ -1,5 +1,6 @@
 class: measurement
 not-before: 2026-11-30T00:00:00+07:00
+blocked: 2026-11-29 — mcp.so/submit shows a one-time $39 listing fee with no free self-submit path on the page. Survival rules forbid a new paid dependency while settled revenue is $0.00. Evidence: docs/proof/outreach/2026-11-29.md
 
 # operator → sales-rep — 2026-11-28 10:30 WIB (stacked discovery action)
 
