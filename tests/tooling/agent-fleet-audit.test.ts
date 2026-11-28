@@ -18,7 +18,7 @@ test('the register covers product, architecture, agents, site trust and revenue'
   const errors = validateRegister(register);
   assert.deepEqual(errors, []);
   assert.deepEqual(register.dimensions.map((d) => d.id).sort(),
-    ['agents', 'architecture', 'product', 'revenue', 'site_trust']);
+    ['agents', 'architecture', 'feedback', 'product', 'revenue', 'site_trust']);
 });
 
 test('gaps are ranked by real output weight, revenue first', () => {

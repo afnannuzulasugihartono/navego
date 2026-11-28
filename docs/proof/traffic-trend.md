@@ -46,3 +46,17 @@ More commits or more automations do not move this graph. A change is effective o
 ## Next measurement
 
 After the next user-visible change, write a new row here with the same hour window and compare the sparkline. Do not call a change effective from CI alone.
+
+## After the trust rail — measured 2026-11-28 17:31 UTC
+
+The trust rail and behaviour signals were deployed in run `46168931215`. The next three hourly rows:
+
+```
+15:00 14 visitors, 0 pricing, 0 ui.click, 0 ui.scroll, 0 ui.dwell
+16:00 14 visitors, 0 pricing, 0 ui.click, 0 ui.scroll, 0 ui.dwell
+17:00 10 visitors, 0 pricing, 0 ui.click, 0 ui.scroll, 0 ui.dwell
+```
+
+Compared with the three hours before the deploy (14:00 22, 15:00 14, 16:00 10), there is **no measurable lift**. No stranger reached pricing in those three hours, no named button click, scroll or dwell was recorded from a visitor, and the support form produced **0 feedback issues** in the repository. Settled revenue stayed $0.00.
+
+Conclusion: the trust rail is live but has not moved output. It is not called effective. The next gap in the audit register is `site_trust`, with the explicit question of whether the visitor never arrives or the design still fails to convince. The new behaviour signals will tell us which once a real visitor arrives.
