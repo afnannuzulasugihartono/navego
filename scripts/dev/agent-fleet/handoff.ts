@@ -25,7 +25,7 @@ if (invokedDirectly) {
   const started: string[] = [];
   for (const slot of roster.slots) {
     if (!slot.runsLaneWorkers || slot.status !== 'ready' || active.size === 0) continue;
-    const result = await dispatch({ slot, snapshot, queueDir, now, repoRoot: root, evidence });
+    const result = await dispatch({ slot, snapshot, queueDir, now, repoRoot: root, evidence, activeLanes: active });
     if (result) started.push(`${slot.id}: ${result.title}`);
   }
   console.log(JSON.stringify({ started, openTickets: snapshot.tickets.length, time: new Date(now).toISOString() }, null, 2));
