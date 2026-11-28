@@ -1940,6 +1940,16 @@
         "kind": "user",
         "ref": "user 2026-11-28: 'gunakan hy4 flash free personal / opencode untuk semua fleet fall back minimax nvidia yang ada 3 kunci itu' and 'fallbacknya dipakai misal timedout kuota habis dan lain lain yang menyebabkan sesi terhenti'"
       }
+    },
+    {
+      "id": "agents-full-audit-01",
+      "scope": "agents/shared",
+      "file": "agents/shared/audits/register.json",
+      "decision": "The self-upgrade loop audits five dimensions — revenue, site trust, product, agents and architecture — each with a measurable source and numeric output. Gaps are ranked by real output weight; a change is effective only when the next hourly visitors, signups, purchases or installs move.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-28: 'bukan cuma site aja ya termasuk semua hal misal produk navego itu sendiri kemudian arsitekturnya dan lain lain termasuk agentnya juga' and 'output nya apakah update itu meningkatkan output'"
+      }
     }
   ]
 }

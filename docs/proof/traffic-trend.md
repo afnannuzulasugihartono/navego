@@ -1,0 +1,48 @@
+# Traffic output — hourly baseline (2026-11-28)
+
+This is the output the owner asked to see, not a count of pull requests. Read from `public.opera_funnel_events` with `date_trunc('hour', created_at)` over the last 24 hours.
+
+Visitors per hour, oldest first (UTC):
+
+```
+16:00  5 ▁
+17:00 12 ▄
+18:00 13 ▄
+19:00 23 █
+20:00  8 ▂
+21:00 19 ▇
+22:00  9 ▃
+23:00 15 ▅   (1 buy click — operator's own test)
+00:00  7 ▂
+01:00  9 ▃
+02:00 14 ▅
+03:00 10 ▃   (1 buy click — operator's own test)
+04:00  8 ▂
+05:00 11 ▃
+06:00  5 ▁
+07:00 13 ▄
+08:00  4 ▁
+09:00  4 ▁
+10:00 13 ▄
+11:00  9 ▃
+12:00  9 ▃
+13:00 11 ▃
+14:00 22 █
+15:00 14 ▅
+16:00 10 ▃
+```
+
+Sparkline: `▁▄▄█▂▇▃▅▂▃▅▃▂▃▁▄▁▁▄▃▃▃█▅▃`
+
+## What the output says
+
+- Visitors fluctuate between 4 and 23 per hour, with no sustained climb.
+- Only 0–3 visitors per hour reach the pricing page.
+- Both buy clicks in the window belong to the operator's own tests; **stranger buyers = 0**.
+- Settled external revenue = $0.00.
+
+More commits or more automations do not move this graph. A change is effective only when the next hourly row rises **and** strangers reach pricing or buy. Until then the diagnosis stays open: undiscoverable site, unconvincing design, or an unmet trust requirement.
+
+## Next measurement
+
+After the next user-visible change, write a new row here with the same hour window and compare the sparkline. Do not call a change effective from CI alone.
