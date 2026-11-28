@@ -42,6 +42,19 @@ export function meta() {
 export default function PanduanMcpChromeLogin() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "SoftwareApplication",
+          "name": "Navego",
+          "applicationCategory": "DeveloperApplication",
+          "operatingSystem": "Windows 10/11, macOS, Linux",
+          "description": "Local MCP server that drives the person's own signed-in Chrome and saves checked files.",
+          "offers": {
+            "@type": "Offer",
+            "price": 1,
+            "priceCurrency": "USD"
+          }
+        }, null, 2) }} />
       <SiteHeader current="/panduan-mcp-chrome-login" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ) }} />
       <main>
