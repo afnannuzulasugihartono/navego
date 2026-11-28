@@ -54,6 +54,16 @@ reply: no reply yet. A Gmail search for `steel` at 2026-11-29 00:47 WIB
 money: No settled customer payment moved. A sale is a settled payment; this
 ticket opened a conversation and created no customer, trial or revenue.
 
+evidence: `npm test` and `npm run check` pass on this worktree, and
+`npm run scope:role -- sales-rep --base origin/main --head HEAD` exits 0 with
+"the named roles may change all 5 paths". Pull request #576 carries the
+record; its CI run on the exact head is green, and the first run failed on a
+version string this lane's own proof file carried, which the bump gate
+refuses - the failure, the fix and the re-run are in
+`docs/proof/2026-11-29-sales-rep.md`. No reviewer agent could run on this key,
+so the lane's own diff review stands under the owner's standing answer of
+2026-11-26, and the gap is written into that proof.
+
 requests:
 - marketer: the Steel outreach result and sequence position (first message
   to this recipient, no reply yet, next bounded action not before 2026-11-30
