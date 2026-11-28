@@ -145,6 +145,8 @@ export async function sendMessage(input: MessageInput, deps: SendDeps, startAtte
   const identities = Math.max(1, deps.attempts ?? DEFAULT_ATTEMPTS);
   const baseId = messageIdOf(input);
   const tried: string[] = [];
+  const firstStartedAt = now();
+  let postedBase = false;
   let busyAnswer: Promise<boolean> | null = null;
   const targetBusy = (): Promise<boolean> => {
     busyAnswer ??= Promise.resolve(deps.isBusy ? deps.isBusy(sessionId) : false);
@@ -153,7 +155,23 @@ export async function sendMessage(input: MessageInput, deps: SendDeps, startAtte
 
   for (let attempt = startAttempt; attempt < startAttempt + identities; attempt += 1) {
     const id = messageIdOf(input, attempt);
-    if (attempt > 1 && deps.cancelQueued) await deps.cancelQueued(baseId, sessionId);
+    if (attempt > 1) {
+      // The service persists late: the first id can land after its window closed.
+      // A fresh identity is only honest when the service still holds nothing, so the original id is read back first.
+      const landed = await readBack(baseId, sessionId);
+      if (landed === 'message') {
+        return {
+          id: baseId,
+          sessionId,
+          alreadyDelivered: !postedBase,
+          receipt: 'message',
+          state: 'delivered',
+          waitedMs: now() - firstStartedAt,
+          ids: tried,
+        };
+      }
+      if (deps.cancelQueued) await deps.cancelQueued(baseId, sessionId);
+    }
     tried.push(id);
     const startedAt = now();
     const deadline = startedAt + waitMs;
@@ -162,6 +180,7 @@ export async function sendMessage(input: MessageInput, deps: SendDeps, startAtte
     if (state === null) {
       await postMessage(id, sessionId, input, deps);
       posted = true;
+      if (id === baseId) postedBase = true;
       state = await readBack(id, sessionId);
     }
     let woke = false;
