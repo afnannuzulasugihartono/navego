@@ -16,6 +16,10 @@ Run `node scripts/dev/agent-fleet/goal.ts` first. It derives every signal from a
 
 **settled money > customer-visible defect > lane unblock > quality judgment.** Pick one. If a lane does not start, fix the dispatcher or ticket header instead of writing another document. Research follows the why-first protocol: one question, live artifact, primary source, counter-evidence, one numbered RF finding in `agents/shared/findings/`.
 
+## Handoff, not polling
+
+When a ticket or reply is written, run `node scripts/dev/agent-fleet/handoff.ts` immediately. The completion of one task is the trigger for the next. Cron dispatch at :25/:35/:45 is only the safety net for a worker that died, not the normal way work moves.
+
 ## Output contract per run
 
 - One quality judgment: what is wrong, with live evidence, and the better way as one bounded ticket with acceptance criteria and a stop condition.

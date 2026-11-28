@@ -165,6 +165,7 @@ export const buildPrompt = (ticket: TicketFile, stamp: string): string => [
   'A product ticket is complete only when a runtime file and its test changed; a reply that changes only documents is not shipped work unless the ticket explicitly says documentation is the deliverable.',
   'A review message is sent through scripts/dev/agent-fleet/message.ts with --kind report|review|approve, --from, --to, --ticket, --round and --text. Labels and the sender whitelist are enforced there; never post an unlabelled message to another session.',
   'Ship it the way docs/autonomy.md says: npm test and npm run check, a pull request, and merge by gate.',
+  'When the reply or ticket is written, run `node scripts/dev/agent-fleet/handoff.ts` immediately to dispatch the next ready lane. The next task starts from this handoff, not from the next clock tick; polling is only a safety net for a dead worker.',
   'Never claim money that did not move.',
   'Do not dispatch subagents: you are the only worker on this key, and a child session multiplies requests against the same 40 rpm limit.',
 ].join(' ');

@@ -1950,6 +1950,16 @@
         "kind": "user",
         "ref": "user 2026-11-28: 'bukan cuma site aja ya termasuk semua hal misal produk navego itu sendiri kemudian arsitekturnya dan lain lain termasuk agentnya juga' and 'output nya apakah update itu meningkatkan output'"
       }
+    },
+    {
+      "id": "scripts-event-handoff-01",
+      "scope": "scripts/dev/agent-fleet",
+      "file": "scripts/dev/agent-fleet/handoff.ts",
+      "decision": "Work moves by handoff at task completion: a finished ticket or reply immediately dispatches the next ready lane. Clock polling remains only as a recovery path for a dead worker.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-29: 'kenapa harus pakai waktu bukan ketika tasks selesai langsung masuk tasks baru? misal trigger mulai operator ... engineer selesai kasih ke operator operator mulai lagi'"
+      }
     }
   ]
 }

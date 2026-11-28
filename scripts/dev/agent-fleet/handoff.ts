@@ -1,0 +1,33 @@
+// @last-edited: 2026-11-28 UTC+7.
+// @title: handoff - dispatch the next ready lane immediately after a ticket or reply is written.
+// @state: no clock wait; the completion of one task is the trigger for the next.
+// @dependencies: node:fs, node:path, node:url, ./dispatch.ts, ./watch.ts, strict.
+
+// Polling remains a safety net for a worker that died.
+// Normal work moves by handoff, not by waiting for :25/:35/:45.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { dispatch, readActiveLanes, readRoster } from './dispatch.ts';
+import { readEvidence, readQueue } from './watch.ts';
+
+const invokedDirectly = process.argv[1] ? import.meta.url === new URL(`file:///${process.argv[1].replace(/\\/g, '/')}`).href : false;
+
+if (invokedDirectly) {
+  const root = fileURLToPath(new URL('../../../', import.meta.url));
+  const queueDir = path.join(root, 'docs/agent-roles/queue');
+  const roster = readRoster(path.join(root, 'docs/agent-roles/keys.json'));
+  const active = readActiveLanes(path.join(root, 'docs/agent-roles/registry.json'));
+  const snapshot = readQueue(queueDir);
+  const evidence = await readEvidence();
+  const now = Date.now();
+  const started: string[] = [];
+  for (const slot of roster.slots) {
+    if (!slot.runsLaneWorkers || slot.status !== 'ready' || active.size === 0) continue;
+    const result = await dispatch({ slot, snapshot, queueDir, now, repoRoot: root, evidence });
+    if (result) started.push(`${slot.id}: ${result.title}`);
+  }
+  console.log(JSON.stringify({ started, openTickets: snapshot.tickets.length, time: new Date(now).toISOString() }, null, 2));
+  if (!fs.existsSync(queueDir)) process.exitCode = 1;
+}

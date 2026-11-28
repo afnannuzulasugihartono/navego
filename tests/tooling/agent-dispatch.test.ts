@@ -374,3 +374,16 @@ test('the fallback order is personal free model first, then the keyed minimax mo
   const { preferredModel: _ignored, ...withoutPreference } = slot;
   assert.deepEqual(fallbackModels(withoutPreference), ['nvidia2/minimaxai/minimax-m3.1-flash']);
 });
+test('a finished lane hands off immediately instead of waiting for the clock', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, 'operator-to-engineer-20261128-1800.md', ticketText('product'));
+    const ticket = readQueue(dir).tickets[0];
+    assert.ok(ticket);
+    const prompt = buildPrompt(ticket, '20261128-1800');
+    assert.match(prompt, /agent-fleet\/handoff\.ts/);
+    assert.match(prompt, /not from the next clock tick/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
