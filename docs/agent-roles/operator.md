@@ -97,7 +97,7 @@ Rules:
 
 Automations:
 
-- `aut_224309047001VnQfHXvqwq6Mb9` - the hourly survival-and-growth run
+- `aut_2246f0bf4001bD1iZ85J1C28Wo` - the hourly survival-and-growth run
   (Asia/Jakarta). It reads the settlement and the funnel, scores the hour, and
   opens this role's session.
 - `aut_2176da47e001Cmh2bDVBUDj5Nn` - the fleet watchdog (every ten minutes).
