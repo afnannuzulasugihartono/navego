@@ -267,6 +267,29 @@ test('a dropped id is retryable with a fresh id after cancelling the queued one'
   assert.equal(JSON.parse(svc.calls[0]![svc.calls[0]!.length - 1]!).id, result.id);
 });
 
+test('a first copy that lands after its window is the receipt, not a second copy', async () => {
+  // The live service persisted a report 26 minutes after the post, so the first id can land after the receipt window closed.
+  // The retry must read that id back instead of posting the same report again.
+  // The first window spends 32 reads, so the copy becomes visible on the first read after it closed.
+  const svc = fakeService({ deliverAfter: 31 });
+  const input = { kind: 'report' as const, from: 'engineer' as const, to: 'operator' as const, ticket: 'late-first.md', round: 1, text: 'pointer' };
+  const result = await sendMessage(input, svc.deps);
+  assert.equal(result.id, 'msg_late-first.md:1:report', 'the landed first id is the receipt');
+  assert.equal(result.receipt, 'message');
+  assert.equal(svc.calls.length, 1, 'the landed first copy was not posted twice');
+  assert.deepEqual(result.ids, ['msg_late-first.md:1:report']);
+});
+
+test('a fresh identity is not posted when the first id has landed since', async () => {
+  const svc = fakeService();
+  svc.seed('msg_landed.md:1:report');
+  const input = { kind: 'report' as const, from: 'engineer' as const, to: 'operator' as const, ticket: 'landed.md', round: 1, text: 'pointer' };
+  const result = await sendMessage(input, svc.deps, 2);
+  assert.equal(result.id, 'msg_landed.md:1:report', 'the id the service holds is returned');
+  assert.equal(result.alreadyDelivered, true);
+  assert.equal(svc.calls.length, 0, 'the service already held the message');
+});
+
 test('a repeated send returns the original id without posting twice', async () => {
   const svc = fakeService();
   const input = { kind: 'review' as const, from: 'operator' as const, to: 'engineer' as const, ticket: 'retry.md', round: 2, text: 'fix this' };
