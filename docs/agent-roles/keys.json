@@ -1,8 +1,8 @@
 {
   "version": 1,
   "generated": "2026-11-26",
-  "source": "Owner instruction 2026-11-25: the personal/console NVIDIA route plus two ordinary NVIDIA accounts (nvidia and nvidia2); one session handling several roles must be splittable, every route gets its own session, the credentials in use must differ, and more accounts can be added later. The owner then added the reason the split exists: a subagent dispatched inside the operator conversation spends that conversation's request budget, and NVIDIA answers at 40 requests per minute. Owner instruction 2026-11-26: take the keys from the signed-in account store, where three NVIDIA accounts already hold three different keys.",
-  "note": "The credential roster. It names where each route lives, which model a worker runs on, and which session that route owns; it never holds a key. The personal route is the signed-in console session and stays with the operator conversation, so a lane worker never competes with the conversation for its requests. The three ordinary accounts are read by their provider configuration from a file outside this repository, so no agent ever sees a secret. A worker session is listed under its slot, so two lanes never hide inside one session.",
+  "source": "Owner instruction 2026-11-25: the personal/console NVIDIA route plus two ordinary NVIDIA accounts (nvidia and nvidia2); one session handling several roles must be splittable, every route gets its own session, the credentials in use must differ, and more accounts can be added later. The owner then added the reason the split exists: a subagent dispatched inside the operator conversation spends that conversation's request budget, and NVIDIA answers at 40 requests per minute. Owner instruction 2026-11-26: take the keys from the signed-in account store, where three NVIDIA accounts already hold three different keys. Owner instruction 2026-11-28: every fleet session tries the personal free opencode/hy4-flash-free model first, then falls back to that slot's own NVIDIA minimax key when the session stops from timeout, quota or error.",
+  "note": "The credential roster. It names where each route lives, which model a worker runs on, and which session that route owns; it never holds a key. The personal route is the signed-in console session and stays with the operator conversation, so a lane worker never competes with the conversation for its requests. The three ordinary accounts are read by their provider configuration from a file outside this repository, so no agent ever sees a secret. A worker session is listed under its slot, so two lanes never hide inside one session. preferredModel is the first attempt; model remains the key-specific fallback, so three NVIDIA keys stay separate sessions and no agent holds a secret.",
   "slots": [
     {
       "id": "console",
@@ -15,7 +15,8 @@
         "operator",
         "this conversation"
       ],
-      "runsLaneWorkers": false
+      "runsLaneWorkers": false,
+      "preferredModel": "opencode/hy4-flash-free"
     },
     {
       "id": "nvidia-1",
@@ -27,7 +28,8 @@
       "serves": [
         "lane worker 1"
       ],
-      "runsLaneWorkers": true
+      "runsLaneWorkers": true,
+      "preferredModel": "opencode/hy4-flash-free"
     },
     {
       "id": "nvidia-2",
@@ -39,7 +41,8 @@
       "serves": [
         "lane worker 2"
       ],
-      "runsLaneWorkers": true
+      "runsLaneWorkers": true,
+      "preferredModel": "opencode/hy4-flash-free"
     },
     {
       "id": "nvidia-3",
@@ -51,7 +54,8 @@
       "serves": [
         "lane worker 3"
       ],
-      "runsLaneWorkers": true
+      "runsLaneWorkers": true,
+      "preferredModel": "opencode/hy4-flash-free"
     }
   ],
   "rules": [

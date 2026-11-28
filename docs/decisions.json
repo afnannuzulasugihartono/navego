@@ -1930,6 +1930,16 @@
         "kind": "user",
         "ref": "user 2026-11-28: 'aku mau otomatis tanpa aku bilang kenapa uang masih 0 jadi agents mencari merumuskan masalah sendiri ... terus dihitung berdasarkan output'"
       }
+    },
+    {
+      "id": "docs-fleet-model-fallback-01",
+      "scope": "docs/agent-roles",
+      "file": "docs/agent-roles/keys.json",
+      "decision": "Every fleet lane worker tries the personal free model opencode/hy4-flash-free first and falls back to its own NVIDIA minimax key when the session stops from timeout, quota exhaustion or error. The three keys remain three separate sessions; no credential is stored in the repository.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-28: 'gunakan hy4 flash free personal / opencode untuk semua fleet fall back minimax nvidia yang ada 3 kunci itu' and 'fallbacknya dipakai misal timedout kuota habis dan lain lain yang menyebabkan sesi terhenti'"
+      }
     }
   ]
 }

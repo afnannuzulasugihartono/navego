@@ -10,7 +10,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { buildPrompt, checkCredential, credentialPresent, markerText, selectTicket, slotBusy, stampOf } from '../../scripts/dev/agent-fleet/dispatch.ts';
+import { buildPrompt, checkCredential, credentialPresent, fallbackModels, markerText, planDispatch, selectTicket, slotBusy, stampOf } from '../../scripts/dev/agent-fleet/dispatch.ts';
 import type { Evidence } from '../../scripts/dev/agent-fleet/watch.ts';
 
 const evidence = (overrides: Partial<Evidence> = {}): Evidence => ({
@@ -342,4 +342,35 @@ test('the credential check asks whether the key is there without reading it', ()
 
 test('the stamp is the same shape the queue and the session titles use', () => {
   assert.equal(stampOf(NOW), '20261126-1140', 'the stamp is the UTC minute');
+});
+
+test('a lane uses the personal free model first and keeps its own key as fallback', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, 'operator-to-engineer-20261128-1600.md', ticketText('product'));
+    const ticket = readQueue(dir).tickets[0];
+    assert.ok(ticket);
+    const slot = {
+      id: 'nvidia-1', provider: 'nvidia1', model: 'nvidia1/minimaxai/minimax-m3.1-flash',
+      preferredModel: 'opencode/hy4-flash-free',
+      credential: 'file:~/.config/opencode/nvidia-api-key-1', session: 'slot-nvidia-1',
+      serves: ['lane worker 1'], status: 'ready', runsLaneWorkers: true
+    };
+    const plan = planDispatch(slot, ticket, '20261128-1600', null, 'opencode');
+    assert.match(plan.command, /--model opencode\/hy4-flash-free/);
+    assert.equal(slot.model, 'nvidia1/minimaxai/minimax-m3.1-flash', 'the key-specific fallback stays in the roster');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+test('the fallback order is personal free model first, then the keyed minimax model', () => {
+  const slot = {
+    id: 'nvidia-2', provider: 'nvidia2', model: 'nvidia2/minimaxai/minimax-m3.1-flash',
+    preferredModel: 'opencode/hy4-flash-free',
+    credential: 'file:~/.config/opencode/nvidia-api-key-2', session: 'slot-nvidia-2',
+    serves: ['lane worker 2'], status: 'ready', runsLaneWorkers: true
+  };
+  assert.deepEqual(fallbackModels(slot), ['opencode/hy4-flash-free', 'nvidia2/minimaxai/minimax-m3.1-flash']);
+  const { preferredModel: _ignored, ...withoutPreference } = slot;
+  assert.deepEqual(fallbackModels(withoutPreference), ['nvidia2/minimaxai/minimax-m3.1-flash']);
 });

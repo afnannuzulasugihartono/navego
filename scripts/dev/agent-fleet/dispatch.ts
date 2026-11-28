@@ -21,6 +21,7 @@ export interface Slot {
   id: string;
   provider: string;
   model: string;
+  preferredModel?: string;
   credential: string;
   session: string;
   serves: string[];
@@ -213,6 +214,13 @@ export interface DispatchPlan {
   command: string;
 }
 
+// The personal free model is tried first; the slot's own keyed model is the fallback when that session stops.
+
+export const fallbackModels = (slot: Slot): string[] => {
+  const primary = slot.preferredModel ?? slot.model;
+  return primary === slot.model ? [primary] : [primary, slot.model];
+};
+
 export const planDispatch = (
   slot: Slot,
   ticket: TicketFile,
@@ -224,7 +232,7 @@ export const planDispatch = (
   const worktree = `lane-${ticket.lane}-${stamp}`;
   const args = [
     'run',
-    '--model', slot.model,
+    '--model', slot.preferredModel ?? slot.model,
     '--agent', ticket.lane,
     '--worktree', worktree,
     '--title', title,
@@ -276,9 +284,11 @@ export const dispatch = async (options: {
   fs.mkdirSync(logDir, { recursive: true });
   const out = fs.openSync(path.join(logDir, `${stamp}-${ticket.lane}.out`), 'a');
   const err = fs.openSync(path.join(logDir, `${stamp}-${ticket.lane}.err`), 'a');
-  const child = spawn(cli, [
-    'run',
-    '--model', slot.model,
+  const child = spawn(process.execPath, [
+    fileURLToPath(new URL('./run-lane.ts', import.meta.url)),
+    '--models', fallbackModels(slot).join(','),
+    '--cli', cli,
+    '--',
     '--agent', ticket.lane,
     '--worktree', worktree,
     '--title', title,
