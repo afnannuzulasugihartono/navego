@@ -31,7 +31,10 @@ export type FunnelStep =
   | 'pair.view'
   | 'pair.start'
   | 'pair.ok'
-  | 'pair.fail';
+  | 'pair.fail'
+  | 'ui.click'
+  | 'ui.scroll'
+  | 'ui.dwell';
 
 const ID_KEY = 'navego-funnel-id';
 const VIEW_KEY = 'navego-funnel-views';
@@ -112,6 +115,25 @@ export function recordInstallView(surface: InstallSurface, path = currentPath())
 
 export function recordInstallCopy(surface: InstallSurface): void {
   track('install.click', { browser: 'windows', artifact: 'powershell', surface });
+}
+
+const CLICK_LABELS = new Set(['hero-primary', 'hero-secondary', 'trust-link', 'pricing', 'header', 'footer']);
+const SCROLL_DEPTHS = new Set([25, 50, 75, 100]);
+const DWELL_BUCKETS = new Set([10, 30, 60, 120]);
+
+export function trackUiClick(label: string, path = currentPath()): void {
+  if (!CLICK_LABELS.has(label)) return;
+  track('ui.click', { label }, path);
+}
+
+export function trackScroll(depth: number, path = currentPath()): void {
+  if (!SCROLL_DEPTHS.has(depth)) return;
+  track('ui.scroll', { depth }, path);
+}
+
+export function trackDwell(seconds: number, path = currentPath()): void {
+  if (!DWELL_BUCKETS.has(seconds)) return;
+  track('ui.dwell', { seconds }, path);
 }
 
 export function track(name: FunnelStep, meta: Record<string, unknown> = {}, path = currentPath()): void {

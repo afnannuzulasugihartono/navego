@@ -39,7 +39,7 @@ Object.defineProperty(globalThis, 'crypto', { value: { randomUUID: () => 'browse
   return { ok: true, status: 204 } as Response;
 };
 
-const { FUNNEL_ENDPOINT, FUNNEL_KEY, track, trackView, currentPath } = await import('../../site/app/lib/funnel.ts');
+const { FUNNEL_ENDPOINT, FUNNEL_KEY, track, trackView, currentPath, trackUiClick, trackScroll, trackDwell } = await import('../../site/app/lib/funnel.ts');
 const { PUBLISHABLE_KEY, REST } = await import('../../site/app/lib/auth.ts');
 
 test('the tracker writes to the same project the rest of the site talks to', () => {
@@ -138,4 +138,24 @@ test('a failed write is caught, because measurement must never break the page it
     throw new Error('offline');
   };
   assert.doesNotThrow(() => track('plan.view'));
+});
+
+test('click, scroll depth and dwell time are reported as anonymous whitelisted steps', async () => {
+  const previousFetch = globalThis.fetch;
+  const local: Array<Record<string, unknown>> = [];
+  (globalThis as Record<string, unknown>).fetch = async (_url: string, init?: { body?: string }) => {
+    local.push(JSON.parse(String(init?.body ?? '{}')));
+    return { ok: true, status: 204 } as Response;
+  };
+  memory.clear();
+  trackUiClick('hero-primary', '/');
+  trackScroll(50, '/');
+  trackDwell(30, '/');
+  trackUiClick('arbitrary-label', '/');
+  (globalThis as Record<string, unknown>).fetch = previousFetch;
+  assert.deepEqual(local.map((w) => w.p_name), ['ui.click', 'ui.scroll', 'ui.dwell']);
+  const meta = local.map((w) => w.p_meta as Record<string, unknown>);
+  assert.equal(meta[0]?.label, 'hero-primary');
+  assert.equal(meta[1]?.depth, 50);
+  assert.equal(meta[2]?.seconds, 30);
 });

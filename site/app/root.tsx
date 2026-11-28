@@ -1,6 +1,6 @@
 import { useEffect, type ReactNode } from 'react';
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteError } from 'react-router';
-import { trackView } from './lib/funnel';
+import { trackDwell, trackScroll, trackView } from './lib/funnel';
 import './tokens.css';
 import './brand.css';
 
@@ -30,6 +30,28 @@ export default function Root() {
   useEffect(() => {
     trackView(location.pathname);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const seen = new Set<number>();
+    const onScroll = () => {
+      const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+      if (scrollable <= 0) return;
+      const percent = Math.round((window.scrollY / scrollable) * 100);
+      for (const depth of [25, 50, 75, 100]) {
+        if (percent >= depth && !seen.has(depth)) {
+          seen.add(depth);
+          trackScroll(depth, location.pathname);
+        }
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    const timers = [10, 30, 60, 120].map((seconds) => window.setTimeout(() => trackDwell(seconds, location.pathname), seconds * 1000));
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      for (const timer of timers) window.clearTimeout(timer);
+    };
+  }, [location.pathname]);
+
   return <Outlet />;
 }
 

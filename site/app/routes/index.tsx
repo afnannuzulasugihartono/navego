@@ -5,12 +5,13 @@ import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
 import { CopyCommand } from '../components/CopyCommand';
-import { recordInstallCopy } from '../lib/funnel';
+import { recordInstallCopy, trackUiClick } from '../lib/funnel';
 import { WINDOWS_INSTALL_COMMAND } from '../lib/install-command';
 import { announceSession, getReturnTo, proveSession, storeEmail, storeRefreshToken, storeToken } from '../lib/auth';
 import popupProof from '../../../docs/store/screenshots/popup-pair-1280x800.png';
 import portalProof from '../../../docs/proof/extension-portal.jpg';
 import '../components/proof-shot.css';
+import '../components/trust-rail.css';
 
 // The screenshots and the five-run numbers are read from files already in the repo, not from a claim written for this page.
 
@@ -60,6 +61,25 @@ export default function Index() {
             <h1 id="value-title">Agent Anda lanjut di Chrome yang sudah Anda masuki.</h1>
             <p className="lede">Navego adalah server MCP lokal yang memakai sesi browser Anda sendiri - bukan browser baru di server orang lain. Tidak ada sesi yang diekspor, tidak ada kredensial yang dikirim ke cloud. Satu perintah, lalu hasilnya menjadi berkas di komputer Anda.</p>
 
+            <div className="trust-rail" aria-label="Alasan untuk memercayai Navego">
+              <div className="trust-rail-item">
+                <b>Sesi Anda tetap di perangkat Anda</b>
+                <p>Browser yang dipakai adalah Chrome Anda sendiri. Tidak ada profil sesi yang dikirim ke server.</p>
+              </div>
+              <div className="trust-rail-item">
+                <b>Kode dan bukti terbuka</b>
+                <p><a href={REPO_URL} rel="noreferrer">Repositori MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">paket npm</a>, dan <a href={POPUP_SHOT} rel="noreferrer">tangkapan layar asli</a> bisa diperiksa.</p>
+              </div>
+              <div className="trust-rail-item">
+                <b>Biaya jujur, tanpa perpanjangan</b>
+                <p>Satu pembayaran berlaku satu bulan. Rincian ada di <Link to="/harga">harga</Link>; biaya model ditagih penyedia AI Anda.</p>
+              </div>
+              <div className="trust-rail-item">
+                <b>Ada jalur bantuan</b>
+                <p><Link to="/dukungan">Form dukungan</Link> dan isu GitHub terbaca orang. Tidak ada janji SLA yang tidak kami tepati.</p>
+              </div>
+            </div>
+
             <div className="card">
               {phase === 'form' ? (
                 <>
@@ -103,8 +123,8 @@ export default function Index() {
             </div>
 
             <div className="hero-cta">
-              <Link className="btn btn-solid" to="/harga">Lihat harga</Link>
-              <Link className="btn btn-ghost" to="/unduh">Semua cara memasang</Link>
+              <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
+              <Link className="btn btn-ghost" to="/unduh" onClick={() => trackUiClick('hero-secondary', '/')}>Semua cara memasang</Link>
             </div>
             <p className="note">macOS dan Linux: <Link to="/unduh">unduh .zip</Link> dari halaman Unduh. Sudah punya akun? <Link to="/dashboard">Buka dashboard</Link>.</p>
           </div>
