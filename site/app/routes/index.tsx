@@ -105,6 +105,7 @@ export default function Index() {
                     successMessage="Perintah disalin. Jalankan di PowerShell."
                     onCopied={() => recordInstallCopy('landing')}
                   />
+                  <p className="note"><strong>Langkah berikutnya:</strong> 1. jalankan perintah di atas untuk memasang extension; 2. <Link to="/masuk">Masuk</Link> dengan Google, GitHub, atau tautan email; 3. buka <Link to="/dashboard">dashboard</Link> → Pairing → Pasangkan browser ini; 4. tugas pertama Anda menghasilkan berkas di komputer Anda.</p>
                 </>
               ) : null}
               <p className="note"><code>npx -y navego doctor</code> → setelah signing in dan pairing, doctor menampilkan paket dan jatah; di mesin baru, statusnya degraded sampai signing in dan pairing selesai. Baca biaya dan jalur undo di halaman <Link to="/unduh">Unduh</Link> sebelum menjalankannya.</p>
