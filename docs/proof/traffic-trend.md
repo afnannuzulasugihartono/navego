@@ -80,3 +80,6 @@ Migration `20261129070000_opera_funnel_ui_steps.sql` was applied in run `4625878
 Before the migration there were **0** `ui.%` rows in the funnel. From 11:45 to 11:49 UTC the live table recorded **12 `ui.dwell` rows from 3–4 anonymous browsers**, one `plan.view` browser and no `ui.click` row. The previously invisible engagement step is now measurable. It is not money: settled revenue stays $0.00 with 0 live orders, and no stranger reached a buy click in that window.
 
 The next measurement is whether a stranger who clicks a plan card or the proof block reaches `plan.view` and a settled payment. If `ui.click` stays at zero while `ui.dwell` rises, the price page holds attention but does not invite the click; that is the next bounded question for the operator lane.
+## Landing price — live 2026-11-29 12:02 UTC
+
+The first screen now shows `Mulai $1 ...` from the same constant as the structured offer (deploy `46260441713`). Before the change the amount existed only in JSON-LD. No revenue claim: settled external revenue is still $0.00 with 0 live orders. The measured drop-off remains landing `/` 240 browsers → `/harga` 22 browsers in seven days; the next read is whether that gap moves.
