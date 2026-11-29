@@ -34,3 +34,4 @@ Rules: a URL must open; a claim must be quoted or measured; no personal contact 
 | RF-028 | RF-028-2026-11-29-promise-at-purchase.md | the purchase-page promise contradicted its own quota rule | 1 live artifact + settlement register |
 | RF-030 | RF-030-2026-11-29-one-session.md | whether the whole fleet should stay in one session | 6 public sources |
 | RF-036 | RF-036-2026-11-29-human-barrier.md | every research ticket must name the human obstacle, not only the mechanism | 5 public sources |
+| RF-037 | RF-037-2026-11-29-adoption-failure.md | why a working venture is never adopted | 5 public sources |

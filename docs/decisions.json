@@ -1990,6 +1990,16 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'semua tindak tanduk manusia itu erat kaitnnya sama psikolog ... bukan cuma fix mekanisme tapi fix psikologi manusia'"
       }
+    },
+    {
+      "id": "agents-adoption-gate-01",
+      "scope": "agents/shared",
+      "file": "agents/shared/research-ticket-template.md",
+      "decision": "Every research ticket must name one measured adoption failure mode - market need, timing, unit economics, distribution, usefulness, ease of use, trialability, observability or social proof - because a product can work and still never be used.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-29: 'research apa yang membuat usaha baru tidak berkembang atau gagal populer atau tidak digunakan'"
+      }
     }
   ]
 }

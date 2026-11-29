@@ -15,6 +15,7 @@ const ticket: ResearchTicket = {
   decision: 'which public organisation gets the next bounded outreach',
   decisionChange: 'choose one public surface for the next bounded action',
   barrier: 'distrust',
+  adoption: 'no_distribution',
   urls: ['https://developers.google.com/search/docs/essentials'],
   date: '2026-11-28',
   resultPath: 'RF-014-2026-11-28-research-automation.md'
@@ -135,4 +136,14 @@ test('a research ticket without a named human barrier is refused', () => {
 
 test('a named human barrier passes when sources are present', () => {
   assert.equal(decideResearch({ ...ticket, barrier: 'distrust' }, { prior, now }).verdict, 'run');
+});
+test('a research ticket without an adoption failure mode is refused', () => {
+  const noAdoption = { ...ticket, adoption: '' };
+  const verdict = decideResearch(noAdoption, { prior, now });
+  assert.equal(verdict.verdict, 'needs-human');
+  assert.match(verdict.reasons.join(' '), /adoption/i);
+});
+
+test('a named adoption failure mode passes when other gates are met', () => {
+  assert.equal(decideResearch({ ...ticket, adoption: 'no_distribution' }, { prior, now }).verdict, 'run');
 });

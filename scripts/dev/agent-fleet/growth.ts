@@ -77,6 +77,7 @@ export function growthTicket(input: GrowthInput, options: TicketOptions): string
     `decision: ${problem}`,
     `decision-change: choose one bounded change that could move ${measure}`,
     'barrier: distrust',
+    'adoption: no_distribution',
     `url: ${options.sourceUrl}`,
     'url: https://navego.pages.dev/harga',
     `date: ${options.date}`,

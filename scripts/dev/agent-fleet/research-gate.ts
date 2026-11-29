@@ -16,6 +16,7 @@ export interface ResearchTicket {
   decision: string;
   decisionChange?: string;
   barrier?: string;
+  adoption?: string;
   urls: string[];
   date: string;
   resultPath: string;
@@ -48,6 +49,7 @@ const DAY_MS = 86_400_000;
 // The ticket must name the human barrier, not only the broken mechanism.
 
 const HUMAN_BARRIERS = new Set(['distrust', 'confusion', 'cognitive_load', 'risk', 'no_proof', 'social_proof', 'habit', 'price_uncertainty']);
+const ADOPTION_FAILURES = new Set(['no_market_need', 'bad_timing', 'unit_economics', 'no_distribution', 'low_usefulness', 'low_ease_of_use', 'low_trialability', 'low_observability', 'social_proof_gap']);
 
 const OWN_SOURCE_PREFIXES = ['https://navego.pages.dev', 'https://github.com/afnannuzulasugihartono/navego'];
 
@@ -62,6 +64,7 @@ export function decideResearch(ticket: ResearchTicket, options: GateOptions = {}
   if (!ticket.decision.trim()) reasons.push('no decision named - the evidence cannot change anything');
   if (!ticket.decisionChange?.trim()) reasons.push('no decision-change named - value of information is zero');
   if (!ticket.barrier || !HUMAN_BARRIERS.has(ticket.barrier)) reasons.push('no human barrier named - a problem with a person is not only a mechanism');
+  if (!ticket.adoption || !ADOPTION_FAILURES.has(ticket.adoption)) reasons.push('no adoption failure named - a product can work and still not be used');
   if (!ticket.urls.length || ticket.urls.some((url) => !/^https:\/\//.test(url))) {
     reasons.push('no openable public URL named');
   } else if (!hasExternalSource(ticket.urls)) {
@@ -109,6 +112,7 @@ export function parseTicket(text: string): ResearchTicket {
     decision: values('decision')[0] ?? '',
     decisionChange: values('decision-change')[0] ?? '',
     barrier: values('barrier')[0] ?? '',
+    adoption: values('adoption')[0] ?? '',
     urls: values('url'),
     date: values('date')[0] ?? '',
     resultPath: values('result')[0] ?? '',
