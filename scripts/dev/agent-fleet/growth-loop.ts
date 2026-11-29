@@ -29,11 +29,18 @@ export function runGrowthLoop(paths: LoopPaths): LoopResult {
   if (errors.length) return { gap: '', question: '', reason: errors.join('; ') };
   const gap = rankGaps(register)[0];
   if (!gap) return { gap: '', question: '', reason: 'no output gap is open' };
-  const local = new Date(paths.now + 7 * 60 * 60 * 1000).toISOString();
-  const date = local.slice(0, 10);
-  const stamp = `${date.replaceAll('-', '')}-${local.slice(11, 16).replace(':', '')}`;
-  const name = `operator-to-operator-${stamp}.md`;
-  const target = path.join(paths.queueDir, name);
+  let localMs = paths.now + 7 * 60 * 60 * 1000;
+  let local = new Date(localMs).toISOString();
+  let date = local.slice(0, 10);
+  let name = `operator-to-operator-${date.replaceAll('-', '')}-${local.slice(11, 16).replace(':', '')}.md`;
+  let target = path.join(paths.queueDir, name);
+  while (fs.existsSync(target)) {
+    localMs += 60 * 1000;
+    local = new Date(localMs).toISOString();
+    date = local.slice(0, 10);
+    name = `operator-to-operator-${date.replaceAll('-', '')}-${local.slice(11, 16).replace(':', '')}.md`;
+    target = path.join(paths.queueDir, name);
+  }
   const existing = fs.readdirSync(paths.queueDir).filter((file) => /^operator-to-operator-\d{8}-\d{4}\.md$/.test(file));
   const answered = new Set(fs.readdirSync(paths.queueDir)
     .filter((file) => /reply.*\.md$/.test(file))
@@ -44,19 +51,6 @@ export function runGrowthLoop(paths: LoopPaths): LoopResult {
     }));
   const open = existing.find((file) => !answered.has(file));
   if (open) return { gap: gap.id, question: gap.next_question, ticket: path.join(paths.queueDir, open), reason: `research ticket already open for ${gap.id}` };
-  const newest = existing
-    .map((file) => {
-      const stampMatch = file.match(/operator-to-operator-(\d{8})-(\d{4})\.md$/);
-      if (!stampMatch?.[1] || !stampMatch[2]) return { file, time: 0 };
-      const day = stampMatch[1];
-      const clock = stampMatch[2];
-      const value = Date.parse(`${day.slice(0, 4)}-${day.slice(4, 6)}-${day.slice(6)}T${clock.slice(0, 2)}:${clock.slice(2)}:00+07:00`);
-      return { file, time: Number.isFinite(value) ? value : 0 };
-    })
-    .sort((left, right) => right.time - left.time)[0];
-  if (newest && paths.now - newest.time >= 0 && paths.now - newest.time < 60 * 60 * 1000) {
-    return { gap: gap.id, question: gap.next_question, ticket: path.join(paths.queueDir, newest.file), reason: `research ticket answered, next opens after one hour for ${gap.id}` };
-  }
   let next = 28;
   try {
     const index = fs.readFileSync(path.join(paths.root, 'agents/shared/findings/index.md'), 'utf8');
@@ -78,7 +72,14 @@ export function runGrowthLoop(paths: LoopPaths): LoopResult {
     `result: ${resultId}-${date}-${gap.id}.md`,
     'outreach: no',
     '',
-    `Current output value: ${gap.last_value}; target: ${gap.target}. Read the source named above and one live artefact. Include counter-evidence. No invented customer, rating or revenue.`
+    `Current output value: ${gap.last_value}; target: ${gap.target}. Read the source named above and one live artefact. Include counter-evidence. No invented customer, rating or revenue.`,
+    '',
+    '## The loop, not a one-off',
+    '',
+    '1. Write one RF finding with a decision-change sentence and an index row.',
+    '2. Hand one bounded product or architecture ticket to the owning lane with acceptance criteria and a test-first requirement.',
+    '3. When that lane answers, read the output metric before and after the change (visitors, signups, purchases, installs, feedback) and write the verdict with evidence.',
+    '4. If the output did not move, name the next problem from any dimension — product, architecture, agents, site trust or revenue — and queue the next research ticket. This loop does not stop at one success and does not touch only the website.'
   ].join('\n') + '\n';
   if (!fs.existsSync(target) && parseTicket(text).decisionChange) fs.writeFileSync(target, text);
   return {
