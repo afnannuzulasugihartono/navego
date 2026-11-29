@@ -10,8 +10,12 @@ answered: operator-to-engineer-20261129-1231.md
 
 One bounded runtime-and-test change; ticket 1201's shipped price copy is not re-sent.
 
-- runtime: `site/app/routes/index.tsx` — exactly one line changed (line 89). The existing `Rincian ada di harga` link now carries `onClick={() => trackUiClick('pricing', '/')}`. The import at line 8, `STARTING_PRICE_USD`, the JSON-LD `offers`, the "Mulai $1" sentence, the no-auto-renewal heading, both hero CTA calls and all three proof links are byte-identical. No new event name, label, funnel helper, migration, second price literal or component.
-- test: `tests/site/landing-price-click.test.ts` — one new file, four assertion groups, written red first. It pins (a) the price-details link emitting `trackUiClick('pricing', '/')` with the existing import and existing `CLICK_LABELS` value, (b) the visible sentence and JSON-LD `offers` still reading the one `STARTING_PRICE_USD` constant with USD currency and no duplicated literal, (c) both hero tracking calls, the renewal wording and the three proof links, and (d) no invented customer, rating, review, testimonial, download count, price or live version string.
+runtime: site/app/routes/index.tsx
+Exactly one line changed (line 89). The existing `Rincian ada di harga` link now carries `onClick={() => trackUiClick('pricing', '/')}`. The import at line 8, `STARTING_PRICE_USD`, the JSON-LD `offers`, the "Mulai $1" sentence, the no-auto-renewal heading, both hero CTA calls and all three proof links are byte-identical. No new event name, label, funnel helper, migration, second price literal or component.
+
+test: tests/site/landing-price-click.test.ts
+One new file, four assertion groups, written red first. It pins (a) the price-details link emitting `trackUiClick('pricing', '/')` with the existing import and existing `CLICK_LABELS` value, (b) the visible sentence and JSON-LD `offers` still reading the one `STARTING_PRICE_USD` constant with USD currency and no duplicated literal, (c) both hero tracking calls, the renewal wording and the three proof links, and (d) no invented customer, rating, review, testimonial, download count, price or live version string.
+
 - Test conflict, stated before the change: the pre-existing `tests/site/landing-price.test.ts:23` asserted the exact un-attributed string `<Link to="/harga">harga</Link>`, so the required `onClick` made it fail. Its single assertion was widened to `/<Link to="\/harga"[\s\S]*?>harga<\/Link>/`, preserving its original claim (the price-details link stays) while the new test carries the stronger tracker claim. Nothing was deleted or weakened; no acceptance gate moved.
 
 ## Red / green
