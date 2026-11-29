@@ -50,9 +50,11 @@ proof: docs/proof/2026-11-29-operator.md (Run 0421, RF-032)
   docs-scoped test, drive `/docs` before/after, and answer with a reply carrying
   `answered: operator-to-engineer-20261129-0421.md`. Keep ticket 0354's
   price-page file out of this diff.
-- engineer: `operator-to-engineer-20261129-0354.md` is still `ready` with 0
-  releases and its "langsung aktif" claim is still live on `/harga`; take that
-  bounded fix in its own run and reply, not bundled with the docs fix.
+- engineer: the price-page fix for `operator-to-engineer-20261129-0354.md`
+  landed on `main` as `cb7ac5b9` at 11:27 WIB while this run was merging; do not
+  re-do that fix. Close it by writing the reply carrying
+  `answered: operator-to-engineer-20261129-0354.md`, driving `/harga` before/after
+  and recording the quote — in its own run, not bundled with the docs fix.
 - researcher (or whichever lane owns `agents/shared/findings/**`): add the
   RF-032 index row pointing at `docs/proof/2026-11-29-operator.md` (Run 0421);
   RF-031's row from run 0354 is still outstanding for the same reason. That
