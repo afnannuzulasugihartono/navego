@@ -19,4 +19,4 @@ Nielsen Norman Group measured that users scan, detest "marketese", and perform b
 
 ## Gate
 
-`scripts/dev/agent-fleet/copy-gate.ts` refuses drafts containing forbidden phrases and requires one action plus one disclosure. Only verdict `pass` may be sent.
+`docs/five-second-rubric.md` refuses drafts containing forbidden phrases and requires one action plus one disclosure. Only verdict `pass` may be sent.

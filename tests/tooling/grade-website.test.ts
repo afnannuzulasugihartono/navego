@@ -23,6 +23,14 @@ test('a live page with the required first-use strings passes', async () => {
   assert.deepEqual(await gradeWebsite(html, contract), { passed: true, failures: [] });
 });
 
+test('only the main region counts as the first screen, with React markers ignored', async () => {
+  const html = '<header>Promo halaman</header>' + 'x'.repeat(6000) + '<main><h1>Mulai $<!-- -->1<!-- --></h1><a href="/harga">Lihat<!-- --> harga</a><p><a>Repositori MIT</a></p></main><footer>Bukti yang bisa dicek</footer>';
+  const result = await gradeWebsite(html, { ...contract, firstUse: ['Mulai $1', 'Lihat harga', 'Repositori MIT'] });
+  assert.deepEqual(result, { passed: true, failures: [] });
+  const footerOnly = await gradeWebsite(html, { ...contract, firstUse: ['Bukti yang bisa dicek'] });
+  assert.equal(footerOnly.passed, false, 'a footer link is not a first-screen result');
+});
+
 test('a stale page reports the exact missing result', async () => {
   const result = await gradeWebsite('<h1>Harga</h1>', contract);
   assert.equal(result.passed, false);
@@ -34,6 +42,11 @@ test('a wide fixed element fails the 375px check', async () => {
   const result = await gradeWebsite(html, contract);
   assert.equal(result.passed, false);
   assert.ok(result.failures.some((failure) => failure.includes('375px')));
+});
+
+test('React comment markers between text and a number do not count as missing', async () => {
+  const html = '<h1>Mulai $<!-- -->1<!-- --></h1><a href="/harga">Lihat<!-- --> harga</a><p>Bukti yang bisa dicek</p>';
+  assert.deepEqual(await gradeWebsite(html, contract), { passed: true, failures: [] });
 });
 
 test('non-website surfaces grade through their own harness result', async () => {

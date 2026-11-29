@@ -1,0 +1,9 @@
+{
+  "id": "20261130-shared-core-board",
+  "surface": "shared-core",
+  "outcome": "owner can read one row per task with gate, artifact and last failure",
+  "firstUse": ["board"],
+  "grader": ["node --test tests/tooling/board.test.ts"],
+  "reference": "scripts/dev/agent-fleet/board.ts",
+  "maxAttempts": 3
+}

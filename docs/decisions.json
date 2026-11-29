@@ -1740,9 +1740,9 @@
       }
     },
     {
-      "id": "agents-org-02",
+      "id": "docs-copy-standards-01",
       "scope": "agents",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "A root-level agents/ area holds one folder per active lane plus shared contracts, triggers, metrics, decision index and a research ticket template. The generated agent files keep sourcing their Goal from docs/agent-roles/<lane>.md so the generator and its gate stay untouched; the new folders are operating guides, not a second agent definition.",
       "source": {
         "kind": "user",
@@ -1770,9 +1770,9 @@
       }
     },
     {
-      "id": "agents-findings-01",
+      "id": "docs-copy-standards-02",
       "scope": "agents/shared",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "Agent research findings live in one native findings folder under agents/shared, named RF-<three-digit sequence>-<ISO date>-<slug>.md and indexed by sequence. Any lane may write a finding; research stays a bounded ticket, not a standing lane, and never performs outreach.",
       "source": {
         "kind": "user",
@@ -1790,9 +1790,9 @@
       }
     },
     {
-      "id": "agents-autonomy-01",
+      "id": "docs-copy-standards-03",
       "scope": "agents/operator",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "The operator selects its next action from live state and documented outcomes using money > customer-visible defect > lane unblock > quality judgment. The owner sets outcomes and boundaries once; the operator does not ask permission for the next obvious action. Irreversible actions, payments, account reviews and owner-only paths stay outside automatic selection.",
       "source": {
         "kind": "user",
@@ -1822,9 +1822,9 @@
       }
     },
     {
-      "id": "agents-mission-01",
+      "id": "docs-copy-standards-04",
       "scope": "agents/operator",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "The operator works from a mission ladder (L0 mission to L4 referral) and selects each run's action from live state through scripts/dev/agent-fleet/goal.ts: money first, then the queue, then the lanes, then one customer-visible defect. Each action ends in an exit condition, so a months-long mission is cut into steps that fit one run.",
       "source": {
         "kind": "user",
@@ -1902,9 +1902,9 @@
       }
     },
     {
-      "id": "agents-growth-loop-01",
+      "id": "docs-copy-standards-05",
       "scope": "agents/shared",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "Growth runs as one bounded loop: observe the metric, name the problem, research with live evidence and counter-evidence, write one RF with a decision-change sentence, turn it into one lane task, implement with a failing test first, verify the live artefact, and re-measure. Cadence alone never justifies a topic.",
       "source": {
         "kind": "user",
@@ -1942,9 +1942,9 @@
       }
     },
     {
-      "id": "agents-full-audit-01",
+      "id": "docs-copy-standards-06",
       "scope": "agents/shared",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "The self-upgrade loop audits five dimensions — revenue, site trust, product, agents and architecture — each with a measurable source and numeric output. Gaps are ranked by real output weight; a change is effective only when the next hourly visitors, signups, purchases or installs move.",
       "source": {
         "kind": "user",
@@ -1972,9 +1972,9 @@
       }
     },
     {
-      "id": "agents-internet-research-01",
+      "id": "docs-copy-standards-07",
       "scope": "agents/shared",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "Every research ticket must name at least one openable public internet source outside navego.pages.dev and this repository; repo-only findings are self-reports and are refused by the gate.",
       "source": {
         "kind": "user",
@@ -1982,9 +1982,9 @@
       }
     },
     {
-      "id": "agents-human-barrier-01",
+      "id": "docs-copy-standards-08",
       "scope": "agents/shared",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "Every research ticket must name one of eight human barriers - distrust, confusion, cognitive load, risk, no proof, social proof, habit or price uncertainty - because a visitor's hesitation is psychological, not only mechanical. No invented urgency or social proof may be used to fix it.",
       "source": {
         "kind": "user",
@@ -1992,9 +1992,9 @@
       }
     },
     {
-      "id": "agents-adoption-gate-01",
+      "id": "docs-copy-standards-09",
       "scope": "agents/shared",
-      "file": "agents/shared/copy-standards.md",
+      "file": "docs/copy-standards.md",
       "decision": "Every research ticket must name one measured adoption failure mode - market need, timing, unit economics, distribution, usefulness, ease of use, trialability, observability or social proof - because a product can work and still never be used.",
       "source": {
         "kind": "user",

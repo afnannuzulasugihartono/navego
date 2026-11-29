@@ -138,7 +138,7 @@
     "no_send": "No outreach was sent today by this research; the 2026-11-27 allowance was Agno."
   },
   "active_metrics": {
-    "policy": "Five fields only, derived from existing events; no manual entry, no targets until seven days of baseline. Contract: agents/shared/metrics.md.",
+    "policy": "Five fields only, derived from existing events; no manual entry, no targets until seven days of baseline. Contract: docs/economy.json.",
     "settled_usd": {
       "source": "revenue.settled_usd",
       "window": "24h and 7d",

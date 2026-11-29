@@ -1,0 +1,9 @@
+{
+  "id": "20261130-landing-first-screen",
+  "surface": "website",
+  "outcome": "price, first action and verifiable proof visible without scroll",
+  "firstUse": ["Mulai $1", "Lihat harga", "Repositori MIT"],
+  "grader": ["npm test -- tests/site/landing-price.test.ts", "npm test -- tests/site/landing-price-click.test.ts"],
+  "reference": "https://navego.pages.dev/",
+  "maxAttempts": 3
+}
