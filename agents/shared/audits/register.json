@@ -18,7 +18,7 @@
       "last_value": 0,
       "target": 1,
       "weight": 5,
-      "next_question": "The whitelist and price-page ui.click wiring are now live (ui.dwell 32 rows / 12 stranger ids, all on /masuk) but ui.click is still 0 rows and the landing first screen still hides the price (240 saw /, 22 saw /harga, $0.00 settled); once the real starting USD price is visible on that first screen, does a stranger click through to pricing and on to a settled payment, and which decision step (trust-rail price link, price-page proof, plan card, PayPal button) do they leave at?"
+      "next_question": "The real starting USD price is now visible on the landing first screen ($1 in both the visible cost line and JSON-LD offers.price, shipped in c2d29b60 / PR #630) and the funnel instrument records behaviour (ui.dwell 67 rows / 24 ids), yet ui.click is still 0 rows ever and 240 anon ids saw / against 22 who saw /harga with $0.00 settled; now that the first-screen trust-rail price link (Rincian ada di harga) is instrumented, does a stranger click through to pricing and on to a settled payment, and which decision step (trust-rail price link, price-page proof, plan card, PayPal button) do they leave at?"
     },
     {
       "id": "site_trust",
