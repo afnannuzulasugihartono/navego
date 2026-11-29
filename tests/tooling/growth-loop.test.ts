@@ -57,7 +57,18 @@ test('a second run does not create another ticket for the same gap', () => {
 test('the ticket uses the Jakarta day, not the UTC day', () => {
   const p = paths();
   const result = runGrowthLoop({ ...p, now: Date.parse('2026-11-28T20:00:00Z') });
-  assert.match(String(result.ticket), /operator-to-operator-20261129-0000\.md/);
+  assert.match(String(result.ticket), /operator-to-operator-20261129-0300\.md/);
   const text = fs.readFileSync(String(result.ticket), 'utf8');
   assert.match(text, /not-before: 2026-11-29T00:00:00\+07:00/);
+});
+test('a finished research cycle opens the next ticket, but not inside the same hour', () => {
+  const p = paths();
+  const first = runGrowthLoop({ ...p, now: Date.parse('2026-11-29T00:00:00Z') });
+  assert.ok(first.ticket);
+  const again = runGrowthLoop({ ...p, now: Date.parse('2026-11-29T00:05:00Z') });
+  assert.equal(again.ticket, first.ticket, 'no duplicate inside an hour');
+  fs.writeFileSync(path.join(p.queueDir, 'operator-reply-20261129-0005.md'), `answered: ${path.basename(String(first.ticket))}\n`);
+  const later = runGrowthLoop({ ...p, now: Date.parse('2026-11-29T01:10:00Z') });
+  assert.notEqual(later.ticket, first.ticket, 'the next hour opens a new research ticket');
+  assert.equal(fs.readdirSync(p.queueDir).filter((f) => /^operator-to-operator-/.test(f)).length, 2);
 });
