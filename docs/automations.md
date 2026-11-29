@@ -8,8 +8,10 @@ without opening the harness.
 
 | automation | id | role | schedule (Asia/Jakarta) | what it does |
 |---|---|---|---|---|
+| hourly survival and growth | `aut_2246f0bf4001bD1iZ85J1C28Wo` | `operator` | **deleted 2026-11-29** | removed at owner request; the 2-minute handoff watcher now owns task dispatch |
 | the console session | `ses_df1a6877cffen04QvCBE2T0ysR` | `operator` (manager) | the conversation itself | the manager runs as the `operator` agent, not as the default `build` agent: the session is titled `slot-console/agent-manager-20261126`, its directory is the repository, and the harness enforces the manager's own scope instead of leaving the role in the prose of a prompt |
 | task handoff | in-repo script scripts/dev/agent-fleet/handoff.ts | the ticket's lane | when a ticket or reply is written | dispatches the next ready lane immediately; this replaced the three hourly dispatcher crons |
+| handoff watcher | `aut_2249f3aef001EjczrQeXD0l4NR` | the ticket's lane | every 2 minutes | shell-only safety net that runs `handoff.ts` so a lane starts within two minutes even when no session just finished; it spends no model requests and dispatches only when a slot is free |
 | fleet watchdog | `aut_2176da47e001Cmh2bDVBUDj5Nn` | `operator` (manager) | every 10 minutes | runs `scripts/dev/agent-fleet/watch.ts`: classifies every ticket from the process table and the lane session's heartbeat, releases a marker whose worker is gone or silent, blocks a ticket after three releases, counts the child sessions a lane dispatched, and writes `docs/agent-roles/loop/state.md` |
 | ~~lane worker nvidia-1~~ (paused) | `aut_217d4a1c0001gbzCQ0Tz6Qn4Ki` | the ticket lane | **paused** | replaced by task handoff; the in-repo handoff.ts dispatches this slot when a ticket or reply is written |
 | ~~lane worker nvidia-2~~ (paused) | `aut_217d4a1ca001t6HCp4ZkbZ09ug` | the ticket lane | **paused** | replaced by task handoff; the in-repo handoff.ts dispatches this slot when a ticket or reply is written |
