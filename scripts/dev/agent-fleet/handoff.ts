@@ -24,12 +24,16 @@ if (invokedDirectly) {
   const now = Date.now();
   const started: string[] = [];
   const claimed = new Set<string>();
+  // The marker is one file per lane and dispatch minute, so two slots that start the same lane in one cycle overwrite each other and the watchdog can see only the last.
+  // One lane starts one ticket per cycle; the next waits for the first worker's handoff or the next tick.
+  const claimedLanes = new Set<string>();
   for (const slot of roster.slots) {
     if (!slot.runsLaneWorkers || slot.status !== 'ready' || active.size === 0) continue;
-    const available = { ...snapshot, tickets: snapshot.tickets.filter((ticket) => !claimed.has(ticket.file)) };
+    const available = { ...snapshot, tickets: snapshot.tickets.filter((ticket) => !claimed.has(ticket.file) && !claimedLanes.has(ticket.lane)) };
     const result = await dispatch({ slot, snapshot: available, queueDir, now, repoRoot: root, evidence, activeLanes: active });
     if (result) {
       claimed.add(result.plan.ticket);
+      claimedLanes.add(result.plan.lane);
       started.push(`${slot.id}: ${result.title}`);
     }
   }

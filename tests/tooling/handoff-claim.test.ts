@@ -14,3 +14,9 @@ test('a handoff cycle claims a ticket before the next slot selects', () => {
   assert.match(source, /!claimed\.has\(ticket\.file\)/);
   assert.match(source, /claimed\.add\(result\.plan\.ticket\)/);
 });
+
+test('a handoff cycle starts one ticket per lane', () => {
+  assert.match(source, /const claimedLanes = new Set/);
+  assert.match(source, /!claimedLanes\.has\(ticket\.lane\)/);
+  assert.match(source, /claimedLanes\.add\(result\.plan\.lane\)/);
+});
