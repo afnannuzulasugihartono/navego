@@ -6,7 +6,7 @@ import { seoMeta } from '../lib/seo.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
 import { BILLING, PUBLISHABLE_KEY, REST, ensureSession, getStoredToken, headersFor } from '../lib/auth';
-import { track } from '../lib/funnel';
+import { track, trackUiClick } from '../lib/funnel';
 import { planFeedback } from '../lib/checkout-feedback';
 import { claimGuestCheckout, forgetGuestCheckout, readGuestCheckout, rememberGuestCheckout, type GuestCheckout } from '../lib/checkout-guest';
 import { forgetPendingPlan, readPendingPlan, rememberPendingPlan } from '../lib/checkout-intent';
@@ -323,7 +323,7 @@ export default function Harga() {
     const planKey = `${slot}:${plan.id}`;
     const feedback = lastPlan === planKey ? activeFeedback : null;
     return (
-    <section className="card plan" role="listitem" key={plan.id} aria-labelledby={`usd-${slot}-${plan.id}`}>
+    <section className="card plan" role="listitem" key={plan.id} aria-labelledby={`usd-${slot}-${plan.id}`} onClick={() => trackUiClick('pricing')}>
       <p className="plan-name">{plan.name}</p>
       <h2 id={`usd-${slot}-${plan.id}`} className="plan-price">{plan.price}<small> sekali bayar, {plan.id === 'plan.usd-17' ? 'berlaku 6 bulan' : plan.id === 'plan.usd-33' ? 'berlaku 1 tahun' : 'berlaku 1 bulan'}</small></h2>
       <ul>
@@ -400,7 +400,9 @@ export default function Harga() {
               <p className="section-note">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
             </div>
             {/* A cold buyer reaches /harga from outreach with no evidence on the page, so the three artifacts already published on the homepage sit here at the decision point. */}
+            <div onClick={() => trackUiClick('trust-link')}>
             <p className="note mt-2 center"><strong>Bukti yang bisa dicek:</strong> <a href="https://github.com/afnannuzulasugihartono/navego" rel="noreferrer">kode MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>. <a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md" rel="noreferrer">catatan lima kali jalan: 2 dari 5 PDF dua halaman terverifikasi</a>.</p>
+            </div>
             <div className="plans plans--dense" role="list">
               {ASIA_PLANS.map((plan) => PlanCard(plan, 'asia'))}
             </div>
