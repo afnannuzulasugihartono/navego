@@ -400,7 +400,7 @@ export default function Harga() {
               <p className="section-note">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
             </div>
             {/* A cold buyer reaches /harga from outreach with no evidence on the page, so the three artifacts already published on the homepage sit here at the decision point. */}
-            <p className="note mt-2 center"><strong>Bukti yang bisa dicek:</strong> <a href="https://github.com/afnannuzulasugihartono/navego" rel="noreferrer">kode MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>, dan <a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md" rel="noreferrer">catatan lima kali jalan: 2 dari 5 PDF dua halaman terverifikasi</a>. Dua gagal kehabisan jatah sesi; dua cacat — ZIP diterima sebagai <code>.pdf</code> dan <code>settled: true</code> pada grid yang belum render — diperbaiki.</p>
+            <p className="note mt-2 center"><strong>Bukti yang bisa dicek:</strong> <a href="https://github.com/afnannuzulasugihartono/navego" rel="noreferrer">kode MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>. <a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md" rel="noreferrer">catatan lima kali jalan: 2 dari 5 PDF dua halaman terverifikasi</a>.</p>
             <div className="plans plans--dense" role="list">
               {ASIA_PLANS.map((plan) => PlanCard(plan, 'asia'))}
             </div>
