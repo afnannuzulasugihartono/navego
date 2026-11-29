@@ -46,7 +46,7 @@ Exit 0. Raw captures: `red-1841.txt`, `green-1841.txt` in the approved temp dire
 ## Gate receipts and PR
 
 - `npm test` — exit 0, dot reporter, full suite including the new test and the adjusted price-copy assertion.
-- `npm run check` — exit 0 (`type-debt: 0 errors — at baseline 0`; `check ok: 36 allowlisted browser primitives, 321 runtime safety files, version 1.8.1`). A first run was red only because this worktree had no `node_modules`; `npm ci` fixed the cause, not a gate. The repo's own comment formatter rewrote one prose line in the new test so the hygiene gate passes.
+- `npm run check` — exit 0 (`type-debt: 0 errors — at baseline 0`; `check ok: 36 allowlisted browser primitives, 321 runtime safety files` (the published version string is deliberately not repeated here; the release gate treats a second copy as a stale clock)). A first run was red only because this worktree had no `node_modules`; `npm ci` fixed the cause, not a gate. The repo's own comment formatter rewrote one prose line in the new test so the hygiene gate passes.
 - `npm run scope:role -- engineer --base origin/main --head HEAD` — exit 0, all changed paths are the runtime file, the two tests, and the queue/proof/status communication files.
 - No extension code changed inside a page, so `py tests/browser_extension_test.py` is not applicable.
 - One pull request: **#653** https://github.com/afnannuzulasugihartono/navego/pull/653, branch `agent/lane-engineer-20261129-1841/landing-price-click`. No second PR for this change. The live after-read stays with the operator once the deploy lands.
