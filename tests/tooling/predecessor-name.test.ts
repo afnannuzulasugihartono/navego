@@ -28,7 +28,7 @@ const ALLOWED_FILES: Array<{ path: string; why: string }> = [
   { path: 'docs/superpowers/', why: 'a dated plan or spec is a record of what was designed then' },
   { path: 'CHANGELOG.md', why: 'the changelog is the record of the releases that shipped' },
   { path: 'docs/decisions.json', why: 'the register cites the registry and the tree as they stood when the decision was taken' },
-  { path: 'docs/handoff.md', why: 'the handoff names the endpoints and jobs that carried the old name so the cleanup can be checked' },
+  { path: 'docs/automations.md', why: 'the handoff names the endpoints and jobs that carried the old name so the cleanup can be checked' },
   { path: 'tests/helpers/boundary-locks.ts', why: 'the re-pin notes say which name each pin rode' },
   { path: 'extension/lib/self-update.ts', why: 'the accepted manifest names are the one place an install from that era is still recognised' },
   { path: 'extension/lib/endpoints.ts', why: 'the compatibility migration must recognise the predecessor bridge slug stored by devices paired before the rename' },

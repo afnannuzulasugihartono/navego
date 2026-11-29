@@ -1,5 +1,5 @@
 @last-edited: 2026-10-09 UTC+7.
-@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../../README.md`](../../../README.md) - [`../../../docs/handoff.md`](../../../docs/handoff.md)
+@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../../README.md`](../../../README.md) - [`../../../docs/automations.md`](../../../docs/automations.md)
 
 # Spec: pecah `extension/background.js` jadi `extension/worker/`
 

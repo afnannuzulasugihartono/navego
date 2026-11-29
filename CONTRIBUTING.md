@@ -1,5 +1,5 @@
 @last-edited: 2026-10-22 UTC+7.
-@related: [`AGENTS.md`](AGENTS.md) - [`README.md`](README.md) - [`docs/handoff.md`](docs/handoff.md)
+@related: [`AGENTS.md`](AGENTS.md) - [`README.md`](README.md) - [`docs/automations.md`](docs/automations.md)
 
 # Contributing
 
@@ -10,7 +10,7 @@ here, and how a reviewer reads it.
 ## Before you start
 
 Read [`AGENTS.md`](AGENTS.md). It is short, and every line of it binds the work.
-Then read [`docs/handoff.md`](docs/handoff.md) for what is true right now and what
+Then read [`docs/automations.md`](docs/automations.md) for what is true right now and what
 is next, so the change lands on the state of the tree rather than on a memory of it.
 
 ## The shape of a change
@@ -56,7 +56,7 @@ they enforce did or did not change.
 | Question | Answer |
 | --- | --- |
 | What are the rules? | [`AGENTS.md`](AGENTS.md) |
-| What is true now, and what is next? | [`docs/handoff.md`](docs/handoff.md) |
+| What is true now, and what is next? | [`docs/automations.md`](docs/automations.md) |
 | What may I do with a credential? | [`docs/security.md`](docs/security.md) |
 | What primitives may the extension expose? | [`docs/api.md`](docs/api.md) |
 | How does this repo resist slop and drift? | [`docs/anti-drift.md`](docs/anti-drift.md) |

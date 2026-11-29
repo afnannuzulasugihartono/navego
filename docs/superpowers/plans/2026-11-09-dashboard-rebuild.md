@@ -127,7 +127,7 @@ main.console > .layout
 
 ### Task 5: release 1.6.35
 
-**Files:** `package.json`, `local/package.json`, `extension/manifest.json`, `extension/lib/protocol.js`, `store/store-manifest.json`, `scripts/check.mjs` (its version pin), `supabase/functions/navego-mcp/index.ts` (PRODUCT_VERSION), `tests/{protocol,mcp-surface,burst-atomic-actions,hover-settle,role-reconcile,timeout-retry-popup-parity}.test.mjs` (their 1.6.34 pins), `CHANGELOG.md`, `docs/releases/1.6.35.md` (new), `docs/handoff.md`, `package-lock.json`, `gates.lock` (only if a gated file moved — check `node scripts/gates.mjs --refresh` output, with reasons in the commit message), `tests/helpers/boundary-locks.mjs` (already re-pinned in Task 2)
+**Files:** `package.json`, `local/package.json`, `extension/manifest.json`, `extension/lib/protocol.js`, `store/store-manifest.json`, `scripts/check.mjs` (its version pin), `supabase/functions/navego-mcp/index.ts` (PRODUCT_VERSION), `tests/{protocol,mcp-surface,burst-atomic-actions,hover-settle,role-reconcile,timeout-retry-popup-parity}.test.mjs` (their 1.6.34 pins), `CHANGELOG.md`, `docs/releases/1.6.35.md` (new), `docs/automations.md`, `package-lock.json`, `gates.lock` (only if a gated file moved — check `node scripts/gates.mjs --refresh` output, with reasons in the commit message), `tests/helpers/boundary-locks.mjs` (already re-pinned in Task 2)
 
 - [ ] **Step 1: Bump every 1.6.34 → 1.6.35** — `git grep -l '1.6.34' -- . ':!node_modules' ':!docs/releases/1.6.34.md'` minus the spec. Keep each file's surrounding format.
 - [ ] **Step 2: Write `docs/releases/1.6.35.md` and CHANGELOG entry** — what changed (plan visible in both roads' `status`; dashboard rebuilt with plan hero; operator group; id+en complete), how it was proven, explicit limits (signed-in verification by account owner; no quota change).
@@ -135,7 +135,7 @@ main.console > .layout
 - [ ] **Step 4: `npm run gates:refresh` if and only if `check` says a gated file moved** — print what moved; re-pin with stated reasons; otherwise leave `gates.lock` untouched.
 - [ ] **Step 5: PR** — `gh pr create` (branch pushed) with the same title style as recent PRs (`gh pr list --state merged --limit 5` for tone); CI must pass; squash-merge to `main` when green.
 - [ ] **Step 6 (from main checkout, one at a time): redeploy `navego-mcp`** from main; **CRX re-sign** for 1.6.35 (extension bytes changed: version pins) via the same workflow 1.6.34 used (`gh run list --workflow=…` to find it; `gh workflow run <name>` / watch with `gh run watch`); update update endpoint expectations; **do not** publish npm — staged publish of `navego-mcp@1.6.35` waits for explicit user approval (1.6.34 may still be pending approval).
-- [ ] **Step 7: Update `docs/handoff.md`** — 1.6.35 state, what is proven, what remains (user-side signed-in verification, pending npm approvals for 1.6.34/1.6.35).
+- [ ] **Step 7: Update `docs/automations.md`** — 1.6.35 state, what is proven, what remains (user-side signed-in verification, pending npm approvals for 1.6.34/1.6.35).
 - [ ] **Step 8: Clean the worktree** — remove it with `node scripts/agent-worktree.mjs remove <path>` after merge.
 
 ---

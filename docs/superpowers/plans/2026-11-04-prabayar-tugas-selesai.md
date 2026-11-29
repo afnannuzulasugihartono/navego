@@ -127,4 +127,4 @@ Deviations from this plan, all deliberate:
 - The migration was proven behaviourally against the live database inside a rolled-back transaction (deposit replay, over-balance reserve, settle replay, late settle, sweep, sign and cap checks); `tests/wallet-schema.test.mjs` pins the text invariants for CI, which has no Postgres.
 - `/harga` was linked by every nav but had no page; `landing/harga.html` now exists and its claims are pinned against the migration and `wallet.js` in `tests/landing-claims.test.mjs`.
 
-Not done here, by rule: applying the migration and deploying the edge function happen one at a time from the main checkout after this branch merges (`docs/handoff.md`), not from this worktree.
+Not done here, by rule: applying the migration and deploying the edge function happen one at a time from the main checkout after this branch merges (`docs/automations.md`), not from this worktree.

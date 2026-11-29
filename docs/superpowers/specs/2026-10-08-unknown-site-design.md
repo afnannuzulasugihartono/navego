@@ -1,5 +1,5 @@
 @last-edited: 2026-10-08 UTC+7.
-@related: [`AGENTS.md`](../../../AGENTS.md) - [`../uec-north-star.md`](../../uec-north-star.md) - [`../../handoff.md`](../../handoff.md)
+@related: [`AGENTS.md`](../../../AGENTS.md) - [`../uec-north-star.md`](../../uec-north-star.md) - [`../../automations.md`](../../automations.md)
 
 # Spec: unknown-site protocol with CAPTCHA stop rule
 

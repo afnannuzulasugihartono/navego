@@ -2021,16 +2021,5 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'oke satu worker aja hapus aja yang agent scrap' and 'pake banyak agent gak efektif karena aku tidak bisa memantaunya langsung'; research https://arxiv.org/abs/2503.13657 and https://www.anthropic.com/engineering/building-effective-agents"
       }
-    },
-    {
-      "id": "fleet-retired-01",
-      "scope": "agent/roles",
-      "file": "docs/automations.md",
-      "decision": "The four-lane agent fleet and every bookkeeping artifact it produced are removed: role files, generated agents, queue, replies, status, dispatch and watch scripts, audit/finding registers and per-run proof receipts. One graded worker replaces them; product source, tests, migrations and product evidence written by agents are kept because they are the product, not bookkeeping. Gates that named the retired files are re-pinned in the same commit.",
-      "source": {
-        "kind": "user",
-        "ref": "user 2026-11-29: 'iya betul hapus artefak administrasi yang ada pangkas semua yang tidak pentik jangan archive'"
-      }
-    }
-  ]
+    }  ]
 }

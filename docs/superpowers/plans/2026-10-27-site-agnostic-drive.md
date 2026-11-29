@@ -1312,7 +1312,7 @@ real caret went to the end."
 
 **Files:**
 - Create: `tests/surface-drive-browser.test.mjs`
-- Modify: `docs/handoff.md` (record the measured numbers)
+- Modify: `docs/automations.md` (record the measured numbers)
 
 **Interfaces:**
 - Consumes: everything from Tasks 1–6.
@@ -1372,7 +1372,7 @@ Expected: PASS. Record the numbers it prints: attach, profile, gated read, conse
 
 - [ ] **Step 3: Record the numbers in the handoff**
 
-Add one bullet to `docs/handoff.md` under `State`, replacing the line count honestly if the file is at its cap:
+Add one bullet to `docs/automations.md` under `State`, replacing the line count honestly if the file is at its cap:
 
 ```markdown
 - **The drive reads a surface from evidence, not from a site name.** `surface_profile`
@@ -1397,7 +1397,7 @@ Expected: all green.
 - [ ] **Step 5: Commit**
 
 ```bash
-git add tests/surface-drive-browser.test.mjs docs/handoff.md
+git add tests/surface-drive-browser.test.mjs docs/automations.md
 git commit -m "test: the gated ladder, driven against a real browser
 
 The drill proves the shipped code, not a spike script: the profile answers, the

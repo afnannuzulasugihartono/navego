@@ -221,10 +221,10 @@ Expected: FAIL at `pretest` (the build refuses before the suite runs). This is t
 
 - [ ] **Step 4: Write the honest line in the handoff**
 
-Add to `docs/handoff.md` State: "`shared/` is TypeScript, compiled at pretest/prepack into untracked `.js`; the source is what the pins freeze." Then commit:
+Add to `docs/automations.md` State: "`shared/` is TypeScript, compiled at pretest/prepack into untracked `.js`; the source is what the pins freeze." Then commit:
 
 ```bash
-git add docs/handoff.md
+git add docs/automations.md
 git commit -m "docs(handoff): shared/ is TypeScript; the source is what the pins freeze"
 ```
 

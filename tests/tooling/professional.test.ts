@@ -134,10 +134,10 @@ test('a live document names no file that is not in the tree', () => {
 // So the number the file states is the number this test holds, and raising the cap means editing both in one change.
 
 test('the handoff keeps the line cap it states', () => {
-  const body = read('docs/handoff.md');
+  const body = read('docs/automations.md');
   const stated = /Cap (\d+) lines/.exec(body)?.[1];
   assert.ok(stated, 'the handoff must state its cap, so the gate has a number to hold');
   const lines = body.split('\n');
   const content = lines[lines.length - 1] === '' ? lines.length - 1 : lines.length;
-  assert.ok(content <= Number(stated), `docs/handoff.md is ${content} lines; its cap says ${stated}`);
+  assert.ok(content <= Number(stated), `docs/automations.md is ${content} lines; its cap says ${stated}`);
 });

@@ -1,7 +1,7 @@
 # @last-edited: 2026-11-15 UTC+7.
 # @title: rebrand-navego - the product is Navego; the research, the decision, and the cutover.
 # @state: the decision is made and shipped in the tree; the owner's acts are named at the end.
-# @dependencies: docs/handoff.md. (the monetization doc it once pointed at is deleted; pricing lives in the `opera_price_list` migration.)
+# @dependencies: docs/automations.md. (the monetization doc it once pointed at is deleted; pricing lives in the `opera_price_list` migration.)
 
 # Navego - the name this project was always steering toward
 
@@ -53,7 +53,7 @@ Navego wins the Cursor test — the word is already in the hand: *navegokan brow
 - `.navego/` device config and `%LOCALAPPDATA%\Navego\` — installed state; the uninstall command removes the folder and would strand pairing files on reinstall.
 - wire identifiers: `x-opera-provider` default `navego-mcp`, the OAuth account dir, the `NAVEGO_*` env vars, `X-Navego-Agent-Token` — machines, not humans.
 - the repo URL and the `navego.pages.dev` domain — remote redirects and Cloudflare make both lossless to rename later; they are named as cutover steps below, not rushed in this change.
-- every historical page: `docs/releases/*`, `docs/superpowers/*`, `docs/handoff.md`'s dated bullets, SQL migrations, `tests/fixtures/*` — receipts of what shipped, not things to re-sign.
+- every historical page: `docs/releases/*`, `docs/superpowers/*`, `docs/automations.md`'s dated bullets, SQL migrations, `tests/fixtures/*` — receipts of what shipped, not things to re-sign.
 - fixtures are evidence; the SERP capture that literally shows "Navego" in a Bing result is a measurement of the past, not a lie about the present.
 
 ## The one load-bearing line

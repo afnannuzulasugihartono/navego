@@ -1,5 +1,5 @@
 @last-edited: 2026-10-23 UTC+7.
-@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../uec-north-star.md`](../../uec-north-star.md) - [`../../handoff.md`](../../handoff.md) - [`2026-10-08-execute-graph-design.md`](2026-10-08-execute-graph-design.md) - [`../../naming.md`](../../naming.md) - [`../../product/browser-latency.md`](../../product/browser-latency.md)
+@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../uec-north-star.md`](../../uec-north-star.md) - [`../../automations.md`](../../automations.md) - [`2026-10-08-execute-graph-design.md`](2026-10-08-execute-graph-design.md) - [`../../naming.md`](../../naming.md) - [`../../product/browser-latency.md`](../../product/browser-latency.md)
 
 # Spec: `run_task` — satu panggilan berbentuk task di surface lokal
 

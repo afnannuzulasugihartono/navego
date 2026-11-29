@@ -1,5 +1,5 @@
 @last-edited: 2026-10-27 UTC+7.
-@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../handoff.md`](../../handoff.md) - [`../../naming.md`](../../naming.md) - [`../../unknown-site.md`](../../unknown-site.md) - [`../../api.md`](../../api.md) - [`2026-10-23-local-run-task-design.md`](2026-10-23-local-run-task-design.md)
+@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../automations.md`](../../automations.md) - [`../../naming.md`](../../naming.md) - [`../../unknown-site.md`](../../unknown-site.md) - [`../../api.md`](../../api.md) - [`2026-10-23-local-run-task-design.md`](2026-10-23-local-run-task-design.md)
 
 # Spec: Site-agnostic drive — membaca dan bertindak di permukaan kompleks tanpa kode per-situs
 
@@ -74,7 +74,7 @@ terbuka. Metode: driver repo sendiri (`local/driver.js`) over CDP, dan
   baca median **46 ms**, tombol **29 ms**. Angka ini menunjukkan biaya
   transport CDP; angka 332/374 di atas menunjukkan biaya jalur canvas yang
   meminjam seleksi.
-- Bridge, dari `docs/handoff.md`: **1.875 ms** rata-rata atas 9.079 command,
+- Bridge, dari `docs/automations.md`: **1.875 ms** rata-rata atas 9.079 command,
   p95 1.914 ms. Jadi CDP sekitar **5x** lebih cepat pada jalur baca canvas,
   dan sekitar **40x** pada transport.
 
@@ -296,7 +296,7 @@ Gate yang harus hijau: `npm test`, `npm run check`, dan
   `local/`. `local/canvas.js` berubah dari pembaca Docs menjadi pemakai
   `caret-guard` dan `read-strategy`.
 - `local/page-expressions.js` kehilangan ekspresi khusus Docs; ukurannya turun.
-- Drill browser lulus dan angkanya dicatat di `docs/handoff.md`.
+- Drill browser lulus dan angkanya dicatat di `docs/automations.md`.
 - Jumlah primitif allowlisted tetap 31, sehingga README dan halaman fitur
   tidak perlu diubah.
 - `npm test` dan `npm run check` hijau; pohon LF.

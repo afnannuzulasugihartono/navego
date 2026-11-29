@@ -58,9 +58,9 @@ export function buildEnumeration(current: string, newVersion: string): BumpEntry
     { file: 'tests/extension/role-reconcile.test.ts', from: q(current), to: q(newVersion), expect: 1 },
     { file: 'tests/extension/timeout-retry-popup-parity.test.ts', from: q(current), to: q(newVersion), expect: 1 },
     { file: 'site/app/components/Chrome.tsx', from: `VERSION = '${current}'`, to: `VERSION = '${newVersion}'`, expect: 1 },
-    { file: 'docs/handoff.md', from: `at the ${current} release commit`, to: `at the ${newVersion} release commit`, expect: 1 },
-    { file: 'docs/handoff.md', from: `everything ${current}`, to: `everything ${newVersion}`, expect: 1 },
-    { file: 'docs/handoff.md', from: `releases/${current}.md`, to: `releases/${newVersion}.md`, expect: 2 },
+    { file: 'docs/automations.md', from: `at the ${current} release commit`, to: `at the ${newVersion} release commit`, expect: 1 },
+    { file: 'docs/automations.md', from: `everything ${current}`, to: `everything ${newVersion}`, expect: 1 },
+    { file: 'docs/automations.md', from: `releases/${current}.md`, to: `releases/${newVersion}.md`, expect: 2 },
   ];
 }
 

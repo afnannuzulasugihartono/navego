@@ -110,7 +110,7 @@ Local green is not acceptance. The acceptance rule is in [`AGENTS.md`](AGENTS.md
 | Where is the code map for agents and reviewers? | [`ARCHITECTURE.md`](ARCHITECTURE.md) |
 | What are the rules that bind every task? | [`AGENTS.md`](AGENTS.md) |
 | What does a change have to look like, and how is it reviewed? | [`CONTRIBUTING.md`](CONTRIBUTING.md) |
-| What is true right now, and what is next? | [`docs/handoff.md`](docs/handoff.md) |
+| What is true right now, and what is next? | [`docs/automations.md`](docs/automations.md) |
 | What may I do with a credential, and where is the boundary? | [`docs/security.md`](docs/security.md) |
 | How do I report a vulnerability privately? | [`SECURITY.md`](SECURITY.md) |
 | What primitives may the extension expose, and over what wire? | [`docs/api.md`](docs/api.md) |

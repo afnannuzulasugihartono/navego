@@ -345,7 +345,7 @@ CI on the package does not run `npm install` of itself, so this test simulates v
 **Files:**
 - Create: `docs/install.md`
 - Modify: `docs/registry-install.md` (link the command path alongside the `.reg`)
-- Modify: `docs/handoff.md` (npm 1.6.46 install story + the uninstall promise + registry status)
+- Modify: `docs/automations.md` (npm 1.6.46 install story + the uninstall promise + registry status)
 - Modify: `README.md` (one line under the npm section: "`npx navego-mcp install` registers the extension too")
 - Test: none
 
@@ -361,7 +361,7 @@ CI on the package does not run `npm install` of itself, so this test simulates v
 ### Task 9: Release 1.6.46
 
 **Files:**
-- Modify: `local/package.json` (1.6.45 → 1.6.46), `CHANGELOG.md`, `docs/handoff.md`, `docs/releases/1.6.46.md` (new, same shape as 1.6.45.md), `tests/...` if any pins 1.6.45 for the npm package (`tests/ci` … verify with `git grep 1.6.45`).
+- Modify: `local/package.json` (1.6.45 → 1.6.46), `CHANGELOG.md`, `docs/automations.md`, `docs/releases/1.6.46.md` (new, same shape as 1.6.45.md), `tests/...` if any pins 1.6.45 for the npm package (`tests/ci` … verify with `git grep 1.6.45`).
 - Test: `npm test` / `npm run check` must stay exit 0.
 
 - [ ] **Step 1: `git grep -n 1.6.45` → bump the npm-package references only**

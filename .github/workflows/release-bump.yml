@@ -94,7 +94,7 @@ jobs:
             echo "## For the reviewer"
             echo
             echo "1. Read \`docs/releases/${VERSION}.md\` - the scaffold is a skeleton; fill the prose honestly (what reached the surface, what changes for callers, what it costs the reader) before merging."
-            echo "2. Update the \`docs/handoff.md\` shipped entry to name this release (the engine only rewrites the State bullet anchors)."
+            echo "2. Update the \`docs/automations.md\` shipped entry to name this release (the engine only rewrites the State bullet anchors)."
             echo "3. The tool count is not rewired by this bump; if this release moves 39 or 40 deliberately, that is a separate reviewed decision like every time before."
             echo "4. Merge is your call; the deploys (deploy-functions, publish-npm, publish-crx, deploy-site) stay dispatched by hand after merge."
           } > pr-body.md

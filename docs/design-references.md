@@ -1,5 +1,5 @@
 @last-edited: 2026-10-09 UTC+7.
-@related: [`AGENTS.md`](../AGENTS.md) - [`handoff.md`](handoff.md)
+@related: [`AGENTS.md`](../AGENTS.md) - [`automations.md`](automations.md)
 
 # Design references
 

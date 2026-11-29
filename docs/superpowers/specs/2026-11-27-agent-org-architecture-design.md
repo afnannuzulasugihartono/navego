@@ -88,7 +88,7 @@ agents/
   onboarding-guide/
     role.md                  # reference: first five minutes
     first-win.md             # how-to: one command, one check, one real file
-    handoff.md               # how-to: receiving an affirmative from sales
+    automations.md               # how-to: receiving an affirmative from sales
 ```
 
 Divio mapping: `README`/`ARCHITECTURE` and `*/role.md` are reference/explanation; `runbook`, `product-contract`, `outreach-policy`, `first-win`, `handoff` and `research-ticket-template` are how-to; `proof-block`, `metrics`, `contracts`, `triggers` and `decisions` are reference; `review-loop` and the `decisions` narrative are explanation. No file mixes the four functions.

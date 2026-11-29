@@ -1,5 +1,5 @@
 @last-edited: 2026-10-22 UTC+7.
-@related: [AGENTS.md](../AGENTS.md) - [handoff.md](handoff.md) - [api.md](api.md) - [SECURITY.md](../SECURITY.md)
+@related: [AGENTS.md](../AGENTS.md) - [automations.md](automations.md) - [api.md](api.md) - [SECURITY.md](../SECURITY.md)
 
 # Security
 

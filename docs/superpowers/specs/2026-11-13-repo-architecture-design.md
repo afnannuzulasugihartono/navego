@@ -9,7 +9,7 @@ Three complaints from the owner, in the owner's words, each answered by a rule t
 
 1. "Semua file clutter di satu folder" - `local/`, `tests/`, `scripts/` are flat; nothing tells an agent (or the owner) where a file belongs.
 2. "Grombol, lompat-lompat - misalnya transport, aku tidak tahu di mana tempatnya" - paths carry no meaning; three unrelated folders are all called `lib`.
-3. "Mesin pembuat kode seperti .mjs dan unit tests, aku tidak pernah tahu" - the release/pack/verify engines and the gate suite are invisible in the tree; there is no index, only tribal knowledge in `docs/handoff.md`.
+3. "Mesin pembuat kode seperti .mjs dan unit tests, aku tidak pernah tahu" - the release/pack/verify engines and the gate suite are invisible in the tree; there is no index, only tribal knowledge in `docs/automations.md`.
 
 And one requirement, also the owner's: the architecture must be **native for agents** - agents "suka sembarang menulis file di folder manapun", so the rules about where things go must be enforced by a gate, not by a page of prose nobody fails for disobeying.
 
@@ -193,7 +193,7 @@ Reference updates: `package.json` + `local/package.json` script paths, `.github/
 
 ## `tests/` - grouped by subject (201 files, every one accounted for)
 
-The glob changes from `tests/*.test.mjs` to `tests/**/*.test.mjs`. `tests/fixtures/` and `tests/helpers/` stay at `tests/` root (not subject-bound). The three Python harnesses (`browser_extension_test.py`, `paper_e2e.py`, `real_site_smoke.py`) stay at `tests/` root because `AGENTS.md`, `docs/handoff.md`, and `ci.yml` call them by those paths - renaming them breaks callers for zero benefit. `tests/helpers/boundary-locks.mjs` stays put.
+The glob changes from `tests/*.test.mjs` to `tests/**/*.test.mjs`. `tests/fixtures/` and `tests/helpers/` stay at `tests/` root (not subject-bound). The three Python harnesses (`browser_extension_test.py`, `paper_e2e.py`, `real_site_smoke.py`) stay at `tests/` root because `AGENTS.md`, `docs/automations.md`, and `ci.yml` call them by those paths - renaming them breaks callers for zero benefit. `tests/helpers/boundary-locks.mjs` stays put.
 
 | Group | Files | What it gates |
 |---|---|---|
@@ -219,7 +219,7 @@ The glob changes from `tests/*.test.mjs` to `tests/**/*.test.mjs`. `tests/fixtur
 - `proof/` -> `docs/proof/` (evidence: `run.jsonl`, `run.md`, `extension-run.*`, screenshots). `.gitignore` keeps `proof/out/` / `proof/downloads/` ignore entries, re-pathed. `docs/agent-call.md` and `docs/superpowers/plans/2026-11-06-agent-call-path.md` (historical; historical plans keep saying `proof/` - they record what was true then) get path updates only in the living doc.
 - `store/` -> `docs/store/` (`store-manifest.json`, `icon128.png`, `extension-registry-install.reg`, `extension-registry-uninstall.reg`). `README.md`, `docs/install.md`, `docs/registry-install.md`, `docs/state-machines.json` prose updated; `.gitignore` store zip entry re-pathed; `scripts/release/build-store-package.py` path references updated.
 - `paper-all-menus.json` -> `docs/jobs/paper-all-menus.json` (all jobs aside, nothing is lost).
-- `docs/agent-map.md` -> DELETED. Its role is absorbed by `ARCHITECTURE.md`; two maps that must be kept in sync is one map too many. References in `README.md`, `AGENTS.md`? (AGENTS.md references agent-worktree, not agent-map - verified), `docs/handoff.md` updated to point at `ARCHITECTURE.md`.
+- `docs/agent-map.md` -> DELETED. Its role is absorbed by `ARCHITECTURE.md`; two maps that must be kept in sync is one map too many. References in `README.md`, `AGENTS.md`? (AGENTS.md references agent-worktree, not agent-map - verified), `docs/automations.md` updated to point at `ARCHITECTURE.md`.
 - `docs/README.md` NEW: one line per doc in `docs/` root, so the folder is also a map; plus the index of `docs/jobs/`, `docs/product/`, `docs/releases/`, `docs/research/`, `docs/superpowers/` (unchanged).
 - Everything else in `docs/` stays. `docs/releases/`, `docs/superpowers/` (historical), `docs/naming.md`, `docs/anti-drift.md`, `docs/security.md` - untouched.
 
@@ -306,7 +306,7 @@ Everything else in AGENTS.md stays as it is. The owner reviews this diff in the 
 | S5 | `scripts/` grouped into `{release,pack,verify,dev,bench,proof}/`; `package.json` and `local/package.json` paths; `release-bump.yml`, `ci.yml` (if it names scripts) | npm run check, npm run gates:refresh dry-run |
 | S6 | `tests/` grouped by Appendix A; `npm test` glob `tests/**/*.test.mjs`; every moved test's relative imports deepened one segment; count read back: 201 | npm test (must equal 201), npm run check |
 | S7 | `supabase/` -> `hosted/`; `hosted/README.md`; `deploy-functions.yml` (`working-directory: hosted`, path greps); living docs path sweep (~33 files; historical specs untouched); `CODEOWNERS` (`/hosted/migrations/`, `/shared/`, `/scripts/verify/gates.mjs`) | npm test, npm run check |
-| S8 | `ARCHITECTURE.md` + `tests/architecture.test.mjs` + `shared/README.md` + `docs/README.md` + delete `docs/agent-map.md` + `AGENTS.md` section + `README.md` tree + `docs/handoff.md` bullet (this bullet lands after merge) + `docs/state-machines.json` prose (`tidy.ts` -> `shared/tidy.js`) | the new gate passes; whole suite green; one `gates:refresh` with reasons in the commit |
+| S8 | `ARCHITECTURE.md` + `tests/architecture.test.mjs` + `shared/README.md` + `docs/README.md` + delete `docs/agent-map.md` + `AGENTS.md` section + `README.md` tree + `docs/automations.md` bullet (this bullet lands after merge) + `docs/state-machines.json` prose (`tidy.ts` -> `shared/tidy.js`) | the new gate passes; whole suite green; one `gates:refresh` with reasons in the commit |
 | S9 | Full CI (unit, browser, secret-scan, SonarCloud) on the PR; merge | CI matrix all green |
 | S10 | Release 1.6.51 as usual: release-bump -> prose -> merge -> publish-crx -> tag -> release.yml -> deploy-functions -> publish-npm -> deploy-site -> live `search` call -> handoff bullet | the live call answers 42 tools and a real Bing SERP |
 
@@ -347,7 +347,7 @@ Forbidden by this stage: any tool logic remaining in only one road; any descript
 - **gates.lock churn.** Several historically pinned files gain new paths (`boundary-locks.mjs` pins `index.ts`, `check.mjs` gains the shared re-path). One re-pin commit at S8 with the reason written, per the anti-drift rule - never silent.
 - **SonarCloud re-analysis.** Expected clean (pure moves; no new duplication; the CPD exclusion covers landing only). The PR shows the before/after metric; a regression blocks merge, not a re-roll.
 - **Fixture redaction may ripple** into parser test expectations. The fixture is data only; the assertions read parsed output. If FPIG/sid removal changes a snapshot assertion, the assertion is regenerated against the redacted fixture, with the change noted in the commit.
-- **Owner visibility.** `AGENTS.md`, `README.md`, `docs/handoff.md` all change wording in S8; the owner sees the exact diffs in the PR description before merging.
+- **Owner visibility.** `AGENTS.md`, `README.md`, `docs/automations.md` all change wording in S8; the owner sees the exact diffs in the PR description before merging.
 
 # DECISION LOG (owner rulings so far, verbatim intent)
 

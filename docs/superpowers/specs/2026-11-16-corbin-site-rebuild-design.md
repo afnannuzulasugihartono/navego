@@ -1,7 +1,7 @@
 # Design — Corbin: website rebuild (React + TypeScript + Vite, SSG) and the new brand
 
 @last-edited: 2026-11-16 UTC+7.
-@related: [`AGENTS.md`](../../../AGENTS.md) - [`ARCHITECTURE.md`](../../../ARCHITECTURE.md) - [`docs/handoff.md`](../../handoff.md)
+@related: [`AGENTS.md`](../../../AGENTS.md) - [`ARCHITECTURE.md`](../../../ARCHITECTURE.md) - [`docs/automations.md`](../../automations.md)
 
 ## Context
 

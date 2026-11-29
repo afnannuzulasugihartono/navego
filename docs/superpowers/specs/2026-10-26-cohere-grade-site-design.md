@@ -1,5 +1,5 @@
 @last-edited: 2026-10-26 UTC+7.
-@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../handoff.md`](../../handoff.md) - [`../../design-references.md`](../../design-references.md)
+@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../automations.md`](../../automations.md) - [`../../design-references.md`](../../design-references.md)
 
 # Spec: Situs kelas Cohere — bahasa visual terang, sedikit kata, CTA di depan
 
@@ -251,7 +251,7 @@ tombol, satu visual. Yang berubah hanya objek visualnya.
 4. `index.html`, `akun.html`, `404.html`, `oauth/consent.html`, `privasi.html`,
    `syarat.html`, `dukungan.html`.
 5. `dashboard.html` reskin terakhir.
-6. Update `docs/design-references.md` (bagian Cohere) dan `docs/handoff.md`.
+6. Update `docs/design-references.md` (bagian Cohere) dan `docs/automations.md`.
 
 ## Risiko dan bukti
 
@@ -274,5 +274,5 @@ tombol, satu visual. Yang berubah hanya objek visualnya.
   console; `site.css` 200 dan rules terhitung.
 - Branch ter-deploy lewat `deploy-site.yml`; situs live memuat font, kanvas
   terang, dan mock UI berlabel "Contoh".
-- `docs/design-references.md` dan `docs/handoff.md` diperbarui.
+- `docs/design-references.md` dan `docs/automations.md` diperbarui.
 - Tidak ada PR merge tanpa arahan pemilik.

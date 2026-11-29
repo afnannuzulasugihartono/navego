@@ -1,7 +1,7 @@
 # @last-edited: 2026-11-20 UTC+7.
 # @title: backend-language-evaluation - the Rust/Go question, the GPT audit, and the decision.
 # @state: decision recorded; Rust/Go deferred, not banned. Deno check and site typecheck are in CI; MCP tool arguments are validated at runtime (tool-schema, apply-migrations env, site auth responses), and the remaining boundaries are named below.
-# @dependencies: docs/handoff.md, package.json, .github/workflows/ci.yml, ARCHITECTURE.md.
+# @dependencies: docs/automations.md, package.json, .github/workflows/ci.yml, ARCHITECTURE.md.
 
 # Why this file exists
 
@@ -60,7 +60,7 @@ Until then, Rust/Go would solve a language problem for a product that has not ye
 3. Require an owner review on the gatekeeper paths (`gates.lock`, `.github/`, the boundary locks) — closed 2026-11-20: decisions.json -> docs-branch-protection-01; `gh api` now requires an approving review with code-owner sign-off on `tests/`, `scripts/`, `gates.lock` and the rest of `.github/` on `main`.
 4. Grep regression for stubs — done for the crisp ones: `tests/tooling/stub-grep.test.ts` (todo!, unimplemented!, panic!, process.exit in library code) and `scripts/audit/audit-cheats.ts` bans @ts-ignore, as any and require() in product code; `tests/tooling/no-explicit-any.test.ts` holds as any in tests. 'Silently swallowing errors' closed 2026-11-20: every empty catch in product code is listed with the reason it may be ignored (`tests/tooling/swallowed-errors.lock`), and the gate refuses a failure that is not listed and a line that names a failure the tree no longer has - the list can only shrink.
 5. Wire integration tests against a real Postgres for billing/wallet/invoice flows — closed 2026-11-20: `tests/hosted/integration-postgres.test.ts` + the `postgres` job in `ci.yml`: every migration applies under `ON_ERROR_STOP` to a disposable Postgres, then the test asserts the opera_commands lifecycle check and the billing RLS are real - decisions.json -> ci-postgres-integration-01. Full billing/wallet/invoice flow tests against a live Supabase project still need the project's `DATABASE_URL`/`ACCESS_TOKEN` wired as secrets.
-6. Keep `docs/handoff.md` updated with the cutover facts: npm `navego` published, repo renamed to `navego`, the CRX release live, `type-debt.lock` lineage recorded.
+6. Keep `docs/automations.md` updated with the cutover facts: npm `navego` published, repo renamed to `navego`, the CRX release live, `type-debt.lock` lineage recorded.
 
 # What this file is not
 

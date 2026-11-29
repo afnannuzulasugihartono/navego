@@ -24,7 +24,7 @@
 | contract digest | `tests/fixtures/mcp-contract-v1.json` | `sourceSha256` recomputed |
 | gates | `gates.lock` | re-pinned via `npm run gates:refresh` |
 | changelog + note | `CHANGELOG.md`, `docs/releases/1.6.48.md` | hand-written today |
-| handoff | `docs/handoff.md` (State bullet) | hand-written today |
+| handoff | `docs/automations.md` (State bullet) | hand-written today |
 
 Historical documents (`docs/releases/*.md` for older versions, `docs/superpowers/**`, `archive/`) carry version numbers that must **never** move. The tool must be forbidden from touching them by construction, not by a flag.
 
@@ -35,7 +35,7 @@ Historical documents (`docs/releases/*.md` for older versions, `docs/superpowers
 - Input: exactly one argument, `node scripts/bump-version.mjs <version>`, `^\d+\.\d+\.\d+$`; refuses anything else, and refuses when the tree is dirty (it writes into git-tracked files, so the diff it makes must be reviewable in isolation). Reads the current version from `extension/manifest.json`.
 - **Rewrite enumeration is explicit, not a grep.** Each entry is `{ file, pattern, replacement }` and each pattern must match exactly once; a miss is a hard error naming the file - the enumeration is stale and the run stops before writing anything. The enumeration covers every row in the table above **except** histories.
 - **Four parts rule:** `store/store-manifest.json` rewrites to `<v>.0` and nothing else accepts four parts.
-- **Handoff narrow rewrite:** exactly three anchored substitutions in `docs/handoff.md` - the State bullet's `releases/<old>.md` link (twice on the same line), its `at the <old> release commit` phrase, and its `everything <old>` phrase - nothing else in the file moves; the 0h-style shipped entries keep their historical version.
+- **Handoff narrow rewrite:** exactly three anchored substitutions in `docs/automations.md` - the State bullet's `releases/<old>.md` link (twice on the same line), its `at the <old> release commit` phrase, and its `everything <old>` phrase - nothing else in the file moves; the 0h-style shipped entries keep their historical version.
 - **Recomputed pins:** the script rewrites `tests/helpers/boundary-locks.mjs` for the three LF-normalized blob SHA-1s it pins (`manifest.json`, `index.ts`, `tools.ts`) and prepends a `// WHY these three were re-pinned on <today>: the release bump rode them; nothing else in those files moved.` block above the export (comments live outside bodies). The `sourceSha256` in `tests/fixtures/mcp-contract-v1.json` is recomputed with `tests/helpers/canonical-source-hash.mjs`. Then `npm run gates:refresh` moves `gates.lock`.
 - **Scaffold:** writes `docs/releases/<version>.md` from a template (title, today's date, three sections: WHAT REACHED THE SURFACE / WHAT CHANGED FOR CALLERS / WHAT IT COSTS THE READER, each carrying the version and the commit list since the previous release-note commit), and inserts one `CHANGELOG.md` row with the same date and a link. The scaffold is deliberately a skeleton - the reviewer fills the prose; nobody pretends a script can write "read_map is gone" honestly.
 - **Verdict before exit:** runs `npm test` and `npm run check` itself; on failure the run is red and the PR is not opened. `--dry-run` prints the diff stat and stops.
@@ -52,7 +52,7 @@ Historical documents (`docs/releases/*.md` for older versions, `docs/superpowers
 Walks every tracked text file and extracts every `1\.\d+\.\d+(\.\d+)?`:
 
 - equal to the manifest's current version (or its 4-part form), or
-- under allowlisted paths: `docs/releases/**`, `docs/superpowers/**`, `CHANGELOG.md` (historical rows), `docs/handoff.md` (prose history beyond the two rewritten anchors), `archive/`, and `tests/helpers/boundary-locks.mjs` (re-pin comments are per-version history by construction), or
+- under allowlisted paths: `docs/releases/**`, `docs/superpowers/**`, `CHANGELOG.md` (historical rows), `docs/automations.md` (prose history beyond the two rewritten anchors), `archive/`, and `tests/helpers/boundary-locks.mjs` (re-pin comments are per-version history by construction), or
 - a re-pin whose recorded reason names this release, verified by the boundary-locks gate itself.
 
 Anything else is red with the file and line. The test is the reason "all in sync" stays true without a human's vigilance: a new version reference added anywhere outside the enumeration and outside allowlists fails CI on the next PR that carries it.

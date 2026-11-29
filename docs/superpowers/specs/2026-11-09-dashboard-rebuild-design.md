@@ -63,7 +63,7 @@ Batas yang disetujui in-chat: **rebuild penuh, evolusi brand situs, app shell (r
 
 ## Perubahan 4: Rilis 1.6.35
 
-- Pin versi 1.6.35 di semua sumber (`package.json`, `local/package.json`, `store/store-manifest.json`, `supabase/functions/navego-mcp` bila ter-pin, `docs/releases/1.6.35.md`, `CHANGELOG.md`, `docs/handoff.md`).
+- Pin versi 1.6.35 di semua sumber (`package.json`, `local/package.json`, `store/store-manifest.json`, `supabase/functions/navego-mcp` bila ter-pin, `docs/releases/1.6.35.md`, `CHANGELOG.md`, `docs/automations.md`).
 - Deploy ulang fungsi `navego-mcp` dari main checkout (satu per satu); dashboard naik ke Pages lewat alur deploy yang sudah ada.
 - CRX **tidak** di-sign (extension tidak berubah).
 - npm: staging saja — **publish menunggu persetujuan eksplisit**; `navego-mcp@1.6.34` masih menunggu approval di npmjs staged packages.

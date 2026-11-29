@@ -1,5 +1,5 @@
 @last-edited: 2026-11-03 UTC+7.
-@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../handoff.md`](../../handoff.md) - [`2026-10-26-cohere-grade-site-design.md`](2026-10-26-cohere-grade-site-design.md)
+@related: [`../../../AGENTS.md`](../../../AGENTS.md) - [`../../automations.md`](../../automations.md) - [`2026-10-26-cohere-grade-site-design.md`](2026-10-26-cohere-grade-site-design.md)
 
 # Spec: Situs gelap penuh, benchmark opencode.ai
 

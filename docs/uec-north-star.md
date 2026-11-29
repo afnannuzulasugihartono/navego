@@ -1,5 +1,5 @@
 @last-edited: 2026-10-08 UTC+7.
-@related: [`AGENTS.md`](../AGENTS.md) - [`security.md`](security.md) - [`handoff.md`](handoff.md)
+@related: [`AGENTS.md`](../AGENTS.md) - [`security.md`](security.md) - [`automations.md`](automations.md)
 
 # UEC north star
 

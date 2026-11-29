@@ -37,7 +37,7 @@ const ENUMERATED = [
   'tests/extension/role-reconcile.test.ts',
   'tests/extension/timeout-retry-popup-parity.test.ts',
   'site/app/components/Chrome.tsx',
-  'docs/handoff.md'
+  'docs/automations.md'
 ];
 
 // Paths whose content is history or unrelated digits by construction; never a clock.
@@ -48,7 +48,7 @@ const ALLOW = [
   /^docs\/benchmark-navego\.md$/,
   /^archive\//,
   /^CHANGELOG\.md$/,
-  /^docs\/handoff\.md$/,
+  /^docs\/automations\.md$/,
   /^tests\/helpers\/boundary-locks\.ts$/,
   /^hosted\/functions\/.*\/deno\.lock$/,
   /^site\/package-lock\.json$/,
@@ -89,7 +89,7 @@ test('the current version appears nowhere outside the enumeration and the allowl
 
 test('two rewrites for the same file both land, in order', () => {
   const handoff = '- main = at the 1.2.3 release commit (everything 1.2.3). See [docs/releases/1.2.3.md](releases/1.2.3.md).';
-  const entries = buildEnumeration('1.2.3', '4.5.6').filter((entry) => entry.file === 'docs/handoff.md');
+  const entries = buildEnumeration('1.2.3', '4.5.6').filter((entry) => entry.file === 'docs/automations.md');
   const out = applyEntries(handoff, entries);
   assert.match(out, /at the 4\.5\.6 release commit/);
   assert.match(out, /everything 4\.5\.6/);

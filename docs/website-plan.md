@@ -1,5 +1,5 @@
 @last-edited: 2026-11-09 UTC+7.
-@related: [`handoff.md`](handoff.md) - [`design-references.md`](design-references.md) - [`AGENTS.md`](../AGENTS.md)
+@related: [`automations.md`](automations.md) - [`design-references.md`](design-references.md) - [`AGENTS.md`](../AGENTS.md)
 
 # Website plan — easy to navigate, easy on the eyes
 

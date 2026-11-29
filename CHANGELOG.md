@@ -1,5 +1,5 @@
 @last-edited: 2026-11-12 UTC+7.
-@related: [`README.md`](README.md) - [`docs/handoff.md`](docs/handoff.md) - [`docs/releases/`](docs/releases/)
+@related: [`README.md`](README.md) - [`docs/automations.md`](docs/automations.md) - [`docs/releases/`](docs/releases/)
 
 # Changelog
 
