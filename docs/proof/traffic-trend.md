@@ -60,3 +60,16 @@ The trust rail and behaviour signals were deployed in run `46168931215`. The nex
 Compared with the three hours before the deploy (14:00 22, 15:00 14, 16:00 10), there is **no measurable lift**. No stranger reached pricing in those three hours, no named button click, scroll or dwell was recorded from a visitor, and the support form produced **0 feedback issues** in the repository. Settled revenue stayed $0.00.
 
 Conclusion: the trust rail is live but has not moved output. It is not called effective. The next gap in the audit register is `site_trust`, with the explicit question of whether the visitor never arrives or the design still fails to convince. The new behaviour signals will tell us which once a real visitor arrives.
+## After the scannable proof line — deployed 2026-11-29 11:29 UTC
+
+Deploy run `46257382707` on main head `6390fafd` put the two-sentence proof line above both buy grids live; the page HTML was read back from `https://navego.pages.dev/harga` and the old dense paragraph is gone. The three real links and the honest 2-of-5 result survived.
+
+Funnel rows around the deploy (UTC, distinct anonymous browsers):
+
+```
+08:00  1 visitor, 0 pricing, 0 buy click
+10:00  6 visitors, 1 pricing, 0 buy click
+11:00  7 visitors at 11:25, 10 visitors at 11:34, 0 pricing, 0 buy click
+```
+
+The 11:00 hour was still open when this was written, so the rise from 7 to 10 is not evidence of an effect. No stranger reached pricing after the deploy, no buy click happened, and settled revenue is still $0.00 with 0 live orders. **The change is live, not proven effective.** The next measurement is the same three hourly rows after 14:00 UTC: if pricing stays at zero, the problem is arrival or the price decision, not the density of the proof paragraph.
