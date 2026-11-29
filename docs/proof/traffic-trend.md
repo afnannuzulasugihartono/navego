@@ -100,3 +100,21 @@ group by 1,2,3 order by 1,4 desc;
 ```
 
 `own` = our verification driver (flagged), `crawler` = webdriver or known bot user-agent, `visitor` = everything else, `unlabelled` = written before the deploy. Settled revenue is unchanged at $0.00 with 0 live orders.
+## What the 26–27 Nov boom actually was
+
+Hourly `page.view` on 26 Nov rose and fell all day, and `landing` and `dashboard` counts were nearly identical hour by hour. The anon-id overlap proves the shape:
+
+```
+day      landing  dashboard  same browser on both
+25 Nov       20         19                      19
+26 Nov      100         94                      94
+27 Nov       61        194                      53
+28 Nov        4        218                       1
+29 Nov        2        175                       1
+```
+
+On 26 Nov, 94 of 100 landing browsers also opened `/dashboard` the same day. Organic visitors do not do that at 94%. It was our own verification loop: each worker session starts a fresh browser, opens `/`, then `/dashboard`, and gets pushed to `/masuk` when signed out. The count tracked commit volume (22 → 88 → 112 → 150 per day), not customers.
+
+One public GitHub comment went out on 26 Nov at 03:56 UTC and the homepage was rebuilt on 27 Nov, but neither explains a 94% same-browser overlap. From 28 Nov the agents stopped driving the landing page, so it fell to 4; `/dashboard` stayed high because app pages were still being opened.
+
+Conclusion: the boom was self-generated measurement traffic. No stranger reached a settled payment. The new `meta.actor` label prevents this class of self-count going forward; historical rows stay `unlabelled`.
