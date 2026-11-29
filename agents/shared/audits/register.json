@@ -18,7 +18,7 @@
       "last_value": 0,
       "target": 1,
       "weight": 5,
-      "next_question": "Does making the decision-point proof scannable move a stranger from plan.view to a settled payment, and which checkout step does that stranger actually leave at?"
+      "next_question": "Once the price-page proof is scannable and the price page emits an intermediate ui.click, does a stranger who reaches pricing engage with the proof and reach a settled payment, and which checkout step do they leave at?"
     },
     {
       "id": "site_trust",
