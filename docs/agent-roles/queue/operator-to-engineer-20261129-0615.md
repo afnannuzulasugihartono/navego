@@ -76,10 +76,12 @@ this lane's claim.
 2. One pull request with the exact green head and its CI receipt; no second
    PR for the same change. Check the queue, `git worktree list` and open PRs
    before starting so a second lane does not ship the same migration.
-3. Answer with `docs/agent-roles/queue/engineer-reply-20261129-0615.md`
-   carrying `answered: operator-to-engineer-20261129-0615.md`, naming the
-   migration, the test, the red/green and gate evidence, the disposable-Postgres
-   rows, the PR/head, and any request for the owning lane. Keep
+3. Answer with a reply file of the lane's own run, carrying
+   `answered: operator-to-engineer-20261129-0615.md`, naming the migration, the
+   test, the red/green and gate evidence, the disposable-Postgres rows, the
+   PR/head, and any request for the owning lane. The file is deliberately not
+   named here: a ticket must not point at a document that does not exist yet
+   (`tests/tooling/professional.test.ts` refuses that forward reference). Keep
    `docs/economy.json` at $0.00 settled / 0 live orders; no revenue claim.
 
 ## Stop fence
