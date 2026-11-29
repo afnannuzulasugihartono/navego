@@ -46,12 +46,13 @@ test('every model failing is reported, not hidden as success', async () => {
   assert.equal(result.exitCode, 7);
   assert.equal(result.model, 'nvidia1/minimaxai/minimax-m3.1-flash');
 });
-test('the roster prefers the personal free model and keeps three keyed fallbacks', () => {
+test('the roster prefers the personal free model and keeps one keyed fallback', () => {
   const roster = JSON.parse(fs.readFileSync(path.join(root, 'docs/agent-roles/keys.json'), 'utf8')) as {
     slots: Array<{ id: string; preferredModel?: string; model: string; runsLaneWorkers: boolean }>;
   };
   const workers = roster.slots.filter((slot) => slot.runsLaneWorkers);
-  assert.equal(workers.length, 3);
+  assert.equal(workers.length, 1, 'one worker at a time is the owner-approved default');
+  assert.equal(workers[0]?.id, 'nvidia-1');
   for (const slot of workers) {
     assert.equal(slot.preferredModel, 'opencode/hy4-flash-free');
     assert.match(slot.model, /^nvidia\d\/minimaxai\/minimax-m3\.1-flash$/);

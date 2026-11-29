@@ -2010,6 +2010,16 @@
         "kind": "recorded",
         "ref": "docs/agent-roles/queue/operator-to-engineer-20261129-0615.md:41-58 (the live 2026-11-29 read: 22 plan.view browsers, 3 buy.click browsers, zero ui.% rows, and a closed whitelist that returned before insert for the three names the browser already sends)"
       }
-    }
-  ]
+    },
+
+    {
+      "id": "docs-agent-roles-one-worker-01",
+      "scope": "agent/roles",
+      "file": "docs/agent-roles/keys.json",
+      "decision": "Only one credential slot runs lane workers. Three concurrent slots produced duplicate tickets, untracked replies, document-only pull requests and verification traffic that inflated the funnel; the owner cannot monitor several sessions at once, and external research finds minimal performance gain from multi-agent coordination with high failure rates from misalignment and incomplete verification. One worker with deterministic gates is the default; a second slot may be enabled only when a measured output gap proves the first is the bottleneck.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-29: 'oke satu worker aja hapus aja yang agent scrap' and 'pake banyak agent gak efektif karena aku tidak bisa memantaunya langsung'; research https://arxiv.org/abs/2503.13657 and https://www.anthropic.com/engineering/building-effective-agents"
+      }
+    }  ]
 }

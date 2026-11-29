@@ -41,7 +41,7 @@
       "serves": [
         "lane worker 2"
       ],
-      "runsLaneWorkers": true,
+      "runsLaneWorkers": false,
       "preferredModel": "opencode/hy4-flash-free"
     },
     {
@@ -54,7 +54,7 @@
       "serves": [
         "lane worker 3"
       ],
-      "runsLaneWorkers": true,
+      "runsLaneWorkers": false,
       "preferredModel": "opencode/hy4-flash-free"
     }
   ],
