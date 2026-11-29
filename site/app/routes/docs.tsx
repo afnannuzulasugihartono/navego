@@ -129,7 +129,7 @@ export default function Docs() {
               <p>Portal yang minta masuk: Anda menyelesaikannya dulu. Lalu Navego lanjut di tab yang sama.</p>
 
               <h2 id="paket">Paket dan pembayaran</h2>
-              <p>Sekali beli, langsung aktif. $1–$9 per bulan, $17 Business (6 bulan), $33 Enterprise (1 tahun). Detail di <Link to="/harga">Harga</Link>.</p>
+              <p>Sekali beli. Aktif setelah pembayaran dikonfirmasi. $1–$9 per bulan, $17 Business (6 bulan), $33 Enterprise (1 tahun). Detail di <Link to="/harga">Harga</Link>.</p>
 
               <h2 id="tools">Tools MCP</h2>
               <p>40 tool dalam empat keluarga — <code>browser_</code>, <code>artifact_</code>, <code>delivery_</code>, <code>wallet_</code> — di atas 36 primitive browser.</p>
