@@ -308,7 +308,7 @@ test('the lane prompt asks for the reply that closes the ticket and forbids suba
   };
   const prompt = buildPrompt(ticket, '20261126-1140');
   assert.ok(prompt.includes('operator-to-engineer-20261126-0725.md'), 'the prompt names the ticket');
-  assert.ok(prompt.includes('docs/agent-roles/engineer.md'), 'the prompt names the role file');
+  assert.ok(!prompt.includes('docs/agent-roles/engineer.md'), 'the prompt no longer names a role file');
   assert.ok(prompt.includes('answered: operator-to-engineer-20261126-0725.md'), 'the prompt asks for the line that closes the ticket');
   assert.ok(prompt.includes('engineer-reply-20261126-1140.md'), 'the prompt names the reply file');
   assert.ok(prompt.includes('Do not dispatch subagents'), 'the prompt forbids subagents');
@@ -386,6 +386,9 @@ test('a finished lane hands off immediately instead of waiting for the clock', (
     assert.match(prompt, /runtime: line naming the changed runtime file and a test: line/);
     assert.match(prompt, /committed in the same pull request as the runtime change/);
     assert.match(prompt, /navego-own-check/);
+    assert.doesNotMatch(prompt, /read your role file/);
+    assert.match(prompt, /five-second rubric/);
+    assert.match(prompt, /first screen/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }

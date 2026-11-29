@@ -156,7 +156,7 @@ export const selectTicket = (
 };
 
 export const buildPrompt = (ticket: TicketFile, stamp: string, ticketText?: string): string => [
-  `Read the ticket ${ticket.file} in docs/agent-roles/queue/ and your role file docs/agent-roles/${ticket.lane}.md, then do that ticket's scopeRequested and nothing else.`,
+  `Work the task ${ticket.file} from its contract and its exact ticket text, then do only what it asks. Do not read a role file: one worker follows the task contract, the first-use result and the grader, not a role description.`,
   ...(ticketText ? [
     `The ticket file may exist only in the manager's checkout and be absent from your worktree; here is its exact content. Work from this text and do not stop if the file is missing:`,
     '---',
@@ -166,7 +166,7 @@ export const buildPrompt = (ticket: TicketFile, stamp: string, ticketText?: stri
   'Work only inside your scope and the shared communication surface (the queue, docs/agent-roles/status.md, docs/proof/).',
   'Act first: send or write the thing the ticket asks for, then record it (docs/proof/<date>-' + ticket.lane + '.md and a reply artifact next to the ticket named ' + ticket.lane + '-reply-' + stamp + '.md whose text carries the line answered: ' + ticket.file + '), then refresh your line in docs/agent-roles/status.md.',
   'The reply also carries a requests section: what this lane wants another lane to do next, one line each. The manager turns every request into a ticket for the lane that owns it.',
-  'Your job is the ticket and the Goal in your role file. The scope paths are permissions the harness enforces, not a question to reason about: write scratch files with the shell in C:/Users/ASUS/AppData/Local/Temp/opencode/, and keep repository changes inside your scope. Do not spend steps deciding where you may write.',
+  'Your job is the task contract: make the first screen or first-use result answer the five-second rubric at docs/five-second-rubric.md (price or primary result, click target or call, proof). The scope paths are permissions the harness enforces, not a question to reason about: write scratch files with the shell in C:/Users/ASUS/AppData/Local/Temp/opencode/, and keep repository changes inside your scope. Do not spend steps deciding where you may write.',
   'When the owner rule in docs/autonomy.md and a ticket text disagree, the owner rule wins; if the text you are asked to send misses what that rule requires, fix the text first and send the compliant one.',
   'A product ticket is complete only when a runtime file and its test changed; a reply that changes only documents is not shipped work unless the ticket explicitly says documentation is the deliverable. A product reply must carry a runtime: line naming the changed runtime file and a test: line naming the new or changed test; a reply without both does not close the ticket. The reply and proof files must be committed in the same pull request as the runtime change: an untracked reply is invisible to the queue, so another slot re-dispatches the same finished ticket.',
   'A review message is sent through scripts/dev/agent-fleet/message.ts with --kind report|review|approve, --from, --to, --ticket, --round and --text. Labels and the sender whitelist are enforced there; never post an unlabelled message to another session.',
