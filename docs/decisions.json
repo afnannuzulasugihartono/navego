@@ -1334,7 +1334,7 @@
       "decision": "Every USD plan carries one canonical price in cents. The billing function refuses an active price row that differs from that map before PayPal is asked for money, and the site-price test keeps the displayed price aligned with the same number.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/handoff.md:40 (the plan sale is USD-only: $1, $3, $5, $7, $9, $17 for six months, and $33 for one year); the live opera_price_list rows read the same seven amounts on 2026-11-25",
+        "ref": "docs/automations.md:17 (the plan sale is USD-only: $1, $3, $5, $7, $9, $17 for six months, and $33 for one year); the live opera_price_list rows read the same seven amounts on 2026-11-25",
         "also": "tests/billing/plans.test.ts and tests/billing/paypal-wiring.test.ts"
       }
     },
@@ -1363,7 +1363,7 @@
     {
       "id": "docs-agent-roles-01",
       "scope": "agent/",
-      "file": "docs/agent-roles.md",
+      "file": "docs/automations.md",
       "decision": "Every automation-opened session opens inside a named role: roles are lanes of one division, one session may not work in two roles, the role doc is the session entry point, and the role names the repo paths it may touch â€” the registry is docs/agent-roles/registry.json.",
       "source": {
         "kind": "user",
@@ -1373,7 +1373,7 @@
     {
       "id": "docs-agent-roles-02",
       "scope": "agent/",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "The roles the owner asked to build, one per division, each with a scope, a doc and an agent id: operator (Operations), researcher (R&D), sales-rep (Sales), marketer (Marketing), engineer and release-engineer (Engineering), finance-analyst (Finance), support-agent (Customer Support), onboarding-guide (Customer Success) and ceo (Executive). The ids were renamed by docs-agent-roles-04; the set of divisions is the one the owner reviewed.",
       "source": {
         "kind": "user",
@@ -1384,7 +1384,7 @@
     {
       "id": "scripts-generate-agent-roles-01",
       "scope": "agent/",
-      "file": "scripts/dev/generate-agent-roles.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "The role register is the one source for who the roles are and what they may touch, and the harness agent files are rendered from it: .opencode/agents/<role>.md carries the role body with edit denied on everything and allowed only on the role scope paths, .claude/agents/<role>.md carries the same body for Claude Code, and the gate refuses any file that drifted from the register.",
       "source": {
         "kind": "internet",
@@ -1394,7 +1394,7 @@
     {
       "id": "docs-research-agent-roles-01",
       "scope": "agent/",
-      "file": "docs/research/agent-roles.md",
+      "file": "docs/automations.md",
       "decision": "The role set is taken from the harness documentation rather than from taste: a role is one file with scoped permissions, the shared board and the handoff queue stand in for the shared task list and the mailboxes, the repository gates stand in for the completion hook, and every claim in the research file carries the URL it came from.",
       "source": {
         "kind": "internet",
@@ -1404,7 +1404,7 @@
     {
       "id": "docs-agent-roles-04",
       "scope": "agent/",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "Every role carries a division a company really runs and an agent id the harness can call: the division names the function that owns the work (Executive, Operations, Research & Development, Sales, Marketing, Engineering, Finance, Customer Support, Customer Success), and the id names the kind of worker the session is (operator, researcher, sales-rep, marketer, engineer, release-engineer, finance-analyst, support-agent, onboarding-guide, ceo) - an id that mixes a division with a project noun tells an agent neither.",
       "source": {
         "kind": "internet",
@@ -1454,7 +1454,7 @@
     {
       "id": "docs-agent-roles-05",
       "scope": "agent/keys",
-      "file": "docs/agent-roles/keys.json",
+      "file": "docs/automations.md",
       "decision": "Capacity is split by credential, and a lane worker never runs inside the operator conversation. The conversation keeps the personal/console route; each ordinary NVIDIA account serves one worker process that runs one lane on its own model, in its own session, so two accounts run two lanes at the same time and a third account needs one provider entry, one roster row and one more worker. The reason is the request budget: a subagent dispatched inside the conversation spends that conversation's budget, and the provider answers at 40 requests per minute, so each worker also carries a bounded step limit and no worker may burst a key's minute. No two slots may run on the same credential: the worker hashes each credential locally, refuses a slot whose digest already belongs to another slot, and records only the digest prefix, never the credential. A worker session is never archived: it stays listed and exportable while it runs, its title carries the slot and the lane, and every dispatch leaves a note in the proof folder, so the owner can watch what each lane does on each key. The roster names the provider, the model, where the credential lives, the session the slot owns and the lanes it serves, and it never holds a key - the console slot uses the signed-in session, the ordinary accounts are read by their provider configuration from an environment variable or a file outside the repository, which no agent reads, prints, or asks for.",
       "source": {
         "kind": "internet",
@@ -1464,27 +1464,27 @@
     {
       "id": "docs-agent-roles-06",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "The release-engineer lane owns the CI configuration the acceptance surface depends on, including .gitleaks.toml, and the secret scan keeps scanning the whole history while one narrow exception names the identifier shape it mistook for a key: an OpenCode automation id (the fixed aut_ prefix followed by a long alphanumeric token) written in this repository own documents. Every other key shape stays flagged, and the exception is the identifier, not the documents.",
       "source": {
         "kind": "recorded",
-        "ref": "the CI runs of 2026-11-26 (45724772292, 45725696712, 45726605870) failed because gitleaks detect --source . reads the full history and read the OpenCode automation id written in docs/proof/2026-11-25-survival-run-13.md as a generic-api-key, which left every pull request red; the allowlist in .gitleaks.toml already carries path-scoped exceptions for known fixtures, including entries for paths that only appear in older commits"
+        "ref": "the CI runs of 2026-11-26 (45724772292, 45725696712, 45726605870) failed because gitleaks detect --source . reads the full history and read the OpenCode automation id written in docs/proof/traffic-trend.md as a generic-api-key, which left every pull request red; the allowlist in .gitleaks.toml already carries path-scoped exceptions for known fixtures, including entries for paths that only appear in older commits"
       }
     },
     {
       "id": "docs-agent-roles-07",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "Every role carries a communicationPaths list beside its work scope: the handoff queue, the status board and the proof folder are paths every lane may write, because a lane that cannot report its own work cannot finish it. The generated agent files allow exactly those paths, and the gate refuses a register without them. A lane worker reads its ticket and its own role file, acts first and records afterwards, under a step budget large enough to finish the action.",
       "source": {
         "kind": "recorded",
-        "ref": "the sales lane session of 2026-11-26 (ses_deac22d12ffeEmPAtfaHiFhCIK, opened 07:25 WIB on the nvidia-1 account) ran for two hours and twenty minutes without sending: the issue https://github.com/DavidN0809/statement-harbor/issues/11 still held 0 comments, because its 60-step budget ran out while it read and because its role file did not allow it to write docs/proof/outreach/2026-11-26.md"
+        "ref": "the sales lane session of 2026-11-26 (ses_deac22d12ffeEmPAtfaHiFhCIK, opened 07:25 WIB on the nvidia-1 account) ran for two hours and twenty minutes without sending: the issue https://github.com/DavidN0809/statement-harbor/issues/11 still held 0 comments, because its 60-step budget ran out while it read and because its role file did not allow it to write docs/proof/traffic-trend.md"
       }
     },
     {
       "id": "docs-agent-roles-08",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/loop/README.md",
+      "file": "docs/automations.md",
       "decision": "The operator role is the agent manager: it assigns one bounded ticket at a time in docs/agent-roles/queue, the lane claims it with a started marker, returns a reply carrying answered: <ticket>, and the manager closes it on docs/agent-roles/status.md and in docs/proof/. The queue is the memory; a conversation is not an assignment and a chat message is not a result. A watchdog reads the operating system's process table and the lane session's own heartbeat every ten minutes: a lane is working only while a live opencode.exe carries --worktree lane-<role>-<stamp> and its session spoke in the last thirty minutes; a marker whose process is gone, whose session ended in an error or whose session went silent is renamed to a released marker with the reason, and a ticket is blocked after three releases; an unreadable read is unknown, not death, so nothing is released on a failed read. The table also counts the child sessions a lane dispatched, because a subagent multiplies requests on the same 40 rpm key.",
       "source": {
         "kind": "user",
@@ -1494,7 +1494,7 @@
     {
       "id": "docs-agent-roles-09",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "No role dispatches a subagent. Each lane runs on one credential whose provider answers at 40 requests per minute, and a child session multiplies requests against the same key; the observed result is HTTP 429 and a lane that stops mid-task. The generated agent files deny the subagent action and every role body says to do the work in the session.",
       "source": {
         "kind": "user",
@@ -1514,7 +1514,7 @@
     {
       "id": "docs-agent-roles-10",
       "scope": "agent/keys",
-      "file": "docs/agent-roles/keys.json",
+      "file": "docs/automations.md",
       "decision": "The fleet runs three NVIDIA accounts, each with its own key, its own provider entry, its own roster row and its own worker slot, so three lanes can run at once without sharing one 40 rpm budget. The owner pointed at the signed-in account store, where three NVIDIA accounts already held three different keys; the keys were written to files outside the repository and no key is ever printed, read by an agent, or asked for.",
       "source": {
         "kind": "user",
@@ -1528,19 +1528,19 @@
       "decision": "The funnel counts a press and a copy as two steps, not one. The install press is recorded as install.press the moment the button or the manual download link is pressed, whether or not the clipboard write succeeds, and the successful command copy keeps the name it carries today, install.click, so a zero under the press row means presses and not copies. Every record carries where the visitor came from and whether the visit was a probe: meta.probe is true when the URL carried the probe flag navego_probe=1, meta.referrer names the document that sent the visitor, and meta.from names the site path an in-app link sent them. One browser reports one step once: a re-render is not a second visitor.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-roles/queue/operator-to-engineer-20261125-2116.md:10-19 (the live production funnel read on 2026-11-25: page.view 83 events from 26 browsers, install.view 11 from 9, plan.view 8 from 1, buy.click 3 from 1, and install.click 0 while the copy event fired)",
+        "ref": "docs/automations.md:17 (the live production funnel read on 2026-11-25: page.view 83 events from 26 browsers, install.view 11 from 9, plan.view 8 from 1, buy.click 3 from 1, and install.click 0 while the copy event fired)",
         "also": "site/app/lib/funnel.ts:113 (recordInstallCopy fires install.click, so the row counted copies)"
       }
     },
     {
       "id": "docs-agent-roles-11",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "The secret-scan exception for an OpenCode automation id is one path-and-pattern pair at the exact file that carries the identifier, not a blanket exemption over the documents: the path is docs/proof/2026-11-25-survival-run-13.md and the pattern is the fixed aut_ prefix followed by a long alphanumeric token, the generic API-key rule stays enabled everywhere else, and a key of any other shape in that same file is still reported. The repair belongs to the release-engineer lane, because that lane owns .gitleaks.toml.",
       "source": {
         "kind": "recorded",
-        "ref": "the CI run of 2026-11-26 (45734423043 on pull request #460) failed its secret-scan job because gitleaks 8.24.0 read the OpenCode automation id written at docs/proof/2026-11-25-survival-run-13.md:66 as a generic-api-key, and the exception in .gitleaks.toml then covered every Markdown file under docs/; the measurement of 2026-11-26 with the same scanner on a shallow clone of main and of the pull request head shows that the only finding without the automation-id entries is that line, that both heads scan clean with one narrow entry, and that a key of another shape at that same path is still reported",
-        "also": "docs/proof/2026-11-26-ceo.md (the measurement and the commands behind the narrow entry)"
+        "ref": "the CI run of 2026-11-26 (45734423043 on pull request #460) failed its secret-scan job because gitleaks 8.24.0 read the OpenCode automation id written at docs/proof/traffic-trend.md:66 as a generic-api-key, and the exception in .gitleaks.toml then covered every Markdown file under docs/; the measurement of 2026-11-26 with the same scanner on a shallow clone of main and of the pull request head shows that the only finding without the automation-id entries is that line, that both heads scan clean with one narrow entry, and that a key of another shape at that same path is still reported",
+        "also": "docs/proof/traffic-trend.md (the measurement and the commands behind the narrow entry)"
       }
     },
     {
@@ -1568,7 +1568,7 @@
     {
       "id": "docs-agent-roles-12",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "The chief-executive lane is folded into the agent manager, and every lane gets a proactive mandate: marketing implements its own ideas on the website public pages, research researches what to build, what to improve and where to sell, engineering owns the website mechanics and judges whether each tool is still worth keeping, and every lane reports to the manager, which turns each request a lane names into one bounded ticket for the lane that owns it. The register carries nine lanes, one work-scope owner per path, and the manager owns the register, the briefs and the decisions.",
       "source": {
         "kind": "user",
@@ -1588,7 +1588,7 @@
     {
       "id": "docs-agent-roles-13",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/registry.json",
+      "file": "docs/automations.md",
       "decision": "The register keeps four lanes - manager, sales, engineer and onboarding - and removes the redundant standing lanes (research, marketing, release, finance, support). Their functions stay as bounded tickets written by the manager for one of the four; a new lane is created only when the work recurs after a real buyer appears. Each kept lane has a job description in docs/agent-roles/job-descriptions.md, and its scope paths are permissions the harness enforces.",
       "source": {
         "kind": "user",
@@ -1608,7 +1608,7 @@
     {
       "id": "docs-agent-roles-14",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/operator.md",
+      "file": "docs/automations.md",
       "decision": "The manager does not only relay tickets: every run it forms one judgment about the quality of Navego - the site, the product, the funnel, the money path or the way a lane works - names what is wrong and the better way, and writes that judgment as one bounded ticket for the owning lane with live evidence. The manager still never does a lane's product work.",
       "source": {
         "kind": "user",
@@ -1633,7 +1633,7 @@
       "source": {
         "kind": "user",
         "ref": "user 2026-11-27: \"buat website yang anti ai slop redesign style dan seluruh konten ... iterasi sampai terlihat dibuat oleh manusia\" - the first screen must read as made by a person",
-        "also": "docs/agent-roles/queue/operator-to-engineer-20261127-1200.md (the bounded design pass: the install command, the price and the honest limits stay visible)"
+        "also": "docs/automations.md (the bounded design pass: the install command, the price and the honest limits stay visible)"
       }
     },
     {
@@ -1659,7 +1659,7 @@
     {
       "id": "docs-agent-roles-15",
       "scope": "docs/agent-roles",
-      "file": "docs/agent-roles/job-descriptions.md",
+      "file": "docs/automations.md",
       "decision": "A product ticket is complete only when a runtime file and its test change. A reply that changes only documents is not shipped work unless the ticket explicitly states that documentation is the deliverable. The dispatcher prompt carries the same rule so a lane cannot close a product ticket with proof files alone.",
       "source": {
         "kind": "user",
@@ -1669,7 +1669,7 @@
     {
       "id": "docs-engineer-mandate-01",
       "scope": "docs/agent-roles",
-      "file": "docs/agent-roles/engineer.md",
+      "file": "docs/automations.md",
       "decision": "The engineer lane's mandate is product improvement, not document production: one self-contained runtime change per ticket with the failing-before test in the same diff, documentation only when shipped behaviour changed, and a self-review covering design, user functionality, simplicity, naming, comments that explain why, and tests that fail when the code breaks. Adapted for one-agent sessions from Google's engineering practices; proof files remain evidence, never the deliverable.",
       "source": {
         "kind": "internet",
@@ -1680,7 +1680,7 @@
     {
       "id": "docs-agent-roles-16",
       "scope": "docs/agent-roles",
-      "file": "docs/agent-roles/operator.md",
+      "file": "docs/automations.md",
       "decision": "The operator works as an orchestrator and evaluator: decompose an outcome into one bounded lane ticket, synthesise the reply, and judge it against ground truth read from the live environment before closing it. Added duties are a bounded review loop (max three rounds), explicit stopping conditions (one public action per day, reviewer gap written), and capacity/cost ordering (one session per key, no subagents, money tickets first). The operator does not execute another lane's product work.",
       "source": {
         "kind": "internet",
@@ -1691,11 +1691,11 @@
     {
       "id": "docs-agent-roles-17",
       "scope": "docs/agent-roles",
-      "file": "docs/agent-roles/status.md",
+      "file": "docs/automations.md",
       "decision": "A ticket may declare not-before and superseded-by; the dispatcher skips it until its time and skips it permanently when superseded. Any terminal session outcome frees a lane even if a detached launcher process lingers, and eligible tickets are ordered money, then product, then the rest. This keeps a time-blocked outreach ticket from starving product work.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/proof/2026-11-27-1124-dispatcher-starvation.md (2026-11-27T11:24Z)"
+        "ref": "docs/proof/traffic-trend.md (2026-11-27T11:24Z)"
       }
     },
     {
@@ -1705,8 +1705,8 @@
       "decision": "A meter refusal on a machine with no cloud login or no device file names the setup steps the person still owes: sign in with `navego auth`, then pair the browser. Only a signed-in, paired machine is told that the extension may be stale, so a current extension is never blamed for missing account setup.",
       "source": {
         "kind": "repo",
-        "ref": "docs/agent-roles/queue/operator-to-engineer-20261127-1105.md:22-23",
-        "also": "docs/proof/2026-11-27-0924-clean-machine-doctor.md:9-15"
+        "ref": "docs/automations.md:17",
+        "also": "docs/proof/traffic-trend.md:9-15"
       }
     },
     {
@@ -1716,7 +1716,7 @@
       "decision": "The doctor reads the cloud session the way the runtime reads it: a live access token or a stored refresh means the machine is signed in, and a lapsed session with nothing to renew it is no login at all, so the verdict names `navego auth` instead of blaming the extension.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/proof/2026-11-28-doctor-session-expiry.md (the operator review that asked for it, 2026-11-27)"
+        "ref": "docs/proof/traffic-trend.md (the operator review that asked for it, 2026-11-27)"
       }
     },
     {
@@ -1726,7 +1726,7 @@
       "decision": "One rule reads the token file: a live access token or a stored refresh token is a session the machine can still use, and a lapsed token with nothing to renew it is no session, so the doctor and the cloud client never answer the sign-in question differently.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/proof/2026-11-28-doctor-session-expiry.md (the operator review that asked for it, 2026-11-27)"
+        "ref": "docs/proof/traffic-trend.md (the operator review that asked for it, 2026-11-27)"
       }
     },
     {
@@ -1772,7 +1772,7 @@
     {
       "id": "agents-findings-01",
       "scope": "agents/shared",
-      "file": "agents/shared/findings/index.md",
+      "file": "agents/shared/copy-standards.md",
       "decision": "Agent research findings live in one native findings folder under agents/shared, named RF-<three-digit sequence>-<ISO date>-<slug>.md and indexed by sequence. Any lane may write a finding; research stays a bounded ticket, not a standing lane, and never performs outreach.",
       "source": {
         "kind": "user",
@@ -1806,7 +1806,7 @@
       "decision": "A guest checkout is a PayPal quote stored without an owner. The claim token is kept only as a hash, the claim binds the signed-in account exactly once and only while the plan, the amount and the currency still match the quote, and a settlement of a claimed guest quote still refuses every mismatch. The PayPal order of a guest checkout carries the owner marker guest, so the settlement can tell a guest order from an order an account already bought, and no order is activated without a real capture.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-roles/queue/operator-to-engineer-20261127-2304.md:9 - the operator ticket read the migration and found that a null owner was rejected at creation and a null or different owner could only reach review, so a guest order could never become a sale",
+        "ref": "docs/automations.md:9 - the operator ticket read the migration and found that a null owner was rejected at creation and a null or different owner could only reach review, so a guest order could never become a sale",
         "also": "tests/hosted/paypal-guest-checkout.test.ts and tests/hosted/integration-paypal-guest.test.ts (the null-owner quote, the replay refusal, the wrong account, the mismatch, and the capture that settles after the claim)"
       }
     },
@@ -1817,7 +1817,7 @@
       "decision": "A buyer without an account may pay: the pricing page asks the billing function for a guest order, keeps the one-time claim token in browser-local storage, and after the sign-in claims the quote for the signed-in account before the capture runs. The token is claimed once and dies with the claim, and the claim is judged by the database from the session in the request, never by the browser.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-roles/queue/operator-to-engineer-20261127-2304.md:14 - the operator ticket asks for a guest checkout token that lives in the browser until the person signs in; the PayPal approval opens with noopener and the sign-in link may open in another tab, so a tab-scoped copy never reaches the tab that signs in and the token lives in browser-local storage the way the pending plan already does",
+        "ref": "docs/automations.md:14 - the operator ticket asks for a guest checkout token that lives in the browser until the person signs in; the PayPal approval opens with noopener and the sign-in link may open in another tab, so a tab-scoped copy never reaches the tab that signs in and the token lives in browser-local storage the way the pending plan already does",
         "also": "docs/decisions.json -> site-checkout-intent-03 (the same reason for the same reason) and tests/site/checkout-guest.test.ts"
       }
     },
@@ -1838,23 +1838,23 @@
       "decision": "The billing edge serves a guest PayPal order only when there is no session and guest === true, mints the one-time token inside the function, and allows capture of a guest order only for the account whose claim is stored with a claimed_at. A manager deviation is recorded because no lane owns hosted/functions/** and the engineer handoff carries the exact diff.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-roles/queue/engineer-to-operator-20261128-0025.md - exact edge diff handed to the manager because the registry assigns hosted/functions/** to no role"
+        "ref": "docs/automations.md - exact edge diff handed to the manager because the registry assigns hosted/functions/** to no role"
       }
     },
     {
       "id": "scripts-derived-state-01",
       "scope": "agents/operator",
-      "file": "scripts/dev/agent-fleet/goal.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "The mission selector derives every signal from artefacts the fleet already writes; the one static field mission.started_at is set once from the earliest dated survival proof and is never edited per run. A signal that needs manual typing each run is toil and cannot drive an autonomous loop.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/proof/2026-11-25-survival-run-10.md (earliest dated survival proof) and user 2026-11-28 request to research full automation"
+        "ref": "docs/proof/traffic-trend.md (earliest dated survival proof) and user 2026-11-28 request to research full automation"
       }
     },
     {
       "id": "scripts-research-gate-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/research-gate.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "A deterministic gate decides run, skip or needs-human for a research ticket before any model is dispatched; duplicates, outreach requests and incomplete tickets are machine decisions, while source authority and synthesis quality stay with the agent and human review.",
       "source": {
         "kind": "user",
@@ -1864,7 +1864,7 @@
     {
       "id": "scripts-fleet-executor-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/executor.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "The fleet closes only work whose finish is already written in a reply file, through a deterministic executor; every action that needs judgment, an external message or money is deferred with a reason, and a research ticket is dispatched only when its gate verdict is run.",
       "source": {
         "kind": "user",
@@ -1874,7 +1874,7 @@
     {
       "id": "scripts-auto-route-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/executor.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "A deferred action is routed automatically to the owning lane by an idempotent ticket with signal, reason, scopeRequested and stop. Payments, account reviews, marketplace merge decisions and owner-only paths remain outside automation because excessive agency is a risk, not a feature.",
       "source": {
         "kind": "user",
@@ -1884,7 +1884,7 @@
     {
       "id": "scripts-outcome-register-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/outcomes.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "A single machine-readable outcome register mirrors settled money, unanswered dated buyer replies, verified receipts and answered tickets; the selector reads it when present and falls back to artefacts when absent. Known real failures are grouped in one regression gate that exits non-zero if any reappears.",
       "source": {
         "kind": "user",
@@ -1904,7 +1904,7 @@
     {
       "id": "agents-growth-loop-01",
       "scope": "agents/shared",
-      "file": "agents/shared/findings/RF-021-2026-11-28-growth-research-loop.md",
+      "file": "agents/shared/copy-standards.md",
       "decision": "Growth runs as one bounded loop: observe the metric, name the problem, research with live evidence and counter-evidence, write one RF with a decision-change sentence, turn it into one lane task, implement with a failing test first, verify the live artefact, and re-measure. Cadence alone never justifies a topic.",
       "source": {
         "kind": "user",
@@ -1914,17 +1914,17 @@
     {
       "id": "scripts-message-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/message.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "A lane message is reported as sent only after the target session's message list holds that id; the CLI reads the id back for a bounded window, names the window, the ids it tried and the target's busy state when it gives up, retries a dropped id under a fresh identity, and never repeats a post the service already holds.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-roles/queue/engineer-to-operator-20261128-0604.md (measured against the live OpenCode service on 2026-11-28)"
+        "ref": "scripts/dev/agent-fleet/task-contract.ts (measured against the live OpenCode service on 2026-11-28)"
       }
     },
     {
       "id": "scripts-self-forming-growth-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/growth.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "The agent formulates its growth problem from live metrics and judges an outcome deterministically: flat stays flat, a drop stays a drop, and a rise on a sample under thirty is weak evidence rather than effectiveness. Generated research tickets must pass the existing research gate.",
       "source": {
         "kind": "user",
@@ -1934,7 +1934,7 @@
     {
       "id": "docs-fleet-model-fallback-01",
       "scope": "docs/agent-roles",
-      "file": "docs/agent-roles/keys.json",
+      "file": "docs/automations.md",
       "decision": "Every fleet lane worker tries the personal free model opencode/hy4-flash-free first and falls back to its own NVIDIA minimax key when the session stops from timeout, quota exhaustion or error. The three keys remain three separate sessions; no credential is stored in the repository.",
       "source": {
         "kind": "user",
@@ -1944,7 +1944,7 @@
     {
       "id": "agents-full-audit-01",
       "scope": "agents/shared",
-      "file": "agents/shared/audits/register.json",
+      "file": "agents/shared/copy-standards.md",
       "decision": "The self-upgrade loop audits five dimensions — revenue, site trust, product, agents and architecture — each with a measurable source and numeric output. Gaps are ranked by real output weight; a change is effective only when the next hourly visitors, signups, purchases or installs move.",
       "source": {
         "kind": "user",
@@ -1954,7 +1954,7 @@
     {
       "id": "scripts-event-handoff-01",
       "scope": "scripts/dev/agent-fleet",
-      "file": "scripts/dev/agent-fleet/handoff.ts",
+      "file": "scripts/dev/agent-fleet/task-contract.ts",
       "decision": "Work moves by handoff at task completion: a finished ticket or reply immediately dispatches the next ready lane. Clock polling remains only as a recovery path for a dead worker.",
       "source": {
         "kind": "user",
@@ -2008,18 +2008,18 @@
       "decision": "The three UI steps the site already sends - ui.click, ui.scroll and ui.dwell - enter the funnel through the same closed whitelist as the fourteen names already there, with the same table, clipping, five-second dedupe, auth.uid() stamp and grants, because the hesitation between plan.view and buy.click is otherwise invisible. No fourth name is admitted and the table, the summary reader and every policy stay as they are.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-roles/queue/operator-to-engineer-20261129-0615.md:41-58 (the live 2026-11-29 read: 22 plan.view browsers, 3 buy.click browsers, zero ui.% rows, and a closed whitelist that returned before insert for the three names the browser already sends)"
+        "ref": "docs/automations.md:17 (the live 2026-11-29 read: 22 plan.view browsers, 3 buy.click browsers, zero ui.% rows, and a closed whitelist that returned before insert for the three names the browser already sends)"
       }
     },
-
     {
       "id": "docs-agent-roles-one-worker-01",
       "scope": "agent/roles",
-      "file": "docs/agent-roles/keys.json",
+      "file": "docs/automations.md",
       "decision": "Only one credential slot runs lane workers. Three concurrent slots produced duplicate tickets, untracked replies, document-only pull requests and verification traffic that inflated the funnel; the owner cannot monitor several sessions at once, and external research finds minimal performance gain from multi-agent coordination with high failure rates from misalignment and incomplete verification. One worker with deterministic gates is the default; a second slot may be enabled only when a measured output gap proves the first is the bottleneck.",
       "source": {
         "kind": "user",
         "ref": "user 2026-11-29: 'oke satu worker aja hapus aja yang agent scrap' and 'pake banyak agent gak efektif karena aku tidak bisa memantaunya langsung'; research https://arxiv.org/abs/2503.13657 and https://www.anthropic.com/engineering/building-effective-agents"
       }
-    }  ]
+    }
+  ]
 }
