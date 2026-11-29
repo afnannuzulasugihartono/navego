@@ -170,9 +170,19 @@ export const pruneSnapshots = (options: {
 const GIT = process.platform === 'win32' ? 'C:\\Program Files\\Git\\cmd\\git.exe' : '/usr/bin/git';
 
 // A lane's merge lands on the remote before the local checkout has it, and a stale checkout must not read an answered ticket as unanswered: the release would send the next worker to redo work that already landed.
+// The ref is refreshed first, because a stale origin/main is the same failure one level down; the fetch is bounded and its failure is ignored so an offline machine still reads the ref it has.
 
 export const readRemoteAnswers = (cwd = process.cwd()): Set<string> | null => {
   try {
+    try {
+      execFileSync(GIT, ['fetch', '--quiet', 'origin', 'main'], {
+        cwd,
+        timeout: 10000,
+        stdio: 'ignore',
+        env: { ...process.env, GIT_TERMINAL_PROMPT: '0' },
+      });
+    } catch {
+    }
     const output = execFileSync(GIT, ['grep', '-h', '^answered:', 'origin/main', '--', 'docs/agent-roles/queue'], { cwd, encoding: 'utf8' });
     const answers = new Set<string>();
     for (const line of output.split('\n')) {
@@ -268,7 +278,15 @@ export const readQueue = (queueDir: string): QueueSnapshot => {
   };
   scan(queueDir, false);
   scan(blockedDir, true);
-  return { tickets, markers, replies };
+  // A block moves a tracked ticket out of the queue, so a pull or a reset can restore it in the queue while the blocked copy stays behind.
+  // The blocked copy is the evidence, and one ticket is one row: a restored copy must not be dispatched again.
+  const blockedFiles = new Set(tickets.filter((ticket) => ticket.blocked).map((ticket) => ticket.file));
+  const byFile = new Map<string, TicketFile>();
+  for (const ticket of tickets) {
+    if (byFile.has(ticket.file)) continue;
+    byFile.set(ticket.file, blockedFiles.has(ticket.file) ? { ...ticket, blocked: true } : ticket);
+  }
+  return { tickets: [...byFile.values()], markers, replies };
 };
 
 const latestMarker = (snapshot: QueueSnapshot, ticket: string): MarkerFile | null => {
