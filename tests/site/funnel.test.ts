@@ -15,6 +15,10 @@ const store = {
   }
 };
 
+const setNavigator = (value: { webdriver?: boolean; userAgent?: string }): void => {
+  Object.defineProperty(globalThis, 'navigator', { value, configurable: true });
+};
+
 const VIEW_KEY = 'navego-funnel-views';
 const SENT_KEY = 'navego-funnel-sent';
 
@@ -70,7 +74,7 @@ test('the landing page reports one page view and one gated install view', () => 
     ['page.view', 'install.view']
   );
   assert.equal(sent[1]?.body.p_path, '/');
-  assert.deepEqual(sent[1]?.body.p_meta, { surface: 'landing' });
+  assert.deepEqual(sent[1]?.body.p_meta, { surface: 'landing', actor: 'visitor' });
 });
 
 test('the landing install view keeps the same thirty-minute gate as its page view', () => {
@@ -119,7 +123,7 @@ test('a click carries the step, the artifact and the browser that was clicked', 
   track('install.click', { browser: 'brave', artifact: 'crx' });
   assert.equal(sent.length, 1);
   assert.equal(sent[0]!.body.p_name, 'install.click');
-  assert.deepEqual(sent[0]!.body.p_meta, { browser: 'brave', artifact: 'crx' });
+  assert.deepEqual(sent[0]!.body.p_meta, { browser: 'brave', artifact: 'crx', actor: 'visitor' });
   assert.equal(currentPath(), '/harga', 'the path is read at send time, not at import time');
 });
 
@@ -158,4 +162,33 @@ test('click, scroll depth and dwell time are reported as anonymous whitelisted s
   assert.equal(meta[0]?.label, 'hero-primary');
   assert.equal(meta[1]?.depth, 50);
   assert.equal(meta[2]?.seconds, 30);
+});
+
+test('every event carries the actor so our checks, crawlers and visitors can be separated', () => {
+  const previousFetch = globalThis.fetch;
+  const local: Array<Record<string, unknown>> = [];
+  (globalThis as Record<string, unknown>).fetch = async (_url: string, init?: { body?: string }) => {
+    local.push(JSON.parse(String(init?.body ?? '{}')));
+    return { ok: true, status: 204 } as Response;
+  };
+  try {
+    memory.clear();
+    setNavigator({ userAgent: 'Mozilla/5.0 (Windows NT 10.0) Chrome' });
+    track('page.view', {}, '/');
+    assert.equal((local[0]?.p_meta as Record<string, unknown> | undefined)?.actor, 'visitor', 'an ordinary browser is a visitor');
+
+    memory.clear();
+    setNavigator({ webdriver: true, userAgent: 'HeadlessChrome' });
+    track('page.view', {}, '/');
+    assert.equal((local[1]?.p_meta as Record<string, unknown> | undefined)?.actor, 'crawler', 'a driver or headless agent is not a visitor');
+
+    memory.clear();
+    setNavigator({ webdriver: true, userAgent: 'HeadlessChrome' });
+    memory.set('navego-own-check', '1');
+    track('page.view', {}, '/');
+    assert.equal((local[2]?.p_meta as Record<string, unknown> | undefined)?.actor, 'own', 'our marked verification browser is ours');
+  } finally {
+    (globalThis as Record<string, unknown>).fetch = previousFetch;
+    memory.delete('navego-own-check');
+  }
 });
