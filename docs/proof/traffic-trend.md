@@ -73,3 +73,10 @@ Funnel rows around the deploy (UTC, distinct anonymous browsers):
 ```
 
 The 11:00 hour was still open when this was written, so the rise from 7 to 10 is not evidence of an effect. No stranger reached pricing after the deploy, no buy click happened, and settled revenue is still $0.00 with 0 live orders. **The change is live, not proven effective.** The next measurement is the same three hourly rows after 14:00 UTC: if pricing stays at zero, the problem is arrival or the price decision, not the density of the proof paragraph.
+## After the price-page decision step — deployed 2026-11-29 11:45–11:48 UTC
+
+Migration `20261129070000_opera_funnel_ui_steps.sql` was applied in run `46258782517` and the price-page handlers shipped in run `46258876859`. The live bundle carries the `pricing` and `trust-link` click labels, and `pg_proc.prosrc` for `opera_funnel_record` admits all three declared `ui.%` names.
+
+Before the migration there were **0** `ui.%` rows in the funnel. From 11:45 to 11:49 UTC the live table recorded **12 `ui.dwell` rows from 3–4 anonymous browsers**, one `plan.view` browser and no `ui.click` row. The previously invisible engagement step is now measurable. It is not money: settled revenue stays $0.00 with 0 live orders, and no stranger reached a buy click in that window.
+
+The next measurement is whether a stranger who clicks a plan card or the proof block reaches `plan.view` and a settled payment. If `ui.click` stays at zero while `ui.dwell` rises, the price page holds attention but does not invite the click; that is the next bounded question for the operator lane.
