@@ -2,6 +2,7 @@
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
+import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 
 const FAQ = {
@@ -11,7 +12,7 @@ const FAQ = {
     {
       '@type': 'Question',
       name: 'Apakah Navego bisa memakai Chrome yang sudah saya masuki?',
-      acceptedAnswer: { '@type': 'Answer', text: 'Ya. Navego adalah server MCP lokal plus extension MV3 yang menyambung ke browser Anda sendiri lewat bridge di 127.0.0.1:9451. Sesi browser tidak diekspor ke cloud.' }
+      acceptedAnswer: { '@type': 'Answer', text: `Ya. ${COPY.productLine}` }
     },
     {
       '@type': 'Question',
@@ -61,7 +62,7 @@ export default function PanduanMcpChromeLogin() {
         <section className="page-hero" aria-labelledby="answer-title">
           <div className="wrap">
             <h1 id="answer-title">Pakai MCP di Chrome yang sudah Anda masuki.</h1>
-            <p className="lede">Navego adalah server MCP lokal yang menyambung ke browser Anda sendiri. Pasang extensionnya, masuk dan pair sekali, lalu agent Anda bisa membaca tab, mengisi formulir, dan menyimpan berkas sebagai hasil nyata. Sesi browser tidak di ekspor ke server orang lain.</p>
+            <p className="lede">{COPY.productLine}</p>
             <p className="note">Ditulis oleh pemelihara Navego, 28 November 2026. Ini berasal dari perangkat yang benar-benar dijalankan, bukan dari daftar fitur yang belum diukur.</p>
           </div>
         </section>

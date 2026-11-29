@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { seoMeta } from '../lib/seo.js';
+import { COPY } from '../data/copy';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 
@@ -95,7 +96,7 @@ export default function Fitur() {
         <section className="page-hero">
           <div className="wrap">
             <h1>Yang bisa dikerjakan Navego.</h1>
-            <p className="lede">Satu perintah. Browser Anda membaca, mengisi, mengklik, lalu menyimpan hasilnya sebagai berkas.</p>
+            <p className="lede">COPY.productLine</p>
             <div className="hero-cta">
               <Link className="btn btn-solid" to="/unduh">Unduh navego</Link>
               <Link className="btn btn-ghost" to="/docs">Baca docs</Link>

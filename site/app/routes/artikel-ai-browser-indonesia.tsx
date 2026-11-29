@@ -2,6 +2,7 @@
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
+import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 
 export function meta() {
@@ -29,7 +30,7 @@ const FAQ = {
       name: 'Di mana asisten AI harus dijalankan supaya bisa memakai sesi login saya?',
       acceptedAnswer: {
         '@type': 'Answer',
-        text: 'Di browser Anda sendiri. Navego adalah server MCP lokal plus ekstensi yang mengendarai Chrome yang sudah Anda masuki, sehingga portal karyawan, dasbor internal dan dokumen langganan terbaca apa adanya tanpa mengirim kredensial ke sesi cloud.'
+        text: COPY.productLine
       }
     },
     {
@@ -61,7 +62,7 @@ export default function AiBrowserIndonesia() {
           <div className="wrap">
             <h1>AI yang mengenal browser Anda, dalam bahasa Indonesia.</h1>
             <p className="lede lede--article">Asisten AI yang mengambil alih browser bukan hal baru. Yang jarang dibicarakan: di mana asisten itu seharusnya berjalan.</p>
-            <p>Jawaban singkat: jalankan asisten di browser Anda sendiri. Navego adalah server MCP lokal plus ekstensi yang memakai sesi Chrome yang sudah Anda masuki, tanpa mengirim halaman atau kredensial ke sesi cloud.</p>
+            <p>{COPY.productLine}</p>
             <p className="article-meta"><span>18 November 2026</span><span>8 menit baca</span><span>Navego</span></p>
           </div>
         </header>
