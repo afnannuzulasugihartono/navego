@@ -8,7 +8,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { runGrowthLoop, type LoopPaths } from '../../scripts/dev/agent-fleet/growth-loop.ts';
+import { runGrowthLoop, ticketPublishCommands, type LoopPaths } from '../../scripts/dev/agent-fleet/growth-loop.ts';
 import { decideResearch, parseTicket } from '../../scripts/dev/agent-fleet/research-gate.ts';
 
 const register = {
@@ -79,4 +79,13 @@ test('a generated research ticket requires an external internet source', () => {
   const text = fs.readFileSync(String(result.ticket), 'utf8');
   assert.match(text, /https:\/\/www\.nngroup\.com\/articles\/how-users-read-on-the-web\//);
   assert.equal(decideResearch(parseTicket(text), { prior: [], now: Date.parse('2026-11-29T00:00:00Z') }).verdict, 'run');
+});
+test('a generated ticket is published to main before a worker is created', () => {
+  const p = paths();
+  const result = runGrowthLoop(p);
+  assert.ok(result.ticket);
+  const commands = ticketPublishCommands('docs/agent-roles/queue/' + path.basename(String(result.ticket)), 'queue research');
+  assert.equal(commands[0]?.[1]?.[0], 'add');
+  assert.match(commands[1]?.[1]?.[2] ?? '', /queue research/);
+  assert.match(commands[2]?.[1]?.[2] ?? '', /HEAD:main/);
 });
