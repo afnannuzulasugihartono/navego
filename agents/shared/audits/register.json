@@ -18,7 +18,7 @@
       "last_value": 0,
       "target": 1,
       "weight": 5,
-      "next_question": "Which step between the price page and a settled payment is unmeasured, and what is the earliest stranger drop-off we can actually prove?"
+      "next_question": "Does making the decision-point proof scannable move a stranger from plan.view to a settled payment, and which checkout step does that stranger actually leave at?"
     },
     {
       "id": "site_trust",
