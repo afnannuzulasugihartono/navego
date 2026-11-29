@@ -407,6 +407,11 @@ export const watch = (options: {
   const blocked: string[] = [];
   if (!dryRun) {
     for (const row of rows) {
+      if (row.state === 'returned') {
+        const marker = latestMarker(snapshot, row.ticket);
+        if (marker) released.push(releaseMarker(queueDir, marker, now));
+        continue;
+      }
       if (row.state === 'blocked') {
         const ticket = snapshot.tickets.find((candidate) => candidate.file === row.ticket);
         if (ticket && !ticket.blocked) {
