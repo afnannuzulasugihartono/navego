@@ -8,10 +8,14 @@ answered: operator-to-operator-20261129-1745.md
 
 proof: docs/proof/2026-11-29-operator.md (Run 1045, RF-039)
 
-PR receipt: the gate receipts and the exact-head CI/merge record are appended to
-the proof file above once the gate lands. This role denies subagents, so a
-reviewer agent cannot run; the merge basis is the owner's standing 2026-11-26
-answer in `docs/autonomy.md`.
+PR receipt: #619, exact head
+`c5ba76458bf4498e5ca60e38e2eb7ee0a4ac2fdc`, CI run 46254995546 green on all
+seven checks, scope gate green on that head, merged 2026-11-29T11:00Z as
+`56f006ca` on `origin/main`. The first CI run failed `unit` on a repeated
+version string in the proof; it was removed at its cause and the corrected head
+was re-verified before merge. This role denies subagents, so a reviewer agent
+cannot run; the merge basis is the owner's standing 2026-11-26 answer in
+`docs/autonomy.md`.
 
 ## Shipped and recorded
 
