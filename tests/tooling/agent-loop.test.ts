@@ -48,6 +48,22 @@ const evidence = (overrides: Partial<{ processLines: string[] | null; sessions: 
   ...overrides,
 });
 
+test('the board shows the gate, reference artifact, last failure and attempts', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, TICKET, 'class: product\nlane: engineer\n');
+    write(dir, MARKER, MARKER_TEXT);
+    const row = classify(readQueue(dir), evidence(), NOW)[0];
+    assert.equal(row?.gate, 'building');
+    assert.equal(row?.attempts, 1);
+    assert.equal(row?.liveUrl, null);
+    assert.equal(row?.lastFailure, null);
+    assert.match(renderState([row!]), /\| gate \| reference \| last failed \| attempts \|/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('the queue reader finds the ticket, the marker and the reply', () => {
   const dir = makeQueue();
   try {
@@ -339,10 +355,10 @@ test('the fleet disk is watched, and a full drive is pruned back', () => {
 
 test('the state table names every state the manager must read', () => {
   const rows = [
-    { ticket: 'a.md', lane: 'engineer', state: 'working' as const, started: '20261126-0725', releases: 0, worker: 'nvidia-1/engineer-20261126-0725', session: 'ses_a', subagents: 0, outcome: 'succeeded', reply: null, slow: true, note: null },
-    { ticket: 'b.md', lane: 'sales-rep', state: 'returned' as const, started: null, releases: 0, worker: null, session: null, subagents: 0, outcome: null, reply: 'b.reply.md', slow: false, note: null },
-    { ticket: 'c.md', lane: 'researcher', state: 'stalled' as const, started: '20261126-0700', releases: 1, worker: null, session: null, subagents: 0, outcome: null, reply: null, slow: false, note: null },
-    { ticket: 'd.md', lane: 'marketer', state: 'blocked' as const, started: '20261126-0600', releases: 3, worker: null, session: null, subagents: 0, outcome: null, reply: null, slow: false, note: null },
+    { ticket: 'a.md', lane: 'engineer', state: 'working' as const, started: '20261126-0725', releases: 0, worker: 'nvidia-1/engineer-20261126-0725', session: 'ses_a', subagents: 0, outcome: 'succeeded', reply: null, slow: true, note: null, gate: 'building' as const, liveUrl: null, lastFailure: null, attempts: 1 },
+    { ticket: 'b.md', lane: 'sales-rep', state: 'returned' as const, started: null, releases: 0, worker: null, session: null, subagents: 0, outcome: null, reply: 'b.reply.md', slow: false, note: null, gate: 'building' as const, liveUrl: null, lastFailure: null, attempts: 1 },
+    { ticket: 'c.md', lane: 'researcher', state: 'stalled' as const, started: '20261126-0700', releases: 1, worker: null, session: null, subagents: 0, outcome: null, reply: null, slow: false, note: null, gate: 'building' as const, liveUrl: null, lastFailure: null, attempts: 1 },
+    { ticket: 'd.md', lane: 'marketer', state: 'blocked' as const, started: '20261126-0600', releases: 3, worker: null, session: null, subagents: 0, outcome: null, reply: null, slow: false, note: null, gate: 'building' as const, liveUrl: null, lastFailure: null, attempts: 1 },
   ];
   const text = renderState(rows);
   for (const state of ['working', 'returned', 'stalled', 'blocked']) assert.ok(text.includes(`| ${state} |`), `the table carries ${state}`);

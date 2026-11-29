@@ -13,6 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import type { Gate } from './orchestrator.ts';
 
 const root = fileURLToPath(new URL('../../../', import.meta.url));
 
@@ -36,6 +37,7 @@ export interface TicketFile {
   blocked: boolean;
   notBefore?: number | null;
   supersededBy?: string | null;
+  reference?: string | null;
 }
 
 export interface MarkerFile {
@@ -97,6 +99,10 @@ export interface LoopRow {
   reply: string | null;
   slow: boolean;
   note: string | null;
+  gate: Gate;
+  liveUrl: string | null;
+  lastFailure: string | null;
+  attempts: number;
 }
 
 export interface WatchResult {
@@ -243,6 +249,7 @@ export const readQueue = (queueDir: string): QueueSnapshot => {
         const notBeforeLine = text.match(/^not-before:\s*(\S+)/m);
         const parsedNotBefore = notBeforeLine ? Date.parse(notBeforeLine[1] ?? '') : NaN;
         const supersededLine = text.match(/^superseded-by:\s*(\S+)/m);
+        const referenceLine = text.match(/^reference:\s*(\S+)/m);
         tickets.push({
           file: entry.name,
           from: ticket[1] ?? '',
@@ -252,6 +259,7 @@ export const readQueue = (queueDir: string): QueueSnapshot => {
           blocked,
           notBefore: Number.isFinite(parsedNotBefore) ? parsedNotBefore : null,
           supersededBy: supersededLine ? (supersededLine[1] ?? null) : null,
+          reference: referenceLine ? (referenceLine[1] ?? null) : null,
         });
         continue;
       }
@@ -373,6 +381,10 @@ export const classify = (
       reply: reply ? reply.file : answeredRemotely ? 'answered on origin/main' : null,
       slow: state === 'working' && sessionAge !== null && sessionAge > 120,
       note: note ?? (sessionAge === null ? (age === null ? null : `${age} min since the marker`) : `${sessionAge} min since the session spoke`),
+      gate: state === 'working' ? 'building' : state === 'returned' ? 'done' : state === 'blocked' ? 'blocked' : state === 'stalled' ? 'verifying' : 'defining',
+      liveUrl: ticket.reference ?? null,
+      lastFailure: null,
+      attempts: releases + (marker ? 1 : 0),
     });
   }
   return rows.sort((left, right) => left.ticket.localeCompare(right.ticket));
@@ -421,10 +433,10 @@ export const renderState = (rows: LoopRow[]): string => {
   ];
   if (rows.length === 0) return [...header, 'No ticket is open.', ''].join('\n');
   const table = [
-    '| ticket | lane | state | started | releases | slow | worker | session | subagents | reply |',
-    '|---|---|---|---|---|---|---|---|---|---|',
+    '| ticket | lane | state | started | releases | slow | worker | session | subagents | reply | gate | reference | last failed | attempts |',
+    '|---|---|---|---|---|---|---|---|---|---|---|---|---|---|',
     ...rows.map((row) =>
-      `| ${row.ticket} | ${row.lane} | ${row.state} | ${row.started ?? '-'} | ${row.releases} | ${row.slow ? 'yes' : '-'} | ${row.worker ?? '-'} | ${row.session ?? '-'} | ${row.subagents} | ${row.reply ?? '-'} |`,
+      `| ${row.ticket} | ${row.lane} | ${row.state} | ${row.started ?? '-'} | ${row.releases} | ${row.slow ? 'yes' : '-'} | ${row.worker ?? '-'} | ${row.session ?? '-'} | ${row.subagents} | ${row.reply ?? '-'} | ${row.gate} | ${row.liveUrl ?? '-'} | ${row.lastFailure ?? '-'} | ${row.attempts} |`,
     ),
   ];
   return [...header, ...table, ''].join('\n');
