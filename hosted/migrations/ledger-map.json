@@ -7,12 +7,12 @@
     "name": 29,
     "content": 20,
     "ledger-names-the-file": 2,
-    "no-ledger-row": 7,
+    "no-ledger-row": 8,
     "part-of-combined": 13,
     "applied-outside-ledger": 19,
     "applied-then-recorded": 2
   },
-  "treeFiles": 141,
+  "treeFiles": 142,
   "resolved": 115,
   "unapplied": 23,
   "map": [
@@ -860,6 +860,12 @@
       "file": "20261128000000_opera_paypal_guest_checkout.sql",
       "remote": null,
       "evidence": "applied-outside-ledger",
+      "cover": null
+    },
+    {
+      "file": "20261129070000_opera_funnel_ui_steps.sql",
+      "remote": null,
+      "evidence": "no-ledger-row",
       "cover": null
     }
   ]

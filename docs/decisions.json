@@ -2000,6 +2000,16 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'research apa yang membuat usaha baru tidak berkembang atau gagal populer atau tidak digunakan'"
       }
+    },
+    {
+      "id": "hosted-funnel-ui-steps-01",
+      "scope": "hosted/funnel",
+      "file": "hosted/migrations/20261129070000_opera_funnel_ui_steps.sql",
+      "decision": "The three UI steps the site already sends - ui.click, ui.scroll and ui.dwell - enter the funnel through the same closed whitelist as the fourteen names already there, with the same table, clipping, five-second dedupe, auth.uid() stamp and grants, because the hesitation between plan.view and buy.click is otherwise invisible. No fourth name is admitted and the table, the summary reader and every policy stay as they are.",
+      "source": {
+        "kind": "recorded",
+        "ref": "docs/agent-roles/queue/operator-to-engineer-20261129-0615.md:41-58 (the live 2026-11-29 read: 22 plan.view browsers, 3 buy.click browsers, zero ui.% rows, and a closed whitelist that returned before insert for the three names the browser already sends)"
+      }
     }
   ]
 }
