@@ -8,6 +8,13 @@ answered: operator-to-engineer-20261129-0443.md
 
 proof: docs/proof/2026-11-29-operator.md (Run 0615, RF-034 and the verdict)
 
+PR receipt: #612, exact head `e7bc32fc059acfe58f30eec5375041945ed5c4d9`, CI
+run 46234548402 green on all seven checks, scope gate green on that head,
+merged 2026-11-29T06:43:54Z as `c80842d4` on `origin/main`. The first run on
+head `d37b3f4a` failed `unit`/`postgres` on a forward file reference in the
+ticket; the corrected head re-ran green. Reviewer gap: no subagent is allowed
+in this role, so the owner's standing 2026-11-26 answer is the merge basis.
+
 ## Shipped and read back
 
 - The returned engineer ticket asked for verifiable proof above the `/harga`
