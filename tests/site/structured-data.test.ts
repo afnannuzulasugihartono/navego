@@ -14,9 +14,13 @@ test('both public product pages carry SoftwareApplication JSON-LD', () => {
   for (const source of [home, guide]) {
     assert.match(source, /application\/ld\+json/);
     assert.match(source, /"@type": "SoftwareApplication"/);
-    assert.match(source, /"price": 1/);
+    assert.match(source, /"price": (?:1|STARTING_PRICE_USD)/);
     assert.match(source, /"priceCurrency": "USD"/);
   }
+});
+
+test('the homepage price constant is the real starting price', () => {
+  assert.match(home, /const STARTING_PRICE_USD = 1;/);
 });
 
 test('no rating or review is invented', () => {
