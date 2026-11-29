@@ -139,7 +139,6 @@ export default function Masuk() {
               <p className="note">Yang disimpan: alamat email dan device yang Anda pasangkan. Tidak ada kata sandi. <Link to="/privasi">Kebijakan privasi</Link>.</p>
               </div>
             </div>
-            <p className="note">Belum punya plan? <Link to="/harga">Lihat harga</Link> - pemasangan extension tetap gratis.</p>
           </div>
         </section>
       </main>
