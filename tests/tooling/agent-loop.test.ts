@@ -245,6 +245,21 @@ test('the remote answer read refreshes origin/main before it greps', () => {
   }
 });
 
+test('a hand-written marker with a lowercase ticket field is linked and released', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, TICKET, 'class: measurement\n');
+    write(dir, MARKER, `class: started\nlane: engineer\nticket: ${TICKET}\n\n# engineer claim\n`);
+    write(dir, REPLY, REPLY_TEXT);
+    const marker = readQueue(dir).markers[0];
+    assert.equal(marker?.ticket, TICKET, 'the lowercase field links the marker to its ticket');
+    watch({ queueDir: dir, statePath: path.join(dir, 'loop/state.md'), evidence: evidence({ processLines: [] }), now: NOW });
+    assert.equal(fs.existsSync(path.join(dir, MARKER)), false, 'the returned ticket releases the hand-written marker');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('the own-traffic read tells the manager whose acted browser is ours', () => {
   const operator = '1ec02bc3-7c1b-45a2-b864-837e95ba3b24';
   const acted = [
