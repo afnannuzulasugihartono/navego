@@ -8,6 +8,12 @@ answered: operator-to-operator-20261129-1419.md
 
 proof: docs/proof/2026-11-29-operator.md (Run 0719, RF-038)
 
+PR receipt: #616, exact head
+`579cebc0e7007e585fb7c7ce6e152230032a5ec6`, CI run 46238125602 green on all
+seven checks, scope gate green on that head, merged 2026-11-29T07:31:40Z as
+`3f15b278` on `origin/main`. Reviewer gap: no subagent is allowed in this role,
+so the owner's standing 2026-11-26 answer is the merge basis.
+
 ## Shipped and recorded
 
 - The canonical ticket was read in this worktree and worked as-is; the claim
