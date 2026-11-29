@@ -41,7 +41,7 @@ const QA = [
   ['fitur', 'Semua fitur, bukan tier yang dikebiri', 'Asia/Arab/Afrika: lima plan dasar. Eropa/AS: Starter, Pro, Business, Enterprise — dua terakhir dengan prioritas dukungan.'],
   ['paypal', 'Bayar dengan PayPal', 'Selesaikan di PayPal. Anda bisa bayar tanpa akun, lalu masuk dan mengklaim order Anda. Plan aktif setelah pembayaran dikonfirmasi.'],
   ['biaya', 'Biaya di luar plan', 'Navego tidak menambah markup token atau biaya proxy. Model AI yang sudah Anda pakai ditagih oleh provider Anda sendiri, sesuai tarif mereka.'],
-  ['gagal', 'Pekerjaan gagal, Anda tidak dirugikan', 'Kuota terpakai tetap terpakai. Itu perhitungan harian.']
+  ['gagal', 'Pekerjaan gagal, kuota tidak dikembalikan', 'Kuota yang sudah terpakai tetap terpakai walau pekerjaannya gagal — kuota dihitung per hari. Kalau Anda yakin ada kesalahan, sampaikan lewat form dukungan di halaman Dukungan.']
 ] as const;
 
 export default function Harga() {
