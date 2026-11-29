@@ -23,10 +23,15 @@ if (invokedDirectly) {
   const evidence = await readEvidence();
   const now = Date.now();
   const started: string[] = [];
+  const claimed = new Set<string>();
   for (const slot of roster.slots) {
     if (!slot.runsLaneWorkers || slot.status !== 'ready' || active.size === 0) continue;
-    const result = await dispatch({ slot, snapshot, queueDir, now, repoRoot: root, evidence, activeLanes: active });
-    if (result) started.push(`${slot.id}: ${result.title}`);
+    const available = { ...snapshot, tickets: snapshot.tickets.filter((ticket) => !claimed.has(ticket.file)) };
+    const result = await dispatch({ slot, snapshot: available, queueDir, now, repoRoot: root, evidence, activeLanes: active });
+    if (result) {
+      claimed.add(result.plan.ticket);
+      started.push(`${slot.id}: ${result.title}`);
+    }
   }
   console.log(JSON.stringify({ started, openTickets: snapshot.tickets.length, time: new Date(now).toISOString() }, null, 2));
   if (!fs.existsSync(queueDir)) process.exitCode = 1;

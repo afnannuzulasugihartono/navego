@@ -8,7 +8,6 @@ without opening the harness.
 
 | automation | id | role | schedule (Asia/Jakarta) | what it does |
 |---|---|---|---|---|
-| hourly survival and growth | `aut_2246f0bf4001bD1iZ85J1C28Wo` | `operator` (manager) | every hour at :24:30 | reads the settlement and the funnel, scores the hour, reads `docs/agent-roles/loop/state.md`, closes returned tickets, and chooses one bounded improvement |
 | the console session | `ses_df1a6877cffen04QvCBE2T0ysR` | `operator` (manager) | the conversation itself | the manager runs as the `operator` agent, not as the default `build` agent: the session is titled `slot-console/agent-manager-20261126`, its directory is the repository, and the harness enforces the manager's own scope instead of leaving the role in the prose of a prompt |
 | task handoff | in-repo script scripts/dev/agent-fleet/handoff.ts | the ticket's lane | when a ticket or reply is written | dispatches the next ready lane immediately; this replaced the three hourly dispatcher crons |
 | fleet watchdog | `aut_2176da47e001Cmh2bDVBUDj5Nn` | `operator` (manager) | every 10 minutes | runs `scripts/dev/agent-fleet/watch.ts`: classifies every ticket from the process table and the lane session's heartbeat, releases a marker whose worker is gone or silent, blocks a ticket after three releases, counts the child sessions a lane dispatched, and writes `docs/agent-roles/loop/state.md` |
@@ -42,3 +41,4 @@ These are kept so a reader can see what was replaced, not as live capacity:
 | lane worker nvidia-1 (scoped) | `aut_2170b6a95001RcA1lTHorG1lGH` | replaced by the repository dispatcher, whose reply detection reads every `answered:` line instead of one file-name pattern |
 | lane worker nvidia-2 (scoped) | `aut_2170b6a9e001VklUCpVJA69dKX` | replaced by the repository dispatcher for the same reason |
 | hourly survival and growth (first) | `aut_21421fd5c001SHZTGFdHocNTwY` | recreated when the Supabase tool name changed; the score state was carried over |
+| ~~hourly survival and growth~~ (removed 2026-11-29) | `aut_2246f0bf4001bD1iZ85J1C28Wo` | `operator` | **deleted** | owner asked for trigger-based flow; the handoff watcher now owns task dispatch |
