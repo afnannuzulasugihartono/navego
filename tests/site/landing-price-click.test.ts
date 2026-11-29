@@ -12,7 +12,7 @@ import fs from 'node:fs';
 
 const page = fs.readFileSync(new URL('../../site/app/routes/index.tsx', import.meta.url), 'utf8');
 const funnel = fs.readFileSync(new URL('../../site/app/lib/funnel.ts', import.meta.url), 'utf8');
-const costLine = (): string => page.split('\n').find((line) => line.includes('Mulai $'))?.trim() ?? '';
+const costLine = (): string => page.split('\n').find((line) => line.includes('COPY.priceLine(STARTING_PRICE_USD)'))?.trim() ?? '';
 
 test('the first-screen price-details link emits the existing pricing ui.click label', () => {
   assert.match(page, /import \{[^}]*\btrackUiClick\b[^}]*\} from '\.\.\/lib\/funnel'/, 'the tracker is already imported');
@@ -28,7 +28,7 @@ test('the visible sentence and the structured offer still read one starting-pric
   assert.match(page, /const STARTING_PRICE_USD = \d+;/, 'one starting-price constant is declared');
   assert.match(page, /"price":\s*STARTING_PRICE_USD/, 'the JSON-LD offer uses the constant');
   assert.match(page, /"priceCurrency":\s*"USD"/, 'the offer currency stays USD');
-  assert.match(costLine(), /Mulai \$\{STARTING_PRICE_USD\} sekali bayar, berlaku satu bulan/, 'the visible price uses the same constant');
+  assert.match(costLine(), /COPY\.priceLine\(STARTING_PRICE_USD\)/, 'the visible price uses the same constant');
   assert.match(costLine(), /biaya model ditagih penyedia AI Anda/, 'the model-cost boundary stays on the first screen');
   assert.doesNotMatch(page, /Mulai \$\d/, 'no second literal of the price appears in visible copy');
 });

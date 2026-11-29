@@ -3,6 +3,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
+import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
 import { CopyCommand } from '../components/CopyCommand';
 import { recordInstallCopy, trackUiClick } from '../lib/funnel';
@@ -73,7 +74,7 @@ export default function Index() {
         <section className="page-hero" aria-labelledby="value-title">
           <div className="wrap">
             <h1 id="value-title">Agent Anda lanjut di Chrome yang sudah Anda masuki.</h1>
-            <p className="lede">Navego adalah server MCP lokal yang memakai sesi browser Anda sendiri - bukan browser baru di server orang lain. Tidak ada sesi yang diekspor, tidak ada kredensial yang dikirim ke cloud. Satu perintah, lalu hasilnya menjadi berkas di komputer Anda.</p>
+            <p className="lede">{COPY.productLine}</p>
 
             <div className="trust-rail" aria-label="Alasan untuk memercayai Navego">
               <div className="trust-rail-item">
@@ -86,7 +87,7 @@ export default function Index() {
               </div>
               <div className="trust-rail-item">
                 <b>Biaya jujur, tanpa perpanjangan</b>
-                <p>Mulai ${STARTING_PRICE_USD} sekali bayar, berlaku satu bulan. Rincian ada di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>; biaya model ditagih penyedia AI Anda.</p>
+                <p>{COPY.priceLine(STARTING_PRICE_USD)} Rincian ada di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>; biaya model ditagih penyedia AI Anda.</p>
               </div>
               <div className="trust-rail-item">
                 <b>Ada jalur bantuan</b>
