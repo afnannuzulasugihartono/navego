@@ -244,7 +244,7 @@ export const readQueue = (queueDir: string): QueueSnapshot => {
       }
       const marker = MARKER.exec(entry.name);
       if (marker) {
-        const ticketLine = text.match(/^Ticket:\s*([^\s]+)/m);
+        const ticketLine = text.match(/^ticket:\s*([^\s]+)/mi);
         const slotLine = text.match(/Slot:\s*([A-Za-z0-9-]+)/);
         const stamp = marker[2] ?? '';
         markers.push({
@@ -261,7 +261,7 @@ export const readQueue = (queueDir: string): QueueSnapshot => {
       }
       const released = RELEASED.exec(entry.name);
       if (released) {
-        const ticketLine = text.match(/^Ticket:\s*([^\s]+)/m);
+        const ticketLine = text.match(/^ticket:\s*([^\s]+)/mi);
         const stamp = released[2] ?? '';
         markers.push({
           file: entry.name,
