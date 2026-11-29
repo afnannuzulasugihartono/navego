@@ -506,7 +506,7 @@ export default function Dashboard() {
                           </tbody>
                         </table>
                       </div>
-                      <p className="panel-note">Dihitung per browser pengunjung, bukan per akun: satu baris di kolom Browser adalah satu pengunjung yang berbeda, dan langkah yang kosong adalah tempat orang berhenti.</p>
+                      <p className="panel-note">Satu baris = satu browser; langkah kosong = titik berhenti.</p>
                     </div>
                   ) : null}
 
