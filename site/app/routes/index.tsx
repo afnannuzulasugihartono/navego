@@ -86,7 +86,7 @@ export default function Index() {
               </div>
               <div className="trust-rail-item">
                 <b>Biaya jujur, tanpa perpanjangan</b>
-                <p>Mulai ${STARTING_PRICE_USD} sekali bayar, berlaku satu bulan. Rincian ada di <Link to="/harga">harga</Link>; biaya model ditagih penyedia AI Anda.</p>
+                <p>Mulai ${STARTING_PRICE_USD} sekali bayar, berlaku satu bulan. Rincian ada di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>; biaya model ditagih penyedia AI Anda.</p>
               </div>
               <div className="trust-rail-item">
                 <b>Ada jalur bantuan</b>
