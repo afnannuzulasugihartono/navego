@@ -114,3 +114,14 @@ test('the gate parses the decision-change line from a ticket file', () => {
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+test('a research ticket with only our own URLs is refused', () => {
+  const own = { ...ticket, urls: ['https://navego.pages.dev/harga', 'https://github.com/afnannuzulasugihartono/navego'] };
+  const verdict = decideResearch(own, { prior, now });
+  assert.equal(verdict.verdict, 'needs-human');
+  assert.match(verdict.reasons.join(' '), /external/i);
+});
+
+test('a ticket with an openable public internet source passes', () => {
+  const mixed = { ...ticket, urls: ['https://navego.pages.dev/harga', 'https://www.nngroup.com/articles/how-users-read-on-the-web/'] };
+  assert.equal(decideResearch(mixed, { prior, now }).verdict, 'run');
+});

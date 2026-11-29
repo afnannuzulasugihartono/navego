@@ -40,6 +40,14 @@ export interface GateOptions {
 
 const DAY_MS = 86_400_000;
 
+// Research that only reads our own site or repo is a self-report, not evidence about the market.
+// At least one public source outside our own surfaces is required.
+
+const OWN_SOURCE_PREFIXES = ['https://navego.pages.dev', 'https://github.com/afnannuzulasugihartono/navego'];
+
+const hasExternalSource = (urls: string[]): boolean => urls.some((url) =>
+  /^https:\/\//.test(url) && !OWN_SOURCE_PREFIXES.some((prefix) => url.startsWith(prefix)));
+
 export function decideResearch(ticket: ResearchTicket, options: GateOptions = {}): ResearchVerdict {
   const reasons: string[] = [];
   const now = options.now ?? Date.now();
@@ -49,6 +57,8 @@ export function decideResearch(ticket: ResearchTicket, options: GateOptions = {}
   if (!ticket.decisionChange?.trim()) reasons.push('no decision-change named - value of information is zero');
   if (!ticket.urls.length || ticket.urls.some((url) => !/^https:\/\//.test(url))) {
     reasons.push('no openable public URL named');
+  } else if (!hasExternalSource(ticket.urls)) {
+    reasons.push('no external internet source - research must read the public web, not only our own site and repo');
   }
   if (!/^RF-\d{3}-\d{4}-\d{2}-\d{2}-.+\.md$/.test(ticket.resultPath)) {
     reasons.push('result path must be RF-<number>-<ISO date>-<slug>.md');

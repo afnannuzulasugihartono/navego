@@ -1970,6 +1970,16 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'semuanya multi bahasa' and 'yang aku sarankan bahasa inggris bahasa arab bahasa banyak dipakai' and 'alurnya kenapa gak ada yang lihat website ... research kasih solusi review'"
       }
+    },
+    {
+      "id": "agents-internet-research-01",
+      "scope": "agents/shared",
+      "file": "agents/shared/research-ticket-template.md",
+      "decision": "Every research ticket must name at least one openable public internet source outside navego.pages.dev and this repository; repo-only findings are self-reports and are refused by the gate.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-29: 'research itu bukan cuma di repo sendiri ya tapi di internet ini juga masukkan ke arsitektur supaya agent tidak hanya riset dari dalam repo tapi juga aktif riset di internet'"
+      }
     }
   ]
 }

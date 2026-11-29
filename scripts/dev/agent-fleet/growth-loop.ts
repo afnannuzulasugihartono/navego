@@ -68,6 +68,7 @@ export function runGrowthLoop(paths: LoopPaths): LoopResult {
     `decision: ${gap.next_question}`,
     `decision-change: choose one bounded change that could move ${gap.name}`,
     `url: ${gap.source.startsWith('http') ? gap.source : 'https://navego.pages.dev/'}`,
+    'url: https://www.nngroup.com/articles/how-users-read-on-the-web/',
     `date: ${date}`,
     `result: ${resultId}-${date}-${gap.id}.md`,
     'outreach: no',

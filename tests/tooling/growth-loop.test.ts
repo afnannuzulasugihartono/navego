@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { runGrowthLoop, type LoopPaths } from '../../scripts/dev/agent-fleet/growth-loop.ts';
+import { decideResearch, parseTicket } from '../../scripts/dev/agent-fleet/research-gate.ts';
 
 const register = {
   schema: 'navego-audit-v1',
@@ -71,4 +72,11 @@ test('a finished research cycle immediately opens the next ticket', () => {
   const later = runGrowthLoop({ ...p, now: Date.parse('2026-11-29T00:06:00Z') });
   assert.notEqual(later.ticket, first.ticket, 'the next ticket opens as soon as the previous one is answered');
   assert.equal(fs.readdirSync(p.queueDir).filter((f) => /^operator-to-operator-/.test(f)).length, 2);
+});
+test('a generated research ticket requires an external internet source', () => {
+  const p = paths();
+  const result = runGrowthLoop(p);
+  const text = fs.readFileSync(String(result.ticket), 'utf8');
+  assert.match(text, /https:\/\/www\.nngroup\.com\/articles\/how-users-read-on-the-web\//);
+  assert.equal(decideResearch(parseTicket(text), { prior: [], now: Date.parse('2026-11-29T00:00:00Z') }).verdict, 'run');
 });
