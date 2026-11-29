@@ -83,3 +83,6 @@ The next measurement is whether a stranger who clicks a plan card or the proof b
 ## Landing price — live 2026-11-29 12:02 UTC
 
 The first screen now shows `Mulai $1 ...` from the same constant as the structured offer (deploy `46260441713`). Before the change the amount existed only in JSON-LD. No revenue claim: settled external revenue is still $0.00 with 0 live orders. The measured drop-off remains landing `/` 240 browsers → `/harga` 22 browsers in seven days; the next read is whether that gap moves.
+## Live click/scroll proof — 2026-11-29 12:44 UTC
+
+A real browser was driven from `/` to `/harga` by clicking `Lihat harga`. The live funnel recorded `ui.click` on `/` (`label: hero-primary`), `ui.scroll` depth 25 on both `/` and `/harga`, and `ui.dwell` rows. The earlier zeros were absence of interaction, not a wiring defect. No root.tsx ticket is opened on that evidence. $0.00 settled, 0 live orders.
