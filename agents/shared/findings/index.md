@@ -33,3 +33,4 @@ Every lane writes dated findings here. A finding is evidence for a decision, not
 Rules: a URL must open; a claim must be quoted or measured; no personal contact data; no outreach from a finding. Long-running evidence stays in docs/proof and docs/research; these files are the shared summary for every lane.
 | RF-028 | RF-028-2026-11-29-promise-at-purchase.md | the purchase-page promise contradicted its own quota rule | 1 live artifact + settlement register |
 | RF-030 | RF-030-2026-11-29-one-session.md | whether the whole fleet should stay in one session | 6 public sources |
+| RF-036 | RF-036-2026-11-29-human-barrier.md | every research ticket must name the human obstacle, not only the mechanism | 5 public sources |

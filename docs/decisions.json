@@ -1980,6 +1980,16 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'research itu bukan cuma di repo sendiri ya tapi di internet ini juga masukkan ke arsitektur supaya agent tidak hanya riset dari dalam repo tapi juga aktif riset di internet'"
       }
+    },
+    {
+      "id": "agents-human-barrier-01",
+      "scope": "agents/shared",
+      "file": "agents/shared/research-ticket-template.md",
+      "decision": "Every research ticket must name one of eight human barriers - distrust, confusion, cognitive load, risk, no proof, social proof, habit or price uncertainty - because a visitor's hesitation is psychological, not only mechanical. No invented urgency or social proof may be used to fix it.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-29: 'semua tindak tanduk manusia itu erat kaitnnya sama psikolog ... bukan cuma fix mekanisme tapi fix psikologi manusia'"
+      }
     }
   ]
 }

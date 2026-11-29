@@ -15,6 +15,7 @@ import { fileURLToPath } from 'node:url';
 export interface ResearchTicket {
   decision: string;
   decisionChange?: string;
+  barrier?: string;
   urls: string[];
   date: string;
   resultPath: string;
@@ -43,6 +44,11 @@ const DAY_MS = 86_400_000;
 // Research that only reads our own site or repo is a self-report, not evidence about the market.
 // At least one public source outside our own surfaces is required.
 
+// A purchase or a visit is a human act.
+// The ticket must name the human barrier, not only the broken mechanism.
+
+const HUMAN_BARRIERS = new Set(['distrust', 'confusion', 'cognitive_load', 'risk', 'no_proof', 'social_proof', 'habit', 'price_uncertainty']);
+
 const OWN_SOURCE_PREFIXES = ['https://navego.pages.dev', 'https://github.com/afnannuzulasugihartono/navego'];
 
 const hasExternalSource = (urls: string[]): boolean => urls.some((url) =>
@@ -55,6 +61,7 @@ export function decideResearch(ticket: ResearchTicket, options: GateOptions = {}
   if (ticket.asksOutreach) reasons.push('a research task never performs outreach');
   if (!ticket.decision.trim()) reasons.push('no decision named - the evidence cannot change anything');
   if (!ticket.decisionChange?.trim()) reasons.push('no decision-change named - value of information is zero');
+  if (!ticket.barrier || !HUMAN_BARRIERS.has(ticket.barrier)) reasons.push('no human barrier named - a problem with a person is not only a mechanism');
   if (!ticket.urls.length || ticket.urls.some((url) => !/^https:\/\//.test(url))) {
     reasons.push('no openable public URL named');
   } else if (!hasExternalSource(ticket.urls)) {
@@ -101,6 +108,7 @@ export function parseTicket(text: string): ResearchTicket {
   return {
     decision: values('decision')[0] ?? '',
     decisionChange: values('decision-change')[0] ?? '',
+    barrier: values('barrier')[0] ?? '',
     urls: values('url'),
     date: values('date')[0] ?? '',
     resultPath: values('result')[0] ?? '',

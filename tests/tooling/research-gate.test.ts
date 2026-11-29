@@ -14,6 +14,7 @@ const now = Date.parse('2026-11-28T00:00:00Z');
 const ticket: ResearchTicket = {
   decision: 'which public organisation gets the next bounded outreach',
   decisionChange: 'choose one public surface for the next bounded action',
+  barrier: 'distrust',
   urls: ['https://developers.google.com/search/docs/essentials'],
   date: '2026-11-28',
   resultPath: 'RF-014-2026-11-28-research-automation.md'
@@ -124,4 +125,14 @@ test('a research ticket with only our own URLs is refused', () => {
 test('a ticket with an openable public internet source passes', () => {
   const mixed = { ...ticket, urls: ['https://navego.pages.dev/harga', 'https://www.nngroup.com/articles/how-users-read-on-the-web/'] };
   assert.equal(decideResearch(mixed, { prior, now }).verdict, 'run');
+});
+test('a research ticket without a named human barrier is refused', () => {
+  const noBarrier = { ...ticket, barrier: '' };
+  const verdict = decideResearch(noBarrier, { prior, now });
+  assert.equal(verdict.verdict, 'needs-human');
+  assert.match(verdict.reasons.join(' '), /barrier/i);
+});
+
+test('a named human barrier passes when sources are present', () => {
+  assert.equal(decideResearch({ ...ticket, barrier: 'distrust' }, { prior, now }).verdict, 'run');
 });
