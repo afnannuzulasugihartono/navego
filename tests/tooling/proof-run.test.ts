@@ -119,7 +119,7 @@ test('one drive downloads the CSV and leaves the four files the site ships', { s
 });
 
 test('the recorded run still leaves the files the site ships', () => {
-  const record = path.join(root, 'docs', 'proof', 'run.jsonl');
+  const record = path.join(root, 'docs', 'proof', '2026-11-06-product-five-runs.jsonl');
   assert.ok(fs.existsSync(record), 'the proof record exists; run node scripts/proof/proof-run.ts');
   const rows = fs.readFileSync(record, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
 
@@ -137,7 +137,7 @@ test('the recorded run still leaves the files the site ships', () => {
   // The record is as recorded: at the time this record was taken the deck tool was named `deck_build`.
   const deck = rows.find((row) => row.tool === 'deck_build');
   assert.ok(deck, 'the record carries the deck step');
-  const written = fs.readFileSync(path.join(root, 'docs', 'proof', 'run.md'), 'utf8');
+  const written = fs.readFileSync(path.join(root, 'docs', 'proof', '2026-11-06-product-five-runs.md'), 'utf8');
   assert.match(written, /Deck slides: 5/, 'the record states the slide count the file holds');
   assert.ok(written.includes(deck.sha256), 'the readable record carries the deck hash');
 });
