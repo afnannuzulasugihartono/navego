@@ -36,7 +36,8 @@
         "tests/tooling/agent-roles.test.ts",
         "docs/research/agent-roles.md",
         "docs/autonomy.md",
-        "tests/tooling/agent-fleet-message.test.ts"
+        "tests/tooling/agent-fleet-message.test.ts",
+        "agents/shared/audits/**"
       ],
       "communicationPaths": [
         "docs/agent-roles/queue/**",

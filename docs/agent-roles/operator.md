@@ -25,6 +25,7 @@ Scope (what this role may work in):
 - docs/research/agent-roles.md
 - docs/autonomy.md
 - tests/tooling/agent-fleet-message.test.ts
+- agents/shared/audits/**
 
 Shared communication surface (every lane may write these):
 

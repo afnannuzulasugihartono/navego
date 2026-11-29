@@ -89,3 +89,10 @@ test('a generated ticket is published to main before a worker is created', () =>
   assert.match(commands[1]?.[1]?.[2] ?? '', /queue research/);
   assert.match(commands[2]?.[1]?.[2] ?? '', /HEAD:main/);
 });
+test('the loop requires the worker to replace a stale question in the audit register', () => {
+  const p = paths();
+  const result = runGrowthLoop(p);
+  const text = fs.readFileSync(String(result.ticket), 'utf8');
+  assert.match(text, /agents\/shared\/audits\/register\.json/);
+  assert.match(text, /next_question/);
+});

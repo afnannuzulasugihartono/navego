@@ -90,7 +90,7 @@ export function runGrowthLoop(paths: LoopPaths): LoopResult {
     '1. Write one RF finding with a decision-change sentence and an index row.',
     '2. Hand one bounded product or architecture ticket to the owning lane with acceptance criteria and a test-first requirement.',
     '3. When that lane answers, read the output metric before and after the change (visitors, signups, purchases, installs, feedback) and write the verdict with evidence.',
-    '4. If the output did not move, name the next problem from any dimension — product, architecture, agents, site trust or revenue — and queue the next research ticket. This loop does not stop at one success and does not touch only the website.'
+    '4. If the output did not move, name the next problem from any dimension — product, architecture, agents, site trust or revenue — rewrite that gap\'s next_question in agents/shared/audits/register.json with the new question, and queue the next research ticket. The watcher cannot invent questions; it only reads the register. This loop does not stop at one success and does not touch only the website.'
   ].join('\n') + '\n';
   if (!fs.existsSync(target) && parseTicket(text).decisionChange) fs.writeFileSync(target, text);
   return {
