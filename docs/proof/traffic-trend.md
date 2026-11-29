@@ -86,3 +86,17 @@ The first screen now shows `Mulai $1 ...` from the same constant as the structur
 ## Live click/scroll proof — 2026-11-29 12:44 UTC
 
 A real browser was driven from `/` to `/harga` by clicking `Lihat harga`. The live funnel recorded `ui.click` on `/` (`label: hero-primary`), `ui.scroll` depth 25 on both `/` and `/harga`, and `ui.dwell` rows. The earlier zeros were absence of interaction, not a wiring defect. No root.tsx ticket is opened on that evidence. $0.00 settled, 0 live orders.
+## Actor split — live 2026-11-29 13:0x UTC
+
+Deploy `46268098422` put `meta.actor` on every new funnel event. A browser driven by us first set `localStorage.navego-own-check = 1`, then loaded `/harga`; the live rows are `actor: own` for `plan.view` and `page.view` on `/harga`. A separate `actor: visitor` row arrived in the same five minutes from an unmarked browser. Older rows remain `unlabelled` and cannot be relabelled.
+
+The read that separates them:
+
+```
+select coalesce(meta->>'actor','unlabelled') as actor, name, path, count(*)
+from public.opera_funnel_events
+where created_at > now() - interval '24 hours'
+group by 1,2,3 order by 1,4 desc;
+```
+
+`own` = our verification driver (flagged), `crawler` = webdriver or known bot user-agent, `visitor` = everything else, `unlabelled` = written before the deploy. Settled revenue is unchanged at $0.00 with 0 live orders.
