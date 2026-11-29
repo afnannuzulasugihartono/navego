@@ -57,10 +57,11 @@ Full output and the exact commands are in `docs/proof/2026-11-30-engineer-1941.m
   the shared communication surface).
 - No extension code changed inside a page, so `py tests/browser_extension_test.py`
   is not applicable.
-- One pull request from branch
-  `agent/lane-engineer-20261129-1941/landing-price-click-reply`, opened against
-  `origin/main` at the exact locally green head; number and CI receipt are in
-  the proof file. No second PR for this change. Reviewer gap: this lane is the
+- One pull request: **#655**
+  https://github.com/afnannuzulasugihartono/navego/pull/655 from branch
+  `agent/lane-engineer-20261129-1941/landing-price-click-reply` against `main`;
+  the exact green head and CI receipt are in the proof file. No second PR for
+  this change. Reviewer gap: this lane is the
   only worker on its key and subagents are denied, so no reviewer agent ran;
   the gate rests on the owner's standing answer in `docs/autonomy.md`. No
   owner-only path moved.
