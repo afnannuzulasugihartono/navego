@@ -18,6 +18,7 @@ import '../components/trust-rail.css';
 const REPO_URL = 'https://github.com/afnannuzulasugihartono/navego';
 const POPUP_SHOT = `${REPO_URL}/blob/main/docs/store/screenshots/popup-pair-1280x800.png`;
 const PORTAL_SHOT = `${REPO_URL}/blob/main/docs/proof/extension-portal.jpg`;
+const STARTING_PRICE_USD = 1;
 
 export function meta() {
   return seoMeta({
@@ -63,7 +64,7 @@ export default function Index() {
           "description": "Local MCP server that drives the person's own signed-in Chrome and saves checked files.",
           "offers": {
             "@type": "Offer",
-            "price": 1,
+            "price": STARTING_PRICE_USD,
             "priceCurrency": "USD"
           }
         }, null, 2) }} />
@@ -85,7 +86,7 @@ export default function Index() {
               </div>
               <div className="trust-rail-item">
                 <b>Biaya jujur, tanpa perpanjangan</b>
-                <p>Satu pembayaran berlaku satu bulan. Rincian ada di <Link to="/harga">harga</Link>; biaya model ditagih penyedia AI Anda.</p>
+                <p>Mulai ${STARTING_PRICE_USD} sekali bayar, berlaku satu bulan. Rincian ada di <Link to="/harga">harga</Link>; biaya model ditagih penyedia AI Anda.</p>
               </div>
               <div className="trust-rail-item">
                 <b>Ada jalur bantuan</b>
