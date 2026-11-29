@@ -46,11 +46,15 @@ evidence: `npm test` on this exact head ends in the dot reporter with
 `TEST_EXIT=0`; `npm run check` ends with `CHECK_EXIT=0` and
 `type-debt: 0 errors — at baseline 0`. The scope gate
 `npm run scope:role -- sales-rep --base origin/main --head HEAD` was run in this
-worktree after the commit and reads every changed path from the diff itself.
-The lane is the only worker on its key and the subagent action is denied, so no
-separate reviewer agent could run; the lane's own diff review stands under the
-owner's standing answer of 2026-11-26, with the gap written into
-`docs/proof/2026-11-30-sales-rep.md`.
+worktree after the commit and reads every changed path from the diff itself,
+exiting 0 with "the named roles may change all 4 paths". Pull request #651
+(branch `agent/lane-sales-rep-20261129-1713`, base `main`) has CI run 46289056099
+green on head 6cd217b2: unit, site, deno-hosted, secret-scan, browser, postgres
+and SonarCloud all pass. The receipt-only follow-up commit is re-checked by the
+same gate on its own head. The lane is the only worker on its key and the subagent
+action is denied, so no separate reviewer agent could run; the lane's own diff
+review stands under the owner's standing answer of 2026-11-26, with the gap
+written into `docs/proof/2026-11-30-sales-rep.md`.
 
 requests:
 - owner: decide the blocker — either authorise the one-time $39 listing fee as
