@@ -198,6 +198,44 @@ test('three releases block the ticket so the manager sees a repeated failure', (
   }
 });
 
+test('a new product reply without a runtime artifact does not close the ticket', () => {
+  const dir = makeQueue();
+  const ticket = 'operator-to-engineer-20261129-1140.md';
+  try {
+    write(dir, ticket, 'class: product\nlane: engineer\n');
+    write(dir, 'engineer-reply-20261129-1200.md', `class: reply\nlane: engineer\nanswered: ${ticket}\nshipped: documents only\n`);
+    const row = classify(readQueue(dir), evidence({ processLines: [] }), NOW)[0];
+    assert.equal(row?.state, 'stalled', 'a receipt is not a shipped product change');
+    assert.match(row?.note ?? '', /runtime file and test/, 'the manager sees why the reply did not close it');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a new product reply naming the runtime file and test closes the ticket', () => {
+  const dir = makeQueue();
+  const ticket = 'operator-to-engineer-20261129-1141.md';
+  try {
+    write(dir, ticket, 'class: product\nlane: engineer\n');
+    write(dir, 'engineer-reply-20261129-1201.md', `class: reply\nlane: engineer\nanswered: ${ticket}\nruntime: site/app/routes/index.tsx\ntest: tests/site/landing-price.test.ts\n`);
+    const row = classify(readQueue(dir), evidence({ processLines: [] }), NOW)[0];
+    assert.equal(row?.state, 'returned', 'the named runtime file and test close the ticket');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a historical product reply is not reopened by the artifact rule', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, TICKET, 'class: product\nlane: engineer\n');
+    write(dir, REPLY, REPLY_TEXT);
+    assert.equal(classify(readQueue(dir), evidence(), NOW)[0]?.state, 'returned', 'the rule starts at its pinned date');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
 test('a restored ticket does not outrun its blocked copy', () => {
   const dir = makeQueue();
   try {

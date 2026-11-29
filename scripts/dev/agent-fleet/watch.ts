@@ -18,6 +18,15 @@ const root = fileURLToPath(new URL('../../../', import.meta.url));
 
 export type TicketState = 'ready' | 'working' | 'returned' | 'stalled' | 'unknown' | 'blocked';
 
+// A product reply that names no code is a receipt, not work.
+// The date pins the rule to new tickets so a historical reply is not reopened.
+
+export const PRODUCT_ARTIFACT_FROM = '20261129-1139';
+
+const productArtifact = (reply: ReplyFile): boolean =>
+  reply.runtime.some((value) => /\.(ts|tsx|js|jsx|sql|py|css|html)$/.test(value))
+  && reply.tests.some((value) => /(^|\/)tests?\//.test(value));
+
 export interface TicketFile {
   file: string;
   from: string;
@@ -43,6 +52,8 @@ export interface MarkerFile {
 export interface ReplyFile {
   file: string;
   answered: string;
+  runtime: string[];
+  tests: string[];
 }
 
 export interface QueueSnapshot {
@@ -221,7 +232,9 @@ export const readQueue = (queueDir: string): QueueSnapshot => {
       // The answered line wins over the file name: a reply that happens to be named like a ticket is still a reply, and dispatching it as work would send a lane to answer its own result.
       const answered = text.match(/^answered:\s*([^\s]+)/m);
       if (answered) {
-        replies.push({ file: entry.name, answered: stripTail(answered[1] ?? '') });
+        const runtime = [...text.matchAll(/^runtime:\s*(.+)$/gim)].flatMap((match) => (match[1] ?? '').split(',')).map((value) => value.trim()).filter(Boolean);
+        const tests = [...text.matchAll(/^test:\s*(.+)$/gim)].flatMap((match) => (match[1] ?? '').split(',')).map((value) => value.trim()).filter(Boolean);
+        replies.push({ file: entry.name, answered: stripTail(answered[1] ?? ''), runtime, tests });
         continue;
       }
       const ticket = TICKET.exec(entry.name);
@@ -326,7 +339,13 @@ export const classify = (
     const session = marker ? sessionFor(sessions, marker) : null;
     const subagents = subagentCount(sessions, session);
     let state: TicketState = ticket.blocked ? 'blocked' : 'ready';
-    if (reply || answeredRemotely) state = 'returned';
+    let note: string | null = null;
+    if (reply || answeredRemotely) {
+      if (reply && ticket.class === 'product' && ticket.stamp >= PRODUCT_ARTIFACT_FROM && !productArtifact(reply)) {
+        state = 'stalled';
+        note = 'reply names no runtime file and test';
+      } else state = 'returned';
+    }
     else if (marker) {
       const processAlive = processLines !== null
         && processLines.some((line) => line.includes(`lane-${marker.lane}-${marker.stamp}`));
@@ -353,7 +372,7 @@ export const classify = (
       outcome: session ? (session.outcome ?? '-') : null,
       reply: reply ? reply.file : answeredRemotely ? 'answered on origin/main' : null,
       slow: state === 'working' && sessionAge !== null && sessionAge > 120,
-      note: sessionAge === null ? (age === null ? null : `${age} min since the marker`) : `${sessionAge} min since the session spoke`,
+      note: note ?? (sessionAge === null ? (age === null ? null : `${age} min since the marker`) : `${sessionAge} min since the session spoke`),
     });
   }
   return rows.sort((left, right) => left.ticket.localeCompare(right.ticket));
