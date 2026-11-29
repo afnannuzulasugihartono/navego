@@ -72,12 +72,15 @@ replaced by this lane.
 
 ## Pull request
 
-One PR from this run — a record-only PR on branch
-`agent/lane-engineer-20261129-1609/price-already-shipped-1201` — carrying this
-reply, `docs/proof/2026-11-29-engineer-1609.md` and the status line. The change
-itself has exactly one PR (#630, head `c58e7e7`, CI 46259898966); this run opens
-no second PR for it. The live after-read stays with this lane's manager once
-the deploy lands.
+One PR from this run: **#649**, branch
+`agent/lane-engineer-20261129-1609/price-already-shipped-1201`, exact head
+`f3fc5bb53d5c7882395d32eac85e228b39a389e9`, CI run `46283064475` green on all
+seven checks (SonarCloud, browser, deno-hosted, postgres, secret-scan, site,
+unit). It is a record-only PR carrying this reply,
+`docs/proof/2026-11-29-engineer-1609.md` and the status line. The change itself
+has exactly one PR (#630, head `c58e7e7`, CI 46259898966); this run opens no
+second PR for it. The live after-read stays with this lane's manager once the
+deploy lands.
 
 ## Reviewer, money and public action
 
