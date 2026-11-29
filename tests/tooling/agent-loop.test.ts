@@ -11,7 +11,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { classify, freeBytes, pruneSnapshots, readQueue, renderState, watch } from '../../scripts/dev/agent-fleet/watch.ts';
+import { execFileSync } from 'node:child_process';
+import { classify, freeBytes, pruneSnapshots, readQueue, readRemoteAnswers, renderState, watch } from '../../scripts/dev/agent-fleet/watch.ts';
 import { readOwnTraffic } from '../../scripts/dev/agent-fleet/own-traffic.ts';
 
 const TICKET = 'operator-to-engineer-20261126-0725.md';
@@ -192,6 +193,53 @@ test('three releases block the ticket so the manager sees a repeated failure', (
     assert.ok(result.blocked.includes(TICKET), 'the watchdog reports the block');
     assert.equal(fs.existsSync(path.join(dir, 'blocked', TICKET)), true, 'the ticket leaves the dispatch queue');
     assert.match(fs.readFileSync(path.join(dir, 'blocked', `${TICKET}.blocked.md`), 'utf8'), /three worker processes died/, 'the block carries its reason');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('a restored ticket does not outrun its blocked copy', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, TICKET, 'class: measurement\n');
+    write(path.join(dir, 'blocked'), TICKET, 'class: measurement\n');
+    write(path.join(dir, 'blocked'), `${TICKET}.blocked.md`, 'blocked: 2026-11-26T08:00:00.000Z\nreason: three worker processes died before a reply\n');
+    const rows = readQueue(dir).tickets.filter((ticket) => ticket.file === TICKET);
+    assert.equal(rows.length, 1, 'one ticket is one row even when a pull restores the tracked file');
+    assert.equal(rows[0]?.blocked, true, 'the blocked copy is the state that wins');
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('the remote answer read refreshes origin/main before it greps', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-remote-'));
+  const remote = path.join(dir, 'remote.git');
+  const work = path.join(dir, 'work');
+  const stale = path.join(dir, 'stale');
+  const first = 'operator-to-engineer-20261126-0725.md';
+  const second = 'operator-to-engineer-20261126-0900.md';
+  const git = (cwd: string, args: string[]): void => {
+    execFileSync('git', ['-c', 'user.name=test', '-c', 'user.email=test@example.com', ...args], { cwd, encoding: 'utf8' });
+  };
+  const reply = (ticket: string): string => `class: reply\nanswered: ${ticket}\n`;
+  try {
+    execFileSync('git', ['-c', 'init.defaultBranch=main', 'init', '--bare', remote], { encoding: 'utf8' });
+    execFileSync('git', ['-c', 'init.defaultBranch=main', 'init', work], { encoding: 'utf8' });
+    const queue = path.join(work, 'docs/agent-roles/queue');
+    fs.mkdirSync(queue, { recursive: true });
+    fs.writeFileSync(path.join(queue, 'engineer-reply-20261126-0800.md'), reply(first));
+    git(work, ['add', '.']);
+    git(work, ['commit', '-m', 'first answer']);
+    git(work, ['remote', 'add', 'origin', remote]);
+    git(work, ['push', '-u', 'origin', 'main']);
+    execFileSync('git', ['clone', remote, stale], { encoding: 'utf8' });
+    fs.writeFileSync(path.join(queue, 'engineer-reply-20261126-0900.md'), reply(second));
+    git(work, ['add', '.']);
+    git(work, ['commit', '-m', 'second answer']);
+    git(work, ['push']);
+    const answers = readRemoteAnswers(stale);
+    assert.ok(answers?.has(second), 'the answer pushed after the clone is read');
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
