@@ -20,7 +20,7 @@ test('the visible first-screen price and the structured offer read one constant'
 
 test('the cost line keeps the honest route, renewal rule and existing proof links', () => {
   assert.match(costLine(), /berlaku satu bulan/, 'the one-month rule stays on the first screen');
-  assert.match(costLine(), /<Link to="\/harga">harga<\/Link>/, 'the price-details link stays');
+  assert.match(costLine(), /<Link to="\/harga"[\s\S]*?>harga<\/Link>/, 'the price-details link stays');
   assert.match(page, /Biaya jujur, tanpa perpanjangan/, 'the no-auto-renewal heading stays');
   assert.match(page, /href={REPO_URL}/, 'the repository proof link stays');
   assert.match(page, /npmjs\.com\/package\/navego/, 'the npm proof link stays');
