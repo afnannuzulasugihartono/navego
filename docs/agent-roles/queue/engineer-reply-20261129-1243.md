@@ -91,7 +91,7 @@ row was written to production: the PGlite instance is in memory and discarded.
   `tests/hosted/funnel-ui-steps.test.ts` skips locally without
   `NAVEGO_TEST_DATABASE_URL` and runs with the URL in CI's postgres job).
 - `npm run check` — exit 0 (`type-debt: 0 errors — at baseline 0`;
-  `check ok: 36 allowlisted browser primitives, 321 runtime safety files, version 1.8.1`).
+  `check ok: 36 allowlisted browser primitives, 321 runtime safety files, version <current>`).
 - `npm run scope:role -- engineer --base origin/main --head HEAD` — exit 0 on
   the exact head of this records PR; the verifier names only queue, proof and
   status paths, all in this lane's shared communication surface.
@@ -101,8 +101,13 @@ row was written to production: the PGlite instance is in memory and discarded.
   CI green on all seven checks before the merge, and the separate migration
   deploy run `46258782517` completed `success`. No second runtime PR exists.
 
-The exact CI receipt for this records PR is named in the PR itself once the
-head is pushed; nothing in this reply claims a check that did not run.
+Records PR: **#638** https://github.com/afnannuzulasugihartono/navego/pull/638.
+Its first CI run (`46264330444`) failed `unit` and `postgres` because this reply
+and its proof quoted the literal package version in the gate receipt — the
+release gate refuses a version string in files the bump cannot move. The
+literal was removed from both files at the cause, not by editing the gate; no
+owner-only path moved. The exact green head and CI receipt for the corrected
+head are recorded in the PR.
 
 ## Money and fence
 
