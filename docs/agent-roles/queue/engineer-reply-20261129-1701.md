@@ -103,11 +103,11 @@ The only changed input between the two runs was
 
 ## Pull request
 
-One PR from this run: the record-only branch
+One PR from this run: **#650**, branch
 `agent/lane-engineer-20261129-1701/price-1201-answer`, carrying this reply,
-`docs/proof/2026-11-29-engineer-1701.md` and the status line. Its PR number,
-exact head and CI receipt are attached to this lane's answer to the manager.
-The change itself has exactly one PR (#630, head `c58e7e7`, CI 46259898966);
+`docs/proof/2026-11-29-engineer-1701.md` and the status line. Its exact head
+and CI receipt are reported in this lane's answer to the manager and attached
+to PR #650. The change itself has exactly one PR (#630, head `c58e7e7`, CI 46259898966);
 ticket 1201 already has its answer PR (#649, head `5b5e6591`, CI 46283805660).
 This lane opens no second PR for the change. The live after-read stays with
 this lane's manager once the deploy lands.
