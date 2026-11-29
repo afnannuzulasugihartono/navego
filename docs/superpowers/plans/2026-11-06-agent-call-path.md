@@ -4,7 +4,7 @@
 
 **Goal:** Make Navego honestly callable as a browser agent: one working entry point per surface, a recorded proof that the shipped extension drives a real browser through the public MCP surface, and a call guide that matches the code.
 
-**Architecture:** `scripts/extension-run.mjs` drives the real product path end to end: the shipped `extension/` is loaded into a real Chrome, the extension's own loopback bridge link connects to the local bridge, and an MCP client speaks stdio to `local/bin/opera-local.js` with `NAVEGO_LOCAL_TRANSPORT=bridge`. Every call and answer is written to `proof/extension-run.jsonl` and `proof/extension-run.md`. `scripts/hosted-mcp-check.mjs` records what the hosted MCP surface answers to a client that has no token yet. `docs/agent-call.md` is the call guide, and a test pins it to the code so it cannot drift.
+**Architecture:** `scripts/extension-run.mjs` drives the real product path end to end: the shipped `extension/` is loaded into a real Chrome, the extension's own loopback bridge link connects to the local bridge, and an MCP client speaks stdio to `local/bin/opera-local.js` with `NAVEGO_LOCAL_TRANSPORT=bridge`. Every call and answer is written to `proof/2026-11-06-extension-first-win.jsonl` and `proof/2026-11-06-extension-first-win.md`. `scripts/hosted-mcp-check.mjs` records what the hosted MCP surface answers to a client that has no token yet. `docs/agent-call.md` is the call guide, and a test pins it to the code so it cannot drift.
 
 **Tech Stack:** Node 22, Chrome DevTools Protocol over WebSocket, MCP JSON-RPC over stdio, `node:test`.
 
@@ -32,7 +32,7 @@
 
 **Files:**
 - Create: `scripts/extension-run.mjs`
-- Create: `proof/extension-run.jsonl`, `proof/extension-run.md`, `proof/extension-portal.jpg`
+- Create: `proof/2026-11-06-extension-first-win.jsonl`, `proof/2026-11-06-extension-first-win.md`, `proof/extension-portal.jpg`
 - Modify: `scripts/proof-run.mjs` (let `speakMcp` choose the transport)
 - Test: `tests/extension-run.test.mjs`
 
@@ -45,7 +45,7 @@
 ```js
 // tests/extension-run.test.mjs
 test('the recorded extension run drove the browser through the extension', () => {
-  const lines = fs.readFileSync(new URL('../proof/extension-run.jsonl', import.meta.url), 'utf8')
+  const lines = fs.readFileSync(new URL('../proof/2026-11-06-extension-first-win.jsonl', import.meta.url), 'utf8')
     .split('\n').filter(Boolean).map((line) => JSON.parse(line));
   const calls = lines.filter((entry) => entry.kind === 'call');
   assert.deepEqual(calls.map((entry) => entry.tool), [
@@ -55,8 +55,8 @@ test('the recorded extension run drove the browser through the extension', () =>
 });
 
 test('the record and the markdown agree on the bytes', () => {
-  const md = fs.readFileSync(new URL('../proof/extension-run.md', import.meta.url), 'utf8');
-  const download = fs.readFileSync(new URL('../proof/extension-run.jsonl', import.meta.url), 'utf8')
+  const md = fs.readFileSync(new URL('../proof/2026-11-06-extension-first-win.md', import.meta.url), 'utf8');
+  const download = fs.readFileSync(new URL('../proof/2026-11-06-extension-first-win.jsonl', import.meta.url), 'utf8')
     .split('\n').filter(Boolean).map((line) => JSON.parse(line)).find((entry) => entry.kind === 'download');
   assert.ok(md.includes(download.sha256));
   assert.ok(fs.existsSync(new URL('../proof/extension-portal.jpg', import.meta.url)));
@@ -91,7 +91,7 @@ export function speakMcp({ port, cwd = process.cwd(), env = process.env, transpo
 4. Launch Chrome with the shipped extension: `--load-extension=<repo>/extension`, `--disable-extensions-except=<repo>/extension`, `--remote-debugging-port=<port>`, `--user-data-dir=<temp>`, `--headless=new`.
 5. Wait for the bridge health to report `linked: true`, which is the extension's own socket. A timeout names the port and the extension id.
 6. Call, over MCP stdio, in this order: `status`, `goto` (the portal), `read`, `find` (the download button), `download` (into a temp folder), `shot`, `close`.
-7. Write `proof/extension-run.jsonl` (one line per call with tool, arguments, answer summary and answer text), `proof/extension-portal.jpg` (the capture) and `proof/extension-run.md` (the readable record with the tool count, the download hash and the capture size).
+7. Write `proof/2026-11-06-extension-first-win.jsonl` (one line per call with tool, arguments, answer summary and answer text), `proof/extension-portal.jpg` (the capture) and `proof/2026-11-06-extension-first-win.md` (the readable record with the tool count, the download hash and the capture size).
 
 The runner refuses to continue when `status` does not report the bridge as the road in use, so a run that fell back to CDP cannot be recorded as an extension run.
 
@@ -103,7 +103,7 @@ Expected: the runner prints the record path; the test passes.
 - [ ] **Step 6: Commit**
 
 ```bash
-git add scripts/extension-run.mjs scripts/proof-run.mjs proof/extension-run.jsonl proof/extension-run.md proof/extension-portal.jpg tests/extension-run.test.mjs
+git add scripts/extension-run.mjs scripts/proof-run.mjs proof/2026-11-06-extension-first-win.jsonl proof/2026-11-06-extension-first-win.md proof/extension-portal.jpg tests/extension-run.test.mjs
 git commit -m "feat(proof): drive a real browser through the shipped extension"
 ```
 

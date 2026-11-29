@@ -19,7 +19,7 @@ import { chromeIgnoresLoadExtension, majorOf, recordMarkdown, roadFor } from '..
 
 const root = path.resolve(fileURLToPath(new URL('../../', import.meta.url)));
 const proof = (name: any) => path.join(root, 'docs', 'proof', name);
-const rows = () => fs.readFileSync(proof('extension-run.jsonl'), 'utf8')
+const rows = () => fs.readFileSync(proof('2026-11-06-extension-first-win.jsonl'), 'utf8')
   .split('\n').filter(Boolean).map((line) => JSON.parse(line));
 const sha256 = (file: any) => crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex');
 
@@ -33,7 +33,7 @@ test('the recorded extension run drove the browser through the extension', () =>
 });
 
 test('the record and the markdown agree on the bytes', () => {
-  const markdown = fs.readFileSync(proof('extension-run.md'), 'utf8');
+  const markdown = fs.readFileSync(proof('2026-11-06-extension-first-win.md'), 'utf8');
   const download = rows().find((entry) => entry.kind === 'download');
   assert.ok(markdown.includes(download.sha256), 'the readable record carries the download hash');
   assert.ok(fs.existsSync(proof('extension-portal.jpg')), 'the picture the run took is in the tree');
@@ -51,7 +51,7 @@ test('the record shows the press, not only the file it fetched', () => {
   assert.equal(typeof download.pressed.x, 'number', 'the press has a point on the page');
   assert.equal(typeof download.pressed.y, 'number', 'the press has a point on the page');
   assert.equal(download.pressed.control?.name, 'Unduh CSV', 'the press names the control it pushed');
-  const markdown = fs.readFileSync(proof('extension-run.md'), 'utf8');
+  const markdown = fs.readFileSync(proof('2026-11-06-extension-first-win.md'), 'utf8');
   assert.match(markdown, /pressed the download control "Unduh CSV"/, 'the readable record says the press in words');
 });
 
@@ -60,7 +60,7 @@ test('the record shows the press, not only the file it fetched', () => {
 // Regenerating the markdown from the recorded rows proves the readable record is what the recorded run says.
 
 test('the readable record is the recorded rows, regenerated', () => {
-  const markdown = fs.readFileSync(proof('extension-run.md'), 'utf8');
+  const markdown = fs.readFileSync(proof('2026-11-06-extension-first-win.md'), 'utf8');
   const header = rows().find((entry) => entry.kind === 'header');
   const regenerated = recordMarkdown({
     rows: rows(),

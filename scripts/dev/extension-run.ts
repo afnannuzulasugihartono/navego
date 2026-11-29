@@ -308,7 +308,7 @@ export function recordMarkdown({ rows, browser, extensionId: id }: { rows: Array
     '| --- | --- | --- | --- |',
     `| \`${download?.file}\` | ${download?.bytes} | \`${download?.sha256}\` | \`${download?.sameAs}\` |`,
     '',
-    '`tests/extension/extension-run.test.ts` re-hashes the fixture in the tree and compares it with the hash in `extension-run.jsonl`, so the record cannot claim bytes the fixture does not hold. It does not drive a browser again, so the calls themselves are proven by the run and not by the test.',
+    '`tests/extension/extension-run.test.ts` re-hashes the fixture in the tree and compares it with the hash in `2026-11-06-extension-first-win.jsonl`, so the record cannot claim bytes the fixture does not hold. It does not drive a browser again, so the calls themselves are proven by the run and not by the test.',
     ''
   ].join('\n');
 }
@@ -318,7 +318,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const dir = path.join(process.cwd(), 'docs', 'proof');
   fs.mkdirSync(dir, { recursive: true });
   fs.writeFileSync(path.join(dir, 'extension-portal.jpg'), Buffer.from(result.jpeg, 'base64'));
-  fs.writeFileSync(path.join(dir, 'extension-run.jsonl'), `${result.rows.map((row) => JSON.stringify(row)).join('\n')}\n`);
-  fs.writeFileSync(path.join(dir, 'extension-run.md'), recordMarkdown(result));
+  fs.writeFileSync(path.join(dir, '2026-11-06-extension-first-win.jsonl'), `${result.rows.map((row) => JSON.stringify(row)).join('\n')}\n`);
+  fs.writeFileSync(path.join(dir, '2026-11-06-extension-first-win.md'), recordMarkdown(result));
   console.log(`extension run: ${result.rows.length} lines recorded, extension ${result.extensionId}`);
 }

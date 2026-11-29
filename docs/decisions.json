@@ -520,7 +520,7 @@
       "decision": "The tool lists in local/README.md and docs/agent-call.md are regenerated from the catalog instead of handwritten; the tool count is asserted in CI the way 1.6.47 and 1.6.48 asserted it; every recipe in browser_get_guide resolves to a live tool name.",
       "source": {
         "kind": "recorded",
-        "ref": "docs/agent-call.md:59 claims 56 tools; local/README.md:79-93 lists the generation-1 agent-native names; 1.6.52.md:12, 1.6.53.md:16, 1.6.54.md:16 say 56 unchanged; 1.6.57.md is a 0-byte file; live catalog 2026-11-19 has 45 browser_-prefixed tools; npm registry opera-agent-mcp 1.7.5 (modified 2026-11-17) vs package.json 1.6.54; docs/proof/extension-run.jsonl recorded toolCount 54 on 2026-11-06"
+        "ref": "docs/agent-call.md:59 claims 56 tools; local/README.md:79-93 lists the generation-1 agent-native names; 1.6.52.md:12, 1.6.53.md:16, 1.6.54.md:16 say 56 unchanged; 1.6.57.md is a 0-byte file; live catalog 2026-11-19 has 45 browser_-prefixed tools; npm registry opera-agent-mcp 1.7.5 (modified 2026-11-17) vs package.json 1.6.54; docs/proof/2026-11-06-extension-first-win.jsonl recorded toolCount 54 on 2026-11-06"
       }
     },
     {

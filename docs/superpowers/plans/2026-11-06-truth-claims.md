@@ -2,7 +2,7 @@
 
 > **For agentic workers:** implement task-by-task, TDD (RED → GREEN → gates) per task.
 
-**Goal:** Every claim in `docs/agent-call.md`, `local/README.md`, `proof/extension-run.md` and the proof/check scripts matches what the code and the live servers actually do. Scope = the 13 review findings on merged #189–#191, nothing more.
+**Goal:** Every claim in `docs/agent-call.md`, `local/README.md`, `proof/2026-11-06-extension-first-win.md` and the proof/check scripts matches what the code and the live servers actually do. Scope = the 13 review findings on merged #189–#191, nothing more.
 
 **Evidence already gathered (2026-11-06):**
 - OpenCode schema (https://opencode.ai/config.json, live): servers live at `mcp.servers.<name>`; remote `oauth` fields are snake_case (`client_id`, `redirect_uri`, `callback_port` …). The guide's `"mcp": { "navego": … }` + `"clientId"` snippet is the old shape and is ignored by current OpenCode.
@@ -45,10 +45,10 @@
 
 ### Task 4: the proof runner and its record tell the truth about mode and limits
 
-**Files:** `scripts/extension-run.mjs`, `proof/extension-run.md`, `tests/extension-run.test.mjs`
+**Files:** `scripts/extension-run.mjs`, `proof/2026-11-06-extension-first-win.md`, `tests/extension-run.test.mjs`
 
-- [x] RED: join the existing bridge only when `holder.linked === true`; own mode fails fast naming the `--load-extension` Chrome 137+ limit for branded Chrome; `recordMarkdown` says "No debugging port, no cloud relay." only in joined mode; the closing sentence says what the test actually re-checks; `proof/extension-run.md` equals `recordMarkdown(rows from jsonl)`.
-- [x] GREEN: implement, regenerate `proof/extension-run.md` from the recorded jsonl (no browser drive needed), add the equality lock to the test.
+- [x] RED: join the existing bridge only when `holder.linked === true`; own mode fails fast naming the `--load-extension` Chrome 137+ limit for branded Chrome; `recordMarkdown` says "No debugging port, no cloud relay." only in joined mode; the closing sentence says what the test actually re-checks; `proof/2026-11-06-extension-first-win.md` equals `recordMarkdown(rows from jsonl)`.
+- [x] GREEN: implement, regenerate `proof/2026-11-06-extension-first-win.md` from the recorded jsonl (no browser drive needed), add the equality lock to the test.
 - [x] Gates.
 
 ### Task 5: ledger, PR, merge

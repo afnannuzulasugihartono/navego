@@ -129,8 +129,8 @@ node scripts/dev/extension-run.ts
 node --test tests/extension/extension-run.test.ts
 ```
 
-- [`docs/proof/extension-run.md`](../docs/proof/extension-run.md) — the readable record.
-- [`docs/proof/extension-run.jsonl`](../docs/proof/extension-run.jsonl) — one line per call.
+- [`docs/proof/2026-11-06-extension-first-win.md`](../docs/proof/2026-11-06-extension-first-win.md) — the readable record.
+- [`docs/proof/2026-11-06-extension-first-win.jsonl`](../docs/proof/2026-11-06-extension-first-win.jsonl) — one line per call.
 - [`docs/proof/extension-portal.jpg`](../docs/proof/extension-portal.jpg) — the picture the run took.
 
 The last recorded run carried seven calls over the bridge — `browser_status`,
