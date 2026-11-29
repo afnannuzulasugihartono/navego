@@ -66,10 +66,11 @@ disposable database and runs `npm test` against it. It is merged into `main` as
 as its own operation with no edge function redeployed; the live
 `pg_proc.prosrc` for `opera_funnel_record` carries the three names
 (`docs/proof/2026-11-29-1147-apply-migration.md`). The record for this run rides
-in one pull request of its own, so the ticket closes on a receipt that is in the
-tree. Reviewer gap: this session is the only worker on its key and the subagent
-action is denied, so no reviewer agent ran; the owner's standing answer of
-2026-11-26 is the merge basis. No owner-only path moved.
+in pull request #635 on branch `agent/lane-engineer-20261129-1118/close-0615`,
+so the ticket closes on a receipt that is in the tree. Reviewer gap: this
+session is the only worker on its key and the subagent action is denied, so no
+reviewer agent ran; the owner's standing answer of 2026-11-26 is the merge
+basis. No owner-only path moved.
 
 One read-only select was taken against production afterwards, with no write of
 any kind: the live `opera_funnel_record` carries the three names, and
