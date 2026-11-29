@@ -56,7 +56,7 @@ test('the landing install surface records its view before a copy', async () => {
   recordInstallCopy('landing');
   assert.deepEqual(sent.map((write) => write.p_name), ['install.view', 'install.click']);
   assert.equal(sent[0]?.p_path, '/');
-  assert.deepEqual(sent[0]?.p_meta, { surface: 'landing' });
+  assert.deepEqual(sent[0]?.p_meta, { surface: 'landing', actor: 'visitor' });
 });
 
 test('a successful landing copy records install intent on the landing path', async () => {
@@ -70,6 +70,7 @@ test('a successful landing copy records install intent on the landing path', asy
   assert.deepEqual(sent[0]?.p_meta, {
     browser: 'windows',
     artifact: 'powershell',
-    surface: 'landing'
+    surface: 'landing',
+    actor: 'visitor'
   });
 });

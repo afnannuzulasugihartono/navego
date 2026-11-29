@@ -36,6 +36,18 @@ export type FunnelStep =
   | 'ui.scroll'
   | 'ui.dwell';
 
+// A driver that identifies as ours is our check; any other driver or known crawler is a crawler; the rest is a visitor, so a funnel read can separate a buyer from our own tests.
+
+export type FunnelActor = 'own' | 'crawler' | 'visitor';
+export const OWN_CHECK_KEY = 'navego-own-check';
+const BOT_UA = /bot|crawl|spider|slurp|gptbot|claudebot|ccbot|headless|playwright|puppeteer/i;
+
+export const classifyActor = (env: { webDriver?: boolean | undefined; userAgent?: string | undefined; ownCheck?: string | null | undefined }): FunnelActor => {
+  if (env.ownCheck === '1') return 'own';
+  if (env.webDriver === true || BOT_UA.test(env.userAgent ?? '')) return 'crawler';
+  return 'visitor';
+};
+
 const ID_KEY = 'navego-funnel-id';
 const VIEW_KEY = 'navego-funnel-views';
 const SENT_KEY = 'navego-funnel-sent';
@@ -52,6 +64,7 @@ const globals = globalThis as {
   crypto?: { randomUUID?: () => string };
   localStorage?: StoreLike;
   location?: { pathname?: string; search?: string };
+  navigator?: { webdriver?: boolean; userAgent?: string };
   fetch?: typeof fetch;
 };
 
@@ -141,6 +154,11 @@ export function track(name: FunnelStep, meta: Record<string, unknown> = {}, path
     const fetchFn = globals.fetch;
     if (!fetchFn) return;
     const anon = funnelId();
+    const actor = classifyActor({
+      webDriver: globals.navigator?.webdriver === true,
+      userAgent: globals.navigator?.userAgent,
+      ownCheck: store()?.getItem(OWN_CHECK_KEY) ?? null,
+    });
     // The same step from the same browser in the same page is one step; a re-render is not a second visitor.
     const stamp = `${name}:${path}`;
     const sent = readJson(SENT_KEY);
@@ -151,7 +169,7 @@ export function track(name: FunnelStep, meta: Record<string, unknown> = {}, path
     void fetchFn(FUNNEL_ENDPOINT, {
       method: 'POST',
       headers: { apikey: FUNNEL_KEY, authorization: `Bearer ${FUNNEL_KEY}`, 'content-type': 'application/json' },
-      body: JSON.stringify({ p_name: name, p_path: path, p_anon: anon, p_meta: meta }),
+      body: JSON.stringify({ p_name: name, p_path: path, p_anon: anon, p_meta: { ...meta, actor } }),
       keepalive: true
     }).catch(() => null);
   } catch {
