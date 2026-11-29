@@ -1,6 +1,6 @@
 {
   "schema": "navego-audit-v1",
-  "updated_at": "2026-11-28",
+  "updated_at": "2026-11-29",
   "rule": "A dimension is healthy only when its real-world output moves, not when code, proofs or pull requests increase.",
   "output_metrics": [
     "visitors",
@@ -18,7 +18,7 @@
       "last_value": 0,
       "target": 1,
       "weight": 5,
-      "next_question": "Why has no stranger paid, and which trust objection blocks the purchase?"
+      "next_question": "Which step between the price page and a settled payment is unmeasured, and what is the earliest stranger drop-off we can actually prove?"
     },
     {
       "id": "site_trust",
