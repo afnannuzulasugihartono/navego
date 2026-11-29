@@ -5,6 +5,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { rankGaps, validateRegister, type AuditRegister } from './audit.ts';
 import { parseTicket } from './research-gate.ts';
@@ -22,6 +23,15 @@ export interface LoopResult {
   ticket?: string | undefined;
   reason: string;
 }
+
+// A worker's worktree is cut from the committed branch.
+// A ticket that exists only in the manager's checkout cannot be found there, so publish it before handoff.
+
+export const ticketPublishCommands = (relativePath: string, message: string): Array<[string, string[]]> => [
+  ['git', ['add', '--', relativePath]],
+  ['git', ['commit', '-m', message, '--', relativePath]],
+  ['git', ['push', 'origin', 'HEAD:main']]
+];
 
 export function runGrowthLoop(paths: LoopPaths): LoopResult {
   const register = JSON.parse(fs.readFileSync(path.join(paths.auditsDir, 'register.json'), 'utf8')) as AuditRegister;
@@ -101,5 +111,16 @@ if (invokedDirectly) {
     auditsDir: path.join(root, 'agents/shared/audits'),
     now: Date.now()
   });
+  if (result.ticket && result.reason.includes('queued')) {
+    const relative = path.relative(root, result.ticket).replace(/\\/g, '/');
+    for (const [command, args] of ticketPublishCommands(relative, `Queue research: ${result.gap}`)) {
+      try {
+        execFileSync(command, args, { cwd: root, encoding: 'utf8', stdio: 'pipe' });
+      } catch (error) {
+        console.error(`ticket publish step failed: ${command} ${args.join(' ')} - ${error instanceof Error ? error.message.slice(0, 160) : 'unknown'}`);
+        break;
+      }
+    }
+  }
   console.log(JSON.stringify(result, null, 2));
 }
