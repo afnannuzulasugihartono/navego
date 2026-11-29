@@ -155,8 +155,14 @@ export const selectTicket = (
   return measurement[0] ?? null;
 };
 
-export const buildPrompt = (ticket: TicketFile, stamp: string): string => [
+export const buildPrompt = (ticket: TicketFile, stamp: string, ticketText?: string): string => [
   `Read the ticket ${ticket.file} in docs/agent-roles/queue/ and your role file docs/agent-roles/${ticket.lane}.md, then do that ticket's scopeRequested and nothing else.`,
+  ...(ticketText ? [
+    `The ticket file may exist only in the manager's checkout and be absent from your worktree; here is its exact content. Work from this text and do not stop if the file is missing:`,
+    '---',
+    ticketText.trim(),
+    '---'
+  ] : []),
   'Work only inside your scope and the shared communication surface (the queue, docs/agent-roles/status.md, docs/proof/).',
   'Act first: send or write the thing the ticket asks for, then record it (docs/proof/<date>-' + ticket.lane + '.md and a reply artifact next to the ticket named ' + ticket.lane + '-reply-' + stamp + '.md whose text carries the line answered: ' + ticket.file + '), then refresh your line in docs/agent-roles/status.md.',
   'The reply also carries a requests section: what this lane wants another lane to do next, one line each. The manager turns every request into a ticket for the lane that owns it.',
@@ -228,6 +234,7 @@ export const planDispatch = (
   stamp: string,
   digestPrefix: string | null,
   cli: string,
+  ticketText?: string,
 ): DispatchPlan => {
   const title = `slot-${slot.id}/${ticket.lane}-${stamp}`;
   const worktree = `lane-${ticket.lane}-${stamp}`;
@@ -238,7 +245,7 @@ export const planDispatch = (
     '--worktree', worktree,
     '--title', title,
     '--format', 'json',
-    '--auto', buildPrompt(ticket, stamp),
+    '--auto', buildPrompt(ticket, stamp, ticketText),
   ];
   return {
     slot: slot.id,
@@ -277,7 +284,8 @@ export const dispatch = async (options: {
   const cli = dryRun ? (opencodeCandidates()[0] ?? 'opencode') : opencodeExecutable();
   if (!cli) return null;
   const stamp = stampOf(now);
-  const plan = planDispatch(slot, ticket, stamp, digestPrefix, cli);
+  const ticketText = fs.readFileSync(path.join(queueDir, ticket.file), 'utf8');
+  const plan = planDispatch(slot, ticket, stamp, digestPrefix, cli, ticketText);
   if (dryRun) return { title: `slot-${slot.id}/${ticket.lane}-${stamp}`, pid: undefined, stamp, plan };
   const title = `slot-${slot.id}/${ticket.lane}-${stamp}`;
   const worktree = `lane-${ticket.lane}-${stamp}`;
@@ -294,7 +302,7 @@ export const dispatch = async (options: {
     '--worktree', worktree,
     '--title', title,
     '--format', 'json',
-    '--auto', buildPrompt(ticket, stamp),
+    '--auto', buildPrompt(ticket, stamp, ticketText),
   ], { cwd: repoRoot, detached: true, stdio: ['ignore', out, err], windowsHide: true });
   child.unref();
   fs.writeFileSync(path.join(queueDir, `${ticket.lane}-started-${stamp}.md`), markerText(ticket, slot, stamp, title));

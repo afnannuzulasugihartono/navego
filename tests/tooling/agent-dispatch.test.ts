@@ -387,3 +387,18 @@ test('a finished lane hands off immediately instead of waiting for the clock', (
     fs.rmSync(dir, { recursive: true, force: true });
   }
 });
+test('the worker prompt carries the ticket text, not just a path it cannot find', () => {
+  const dir = makeQueue();
+  try {
+    write(dir, 'operator-to-engineer-20261129-1200.md', ticketText('product'));
+    const ticket = readQueue(dir).tickets[0];
+    assert.ok(ticket);
+    const text = fs.readFileSync(path.join(dir, ticket.file), 'utf8');
+    const prompt = buildPrompt(ticket, '20261129-1200', text);
+    assert.match(prompt, /exact content/);
+    assert.match(prompt, /do not stop if the file is missing/);
+    assert.match(prompt, /class: product/);
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
