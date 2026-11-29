@@ -384,6 +384,7 @@ test('a finished lane hands off immediately instead of waiting for the clock', (
     assert.match(prompt, /agent-fleet\/handoff\.ts/);
     assert.match(prompt, /not from the next clock tick/);
     assert.match(prompt, /runtime: line naming the changed runtime file and a test: line/);
+    assert.match(prompt, /committed in the same pull request as the runtime change/);
   } finally {
     fs.rmSync(dir, { recursive: true, force: true });
   }
