@@ -14,10 +14,11 @@
 
 - Exactly one credential slot runs lane workers: `nvidia-1`; the other slots stay `runsLaneWorkers: false`.
 - No document, reply, pull request or CI result marks a task done by itself.
-- A task is done only when the deterministic grader and the five-second scan rubric both pass on the live URL.
+- A task is done only when the deterministic grader for its surface and the five-second first-use rubric both pass on the real artifact — website, extension, MCP server, CLI, hosted function or shared core.
 - Maximum three attempts; the fourth failure blocks the row with the exact failed assertion.
 - A reply must be committed in the same pull request as the runtime change.
 - No subagent, no new public action, no price/policy change, no payment capture, no owner-only file touched without written owner approval.
+- Agent bookkeeping is deleted; runtime source, tests, migrations and product docs authored by agents are kept because they are the product.
 - Existing protection gates (`gates.lock`, `tests/helpers/boundary-locks.ts`, role scopes, research gate, decision register) are re-pinned with a reason in the same commit if this plan moves them; they are never silently weakened.
 
 ## Review Focus
@@ -38,24 +39,26 @@
 
 **Interfaces:**
 - Consumes: nothing.
-- Produces: `export interface TaskContract { id: string; outcome: string; firstScreen: string[]; grader: string[]; referenceUrl: string; maxAttempts: number }`; `export const validateContract = (value: unknown): { ok: boolean; reasons: string[] }`.
+- Produces: `export type Surface = 'website' | 'extension' | 'mcp-server' | 'local-cli' | 'hosted-function' | 'shared-core'`; `export interface TaskContract { id: string; surface: Surface; outcome: string; firstUse: string[]; grader: string[]; reference: string; maxAttempts: number }`; `export const validateContract = (value: unknown): { ok: boolean; reasons: string[] }`.
 
 - [ ] **Step 1: Write the failing test**
 
 ```ts
 const good: TaskContract = {
   id: '20261129-first-screen-price',
+  surface: 'website',
   outcome: 'price, action and one proof visible without scroll',
-  firstScreen: ['Mulai $1', 'Lihat harga', 'Bukti yang bisa dicek'],
+  firstUse: ['Mulai $1', 'Lihat harga', 'Bukti yang bisa dicek'],
   grader: ['npm test -- tests/site/landing-price.test.ts'],
-  referenceUrl: 'https://navego.pages.dev/',
+  reference: 'https://navego.pages.dev/',
   maxAttempts: 3,
 };
 assert.deepEqual(validateContract(good), { ok: true, reasons: [] });
 assert.equal(validateContract({ ...good, grader: [] }).ok, false);
-assert.equal(validateContract({ ...good, firstScreen: [] }).ok, false);
+assert.equal(validateContract({ ...good, firstUse: [] }).ok, false);
 assert.equal(validateContract({ ...good, maxAttempts: 4 }).ok, false);
-assert.equal(validateContract({ ...good, referenceUrl: '' }).ok, false);
+assert.equal(validateContract({ ...good, reference: '' }).ok, false);
+assert.equal(validateContract({ ...good, surface: 'dashboard' }).ok, false);
 ```
 
 - [ ] **Step 2: Run the test to verify it fails** — `node --test tests/tooling/task-contract.test.ts`, expect "validateContract is not a function".
@@ -168,10 +171,11 @@ assert.match(prompt, /committed in the same pull request/);
 - [ ] **Step 4: Run the test and `npm test` to verify they pass** — expect green.
 - [ ] **Step 5: Commit** — `git add ... && git commit -m "feat: task-based worker prompt and five-second rubric"`.
 
-### Task 6: Retire the role system
+### Task 6: Retire agent bookkeeping
 
 **Files:**
-- Delete: `docs/agent-roles.md`, `docs/agent-roles/*.md`, `docs/agent-roles/registry.json`, `docs/agent-roles/keys.json`, `docs/agent-roles/loop/**`, `docs/agent-roles/queue/**`, `docs/research/agent-roles.md`, `.opencode/agents/*.md`, `.claude/agents/**`, `scripts/dev/generate-agent-roles.ts`, `scripts/verify/role-scope.ts`, `tests/tooling/agent-roles.test.ts`, `tests/tooling/handoff-active-lanes.test.ts`, `tests/tooling/agent-fleet-fallback.test.ts`, `tests/tooling/agent-fleet-message.test.ts`
+- Delete: `docs/agent-roles.md`, `docs/agent-roles/**`, `docs/research/agent-roles.md`, `.opencode/agents/*.md`, `.claude/agents/**`, `scripts/dev/generate-agent-roles.ts`, `scripts/verify/role-scope.ts`, `tests/tooling/agent-roles.test.ts`, `tests/tooling/handoff-active-lanes.test.ts`, `tests/tooling/agent-fleet-fallback.test.ts`, `tests/tooling/agent-fleet-message.test.ts`, and the queue/reply/proof/audit/finding artifacts produced by peer-lane runs.
+- Keep: runtime source, tests, migrations and product docs authored by agents — they are the product, not bookkeeping.
 - Modify: `scripts/dev/agent-fleet/*.ts` to import from `orchestrator.ts` instead of the registry; `package.json` to drop `roles:check`; `.github/workflows/ci.yml` to drop the role step; `docs/automations.md` to record the retired watchers; `docs/decisions.json` to add the retirement decision with user source; `gates.lock` and `tests/helpers/boundary-locks.ts` to re-pin the removed role bytes with the reason in the commit message.
 - Test: `npm test`, `npm run check`, `python tests/browser_extension_test.py`, `node scripts/dev/agent-fleet/handoff.ts` (must exit without spawning a session).
 
@@ -192,3 +196,27 @@ assert.match(readFileSync('docs/automations.md', 'utf8'), /retired/);
 - [ ] **Step 3: Delete the files and update the gates, scripts and decision register listed above.** Keep `docs/five-second-rubric.md` from Task 5. Pause the external handoff/watchdog automations through the harness after this commit lands, not before.
 - [ ] **Step 4: Run `npm test`, `npm run check`, `python tests/browser_extension_test.py`, and a dry handoff** — all green; handoff prints `{ "started": [], "reason": "one worker, no peer lanes" }`.
 - [ ] **Step 5: Commit** — `git add -A && git commit -m "refactor: retire agent roles, keep one graded worker (gates re-pinned: role files removed by owner request)"`.
+
+### Task 7: Repo naming and structure cleanup
+
+**Files:**
+- Rename across `site/`, `extension/`, `local/`, `shared/`, `hosted/`, `scripts/`, `tests/`, `docs/` to kebab-case where names contain mixed case, spaces or legacy lane prefixes.
+- Move evidence files to `docs/proof/YYYY-MM-DD-<surface>-<topic>.md`.
+- Modify every import, script path, gate and documentation link that names a moved file.
+
+**Interfaces:**
+- Consumes: Tasks 1–6 tree.
+- Produces: one naming convention; `gates.lock` and `tests/helpers/boundary-locks.ts` re-pinned in the same commit with the rename reason.
+
+- [ ] **Step 1: Write the failing test** in `tests/tooling/repo-structure.test.ts`:
+
+```ts
+assert.doesNotMatch(join(dir, file), /[A-Z_ ]/);
+assert.match(relative proof path, /^docs\/proof\/\d{4}-\d{2}-\d{2}-[a-z-]+\.md$/);
+assert.equal(brokenImportCount, 0);
+```
+
+- [ ] **Step 2: Run the test to verify it fails** — `node --test tests/tooling/repo-structure.test.ts`.
+- [ ] **Step 3: Apply renames and update all references, gates and the decision register.** Do not change behavior in this task.
+- [ ] **Step 4: Run `npm test`, `npm run check`, `roles:check`-equivalent gates, and the browser test** — all green after re-pinning.
+- [ ] **Step 5: Commit** — `git add -A && git commit -m "chore: normalize repo naming and structure (gates re-pinned: paths renamed)"`.
