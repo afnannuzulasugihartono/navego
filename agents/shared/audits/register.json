@@ -18,7 +18,7 @@
       "last_value": 0,
       "target": 1,
       "weight": 5,
-      "next_question": "The scannable proof line is live but no ui.click row exists (PRs 617 and 625 unmerged) and no stranger reached pricing; with landing-to-price at 240 to 22 ids and $0.00 settled, does putting the real starting price in the landing first screen move a stranger into pricing and to a settled payment, and which checkout step do they leave at?"
+      "next_question": "The whitelist and price-page ui.click wiring are now live (ui.dwell 32 rows / 12 stranger ids, all on /masuk) but ui.click is still 0 rows and the landing first screen still hides the price (240 saw /, 22 saw /harga, $0.00 settled); once the real starting USD price is visible on that first screen, does a stranger click through to pricing and on to a settled payment, and which decision step (trust-rail price link, price-page proof, plan card, PayPal button) do they leave at?"
     },
     {
       "id": "site_trust",
