@@ -15,7 +15,7 @@ import { bandForCountry, type PricingBand } from '../lib/region.js';
 export function meta() {
   return seoMeta({
     title: 'Harga — Navego',
-    description: 'Sekali beli, langsung aktif. PayPal. Tidak ada tagihan tersembunyi.',
+    description: 'Sekali beli. Aktif setelah pembayaran dikonfirmasi. PayPal. Tidak ada tagihan tersembunyi.',
     path: '/harga'
   });
 }
@@ -36,7 +36,7 @@ const EUROPE_PLANS = [
 ] as const;
 
 const QA = [
-  ['rencana', 'Plan, bukan langganan', 'Sekali beli, langsung aktif. Starter, Basic, Plus, Pro, dan Advanced berlaku satu bulan; Business enam bulan; Enterprise satu tahun. Tidak ada perpanjangan otomatis.'],
+  ['rencana', 'Plan, bukan langganan', 'Sekali beli. Aktif setelah pembayaran dikonfirmasi. Starter, Basic, Plus, Pro, dan Advanced berlaku satu bulan; Business enam bulan; Enterprise satu tahun. Tidak ada perpanjangan otomatis.'],
   ['kuota', 'Kuota harian', 'Kuota hari ini habis hari ini. Tidak diakumulasikan.'],
   ['fitur', 'Semua fitur, bukan tier yang dikebiri', 'Asia/Arab/Afrika: lima plan dasar. Eropa/AS: Starter, Pro, Business, Enterprise — dua terakhir dengan prioritas dukungan.'],
   ['paypal', 'Bayar dengan PayPal', 'Selesaikan di PayPal. Anda bisa bayar tanpa akun, lalu masuk dan mengklaim order Anda. Plan aktif setelah pembayaran dikonfirmasi.'],
@@ -397,7 +397,7 @@ export default function Harga() {
               <div>
                 <h2 id="asiaTitle" className="section-title">Kawasan berdaya beli rendah — $1 sampai $9.</h2>
               </div>
-              <p className="section-note">Sekali beli, langsung aktif. Tidak ada perpanjangan otomatis.</p>
+              <p className="section-note">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
             </div>
             <div className="plans plans--dense" role="list">
               {ASIA_PLANS.map((plan) => PlanCard(plan, 'asia'))}
@@ -413,7 +413,7 @@ export default function Harga() {
               <div>
                 <h2 id="europeTitle" className="section-title">Kawasan berdaya beli tinggi — termasuk 6 bulan dan tahunan.</h2>
               </div>
-              <p className="section-note">Sekali beli, langsung aktif. Tidak ada perpanjangan otomatis.</p>
+              <p className="section-note">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
             </div>
             <div className="plans plans--dense" role="list">
               {EUROPE_PLANS.map((plan) => PlanCard(plan, 'europe'))}
