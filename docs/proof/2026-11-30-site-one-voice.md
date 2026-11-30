@@ -12,3 +12,7 @@ Deploy run `46327046835` on main head `fe714f08`. Live grading through the one-w
 One canonical copy source at `site/app/data/copy.ts`; landing, login, pricing, feature, guide, article and dashboard routes import it instead of restating it. The landing grader failed before deploy and passed after, so the change was verified on the real artifact.
 
 `npm test`, `npm run check`, browser extension test: green. Settled revenue remains $0.00 with 0 live orders; no public action was taken.
+
+## First-screen correction
+
+Deploy run 46329653241 on head b1d1d4d1. The strict grader caught the price CTA below the first 1200 characters; it was moved up and the heading changed so it no longer repeats the lede. Re-graded done with contract 2026-11-30-landing-one-voice on head f9325868.
