@@ -54,11 +54,6 @@
         ],
         "timeout": 60000
       },
-      "cloudflare": {
-        "type": "remote",
-        "url": "https://mcp.cloudflare.com/mcp",
-        "oauth": {}
-      },
       "navego": {
         "type": "local",
         "command": "navego",
