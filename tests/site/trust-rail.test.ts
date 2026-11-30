@@ -12,7 +12,8 @@ const page = fs.readFileSync('site/app/routes/index.tsx', 'utf8');
 test('proof appears once as three outbound links', () => {
   assert.ok(!page.includes('trust-rail-item'), 'no trust cards');
   assert.ok(!page.includes('Sesi Anda tetap di perangkat Anda'), 'no repeated privacy paragraph');
-  assert.match(page, /Kode MIT<\/a> · <a href="https:\/\/www\.npmjs\.com\/package\/navego"/);
+  assert.match(page, /className="chip" href=\{REPO_URL\}/);
+  assert.match(page, /className="chip" href="https:\/\/www\.npmjs\.com\/package\/navego"/);
 });
 
 test('the compact proof line invents no customer or review', () => {

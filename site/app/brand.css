@@ -790,6 +790,16 @@
 .page-hero .lede { margin-top: 0; text-align: left; }
 .page-hero .hero-cta { justify-content: start; margin-top: var(--s-3); }
 .page-hero .note { max-width: none; margin-inline: 0; }
+
+.hero-steps { display: grid; gap: var(--s-2); margin: var(--s-2) 0 0; padding: 0; list-style: none; counter-reset: step; }
+.hero-steps li { position: relative; padding: var(--s-2) var(--s-3) var(--s-2) 2.75rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--paper); font-size: var(--text-base); line-height: 1.4; counter-increment: step; }
+.hero-steps li::before { content: counter(step); position: absolute; left: var(--s-3); top: 50%; transform: translateY(-50%); inline-size: 1.5rem; block-size: 1.5rem; display: grid; place-items: center; border-radius: 999px; background: var(--navy); color: #fff; font-size: var(--text-xs); font-weight: 700; }
+.price-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.35rem; font-size: var(--text-lg); color: var(--muted-2); }
+.price-line strong { color: var(--navy-deep); font-size: var(--text-xl); }
+.proof-chips { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-2); }
+.proof-chips .chip { display: inline-flex; align-items: center; min-height: 2rem; padding: 0 var(--s-3); border: 1px solid var(--line-dark); border-radius: 999px; background: var(--paper); font-size: var(--text-sm); text-decoration: none; }
+.proof-chips .chip:hover { border-color: var(--amber); background: var(--panel); }
+@media (max-width: 860px) { .hero-steps { gap: var(--s-1); } }
 @media (max-width: 860px) { .page-hero { padding: var(--s-7) 0 var(--s-6); } .page-hero h1 { font-size: var(--text-3xl); } }
 
 .band { padding: clamp(4rem, 6vw, 6.5rem) 0; max-inline-size: 100%; overflow-x: clip; }

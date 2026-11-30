@@ -75,16 +75,20 @@ export default function Index() {
           <div className="wrap">
             <h1 id="value-title">Dari prompt jadi berkas.</h1>
             <p className="lede">{COPY.productLine}</p>
-            <ul className="note">
+            <ol className="hero-steps">
               {COPY.steps.map((step) => <li key={step}>{step}</li>)}
-            </ul>
+            </ol>
             <p className="price-line"><strong>{COPY.priceLine(STARTING_PRICE_USD)}</strong> Rincian di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>.</p>
             <div className="hero-cta">
               <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
               <Link className="btn btn-ghost" to="/unduh" onClick={() => trackUiClick('hero-secondary', '/')}>Semua cara memasang</Link>
             </div>
             <p className="note">macOS dan Linux: <Link to="/unduh">unduh .zip</Link> dari halaman Unduh. Sudah punya akun? <Link to="/dashboard">Buka dashboard</Link>.</p>
-            <p className="note"><a href={REPO_URL} rel="noreferrer">Kode MIT</a> · <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a> · <a href={POPUP_SHOT} rel="noreferrer">Tangkapan layar asli</a></p>
+            <div className="proof-chips">
+              <a className="chip" href={REPO_URL} rel="noreferrer">Kode MIT</a>
+              <a className="chip" href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>
+              <a className="chip" href={POPUP_SHOT} rel="noreferrer">Tangkapan layar asli</a>
+            </div>
 
             <div className="card">
               {phase === 'form' ? (
