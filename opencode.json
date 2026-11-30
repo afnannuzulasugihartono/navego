@@ -41,19 +41,6 @@
   },
   "mcp": {
     "servers": {
-      "supabase": {
-        "type": "local",
-        "command": [
-          "cmd",
-          "/c",
-          "npx",
-          "-y",
-          "@supabase/mcp-server-supabase@latest",
-          "--features=database",
-          "--project-ref=nenmkmtvjremqphfqnfw"
-        ],
-        "timeout": 60000
-      },
       "navego": {
         "type": "local",
         "command": "navego",
