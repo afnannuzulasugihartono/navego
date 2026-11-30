@@ -11,6 +11,9 @@
 
 const USAGE = `navego <mode>
 
+  call       run one tool and print its JSON answer, e.g. navego call browser_status --params '{}'
+  tools      list the tool names and what they do (--json for the raw list)
+  bridge     run the loopback bridge on its own (a call starts it when it is missing)
   local      drive the everyday browser on this machine, over the loopback bridge
   cloud      drive it through the hosted Navego server
   auth       sign in with a browser and keep the token beside this install
@@ -31,7 +34,16 @@ if (mode === 'help' || process.argv.includes('--help')) {
   process.exit(0);
 }
 
-if (mode === 'doctor') {
+if (mode === 'call') {
+  const { callOnce } = await import('./navego-call.js');
+  process.exitCode = await callOnce(process.argv.slice(3));
+} else if (mode === 'tools') {
+  const { listTools } = await import('./navego-call.js');
+  process.exitCode = await listTools(process.argv.slice(3));
+} else if (mode === 'bridge') {
+  const { runBridge } = await import('./navego-bridge.js');
+  process.exitCode = await runBridge();
+} else if (mode === 'doctor') {
   const { doctor } = await import('../doctor.js');
   const args = process.argv.slice(2).filter(a => a.startsWith('--'));
   process.exitCode = await doctor({ args });

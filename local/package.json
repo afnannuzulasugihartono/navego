@@ -16,6 +16,8 @@
     "advice.js",
     "agent-guide.js",
     "bin/navego.js",
+    "bin/navego-call.js",
+    "bin/navego-bridge.js",
     "bin/navego-local.js",
     "bin/navego-local-dev.js",
     "bin/navego-chrome.cmd",

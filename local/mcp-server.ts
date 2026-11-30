@@ -292,8 +292,9 @@ const INPUT_TOOLS = new Set(['browser_click', 'browser_hover', 'browser_type_tex
 
 // THE OWNER IS A LABEL AND A NUMBER.
 // The label is what a refusal reads back to an agent that can go and drive another tab, and the number keeps two agents that share a label from sharing one claim.
+// A one-shot CLI is the same caller from process to process, so NAVEGO_OWNER names it once and each call renews its own claim instead of waiting out the previous process's minute.
 
-const OWNER = `${process.env.NAVEGO_LABEL || 'driver'}-${randomUUID().slice(0, 8)}`;
+const OWNER = process.env.NAVEGO_OWNER || `${process.env.NAVEGO_LABEL || 'driver'}-${randomUUID().slice(0, 8)}`;
 
 // THE WINDOW IS TUNABLE AND DEFAULTS TO A MINUTE.
 // A minute outlives any single call and still clears an agent that went quiet; a caller whose agents idle for longer can widen it, and one that wants a fast hand-over can narrow it.

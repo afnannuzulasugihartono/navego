@@ -2,6 +2,21 @@
 
 One road, one command: `navego local`. Local on the machine where the browser already is.
 
+## The CLI road (like `gh` and `cf`)
+
+The installed command runs one tool per process and prints the answer as JSON on stdout, so a shell can pipe it:
+
+```powershell
+navego tools
+navego call browser_status
+navego call browser_read_page --params '{"tabId": 123, "maxChars": 2000}'
+navego call browser_click --params '{"tabId": 123, "text": "Download"}'
+```
+
+`--params` takes inline JSON or `@path` to a file, `--mode cloud` takes the hosted road, and `--timeout-ms` bounds the wait. A refused tool exits non-zero with the reason on stderr.
+
+Each call is a new process, so `npm i -g navego@latest` is the whole update: the next call runs the new code, with no client restart. A client that keeps a stdio server alive (the MCP shape below) holds the old package until it restarts.
+
 Install the extension on Windows with the command shown on the [live landing page](https://navego.pages.dev/), unchanged:
 
 ```powershell

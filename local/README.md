@@ -8,12 +8,24 @@ npm i -g navego
 
 | mode | what drives | what it needs |
 |---|---|---|
+| `navego call <tool>` | one tool, one JSON answer, then exit — the shape an agent uses like `gh` and `cf` | the same as `local`; `--mode cloud` for the hosted road |
+| `navego tools` | the tool names and what each does (`--json` for the raw list) | nothing but this install |
 | `navego local` | the everyday profile on this machine, over the loopback bridge | Node 20+, the extension, a paired device |
 | `navego cloud` | the paired device's browser, through the hosted server | an account, an OAuth login, a paired device |
 | `navego auth` | sign in once, keep the token beside this install | a browser, or `NAVEGO_MCP_TOKEN` |
 | `navego doctor` | print what is connected and what the plan allows | nothing but this install |
 | `navego failures` | print what broke on this machine: counts by tool and code, plus the agent's feedback notes | nothing but this install |
 | `navego feedback` | record what the agent saw while driving — `navego feedback <tool> <note>` | nothing but this install |
+
+A call is a process, not a session: the next call runs whatever `npm i -g` installed, with no client restart. The answer is JSON on stdout and nothing else, so `navego call browser_status | jq .ready` works.
+
+```bash
+navego call browser_status
+navego call browser_read_page --params '{"tabId": 123, "maxChars": 2000}'
+navego call browser_click --params '{"tabId": 123, "text": "Download"}'
+navego call browser_type_text --params '{"tabId": 123, "role": "textbox", "name": "Search", "text": "navego"}'
+navego tools
+```
 
 `npx -y navego` is the published form of the package.
 

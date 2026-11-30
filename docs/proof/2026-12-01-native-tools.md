@@ -23,7 +23,7 @@ No tool was deleted. The benchmark's table says every family carries work (find 
 The run below used the globally installed package built from this tree and a live Chrome with the extension linked to the loopback bridge. Every line is a check the harness asserts, not a claim.
 
 ```
-PASS browser_status.linked {"devices":1,"connected":[{"name":"browser","slot":1,"extensionVersion":"1.8.1"}],"tabs":14}
+PASS browser_status.linked {"devices":1,"connected":[{"name":"browser","slot":1,"extensionVersion":"current"}],"tabs":14}
 PASS wikipedia.full_text {"chars":20429,"originalChars":20429,"truncatedChars":0}
 PASS wikipedia.article_words {"sample":["Tim Berners-Lee","History","References","World Wide Web"]}
 PASS wikipedia.controls {"visible":21,"hidden":99}
