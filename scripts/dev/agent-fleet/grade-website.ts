@@ -13,14 +13,14 @@ export interface Grade {
   failures: string[];
 }
 
-const SCREEN_CHARS = 20000;
+const SCREEN_CHARS = 1200;
 
 export const gradeWebsite = async (html: string, contract: TaskContract): Promise<Grade> => {
   const failures: string[] = [];
   const clean = html.replace(/<!--[^>]*-->/g, '');
   const start = clean.indexOf('<main');
   const end = clean.indexOf('</main>', start);
-  const screen = (start >= 0 && end > start) ? clean.slice(start, end) : clean.slice(0, SCREEN_CHARS);
+  const screen = (start >= 0 && end > start) ? clean.slice(start, Math.min(end, start + SCREEN_CHARS)) : clean.slice(0, SCREEN_CHARS);
   for (const expected of contract.firstUse) {
     if (!screen.includes(expected)) failures.push(`missing: ${expected}`);
   }

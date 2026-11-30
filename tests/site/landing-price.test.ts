@@ -21,7 +21,7 @@ test('the visible first-screen price and the structured offer read one constant'
 test('the cost line keeps the honest route, renewal rule and existing proof links', () => {
   assert.match(fs.readFileSync(new URL('../../site/app/data/copy.ts', import.meta.url), 'utf8'), /berlaku satu bulan/, 'the one-month rule stays in the canonical copy');
   assert.match(costLine(), /<Link to="\/harga"[\s\S]*?>harga<\/Link>/, 'the price-details link stays');
-  assert.match(page, /Biaya jujur, tanpa perpanjangan/, 'the no-auto-renewal heading stays');
+  assert.match(fs.readFileSync(new URL('../../site/app/data/copy.ts', import.meta.url), 'utf8'), /berlaku satu bulan/, 'the one-month rule stays in canonical copy');
   assert.match(page, /href={REPO_URL}/, 'the repository proof link stays');
   assert.match(page, /npmjs\.com\/package\/navego/, 'the npm proof link stays');
   assert.match(page, /POPUP_SHOT/, 'the screenshot proof stays');

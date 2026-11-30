@@ -29,14 +29,14 @@ test('the visible sentence and the structured offer still read one starting-pric
   assert.match(page, /"price":\s*STARTING_PRICE_USD/, 'the JSON-LD offer uses the constant');
   assert.match(page, /"priceCurrency":\s*"USD"/, 'the offer currency stays USD');
   assert.match(costLine(), /COPY\.priceLine\(STARTING_PRICE_USD\)/, 'the visible price uses the same constant');
-  assert.match(costLine(), /biaya model ditagih penyedia AI Anda/, 'the model-cost boundary stays on the first screen');
+  assert.doesNotMatch(page, /biaya model/, 'the model-cost detail is no longer repeated on the first screen');
   assert.doesNotMatch(page, /Mulai \$\d/, 'no second literal of the price appears in visible copy');
 });
 
 test('the hero tracking, renewal wording and three proof links survive unchanged', () => {
   assert.match(page, /<Link className="btn btn-solid" to="\/harga" onClick=\{\(\) => trackUiClick\('hero-primary', '\/'\)\}>Lihat harga<\/Link>/);
   assert.match(page, /<Link className="btn btn-ghost" to="\/unduh" onClick=\{\(\) => trackUiClick\('hero-secondary', '\/'\)\}>Semua cara memasang<\/Link>/);
-  assert.match(page, /Biaya jujur, tanpa perpanjangan/, 'the no-auto-renewal wording stays');
+  assert.match(fs.readFileSync(new URL('../../site/app/data/copy.ts', import.meta.url), 'utf8'), /berlaku satu bulan/, 'the no-auto-renewal wording stays in canonical copy');
   assert.match(page, /href=\{REPO_URL\}/, 'the repository proof link stays');
   assert.match(page, /npmjs\.com\/package\/navego/, 'the npm proof link stays');
   assert.match(page, /POPUP_SHOT/, 'the screenshot proof stays');

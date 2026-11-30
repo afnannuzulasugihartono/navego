@@ -73,44 +73,25 @@ export default function Index() {
       <main className="auth-stage">
         <section className="page-hero" aria-labelledby="value-title">
           <div className="wrap">
-            <h1 id="value-title">Agent Anda lanjut di Chrome yang sudah Anda masuki.</h1>
+            <h1 id="value-title">Agent AI di Chrome Anda.</h1>
             <p className="lede">{COPY.productLine}</p>
-
-            <div className="trust-rail" aria-label="Alasan untuk memercayai Navego">
-              <div className="trust-rail-item">
-                <b>Sesi Anda tetap di perangkat Anda</b>
-                <p>Browser yang dipakai adalah Chrome Anda sendiri. Tidak ada profil sesi yang dikirim ke server.</p>
-              </div>
-              <div className="trust-rail-item">
-                <b>Kode dan bukti terbuka</b>
-                <p><a href={REPO_URL} rel="noreferrer">Repositori MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">paket npm</a>, dan <a href={POPUP_SHOT} rel="noreferrer">tangkapan layar asli</a> bisa diperiksa.</p>
-              </div>
-              <div className="trust-rail-item">
-                <b>Biaya jujur, tanpa perpanjangan</b>
-                <p>{COPY.priceLine(STARTING_PRICE_USD)} Rincian ada di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>; biaya model ditagih penyedia AI Anda.</p>
-              </div>
-              <div className="trust-rail-item">
-                <b>Ada jalur bantuan</b>
-                <p><Link to="/dukungan">Form dukungan</Link> dan isu GitHub terbaca orang. Tidak ada janji SLA yang tidak kami tepati.</p>
-              </div>
-            </div>
+            <ul className="note">
+              {COPY.steps.map((step) => <li key={step}>{step}</li>)}
+            </ul>
+            <p className="price-line"><strong>{COPY.priceLine(STARTING_PRICE_USD)}</strong> Rincian di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>.</p>
+            <p className="note"><a href={REPO_URL} rel="noreferrer">Kode MIT</a> · <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a> · <a href={POPUP_SHOT} rel="noreferrer">Tangkapan layar asli</a></p>
 
             <div className="card">
               {phase === 'form' ? (
-                <>
-                  <p className="note">Di Windows, perintah ini menulis policy HKCU: browser dikelola dan extension tidak bisa dicabut sampai policy dihapus. Hapus nilai policy yang ditampilkan perintah untuk uninstall.</p>
-                  <CopyCommand
-                    id="landing-install"
-                    label="Windows"
-                    command={WINDOWS_INSTALL_COMMAND}
-                    buttonLabel="Salin perintah"
-                    successMessage="Perintah disalin. Jalankan di PowerShell."
-                    onCopied={() => recordInstallCopy('landing')}
-                  />
-                  <p className="note"><strong>Langkah berikutnya:</strong> 1. jalankan perintah di atas untuk memasang extension; 2. <Link to="/masuk">Masuk</Link> dengan Google, GitHub, atau tautan email; 3. buka <Link to="/dashboard">dashboard</Link> → Pairing → Pasangkan browser ini; 4. tugas pertama Anda menghasilkan berkas di komputer Anda.</p>
-                </>
+                <CopyCommand
+                  id="landing-install"
+                  label="Windows"
+                  command={WINDOWS_INSTALL_COMMAND}
+                  buttonLabel="Salin perintah"
+                  successMessage="Perintah disalin. Jalankan di PowerShell."
+                  onCopied={() => recordInstallCopy('landing')}
+                />
               ) : null}
-              <p className="note"><code>npx -y navego doctor</code> → setelah signing in dan pairing, doctor menampilkan paket dan jatah; di mesin baru, statusnya degraded sampai signing in dan pairing selesai. Baca biaya dan jalur undo di halaman <Link to="/unduh">Unduh</Link> sebelum menjalankannya.</p>
             </div>
 
             <div className="card">

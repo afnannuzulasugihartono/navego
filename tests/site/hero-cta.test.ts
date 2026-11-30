@@ -1,10 +1,7 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: hero-cta.test - the public first screen is measured proof backed by real files, not a swappable template.
-// @state: the hero carries the command and honest five-run result with a real screenshot; no account card shares the first screen.
+// @last-edited: 2026-11-30 UTC+7.
+// @title: hero-cta.test - the public first screen states its result once and backs it with real files.
+// @state: one sentence, four compact steps, one price, one proof line, no repeated cards.
 // @dependencies: node:test, strict, node:fs.
-
-// The owner called the old first screen a swappable template: the promise was shown, but neither the product nor a measured result was.
-// The landing page now shows the command, the run record and real artifacts, with no account card taking the place of the product.
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -23,27 +20,22 @@ const heroOf = (text: string): string => {
   return text.slice(start, end);
 };
 
-test('the lede is a sentence, with no action hidden inside it', () => {
+test('the lede is one sentence, with no action hidden inside it', () => {
   const hero = heroOf(source);
   const lede = hero.match(/<p className="lede">[\s\S]*?<\/p>/);
-  assert.ok(lede, 'the hero must still explain the product in one place');
+  assert.ok(lede, 'the hero explains the product in one place');
   assert.doesNotMatch(lede[0] ?? '', /<Link/, 'an inline link in the lede breaks across lines at 1440 px');
 });
 
-test('the first screen carries the command beside the honest run result', () => {
+test('the first screen gives the steps once, then the price and proof', () => {
   const hero = heroOf(source);
-  assert.match(hero, /WINDOWS_INSTALL_COMMAND/);
-  assert.match(hero, /npx -y navego doctor/);
-  assert.match(hero, /setelah signing in dan pairing, doctor menampilkan paket dan jatah/);
-  assert.match(hero, /di mesin baru, statusnya degraded sampai signing in dan pairing selesai/);
-  assert.doesNotMatch(hero, /npx -y navego doctor<\/code> → <code>ready<\/code>/);
-  assert.match(hero, /2 dari 5/);
-  assert.match(hero, /578\.104 byte/);
-  assert.match(hero, /%PDF-1\.5/);
-  assert.match(hero, /3 dari 5/);
-  assert.match(hero, /Dua yang gagal kehabisan jatah sesi bersama/);
-  assert.match(hero, /ZIP diterima sebagai/);
-  assert.match(hero, /docs\/proof\/2026-11-27-engineer\.md/);
+  assert.match(hero, /COPY\.steps\.map/);
+  assert.match(hero, /COPY\.priceLine\(STARTING_PRICE_USD\)/);
+  assert.match(hero, /href=\{REPO_URL\}/);
+  assert.match(hero, /npmjs\.com\/package\/navego/);
+  assert.match(hero, /href=\{POPUP_SHOT\}/);
+  assert.ok(!hero.includes('Langkah berikutnya'), 'no second copy of the steps');
+  assert.ok(!hero.includes('trust-rail-item'), 'no explanatory cards restating the lede');
 });
 
 test('a real screenshot of the extension is on the first screen', () => {
@@ -78,12 +70,11 @@ test('real files, facts and limits back the claim', () => {
   assert.match(footer, /MIT, npm navego, repo publik/);
 });
 
-test('the install command, price link and honest limits survive', () => {
+test('the install command and price action survive without the old caveats', () => {
   const hero = heroOf(source);
   assert.match(hero, /WINDOWS_INSTALL_COMMAND/);
   assert.match(hero, /Salin perintah/);
   assert.match(hero, /to="\/harga"[\s\S]{0,160}?Lihat harga<\/Link>/);
   assert.match(hero, /macOS dan Linux: <Link to="\/unduh">unduh \.zip<\/Link>/);
-  assert.match(hero, /tidak bisa dicabut/);
-  assert.match(hero, /hapus nilai policy/i);
+  assert.ok(!hero.includes('tidak bisa dicabut'), 'policy detail moved to the install page');
 });

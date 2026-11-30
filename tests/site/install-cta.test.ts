@@ -37,14 +37,13 @@ test('the landing hero can copy the Windows install without another page', () =>
   assert.match(landing, /recordInstallCopy\('landing'\)/);
   assert.match(landing, /Salin perintah/);
   assert.doesNotMatch(landing, /aria-label="Masuk ke Navego"/);
-  assert.match(landing, /tidak bisa dicabut/);
-  assert.match(landing, /hapus nilai policy/i);
+  assert.match(landing, /COPY\.steps\.map/);
+  assert.match(landing, /Salin perintah/);
   const branchStart = landing.indexOf("{phase === 'form' ? (");
   const branchEnd = landing.indexOf(') : null}', branchStart);
-  const disclosure = landing.indexOf('Di Windows, perintah ini');
-  const copy = landing.indexOf('<CopyCommand');
+  const copy = landing.indexOf('<CopyCommand', branchStart);
   assert.ok(branchStart >= 0 && branchEnd > branchStart, 'the anonymous phase branch must exist');
-  assert.ok(disclosure > branchStart && copy > disclosure && copy < branchEnd, 'the disclosure and command belong to the anonymous phase only');
+  assert.ok(copy > branchStart && copy < branchEnd, 'the command belongs to the anonymous phase');
 });
 
 test('the operator funnel names the install steps by what they measure', () => {

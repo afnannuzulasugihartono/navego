@@ -49,6 +49,13 @@ test('React comment markers between text and a number do not count as missing', 
   assert.deepEqual(await gradeWebsite(html, contract), { passed: true, failures: [] });
 });
 
+test('a required result below the first screen does not count', async () => {
+  const html = '<main><h1>Mulai $1</h1>' + 'x'.repeat(1500) + '<p>Bukti yang bisa dicek</p></main>';
+  const result = await gradeWebsite(html, { ...contract, firstUse: ['Bukti yang bisa dicek'] });
+  assert.equal(result.passed, false);
+  assert.ok(result.failures.includes('missing: Bukti yang bisa dicek'));
+});
+
 test('non-website surfaces grade through their own harness result', async () => {
   const mcp: TaskContract = { ...contract, surface: 'mcp-server', firstUse: ['navego_status'] };
   const good = await gradeSurface('{"passed":true,"failures":[]}', mcp);
