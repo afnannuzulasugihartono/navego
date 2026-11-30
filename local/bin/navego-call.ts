@@ -14,6 +14,7 @@
 
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { bridgePort } from '../bridge.js';
@@ -48,11 +49,12 @@ async function bridgeLinked(port: number): Promise<boolean> {
 // THE BRIDGE OUTLIVES THE CALL.
 // The extension re-discovers a bridge only when it goes away, so a bridge per call makes every call race the discovery.
 // One detached bridge is started on the first call and adopted by every call after it; a bridge already on the port is simply used.
+// Its working directory is the user's home and never the caller's, because a detached process holds the directory it started in and a project folder must stay removable.
 
 export async function ensureBridge(timeoutMs = 20000): Promise<boolean> {
   const port = bridgePort();
   if (await bridgeLinked(port)) return true;
-  const child = spawn(process.execPath, [ENTRY, 'bridge'], { detached: true, stdio: 'ignore', env: { ...process.env } });
+  const child = spawn(process.execPath, [ENTRY, 'bridge'], { detached: true, stdio: 'ignore', cwd: homedir(), env: { ...process.env } });
   child.unref();
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
