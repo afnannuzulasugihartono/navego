@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-30-pricing-one-voice",
+  "surface": "website",
+  "outcome": "price, honest terms and verifiable proof before the buy grids",
+  "firstUse": ["Harga yang bisa Anda hitung.", "Mulai $1", "Bayar sekali.", "Bukti yang bisa dicek:"],
+  "grader": ["node --test tests/site/harga-proof-line.test.ts"],
+  "reference": "https://navego.pages.dev/harga",
+  "maxAttempts": 3
+}

@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-30-dashboard-app-shell",
+  "surface": "shared-core",
+  "outcome": "state first, one scannable funnel note, no marketing paragraph",
+  "firstUse": ["dashboard"],
+  "grader": ["node --test tests/site/dashboard-shell.test.ts"],
+  "reference": "site/app/routes/dashboard.tsx",
+  "maxAttempts": 3
+}

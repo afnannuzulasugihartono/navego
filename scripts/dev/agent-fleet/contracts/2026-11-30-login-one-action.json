@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-30-login-one-action",
+  "surface": "website",
+  "outcome": "one heading, three sign-in paths and no pricing paragraph",
+  "firstUse": ["Masuk ke Navego.", "Lanjutkan dengan Google", "Lanjutkan dengan GitHub", "Kirim tautan masuk"],
+  "grader": ["node --test tests/site/login-first-screen.test.ts"],
+  "reference": "https://navego.pages.dev/masuk",
+  "maxAttempts": 3
+}

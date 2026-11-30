@@ -1,0 +1,9 @@
+{
+  "id": "2026-11-30-landing-one-voice",
+  "surface": "website",
+  "outcome": "one product sentence, one price, one action and proof on the first screen",
+  "firstUse": ["Agent AI di Chrome yang sudah Anda masuki:", "Mulai $1", "Lihat harga", "Repositori MIT"],
+  "grader": ["node --test tests/site/landing-first-screen.test.ts", "node --test tests/site/landing-price.test.ts"],
+  "reference": "https://navego.pages.dev/",
+  "maxAttempts": 3
+}
