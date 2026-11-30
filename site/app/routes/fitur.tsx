@@ -96,7 +96,7 @@ export default function Fitur() {
         <section className="page-hero">
           <div className="wrap">
             <h1>Yang bisa dikerjakan Navego.</h1>
-            <p className="lede">COPY.productLine</p>
+            <p className="lede">{COPY.productLine}</p>
             <div className="hero-cta">
               <Link className="btn btn-solid" to="/unduh">Unduh navego</Link>
               <Link className="btn btn-ghost" to="/docs">Baca docs</Link>

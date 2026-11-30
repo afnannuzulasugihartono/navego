@@ -14,6 +14,7 @@ test('pages that describe the product import the canonical line', () => {
     const text = fs.readFileSync(`site/app/routes/${file}`, 'utf8');
     assert.match(text, /from '\.\.\/data\/copy'/, `${file} imports COPY`);
     assert.match(text, /COPY\.productLine/, `${file} renders the canonical line`);
+    assert.match(text, /\{COPY\.productLine\}/, `${file} renders it as an expression, not literal text`);
   }
 });
 
