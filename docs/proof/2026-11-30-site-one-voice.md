@@ -16,3 +16,7 @@ One canonical copy source at `site/app/data/copy.ts`; landing, login, pricing, f
 ## First-screen correction
 
 Deploy run 46329653241 on head b1d1d4d1. The strict grader caught the price CTA below the first 1200 characters; it was moved up and the heading changed so it no longer repeats the lede. Re-graded done with contract 2026-11-30-landing-one-voice on head f9325868.
+
+## Visual hierarchy
+
+Deploy run 46333078548 on head 9807e74d. Verified in the real browser: numbered step cards, stronger price line and chip-shaped proof links replace the tiny bullet list. 	ests/site/visual-hierarchy.test.ts pins the classes; npm test, npm run check and browser test green.
