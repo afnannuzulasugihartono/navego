@@ -92,7 +92,7 @@ export const TOOLS = Object.freeze([
   // decisions.json -> local-tools-bounds-01
   {
     name: 'browser_read_page',
-    description: 'Read one tab automatically: the server profiles the surface and tries the selection mirror on a canvas editor, then ax, dom and a vision/OCR fallback in the order that surface warrants, answering with whichever produced text - the strategy and any skipped steps ride in the answer. The answer also carries the page\'s controls: controls (what the page shows), hiddenControls (what it keeps until a pointer goes over it, with the reason), and with menus: true the tree of each top-level menu the page builds only when it opens. A canvas document that mirrors nothing in the DOM is copied through the clipboard and the answer carries clipboardUsed; allowCaretMove set false declines that caret-moving copy; allowVision: true permits the OCR fallback, which sends one screenshot of this page to the hosted edge (default false, because the picture leaves this machine); maxChars caps the answer with originalChars and truncatedChars reported; selector scopes the DOM read to the first matching subtree, or refuses with the reason.',
+    description: 'Read one tab automatically: the server profiles the surface and tries the selection mirror on a canvas editor, then ax, dom and a vision/OCR fallback in the order that surface warrants, answering with whichever produced text - the strategy and any skipped steps ride in the answer. The answer is the whole surface, not only the words: headings are the document outline, controls are what the page shows, hiddenControls are what it keeps until a pointer goes over it (with the reason), and every control carries a kind (button, link, field, control). Every top-level menu is opened, its tree read and closed again, so items a page builds only on open are in the answer without a second call; pass menus:false to skip that. A canvas document that mirrors nothing in the DOM is copied through the clipboard and the answer carries clipboardUsed; allowCaretMove set false declines that caret-moving copy; allowVision: true permits the OCR fallback, which sends one screenshot of this page to the hosted edge (default false, because the picture leaves this machine); maxChars caps the answer with originalChars and truncatedChars reported; selector scopes the DOM read to the first matching subtree, or refuses with the reason.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -101,7 +101,7 @@ export const TOOLS = Object.freeze([
         allowVision: { type: 'boolean', description: 'consent to send one screenshot of this page to the hosted OCR edge when no local read answers (default false; the picture leaves this machine)' },
         maxChars: { type: 'integer', minimum: 1, maximum: 100000, description: 'cap the returned text at this many characters; the answer reports originalChars and truncatedChars, and caps at 100000 even on a larger ask' },
         selector: { type: 'string', description: 'read only the innerText of the first element matching this CSS selector; no match refuses with the reason instead of the whole page' },
-        menus: { type: 'boolean', description: 'open each top-level menu, read its tree, and close it again (default false). Use it when the buttons you need live inside a menu the page builds only when it opens - the answer then carries a menus array, trigger by trigger.' }
+        menus: { type: 'boolean', description: 'open each top-level menu, read its tree, and close it again (default true). Pass false only when the page has so many menu triggers that the extra calls are not worth it.' }
       }
     }
   },
@@ -122,7 +122,42 @@ export const TOOLS = Object.freeze([
     name: 'browser_find_element',
     description: 'Locate on one page: one interactive row by role and name (element, default; exact first, substring after; the handle is never stale - the box is measured from the node at the click) or visible text anywhere (mode: text; returns viewport rects in the same space a screenshot uses). Pass a role without a name to list every row of that role up to limit.',
     inputSchema: { type: 'object', properties: { tabId: tabArg, role: stringArg('row role, e.g. menuitem, button, option, link; required unless mode is text'), name: stringArg('if given, the one row; exact first, substring after'), limit: { type: 'integer', minimum: 1, maximum: 500, description: 'rows to return when no name is given; default 120, cap 500' }, mode: { type: 'string', enum: ['element', 'text'], description: 'element (default): locate rows by role and name; text: locate visible text and return rects' }, text: stringArg('with mode text: the text to look for') } }
-  },  {
+  },  // decisions.json -> local-find-surface-01
+  {
+    name: 'browser_find_text',
+    description: 'Find text anywhere on the page and select the first match. It walks text nodes, open shadow roots and same-origin frames, searches the aria labels a canvas editor uses as its hidden text, and falls back to the application\'s own find (Ctrl+F) when the DOM holds nothing. The answer names the source (dom, aria or app), the matches with their boxes, and whether the match is selected; found:false lists what was tried instead of guessing.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tabId: tabArg,
+        text: stringArg('the text to find, matched without regard to case'),
+        all: { type: 'boolean', description: 'return every match (default true); false stops at the first' }
+      },
+      required: ['text']
+    }
+  },
+  {
+    name: 'browser_select_text',
+    description: 'Select text so a style can land on it. The DOM selection is tried first through the browser\'s own find (which crosses element boundaries); when the text lives outside the DOM, the application find selects it instead. The answer says which road selected it, and formatting shortcuts apply to that selection.',
+    inputSchema: {
+      type: 'object',
+      properties: { tabId: tabArg, text: stringArg('the text to select, matched without regard to case') },
+      required: ['text']
+    }
+  },
+  {
+    name: 'browser_apply_style',
+    description: 'Apply a paragraph or character style to the current selection with the application\'s own shortcut: heading 1-6, normal, bold, italic, underline, alignment, bullet, number, or clear formatting. The selection is read back in the answer; the application owns whether the style landed.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tabId: tabArg,
+        style: { type: 'string', enum: ['heading1', 'heading2', 'heading3', 'heading4', 'heading5', 'heading6', 'normal', 'bold', 'italic', 'underline', 'align-left', 'align-center', 'align-right', 'align-justify', 'bullet', 'number', 'clear'], description: 'which style to apply' }
+      },
+      required: ['style']
+    }
+  },
+  {
     name: 'browser_click',
     description: 'Click in one tab: by point, by handle from browser_find_element, by role+name (exact first, substring after), by the text you name (the page is scrolled to the word first, the way ctrl+F does, and then the word is clicked), or by a CSS selector. The answer carries where the page stands and the rows that changed.',
     inputSchema: {

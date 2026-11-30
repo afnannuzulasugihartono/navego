@@ -931,6 +931,14 @@ export function controlsExpression(limit: number): string {
       }
       return ROLE_OF[el.tagName] || el.tagName.toLowerCase();
     };
+    // EVERY ROW SAYS WHAT KIND OF THING IT IS.
+    // A page read mixes words and controls; the caller has to know which is which before it acts, so the kind is named once here rather than inferred from the role at every call site.
+    const kindOf = (role) => {
+      if (['button', 'menuitem', 'menuitemcheckbox', 'menuitemradio', 'tab', 'option', 'summary'].includes(role)) return 'button';
+      if (role === 'link') return 'link';
+      if (['textbox', 'searchbox', 'combobox', 'spinbutton', 'slider', 'checkbox', 'radio', 'switch'].includes(role)) return 'field';
+      return 'control';
+    };
     const hiddenWhy = (el) => {
       const style = window.getComputedStyle(el);
       if (style.display === 'none') return 'display:none';
@@ -960,6 +968,7 @@ export function controlsExpression(limit: number): string {
         haspopup: el.getAttribute ? (el.getAttribute('aria-haspopup') || '') : '',
         tag: el.tagName.toLowerCase()
       };
+      row.kind = kindOf(row.role);
       if (!hidden) {
         row.x = Math.round(rect.x + rect.width / 2);
         row.y = Math.round(rect.y + rect.height / 2);
@@ -972,5 +981,103 @@ export function controlsExpression(limit: number): string {
       out.push(row);
     }
     return out;
+  })()`;
+}
+
+// THE HEADINGS ARE THE DOCUMENT'S OWN OUTLINE.
+// A reader that knows the headings can say where a section starts without searching for its text, and a writer can format one by name instead of by counting lines.
+
+export const HEADINGS_EXPRESSION = `(() => {
+  const out = [];
+  for (const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"]')) {
+    const text = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
+    if (!text) continue;
+    const level = Number(el.getAttribute('aria-level')) || Number(String(el.tagName).slice(1)) || 0;
+    out.push({ level: Number.isFinite(level) ? level : 0, text: text.slice(0, 120) });
+    if (out.length >= 200) break;
+  }
+  return out;
+})()`;
+
+// THE SEARCH WALKS THE TEXT THE PAGE ACTUALLY HOLDS.
+// Text nodes, open shadow roots and same-origin frames are visited; a side DOM that carries labels in aria-label (the road a canvas editor uses) is searched too.
+// A match reports the box it occupies, so a caller can scroll to it or click it; the source says which road answered, because a label is not selectable text.
+// The budget stops a pathological page instead of walking it forever.
+
+export function findTextExpression(text: string, all = true, budget = 20000): string {
+  return `(() => {
+    const NEEDLE = ${JSON.stringify(text)}.toLowerCase();
+    const ALL = ${all ? 'true' : 'false'};
+    let left = ${budget};
+    const out = [];
+    const seen = new Set();
+    const push = (row) => {
+      const key = Math.round(row.x) + ',' + Math.round(row.y) + '|' + row.text;
+      if (seen.has(key)) return;
+      seen.add(key);
+      out.push({ index: out.length, ...row });
+    };
+    const boxOf = (range) => {
+      const r = range.getBoundingClientRect();
+      return { x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) };
+    };
+    const visit = (root, frame) => {
+      if (left <= 0) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+      for (let node = walker.nextNode(); node && left > 0; node = walker.nextNode()) {
+        left -= 1;
+        const value = String(node.nodeValue || '');
+        if (!value || !value.toLowerCase().includes(NEEDLE)) continue;
+        const lower = value.toLowerCase();
+        let from = 0;
+        for (;;) {
+          const at = lower.indexOf(NEEDLE, from);
+          if (at < 0) break;
+          const range = document.createRange();
+          range.setStart(node, at);
+          range.setEnd(node, Math.min(value.length, at + NEEDLE.length));
+          const box = boxOf(range);
+          if (box.w || box.h) push({ text: value.slice(at, at + 120).replace(/\\s+/g, ' ').trim(), source: 'text', frame, ...box });
+          if (!ALL) return;
+          from = at + Math.max(1, NEEDLE.length);
+        }
+      }
+      for (const el of root.querySelectorAll('[aria-label], [title]')) {
+        if (left <= 0) break;
+        left -= 1;
+        const label = String(el.getAttribute('aria-label') || el.getAttribute('title') || '');
+        if (!label.toLowerCase().includes(NEEDLE)) continue;
+        const r = el.getBoundingClientRect();
+        if (!r.width && !r.height) continue;
+        push({ text: label.slice(0, 120), source: 'aria', frame, x: Math.round(r.x + r.width / 2), y: Math.round(r.y + r.height / 2), w: Math.round(r.width), h: Math.round(r.height) });
+        if (!ALL) return;
+      }
+      for (const el of root.querySelectorAll('*')) {
+        if (left <= 0) break;
+        left -= 1;
+        if (el.shadowRoot) visit(el.shadowRoot, frame + '>shadow');
+        if (el.tagName === 'IFRAME') {
+          try { if (el.contentDocument) visit(el.contentDocument, frame + '>iframe'); } catch { /* a cross-origin frame has no document to walk */ }
+        }
+      }
+    };
+    visit(document, 'top');
+    return { matches: out, count: out.length, exhausted: left <= 0 };
+  })()`;
+}
+
+// THE BROWSER'S OWN FIND SELECTS THE MATCH.
+// window.find walks the rendered text across element boundaries, which a per-node search cannot do, and it selects what it found so a style shortcut can land on it.
+// It answers only for text the browser can select; a canvas whose text lives outside the DOM is left to the application's own find.
+
+export function selectTextExpression(text: string): string {
+  return `(() => {
+    const found = window.find(${JSON.stringify(text)}, false, false, true, false, true, false);
+    const selection = window.getSelection();
+    return {
+      selected: found === true,
+      text: String(selection && selection.toString ? selection.toString() : '').slice(0, 400),
+      ranges: selection && selection.rangeCount ? selection.rangeCount : 0
+    };
   })()`;
 }

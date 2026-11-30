@@ -15,7 +15,7 @@ How to wire navego into the agents you already use, copy-paste, one snippet per 
 | Cherry Studio | add server in settings (below) | `browser_get_guide` |
 | any MCP client | same 3 commands | `browser_get_guide` |
 
-Follow the one that matches your client, then run `browser_get_guide` — as the FIRST call. It returns the 43 tools as ready-to-use tasks, which is the right entry point regardless of which client you arrived from.
+Follow the one that matches your client, then run `browser_get_guide` — as the FIRST call. It returns the 46 tools as ready-to-use tasks, which is the right entry point regardless of which client you arrived from.
 
 No MCP client? The CLI is the same surface, one tool per process: `navego tools` lists them, and `navego call <tool> --params '<json>'` runs one and prints JSON on stdout — the shape an agent uses for `gh` and `cf`, with no server left holding an old package.
 

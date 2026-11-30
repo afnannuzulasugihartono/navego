@@ -7,7 +7,7 @@ import { runLocalBurst } from './burst.js';
 import type { BurstStep } from './burst.js';
 import { parseBingSerp } from './bing-serp.js';
 import type { SerpResult } from './bing-serp.js';
-import { SERP_EXPRESSION } from './page-expressions.js';
+import { SERP_EXPRESSION, HEADINGS_EXPRESSION, findTextExpression, selectTextExpression } from './page-expressions.js';
 import { preferBridgeDevice } from './bridge.js';
 import { resolveBridgeToken } from './bridge-token.js';
 import { detectGate, loginWithCredentials, waitForGateClear } from './gates.js';
@@ -102,6 +102,20 @@ const clickText = async (driver: Driver, text: string): Promise<unknown> => {
   const at = found[0];
   if (!at) throw new Error(`no visible text matching "${text}" - read the page to see what it holds`);
   return driver.click(at.x, at.y);
+};
+
+// THE APPLICATION'S FIND IS TRIED WHEN THE DOM HAS NOTHING TO OFFER.
+// Ctrl+F, the query, Enter and Escape are the four keys every editor and viewer answers; the scroll moving is the only proof this process can see.
+
+const appFind = async (driver: Driver, text: string): Promise<{ found: boolean; before: number; after: number }> => {
+  const scrollY = async () => Number(await driver.evaluate('Math.round(window.scrollY)').catch(() => 0)) || 0;
+  const before = await scrollY();
+  await driver.key('f', ['Control']).catch(() => null);
+  await driver.type(text).catch(() => null);
+  await driver.key('Enter').catch(() => null);
+  await driver.key('Escape').catch(() => null);
+  const after = await scrollY();
+  return { found: after !== before, before, after };
 };
 
 // THE FIELD IS NAMED, THEN FOCUSED, THEN MEASURED.
@@ -239,11 +253,11 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
         : []) as Array<Record<string, unknown>>;
       const visible = controls.filter((row: Record<string, unknown>) => row.hidden !== true);
       const hidden = controls.filter((row: Record<string, unknown>) => row.hidden === true);
-      // A MENU IS OPENED AND READ WHEN THE CALLER ASKS.
-      // The items of a menu that the page builds when it opens are in no DOM until it opens, so the read would answer without them.
-      // menus: true opens each top-level branch, reads its tree, and closes it again - the answer carries the items, and the page is left as it was found.
+      // A MENU IS OPENED AND READ, ON EVERY READ.
+      // The items of a menu that the page builds when it opens are in no DOM until it opens, so a read that skipped them would answer as if they did not exist - and the caller would have to know to ask again.
+      // Every read opens each top-level branch, reads its tree, and closes it again; the page is left as it was found, and the answer carries the items.
       const menus: Array<Record<string, unknown>> = [];
-      if (args.menus === true) {
+      if (args.menus !== false && visible.some((row) => String(row.haspopup ?? '') !== '' || String(row.role ?? '') === 'menuitem')) {
         const triggers = visible
           .filter((row) => String(row.haspopup ?? '') !== '' || String(row.role ?? '') === 'menuitem')
           .filter((row) => row.disabled !== true)
@@ -267,9 +281,13 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
           await driver.key('Escape').catch(() => null);
         }
       }
+      const headings = typeof driver.evaluate === 'function'
+        ? await driver.evaluate(HEADINGS_EXPRESSION).catch(() => [])
+        : [];
       return asText(isObject(read)
         ? {
           ...read,
+          headings: Array.isArray(headings) ? headings.slice(0, 120) : [],
           controls: visible.slice(0, 200),
           hiddenControls: hidden.slice(0, 60),
           controlsCount: visible.length,
@@ -283,6 +301,70 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
     // THE SETTLE IS ASKED FOR, BOUNDED AND OPTIONAL.
     // tabs.open already waits for the tab's load event, but load and settled-for-readers are different facts: Bing renders its cards server-side, and the first innerText read is only as fresh as whatever the page did after DOMContentLoaded.
     // The optional call keeps a fake session in the tests working while the real one measures quiet before the read.
+    // THE APPLICATION'S OWN FIND IS THE LAST ROAD FOR TEXT THE DOM DOES NOT HOLD.
+    // A canvas editor draws its words and answers Ctrl+F itself; the scroll moving is the only proof this process can see, so the answer says verified by the move rather than by a DOM selection.
+    // THE PAGE IS SETTLED BEFORE IT IS SEARCHED.
+    // A canvas editor writes its text into its hidden DOM a beat after the keystroke, so a search sent in the same breath finds nothing and reports the page empty.
+    case 'browser_find_text': {
+      const text = String(args.text ?? '').trim();
+      if (!text) throw new Error('find_text needs text');
+      await driver.settle?.().catch(() => null);
+      const dom = await driver.evaluate(findTextExpression(text, args.all !== false)) as { matches?: unknown[] } | null;
+      const matches = Array.isArray(dom?.matches) ? dom.matches as Array<Record<string, unknown>> : [];
+      if (matches.length) {
+        const sel = await driver.evaluate(selectTextExpression(text)).catch(() => null) as Record<string, unknown> | null;
+        return asText({
+          found: true,
+          source: matches.some((row) => row.source === 'text') ? 'dom' : 'aria',
+          matches: matches.slice(0, 50),
+          count: matches.length,
+          selected: sel?.selected === true,
+          selection: sel?.text ?? ''
+        });
+      }
+      const app = await appFind(driver, text);
+      return asText({
+        found: app.found,
+        source: 'app',
+        matches: [],
+        count: 0,
+        selected: app.found,
+        verifiedBy: app.found ? 'the application scrolled to the match' : null,
+        note: app.found
+          ? 'the text is not in the DOM; the application find reached it'
+          : 'not found in the DOM, the accessibility labels, or the application find'
+      });
+    }
+    case 'browser_select_text': {
+      const text = String(args.text ?? '').trim();
+      if (!text) throw new Error('select_text needs text');
+      await driver.settle?.().catch(() => null);
+      const sel = await driver.evaluate(selectTextExpression(text)).catch(() => null) as Record<string, unknown> | null;
+      if (sel?.selected === true) return asText({ selected: true, source: 'dom', text: sel.text, ranges: sel.ranges });
+      const app = await appFind(driver, text);
+      return asText({
+        selected: app.found,
+        source: app.found ? 'app' : null,
+        text: '',
+        note: app.found ? 'selected through the application find; formatting shortcuts now apply to it' : 'not found by the DOM or the application find'
+      });
+    }
+    case 'browser_apply_style': {
+      const style = String(args.style ?? '').trim();
+      const shortcuts: Record<string, [string, string[]]> = {
+        heading1: ['1', ['Control', 'Alt']], heading2: ['2', ['Control', 'Alt']], heading3: ['3', ['Control', 'Alt']],
+        heading4: ['4', ['Control', 'Alt']], heading5: ['5', ['Control', 'Alt']], heading6: ['6', ['Control', 'Alt']],
+        normal: ['0', ['Control', 'Alt']],
+        bold: ['b', ['Control']], italic: ['i', ['Control']], underline: ['u', ['Control']],
+        'align-left': ['l', ['Control', 'Shift']], 'align-center': ['e', ['Control', 'Shift']], 'align-right': ['r', ['Control', 'Shift']], 'align-justify': ['j', ['Control', 'Shift']],
+        bullet: ['8', ['Control', 'Shift']], number: ['7', ['Control', 'Shift']], clear: ['\\\\', ['Control']]
+      };
+      const mapped = shortcuts[style];
+      if (!mapped) throw new Error(`apply_style needs one of: ${Object.keys(shortcuts).join(', ')}`);
+      const before = String(await driver.evaluate('String(window.getSelection && window.getSelection().toString ? window.getSelection().toString() : "")').catch(() => ''));
+      await driver.key(mapped[0], mapped[1]);
+      return asText({ applied: style, selection: before.slice(0, 200), note: 'sent as the application keyboard shortcut; the application owns whether the style landed' });
+    }
     case 'browser_search_web': {
       const query = String(args.query ?? '').trim();
       if (!query) throw new Error('search needs a non-empty query string.');

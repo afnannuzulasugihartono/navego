@@ -44,6 +44,16 @@ export const RECIPES = Object.freeze([
     note: 'browser_scroll({text}) brings the word into view the way ctrl+F does, and browser_click({text}) does both in one call: scroll first, then click the word where it now sits.'
   },
   {
+    task: 'Find text anywhere without knowing whether it is in the DOM',
+    do: ['browser_find_text'],
+    note: 'Walks text nodes, open shadow roots, same-origin frames and the aria labels a canvas editor uses; when none of them holds the text it falls back to the application find. source says which road answered (dom, aria, app), matches carry their boxes, and a miss names what was tried instead of guessing.'
+  },
+  {
+    task: 'Select text and give it a style',
+    do: ['browser_find_text', 'browser_select_text', 'browser_apply_style'],
+    note: 'find_text selects the first match in the DOM; select_text does the same when the text is outside the DOM, through the application find; apply_style sends the application shortcut (heading1-6, bold, italic, align, bullet, number, clear). The answer reads the selection back, and the application owns whether the style landed.'
+  },
+  {
     task: 'Reload a page, or walk its history',
     do: ['browser_reload_tab'],
     note: 'reload asks the server again for the page that is already open. browser_go_back and browser_go_forward walk this tab\'s own history and refuse with the size of that history when there is nowhere to go.'
@@ -190,6 +200,9 @@ export const SIDE_EFFECTS = Object.freeze({
   browser_search_web: ['opens one background tab on the Bing results on the bridged path (the direct CDP fallback opens it in the foreground) and closes it before the answer returns - nothing is left on the browser, and the machine\'s own window is never brought forward'],
   browser_read_page: ['with allowCaretMove, borrows the selection on a canvas editor to read the text through it, copies through the clipboard when the page mirrors nothing in the DOM (the answer then carries clipboardUsed), and answers caretRestored as what was measured rather than what was hoped', 'without it, that step is skipped and the reason is reported, because a canvas caret is not in the DOM and cannot be promised back', 'the OCR fallback runs only with allowVision, and a copy is refused when the page is not focused, so a stale clipboard is never returned as this page'],
   browser_find_element: [],
+  browser_find_text: ['selects the first match in the DOM or, when the text is outside it, through the application find; the page may scroll to the match'],
+  browser_select_text: ['selects the named text in the DOM or through the application find, moving the caret and the selection'],
+  browser_apply_style: ['sends the application shortcut for the named style to the current selection'],
   browser_click: ['moves the pointer and presses', 'with text: scrolls the word into view first and clicks it there, the way ctrl+F does', 'with selector: scrolls that element into view and clicks it'],
   browser_hover: ['moves the pointer'],
   browser_press_key: ['sends a key to whatever is focused'],

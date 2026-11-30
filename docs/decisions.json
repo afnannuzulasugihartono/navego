@@ -2041,6 +2041,16 @@
         "kind": "user",
         "ref": "user 2026-12-01: 'fix semua tools navego sampai jadi native untuk agent ... read page seluruh kata tombol dan kata yang ada (verifikasi menggunakan screenshot full page) lalu scroll ke tombol atau kata yang dituju seperti ctrl + f lalu click ... list tabs ... open tab close tab reload back forward input ... untuk menguji ketik pakai typecelerate untuk menguji halaman pakai artikel wikipedia untuk menguji tombol gunakan google docs ... tombol yang harus hover dan bersarang ... DAN JANGAN BUAT AGENT MENEBAK TOOLS'"
       }
+    },
+    {
+      "id": "local-find-surface-01",
+      "scope": "local/tools",
+      "file": "local/tools.ts",
+      "decision": "Every read is the whole surface by default: headings, controls with a kind (button, link, field, control), hidden controls with the reason, and every top-level menu opened, read and closed without a parameter. Search is a tool of its own: browser_find_text walks text nodes, open shadow roots, same-origin frames and aria labels, then falls back to the application find for canvas text, and names the source that answered; browser_select_text selects for the same roads and browser_apply_style sends the application shortcut to that selection.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-01: 'pastikan read page membaca semua surface jangan pakai opsi ... dibuat struktur misalnya textnya itu murni text atau tombol atau apa ... yang contoh tombol download itu sama find text juga harus bisa baca semua text terus yang tidak terbaca dan tidak pernah ada di dom cari solusinya di internet lalu implementasi sama implementasi select text juga'"
+      }
     }
   ]
 }
