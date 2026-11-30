@@ -69,6 +69,41 @@ export function createPrimitives(cdp: PrimitivesCdp, { chunkSize = 2000, sleep =
       return true;
     },
 
+    // THE TAB RELOADS ITSELF.
+    // A reload is not a navigation to the url the page already shows: the server may answer differently, and the agent asked for the page again, not for the address again.
+    async reload() {
+      await cdp.send('Page.enable');
+      await cdp.send('Page.reload', { ignoreCache: false });
+      return primitives.waitForIdle?.() ?? { reloaded: true };
+    },
+
+    // THE HISTORY IS THE TAB'S OWN, AND THE STEP IS NAMED.
+    // A back that has nowhere to go is refused with what is there, because an agent that pressed back twice and landed on the wrong page cannot tell which press moved it.
+    async history(direction: unknown) {
+      const step = direction === 'forward' ? 'forward' : 'back';
+      const history = await cdp.send('Page.getNavigationHistory', {});
+      const entries = Array.isArray(history?.entries) ? history.entries as Array<Record<string, unknown>> : [];
+      const current = Number(history?.currentIndex);
+      const target = step === 'back' ? current - 1 : current + 1;
+      if (!entries.length || !Number.isInteger(current)) {
+        throw new Error('this tab has no history to walk');
+      }
+      if (target < 0 || target >= entries.length) {
+        throw new Error(`this tab has no ${step} page in its history (${entries.length} entries, at ${current})`);
+      }
+      const entry = entries[target] as Record<string, unknown>;
+      await cdp.send('Page.navigateToHistoryEntry', { entryId: Number(entry.id) });
+      await primitives.waitForIdle?.().catch(() => null);
+      return {
+        moved: step,
+        entryId: Number(entry.id),
+        url: String(entry.url ?? ''),
+        title: String(entry.title ?? ''),
+        entries: entries.length,
+        from: current
+      };
+    },
+
     async ask(method: string, params: Record<string, unknown> = {}) {
       return cdp.send(method, params);
     },

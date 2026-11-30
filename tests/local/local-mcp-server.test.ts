@@ -398,7 +398,7 @@ test('the type description says how atEnd decides it reached the end, and when i
   assert.match(tool.description, /atEnd is measured, not assumed/);
   assert.match(tool.description, /found:false/);
   assert.match(tool.description, /table cell/);
-  assert.deepEqual(Object.keys(tool.inputSchema.properties).sort(), ['atEnd', 'tabId', 'text']);
+  assert.deepEqual(Object.keys(tool.inputSchema.properties).sort(), ['atEnd', 'name', 'role', 'selector', 'tabId', 'targetText', 'text']);
   assert.deepEqual(tool.inputSchema.required, ['text']);
 });
 

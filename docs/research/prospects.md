@@ -29,7 +29,7 @@ browser-agent shapes and their limits: Browser Use can drive a local Chrome
 but opens its own unauthenticated debugging port and manages its own browser
 profile, while Skyvern can run as a managed cloud service or a self-hosted
 deployment on AWS, GCP, or Azure and publishes an E2E Encrypted Vault. The gap
-Navego fills in this division is therefore a local MCP server with 40 tools
+Navego fills in this division is therefore a local MCP server with 43 tools
 over 36 browser primitives: an operator can call Navego's MCP server, continue
 in the user's signed-in Chrome after the person completes any authentication
 gate, and receive a checked local file without sending the browser session or

@@ -76,11 +76,12 @@ test('an unknown topic is an empty answer, not a wrong one', () => {
 test('the guide names the things it will not pretend to do', () => {
   const { refusals } = guideAll();
 
-  assert.equal(refusals.length, 6);
+  assert.equal(refusals.length, 7);
   assert.ok(refusals.some((line) => /native operating-system dialog/i.test(line)));
   assert.ok(refusals.some((line) => /raw CDP escape hatch/i.test(line)));
   assert.ok(refusals.some((line) => /not proof/i.test(line)));
   assert.ok(refusals.some((line) => /cannot see whether the window in front/i.test(line)));
   assert.ok(refusals.some((line) => /no call that brings a window to the front/i.test(line)));
+  assert.ok(refusals.some((line) => /appears only on hover/i.test(line)));
   assert.ok(refusals.some((line) => /complex document or report/i.test(line)));
 });

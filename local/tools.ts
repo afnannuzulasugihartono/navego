@@ -31,7 +31,7 @@ export const STRAY_FILE_TAB = 'file://';
 export const TOOLS = Object.freeze([
   {
     name: 'browser_status',
-    description: 'Report which Chromium browsers the local drive can reach and which one is in front of the machine, and which browser tab-less commands follow. When clicks and keys go nowhere, this is the call that says why.',
+    description: 'Report which Chromium browsers the local drive can reach, which one is linked to the bridge right now, how many tabs it has open, and which browser window is in front of the machine. Call this first when a click or a key goes nowhere, or when the drive says it has no page: it names the browser that is connected and the window that is in front, so no tab is opened into a browser nobody is watching.',
     inputSchema: { type: 'object', properties: {}, required: [] }
   },
   {
@@ -73,10 +73,26 @@ export const TOOLS = Object.freeze([
     description: 'Close one tab by id and drop its cached session, so abandoned drives do not pile tabs in the browser and stale input cannot answer the next one.',
     inputSchema: { type: 'object', properties: { tabId: tabArg }, required: ['tabId'] }
   },
+  // decisions.json -> local-native-tools-01
+  {
+    name: 'browser_reload_tab',
+    description: 'Reload one tab and wait for it to settle. The url is not retyped: the page asks the server again, which is what a reload means when the server answers differently.',
+    inputSchema: { type: 'object', properties: { tabId: tabArg }, required: ['tabId'] }
+  },
+  {
+    name: 'browser_go_back',
+    description: 'Go back one entry in this tab\'s own history. Refused with the size of the history when there is no page behind the current one, so a second back cannot land on the wrong page.',
+    inputSchema: { type: 'object', properties: { tabId: tabArg }, required: ['tabId'] }
+  },
+  {
+    name: 'browser_go_forward',
+    description: 'Go forward one entry in this tab\'s own history. Refused with the size of the history when there is no page ahead of the current one.',
+    inputSchema: { type: 'object', properties: { tabId: tabArg }, required: ['tabId'] }
+  },
   // decisions.json -> local-tools-bounds-01
   {
     name: 'browser_read_page',
-    description: 'Read one tab automatically: the server profiles the surface and tries the selection mirror on a canvas editor, then ax, dom and a vision/OCR fallback in the order that surface warrants, answering with whichever produced text - the strategy and any skipped steps ride in the answer. A canvas document that mirrors nothing in the DOM is copied through the clipboard and the answer carries clipboardUsed; allowCaretMove set false declines that caret-moving copy; allowVision: true permits the OCR fallback, which sends one screenshot of this page to the hosted edge (default false, because the picture leaves this machine); maxChars caps the answer with originalChars and truncatedChars reported; selector scopes the DOM read to the first matching subtree, or refuses with the reason.',
+    description: 'Read one tab automatically: the server profiles the surface and tries the selection mirror on a canvas editor, then ax, dom and a vision/OCR fallback in the order that surface warrants, answering with whichever produced text - the strategy and any skipped steps ride in the answer. The answer also carries the page\'s controls: controls (what the page shows), hiddenControls (what it keeps until a pointer goes over it, with the reason), and with menus: true the tree of each top-level menu the page builds only when it opens. A canvas document that mirrors nothing in the DOM is copied through the clipboard and the answer carries clipboardUsed; allowCaretMove set false declines that caret-moving copy; allowVision: true permits the OCR fallback, which sends one screenshot of this page to the hosted edge (default false, because the picture leaves this machine); maxChars caps the answer with originalChars and truncatedChars reported; selector scopes the DOM read to the first matching subtree, or refuses with the reason.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -84,7 +100,8 @@ export const TOOLS = Object.freeze([
         allowCaretMove: { type: 'boolean', description: 'set false to decline the selection copy on a canvas editor (default true; the read borrows the selection and tries to restore the caret, reporting caretRestored if it cannot)' },
         allowVision: { type: 'boolean', description: 'consent to send one screenshot of this page to the hosted OCR edge when no local read answers (default false; the picture leaves this machine)' },
         maxChars: { type: 'integer', minimum: 1, maximum: 100000, description: 'cap the returned text at this many characters; the answer reports originalChars and truncatedChars, and caps at 100000 even on a larger ask' },
-        selector: { type: 'string', description: 'read only the innerText of the first element matching this CSS selector; no match refuses with the reason instead of the whole page' }
+        selector: { type: 'string', description: 'read only the innerText of the first element matching this CSS selector; no match refuses with the reason instead of the whole page' },
+        menus: { type: 'boolean', description: 'open each top-level menu, read its tree, and close it again (default false). Use it when the buttons you need live inside a menu the page builds only when it opens - the answer then carries a menus array, trigger by trigger.' }
       }
     }
   },
@@ -107,7 +124,7 @@ export const TOOLS = Object.freeze([
     inputSchema: { type: 'object', properties: { tabId: tabArg, role: stringArg('row role, e.g. menuitem, button, option, link; required unless mode is text'), name: stringArg('if given, the one row; exact first, substring after'), limit: { type: 'integer', minimum: 1, maximum: 500, description: 'rows to return when no name is given; default 120, cap 500' }, mode: { type: 'string', enum: ['element', 'text'], description: 'element (default): locate rows by role and name; text: locate visible text and return rects' }, text: stringArg('with mode text: the text to look for') } }
   },  {
     name: 'browser_click',
-    description: 'Click in one tab: by point, by handle from browser_find_element, or by role+name (exact first, substring after). The answer carries where the page stands and the rows that changed.',
+    description: 'Click in one tab: by point, by handle from browser_find_element, by role+name (exact first, substring after), by the text you name (the page is scrolled to the word first, the way ctrl+F does, and then the word is clicked), or by a CSS selector. The answer carries where the page stands and the rows that changed.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -116,7 +133,9 @@ export const TOOLS = Object.freeze([
         y: numberArg('viewport y, or with x a point in CSS pixels; fractions of the viewport (0 to 1) for a resized window'),
         handle: { type: 'string', description: 'element handle from browser_find_element — clicks that element wherever it is now' },
         role: stringArg('instead of x/y: row role to click, e.g. menuitem, button, option, link'),
-        name: stringArg('with role: row name — exact first, substring after (case-insensitive)')
+        name: stringArg('with role: row name — exact first, substring after (case-insensitive)'),
+        text: stringArg('instead of x/y: the visible text to click — the page scrolls to it first, then clicks it'),
+        selector: stringArg('instead of x/y: CSS selector of the element to click — it is scrolled into view first')
       }
     }
   },
@@ -140,8 +159,20 @@ export const TOOLS = Object.freeze([
   },
   {
     name: 'browser_type_text',
-    description: 'Insert text into whatever is focused. atEnd: the text is placed at the very end of the document instead of wherever the caret was left or in whatever table cell held it; atEnd is measured, not assumed - found:false on canvas pages that mirror late, where read() is the proof.',
-    inputSchema: { type: 'object', properties: { tabId: tabArg, text: stringArg('text to insert'), atEnd: { type: 'boolean', description: 'append at the very end of the document instead of at the caret' } }, required: ['text'] }
+    description: 'Insert text into a field. Name the field first - role+name, selector, or targetText - and it is clicked before the text goes in, so the caret is where you said it was and the answer names where it landed. With no target the text goes into whatever holds focus. atEnd: the text is placed at the very end of the document instead of wherever the caret was left or in whatever table cell held it; atEnd is measured, not assumed - found:false on canvas pages that mirror late, where read() is the proof.',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        tabId: tabArg,
+        text: stringArg('text to insert'),
+        role: stringArg('with name: the field role, e.g. textbox, searchbox, combobox'),
+        name: stringArg('with role: the field name - exact first, substring after'),
+        selector: stringArg('CSS selector of the field, e.g. input[name="q"]'),
+        targetText: stringArg('text on the field - a label, a placeholder - the field is scrolled to and clicked before the text goes in'),
+        atEnd: { type: 'boolean', description: 'append at the very end of the document instead of at the caret' }
+      },
+      required: ['text']
+    }
   },
   {
     name: 'browser_scroll',

@@ -122,6 +122,18 @@ const driver = {
     return (await attach()).clickRow(role, name);
   },
 
+  async controls(limit: unknown) {
+    return (await attach()).controls(limit);
+  },
+
+  async history(direction: unknown) {
+    return (await attach()).history(direction);
+  },
+
+  async reload() {
+    return (await attach()).reload();
+  },
+
   async key(name: unknown, modifiers: unknown) {
     return (await attach()).key(name, modifiers);
   },

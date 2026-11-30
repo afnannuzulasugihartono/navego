@@ -24,6 +24,31 @@
 
 export const RECIPES = Object.freeze([
   {
+    task: 'See what is on the page, and every button on it',
+    do: ['browser_read_page'],
+    note: 'One call answers with the page text and the controls: controls are the buttons, links and fields the page shows, hiddenControls are the ones it keeps until a pointer goes over them. menus: true opens each top-level menu, reads its tree and closes it again, so the items a page builds only when a menu opens are in the answer too. A control the page hides is the one no screenshot can show, so the read names it and says why it is hidden. On a Google Doc this reads the document itself, not the toolbar around it.'
+  },
+  {
+    task: 'Start here: which browser is connected and what it can drive',
+    do: ['browser_status'],
+    note: 'Call this first when a click or a key goes nowhere. It names the browsers on this machine, the one linked to the bridge right now, how many tabs it has open, and the reason a drive finds no page - a linked browser with no open window is the usual one.'
+  },
+  {
+    task: 'Type into a named field',
+    do: ['browser_type_text'],
+    note: 'Name the field - role and name, selector, or targetText - and it is clicked before the text goes in, so the caret is where you said it was and the answer names where it landed. With no target the text goes into whatever holds focus, and a page that took the text says so.'
+  },
+  {
+    task: 'Scroll to a word and click it',
+    do: ['browser_scroll', 'browser_click'],
+    note: 'browser_scroll({text}) brings the word into view the way ctrl+F does, and browser_click({text}) does both in one call: scroll first, then click the word where it now sits.'
+  },
+  {
+    task: 'Reload a page, or walk its history',
+    do: ['browser_reload_tab'],
+    note: 'reload asks the server again for the page that is already open. browser_go_back and browser_go_forward walk this tab\'s own history and refuse with the size of that history when there is nowhere to go.'
+  },
+  {
     task: 'See what is on the page',
     do: ['browser_read_page'],
     note: 'On a Google Doc this reads the document itself, not the toolbar around it.'
@@ -47,6 +72,11 @@ export const RECIPES = Object.freeze([
     task: 'Open a menu and walk into a submenu',
     do: ['browser_hover', 'browser_wait_until'],
     note: 'Submenus need the pointer to leave and come back. Wait for the row, never for a guessed number of milliseconds.'
+  },
+  {
+    task: 'Read the items inside a menu the page builds on open',
+    do: ['browser_list_menu'],
+    note: 'Click the menu trigger (browser_click role=menuitem name=File), then browser_list_menu reads the opened tree: every item carries state (leaf, branch, disabled) and revealedBy tells the next hover. With read_page({menus:true}) the read opens the top-level menus, reads their trees and closes them again in one call.'
   },
   {
     task: 'Walk a menu by path, not by guessing',
@@ -154,13 +184,16 @@ export const SIDE_EFFECTS = Object.freeze({
   browser_list_tabs: [],
   browser_open_url: ['opens a new tab in the background of the same browser, so the user keeps their window and session; background: false brings it forward'],
   browser_close_tab: ['closes a tab the caller may still be holding'],
+  browser_reload_tab: ['asks the server again for the page that is already open'],
+  browser_go_back: ['moves one entry back in this tab\'s own history'],
+  browser_go_forward: ['moves one entry forward in this tab\'s own history'],
   browser_search_web: ['opens one background tab on the Bing results on the bridged path (the direct CDP fallback opens it in the foreground) and closes it before the answer returns - nothing is left on the browser, and the machine\'s own window is never brought forward'],
   browser_read_page: ['with allowCaretMove, borrows the selection on a canvas editor to read the text through it, copies through the clipboard when the page mirrors nothing in the DOM (the answer then carries clipboardUsed), and answers caretRestored as what was measured rather than what was hoped', 'without it, that step is skipped and the reason is reported, because a canvas caret is not in the DOM and cannot be promised back', 'the OCR fallback runs only with allowVision, and a copy is refused when the page is not focused, so a stale clipboard is never returned as this page'],
   browser_find_element: [],
-  browser_click: ['moves the pointer and presses'],
+  browser_click: ['moves the pointer and presses', 'with text: scrolls the word into view first and clicks it there, the way ctrl+F does', 'with selector: scrolls that element into view and clicks it'],
   browser_hover: ['moves the pointer'],
   browser_press_key: ['sends a key to whatever is focused'],
-  browser_type_text: ['inserts text into whatever is focused', 'atEnd: moves the caret to the end before inserting, so text lands at the end instead of wherever the caret was left'],
+  browser_type_text: ['inserts text into whatever is focused', 'with role and name, selector, or targetText: clicks that field first, so the caret is where the caller said it was', 'atEnd: moves the caret to the end before inserting, so text lands at the end instead of wherever the caret was left'],
   browser_scroll: ['moves the view, which can load more of a lazy page and move the page out from under coordinates you already hold'],
   browser_run_steps: ['runs every step in order and stops at the first failure', 'continueOnError: true keeps successful steps and returns errors instead of retrying', 'an OTP, captcha or login failure returns needsHuman with resume instructions', 'settles and reads the page once at the end, not after each step'],
   browser_wait_until: ['waits until text appears, a row matches, a url matches, or the page stops changing — whatever until= says'],
@@ -194,6 +227,7 @@ export function guide(topic: unknown) {
       'There is no raw CDP escape hatch — anything that can change the page is a named tool, by design.',
       'A tool that reports success is not proof. The page saying so is.',
       'A page cannot see whether the window in front of it is the one the machine has in front. Clicks and keys go nowhere while status says the window is not focused.',
+      'A control that appears only on hover is named in the read as a hidden control. Hover its trigger first, read again, and the row it holds is then a normal one.',
       'There is no call that brings a window to the front - the browser stays as the person left it; when the window that holds the tab is minimized, what is typed goes nowhere and the answer says why.',
       'A complex document or report is built as a plan on disk (report, doc, sheet, deck) before it reaches a page, not by driving cells one by one.'
     ]

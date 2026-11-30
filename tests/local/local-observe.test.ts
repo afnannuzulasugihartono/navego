@@ -424,7 +424,7 @@ test('createObserveMethods exposes the reads of the page', () => {
   });
 
   assert.deepEqual(Object.keys(methods).sort(),
-    ['capture', 'captureSized', 'computed', 'menuTree', 'openMenu', 'pageLook', 'pageState', 'readRows', 'readState', 'resolveRow', 'scroll', 'snapshot', 'viewport']);
+    ['capture', 'captureSized', 'computed', 'controls', 'menuTree', 'openMenu', 'pageLook', 'pageState', 'readRows', 'readState', 'resolveRow', 'scroll', 'snapshot', 'viewport']);
 });
 
 // THE LOOK ASKS ONCE AND ANSWERS BOTH.

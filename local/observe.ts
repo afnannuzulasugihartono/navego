@@ -35,6 +35,7 @@ import {
   PAGE_STATE_TEXT_EXPRESSION,
   SETTLE_POLL_MS,
   computedExpression,
+  controlsExpression,
   imageSize,
   scrollExpression,
   snapshotExpression
@@ -304,6 +305,19 @@ export function createObserveMethods({ cdp, primitives, capped, sleep = () => Pr
     return rows.map(({ node: _node, ...row }) => row);
   }
 
+  // THE CONTROLS ARE READ FROM THE DOM, NOT FROM THE TREE.
+  // The tree answers with what the page shows now; the DOM answers with what the page has, including the menu that opens on hover and the item nested inside it.
+  // An agent that needs a hidden control has to be told it is there and why it cannot be seen, so every row carries the reason it is hidden.
+  const controls = async (limit: unknown = 120): Promise<AxRow[]> => {
+    const asked = typeof limit === 'object' && limit !== null ? (limit as { limit?: unknown }).limit : limit;
+    const { result } = await cdp.send('Runtime.evaluate', {
+      expression: controlsExpression(capped(asked)),
+      returnByValue: true,
+      awaitPromise: false
+    });
+    return rowsOf(result?.value);
+  };
+
   async function menuTree({ limit }: { limit?: number | undefined } = {}) {
     const { result } = await cdp.send('Runtime.evaluate', {
       expression: menuTreeExpression(limit),
@@ -457,6 +471,7 @@ export function createObserveMethods({ cdp, primitives, capped, sleep = () => Pr
     captureSized,
     resolveRow,
     snapshot,
+    controls,
     menuTree,
     openMenu,
     scroll,

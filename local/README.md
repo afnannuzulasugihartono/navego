@@ -80,10 +80,11 @@ not who drives.
 
 ## Tools
 
-The server advertises 40 tools, named for what they do and grouped by what they touch:
+The server advertises 43 tools, named for what they do and grouped by what they touch:
 
 `browser_status`, `browser_focus_tab`, `browser_select_browser`,
-`browser_list_tabs`, `browser_open_url`, `browser_close_tab`, `browser_read_page`,
+`browser_list_tabs`, `browser_open_url`, `browser_close_tab`, `browser_reload_tab`,
+`browser_go_back`, `browser_go_forward`, `browser_read_page`,
 `browser_search_web`, `browser_find_element`, `browser_click`,
 `browser_hover`, `browser_press_key`, `browser_type_text`, `browser_scroll`,
 `browser_run_steps`, `browser_wait_until`, `browser_upload_file`, `browser_drop_file`,
@@ -102,6 +103,17 @@ The server advertises 40 tools, named for what they do and grouped by what they 
 (`browser_open_url` is the one that matters) to one of them until another switch says
 otherwise; pass a slot number, a device name, or `any` to follow the first ready
 browser again. Tab-scoped calls keep routing by their tab id either way.
+
+`browser_read_page` answers with the page text **and** the controls on it: `controls` are
+the buttons, links and fields the page shows, `hiddenControls` are the ones it keeps until
+a pointer goes over them. A control the page hides is the one no screenshot can show, so
+the read names it and says why it is hidden. `browser_click` takes `text` (the page is
+scrolled to the word first, the way ctrl+F does, and then the word is clicked) or
+`selector`; `browser_type_text` takes `role` + `name`, `selector` or `targetText`, and
+clicks that field before the text goes in, so the caret is where the caller said it was.
+`browser_reload_tab`, `browser_go_back` and `browser_go_forward` are the tab lifecycle:
+reload asks the server again for the page that is already open, and the two history calls
+walk this tab's own history and refuse when there is nowhere to go.
 
 `browser_run_steps` runs 1-8 dependent steps on one tab in a single call and reads the page
 once at the end; the first failure stops the burst and keeps the steps that finished.

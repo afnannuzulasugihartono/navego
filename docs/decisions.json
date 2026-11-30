@@ -2031,6 +2031,16 @@
         "kind": "user",
         "ref": "user 2026-11-29: 'oke satu worker aja hapus aja yang agent scrap' and 'pake banyak agent gak efektif karena aku tidak bisa memantaunya langsung'; research https://arxiv.org/abs/2503.13657 and https://www.anthropic.com/engineering/building-effective-agents"
       }
+    },
+    {
+      "id": "local-native-tools-01",
+      "scope": "local/tools",
+      "file": "local/tools.ts",
+      "decision": "The local surface answers the agent without guessing: browser_read_page carries the controls it shows and the ones it hides (with the reason), and menus:true opens each top-level menu and returns its tree; browser_click addresses a word by text after the same scroll ctrl+F performs; browser_type_text names its field by role+name, selector or targetText before the caret is moved; browser_reload_tab, browser_go_back and browser_go_forward complete the tab lifecycle; browser_status names the linked browser, its tab count and the reason a drive finds no page.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-01: 'fix semua tools navego sampai jadi native untuk agent ... read page seluruh kata tombol dan kata yang ada (verifikasi menggunakan screenshot full page) lalu scroll ke tombol atau kata yang dituju seperti ctrl + f lalu click ... list tabs ... open tab close tab reload back forward input ... untuk menguji ketik pakai typecelerate untuk menguji halaman pakai artikel wikipedia untuk menguji tombol gunakan google docs ... tombol yang harus hover dan bersarang ... DAN JANGAN BUAT AGENT MENEBAK TOOLS'"
+      }
     }
   ]
 }

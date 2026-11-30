@@ -185,3 +185,14 @@ Katalog 40 tool Navego menutup lima dimensi dengan primitif yang jelas: baca, ca
 7. Xie, T. et al. (2024). OSWorld: Benchmarking Multimodal Agents for Open-Ended Tasks in Open Computer Environments. NeurIPS 2024. https://arxiv.org/abs/2404.07972
 
 Catatan data: angka katalog dan latency diambil dari main 9ef5d0dd dan enterprise pass (cabang enterprise-ready, rilis 1.8.0); baseline audit 3f1a43e (19 November 2026).
+
+## 9. Perubahan sesudah baseline (2026-12-01)
+
+Baseline di atas mengukur 40 tool pada commit yang tercatat. Pada 1 Desember 2026 permukaan bertambah tiga tool atas permintaan pemilik, dan ketiganya mengikuti relevansi yang sama dengan tabel 4.1: primitif baca-cari-klik-tunggu yang menanggung pekerjaan lain.
+
+- `browser_reload_tab`, `browser_go_back`, `browser_go_forward` menutup siklus hidup tab yang sebelumnya harus ditebak lewat navigasi ulang; riwayat ditolak dengan ukuran riwayat saat tidak ada halaman tujuan.
+- `browser_read_page` sekarang membawa `controls` (yang tampil) dan `hiddenControls` (yang disembunyikan, beserta alasannya), serta `menus: true` yang membuka setiap menu tingkat atas, membaca pohonnya, dan menutupnya lagi. Ini menjawab tombol hover dan bersarang yang tidak terlihat di screenshot.
+- `browser_click` menerima `text` (gulir seperti ctrl+F lalu klik) dan `selector`; `browser_type_text` menerima `role`+`name`, `selector`, atau `targetText` dan mengklik field sebelum mengetik.
+- `browser_status` menyebut browser yang terhubung, jumlah tab, dan alasan drive tidak menemukan halaman.
+
+Angka latency pada tabel 4.2 tidak diukur ulang untuk tiga tool baru; klaim yang berdiri adalah bentuk permukaan dan bukti perilaku di [proof/2026-12-01-native-tools.md](proof/2026-12-01-native-tools.md), bukan latency baru.

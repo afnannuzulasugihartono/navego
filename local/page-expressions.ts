@@ -875,3 +875,102 @@ export const SERP_EXPRESSION = `(() => {
   const text = rawText.slice(0, MAX_TEXT);
   return { text, url: location.href, title: document.title, links, truncated };
 })()`;
+
+// THE CONTROLS ARE COLLECTED FROM THE DOM AND NOT FROM THE ACCESSIBILITY TREE.
+// The accessibility tree carries what the browser shows now, so a menu that opens on hover carries nothing until it opens - and the agent that needs the menu cannot know which trigger opens it.
+// The DOM keeps the menu: a hidden button, a nested item, an icon-only control with a title - all of them are in the markup, so one walk finds them and says which of them the page is hiding.
+
+// THE HIDDEN ONES ARE REPORTED AND NOT DROPPED.
+// A hidden control is the one an agent cannot see in a screenshot, so it is exactly the one it needs named.
+// It is reported with hidden: true and the reason, never as if it were on screen.
+
+// THE NAME IS THE FIRST THING THE PERSON READS.
+// The accessible name is the label, the text is the label, the value and the placeholder are the label; the first one that says something wins, and a control with no name at all is reported as nameless rather than dropped, because an unnamed button is still a button.
+
+export function controlsExpression(limit: number): string {
+  return `(() => {
+    const LIMIT = ${limit};
+    const SELECTOR = 'a[href], button, input, textarea, select, summary, details, [role="button"], [role="link"], [role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="tab"], [role="option"], [role="checkbox"], [role="radio"], [role="switch"], [role="textbox"], [role="searchbox"], [role="combobox"], [role="slider"], [role="spinbutton"], [contenteditable="true"], [onclick]';
+    const ROLE_OF = { A: 'link', BUTTON: 'button', INPUT: 'textbox', TEXTAREA: 'textbox', SELECT: 'combobox', SUMMARY: 'button', DETAILS: 'group' };
+    const nameOf = (el) => {
+      const aria = el.getAttribute ? (el.getAttribute('aria-label') || '') : '';
+      if (aria.trim()) return aria.trim();
+      const labelledby = el.getAttribute ? el.getAttribute('aria-labelledby') : '';
+      if (labelledby) {
+        const parts = labelledby.split(/\\s+/).map((id) => {
+          const node = document.getElementById(id);
+          return node ? (node.innerText || node.textContent || '') : '';
+        });
+        const joined = parts.join(' ').replace(/\\s+/g, ' ').trim();
+        if (joined) return joined;
+      }
+      const text = (el.innerText || el.textContent || '').replace(/\\s+/g, ' ').trim();
+      if (text) return text.slice(0, 120);
+      const value = typeof el.value === 'string' ? el.value.trim() : '';
+      if (value) return value.slice(0, 120);
+      const title = el.getAttribute ? (el.getAttribute('title') || '') : '';
+      if (title.trim()) return title.trim();
+      const placeholder = el.getAttribute ? (el.getAttribute('placeholder') || '') : '';
+      if (placeholder.trim()) return placeholder.trim();
+      const alt = el.querySelector ? el.querySelector('img[alt]') : null;
+      if (alt && alt.getAttribute('alt')) return alt.getAttribute('alt').trim();
+      return '';
+    };
+    const roleOf = (el) => {
+      const role = el.getAttribute ? (el.getAttribute('role') || '') : '';
+      if (role.trim()) return role.trim().split(' ')[0];
+      const type = (el.getAttribute ? el.getAttribute('type') : '') || '';
+      if (el.tagName === 'INPUT') {
+        if (type === 'checkbox') return 'checkbox';
+        if (type === 'radio') return 'radio';
+        if (type === 'submit' || type === 'button' || type === 'reset') return 'button';
+        if (type === 'range') return 'slider';
+        if (type === 'number') return 'spinbutton';
+        if (type === 'search') return 'searchbox';
+        return 'textbox';
+      }
+      return ROLE_OF[el.tagName] || el.tagName.toLowerCase();
+    };
+    const hiddenWhy = (el) => {
+      const style = window.getComputedStyle(el);
+      if (style.display === 'none') return 'display:none';
+      if (style.visibility === 'hidden' || style.visibility === 'collapse') return 'visibility:hidden';
+      if (Number(style.opacity) === 0) return 'opacity:0';
+      const rect = el.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return 'no box';
+      if (el.closest && el.closest('[hidden]')) return 'hidden attribute';
+      if (el.closest && el.closest('[aria-hidden="true"]')) return 'aria-hidden';
+      return '';
+    };
+    const out = [];
+    const seen = new Set();
+    for (const el of document.querySelectorAll(SELECTOR)) {
+      if (out.length >= LIMIT) break;
+      const hidden = hiddenWhy(el);
+      const name = nameOf(el);
+      if (!name && hidden) continue;
+      const rect = el.getBoundingClientRect();
+      const row = {
+        role: roleOf(el),
+        name: name || '(no name)',
+        hidden: hidden ? true : false,
+        why: hidden,
+        disabled: el.disabled === true || el.getAttribute('aria-disabled') === 'true',
+        expanded: el.getAttribute ? (el.getAttribute('aria-expanded') || '') : '',
+        haspopup: el.getAttribute ? (el.getAttribute('aria-haspopup') || '') : '',
+        tag: el.tagName.toLowerCase()
+      };
+      if (!hidden) {
+        row.x = Math.round(rect.x + rect.width / 2);
+        row.y = Math.round(rect.y + rect.height / 2);
+        row.w = Math.round(rect.width);
+        row.h = Math.round(rect.height);
+      }
+      const key = row.role + '|' + row.name + '|' + row.tag;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push(row);
+    }
+    return out;
+  })()`;
+}

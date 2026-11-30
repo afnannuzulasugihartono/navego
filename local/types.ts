@@ -28,6 +28,7 @@ export interface Driver {
   clickRow: DriverMethod;
   close: DriverMethod;
   computed: DriverMethod;
+  controls: DriverMethod;
   dialogPress: DriverMethod;
   dialogState: DriverMethod;
   dialogType: DriverMethod;
@@ -39,6 +40,7 @@ export interface Driver {
   front: DriverMethod;
   guide: DriverMethod;
   hasFocus: DriverMethod;
+  history: DriverMethod;
   hover: DriverMethod;
   interceptFileChooser: DriverMethod;
   key: DriverMethod;
@@ -50,6 +52,7 @@ export interface Driver {
   pageLook: DriverMethod;
   pageState: DriverMethod;
   read: DriverMethod;
+  reload: DriverMethod;
   resolve: DriverMethod;
   scroll: DriverMethod;
   settle: DriverMethod;
