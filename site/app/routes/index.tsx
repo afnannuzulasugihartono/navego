@@ -12,13 +12,13 @@ import { announceSession, getReturnTo, proveSession, storeEmail, storeRefreshTok
 import popupProof from '../../../docs/store/screenshots/popup-pair-1280x800.png';
 import portalProof from '../../../docs/proof/extension-portal.jpg';
 import '../components/proof-shot.css';
-import '../components/trust-rail.css';
 
 // The screenshots and the five-run numbers are read from files already in the repo, not from a claim written for this page.
 
 const REPO_URL = 'https://github.com/afnannuzulasugihartono/navego';
 const POPUP_SHOT = `${REPO_URL}/blob/main/docs/store/screenshots/popup-pair-1280x800.png`;
 const PORTAL_SHOT = `${REPO_URL}/blob/main/docs/proof/extension-portal.jpg`;
+const FIVE_RUN_NOTE = `${REPO_URL}/blob/main/docs/proof/2026-11-27-engineer.md`;
 const STARTING_PRICE_USD = 1;
 
 export function meta() {
@@ -70,64 +70,52 @@ export default function Index() {
           }
         }, null, 2) }} />
       <SiteHeader current="/" />
-      <main className="auth-stage">
-        <section className="page-hero" aria-labelledby="value-title">
-          <div className="wrap">
-            <h1 id="value-title">Dari prompt jadi berkas.</h1>
-            <p className="lede">{COPY.productLine}</p>
-            <ol className="hero-steps">
-              {COPY.steps.map((step) => <li key={step}>{step}</li>)}
-            </ol>
-            <p className="price-line"><strong>{COPY.priceLine(STARTING_PRICE_USD)}</strong> Rincian di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>.</p>
-            <div className="hero-cta">
-              <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
-              <Link className="btn btn-ghost" to="/unduh" onClick={() => trackUiClick('hero-secondary', '/')}>Semua cara memasang</Link>
-            </div>
-            <p className="note">macOS dan Linux: <Link to="/unduh">unduh .zip</Link> dari halaman Unduh. Sudah punya akun? <Link to="/dashboard">Buka dashboard</Link>.</p>
-            <div className="proof-chips">
-              <a className="chip" href={REPO_URL} rel="noreferrer">Kode MIT</a>
-              <a className="chip" href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>
-              <a className="chip" href={POPUP_SHOT} rel="noreferrer">Tangkapan layar asli</a>
-            </div>
-
-            <div className="card">
-              {phase === 'form' ? (
-                <CopyCommand
-                  id="landing-install"
-                  label="Windows"
-                  command={WINDOWS_INSTALL_COMMAND}
-                  buttonLabel="Salin perintah"
-                  successMessage="Perintah disalin. Jalankan di PowerShell."
-                  onCopied={() => recordInstallCopy('landing')}
-                />
-              ) : null}
+      <main>
+        <section className="page-hero landing-hero" aria-labelledby="value-title">
+          <div className="wrap landing-grid">
+            <div className="landing-copy">
+              <h1 id="value-title">Dari prompt jadi berkas.</h1>
+              <p className="lede">{COPY.productLine}</p>
+              <p className="price-line"><strong>{COPY.priceLine(STARTING_PRICE_USD)}</strong> Rincian di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>.</p>
+              <div className="hero-cta">
+                <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
+                <Link className="btn btn-ghost" to="/unduh" onClick={() => trackUiClick('hero-secondary', '/')}>Semua cara memasang</Link>
+              </div>
+              <p className="note">macOS dan Linux: <Link to="/unduh">unduh .zip</Link>. Sudah punya akun? <Link to="/dashboard">Buka dashboard</Link>.</p>
+              <div className="proof-chips">
+                <a className="chip" href={REPO_URL} rel="noreferrer">Kode MIT</a>
+                <a className="chip" href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>
+                <a className="chip" href={POPUP_SHOT} rel="noreferrer">Tangkapan layar asli</a>
+              </div>
+              <ol className="hero-steps">
+                {COPY.steps.map((step) => <li key={step}>{step}</li>)}
+              </ol>
             </div>
 
-            <div className="card">
-              <p className="note"><strong>27 November 2026, lima kali jalan</strong> mengambil surat dari Google Drive dengan sesi yang sudah masuk. Ini halaman pertama salah satu hasilnya; nama, NIM, dan tanda tangan diburam atas permintaan pemilik, isi lainnya utuh:</p>
-              <figure className="proof-figure">
+            <div className="landing-art">
+              <figure className="proof-sheet">
                 <img
                   src="/proof/navego-drive-pdf-page1.jpg"
                   width={780}
                   height={1103}
-                  loading="lazy"
-                  alt="Halaman pertama surat keputusan rektor yang diunduh Navego: dokumen asli, bukan gambar contoh; nama, NIM, dan tanda tangan diburam."
+                  alt="Halaman pertama surat keputusan rektor yang diunduh Navego: dokumen asli, nama, NIM, dan tanda tangan diburam."
                 />
-                <figcaption>Hasil unduhan Navego, bukan tiruan. 578.104 byte, dua halaman.</figcaption>
+                <figcaption>Hasil asli, nama, NIM, dan tanda tangan diburam.</figcaption>
               </figure>
-              <ul>
-                <li><strong>2 dari 5</strong> menghasilkan PDF dua halaman terverifikasi: <code>%PDF-1.5</code>, dua objek <code>/Type /Page</code>.</li>
-                <li><strong>3 dari 5</strong> mengunduh berkas. Dua yang gagal kehabisan jatah sesi bersama - bukan karena halamannya.</li>
-                <li>Dua cacat ditemukan dan diperbaiki: ZIP diterima sebagai <code>.pdf</code>, dan status <code>settled: true</code> muncul pada grid yang belum render.</li>
-              </ul>
-              <figure className="figure">
-                <img className="proof-shot" src={popupProof} alt="Popup ekstensi Navego dengan tombol Pair this browser" />
-                <figcaption>Tangkapan layar asli: <a href={POPUP_SHOT} rel="noreferrer">popup ekstensi saat pairing</a>.</figcaption>
-              </figure>
-              <p className="note"><a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md">Baca catatan lima kali jalan, termasuk yang gagal →</a></p>
-              <p className="note"><Link to="/panduan-mcp-chrome-login">Panduan: pakai MCP di Chrome yang sudah Anda masuki →</Link></p>
-            </div>
 
+              <div className="card install-card">
+                {phase === 'form' ? (
+                  <CopyCommand
+                    id="landing-install"
+                    label="Windows"
+                    command={WINDOWS_INSTALL_COMMAND}
+                    buttonLabel="Salin perintah"
+                    successMessage="Perintah disalin. Jalankan di PowerShell."
+                    onCopied={() => recordInstallCopy('landing')}
+                  />
+                ) : null}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -135,7 +123,7 @@ export default function Index() {
           <div className="wrap">
             <div className="section-head">
               <div><h2 id="bukti-title" className="section-title">Bukti yang bisa Anda periksa.</h2></div>
-              <p className="section-note">Tangkapan layar asli, berkas asli, dan angka yang kami ukur sendiri.</p>
+              <p className="section-note">Tangkapan layar asli, berkas asli, angka yang kami ukur sendiri.</p>
             </div>
             <div className="stat-strip">
               <div className="stat"><b>5</b><span>uji, satu tugas</span></div>
@@ -144,23 +132,25 @@ export default function Index() {
             </div>
             <div className="tile-grid mt-6">
               <article className="tile">
+                <h3>Berkas yang bisa Anda buka</h3>
+                <p>578.104 byte, dua halaman. Nama, NIM, dan tanda tangan diburam atas permintaan pemilik.</p>
+                <p>
+                  <a href="/contoh/laporan-keuangan-2026-09.xlsx" download>Laporan (.xlsx)</a> ·
+                  <a href="/contoh/rencana-pemasaran-2027.docx" download> Rencana (.docx)</a> ·
+                  <a href="/contoh/rencana-strategis-2027.pptx" download> Deck (.pptx)</a>
+                </p>
+              </article>
+              <article className="tile">
                 <h3>Halaman tempat berkas diambil</h3>
                 <img className="proof-shot" src={portalProof} alt="Portal contoh dengan tombol Unduh CSV yang ditandai" />
-                <p>Tangkapan layar asli dari <a href={PORTAL_SHOT} rel="noreferrer">docs/proof/extension-portal.jpg</a>.</p>
-              </article>
-              <article className="tile">
-                <h3>Berkas yang bisa Anda buka</h3>
-                <p>Unduh contoh hasil kerja, lalu periksa isinya sendiri.</p>
-                <p><a href="/contoh/laporan-keuangan-2026-09.xlsx" download>Laporan keuangan (.xlsx) →</a></p>
-                <p><a href="/contoh/rencana-pemasaran-2027.docx" download>Rencana pemasaran (.docx) →</a></p>
-                <p><a href="/contoh/rencana-strategis-2027.pptx" download>Rencana strategis (.pptx) →</a></p>
-              </article>
-              <article className="tile">
-                <h3>Fakta yang bisa dicek</h3>
-                <p>Kode di <a href={REPO_URL} rel="noreferrer">GitHub</a> dengan lisensi MIT, paket <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>, 40 tool MCP, dan manifes di <a href="/mcp">halaman Pasang MCP</a>.</p>
-                <p>Batas jujur: belum Firefox atau Safari, belum di Chrome Web Store, dan hasil CAPTCHA atau anti-bot bergantung pada situs. Password, OTP, dan CVV selalu ditolak.</p>
+                <p><a href={PORTAL_SHOT} rel="noreferrer">Tangkapan layar asli</a></p>
               </article>
             </div>
+            <p className="note mt-6">Batas jujur: belum Firefox atau Safari, belum di Chrome Web Store. Password, OTP, dan CVV selalu ditolak. <a href={FIVE_RUN_NOTE} rel="noreferrer">Baca catatan lima kali jalan, termasuk yang gagal →</a> · <Link to="/panduan-mcp-chrome-login">Panduan MCP di Chrome yang sudah masuk →</Link></p>
+            <details className="note-details mt-4">
+              <summary>Tangkapan layar popup extension</summary>
+              <img className="proof-shot" src={popupProof} alt="Popup ekstensi Navego dengan tombol Pair this browser" />
+            </details>
           </div>
         </section>
       </main>

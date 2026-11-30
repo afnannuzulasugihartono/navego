@@ -9,15 +9,15 @@ import fs from 'node:fs';
 import { COPY } from '../../site/app/data/copy.ts';
 
 const source = fs.readFileSync('site/app/routes/index.tsx', 'utf8');
-const hero = source.slice(source.indexOf('<section className="page-hero"'), source.indexOf('</section>'));
+const hero = source.slice(source.indexOf('<section className="page-hero'), source.indexOf('</section>'));
 
 test('the four steps come from one list, not a repeated paragraph', () => {
   assert.match(hero, /COPY\.steps\.map/);
   assert.ok(!hero.includes('Langkah berikutnya'), 'the old numbered paragraph is gone');
   assert.equal(COPY.steps.length, 4);
-  assert.match(COPY.steps[0] ?? '', /perintah pemasangan/);
+  assert.match(COPY.steps[0] ?? '', /Pasang/);
   assert.match(COPY.steps[1] ?? '', /Masuk/);
-  assert.match(COPY.steps[2] ?? '', /dashboard/);
+  assert.match(COPY.steps[2] ?? '', /Pair/);
   assert.match(COPY.steps[3] ?? '', /berkas/);
 });
 

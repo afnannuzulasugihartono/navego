@@ -19,4 +19,4 @@ Deploy run 46329653241 on head b1d1d4d1. The strict grader caught the price CTA 
 
 ## Visual hierarchy
 
-Deploy run 46333078548 on head 9807e74d. Verified in the real browser: numbered step cards, stronger price line and chip-shaped proof links replace the tiny bullet list. 	ests/site/visual-hierarchy.test.ts pins the classes; npm test, npm run check and browser test green.
+Deploy run 46333078548 on head 9807e74d. Verified in the real browser: numbered step cards, stronger price line and chip-shaped proof links replace the tiny bullet list. tests/site/visual-hierarchy.test.ts pins the classes; npm test, npm run check and browser test green.

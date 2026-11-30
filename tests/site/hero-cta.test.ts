@@ -14,7 +14,7 @@ const source = fs.readFileSync(path.join(root, 'site', 'app', 'routes', 'index.t
 const footer = fs.readFileSync(path.join(root, 'site', 'app', 'components', 'Chrome.tsx'), 'utf8');
 
 const heroOf = (text: string): string => {
-  const start = text.indexOf('<section className="page-hero"');
+  const start = text.indexOf('<section className="page-hero');
   const end = text.indexOf('</section>', start);
   assert.ok(start >= 0 && end > start, 'the landing page must have a readable hero');
   return text.slice(start, end);
@@ -38,11 +38,13 @@ test('the first screen gives the steps once, then the price and proof', () => {
   assert.ok(!hero.includes('trust-rail-item'), 'no explanatory cards restating the lede');
 });
 
-test('a real screenshot of the extension is on the first screen', () => {
+test('a real artifact and the extension screenshot are on the page', () => {
   assert.match(source, /popupProof from '.*docs\/store\/screenshots\/popup-pair-1280x800\.png'/);
   const hero = heroOf(source);
-  assert.match(hero, /<img className="proof-shot" src=\{popupProof\}/);
+  assert.match(hero, /className="proof-sheet"/);
+  assert.match(hero, /src="\/proof\/navego-drive-pdf-page1\.jpg"/);
   assert.match(hero, /href=\{POPUP_SHOT\}/);
+  assert.match(source, /<img className="proof-shot" src=\{popupProof\}/);
 });
 
 test('the public hero stays an artifact: no account card, only a dashboard way back', () => {

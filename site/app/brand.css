@@ -1,9 +1,9 @@
 /*
  * Navego — brand.css: components and page styles, on the tokens in tokens.css.
- * 2026 product system: a dark task demo, fluid type, elevated shared surfaces.
- * decisions.json -> site-restyle-01.
+ * Minimal paper system: cream ground, ink type, hairlines, one solid action.
+ * decisions.json -> site-restyle-01, site-minimal-01.
  * Flat modern: cream ground, deep navy, one amber accent.
- * The header carries the brand, ordinary product links and one amber CTA; Menu opens the same list on a small screen.
+ * The header carries the brand, ordinary product links and one solid CTA; Menu opens the same list on a small screen.
  * Alignment: left everywhere; center only for symmetric fixed-box icons and figures.
  *
  *
@@ -37,6 +37,7 @@
  * route components — the classes the routes carry - lines 853-966.
  * utility layer — every value below comes from a token - lines 967-1008.
  * consent banner — one first-party cookie, said plainly, fixed to the bottom - lines 1009-1017.
+ * minimal pass — light paper surfaces, one action, fewer choices - lines 1044-1187.
  */
 
 /* ========== header - brand, product links and CTA; Menu opens the same list on a small screen ========== */
@@ -1040,3 +1041,182 @@
 .proof-figure { display: grid; gap: var(--s-2); justify-items: center; margin: var(--s-4) 0; }
 .proof-figure img { inline-size: 100%; max-inline-size: 22rem; block-size: auto; border: 1px solid var(--line-dark); border-radius: var(--radius-sm); box-shadow: var(--shadow-sm); background: var(--paper); }
 .proof-figure figcaption { font-size: var(--text-xs); color: var(--muted); text-align: center; line-height: var(--leading-small); }
+
+/* ========== minimal pass - light ground, hairlines, one action, fewer choices ========== */
+/*
+ * decisions.json -> site-minimal-01.
+ * One focal point, one primary action, proof at the decision point: Hick's law and the Von Restorff effect carry the eye, and the whitespace keeps the reading fluent.
+ */
+
+/* The header is a quiet line, not a dark slab: the brand stays ink on paper. */
+
+.site-header { background: color-mix(in srgb, var(--paper) 92%, transparent); color: var(--ink); border-bottom: 1px solid var(--line); box-shadow: none; }
+.site-header .brand { color: var(--ink); }
+.nav-links a { color: var(--muted-2); }
+.nav-links a:hover, .nav-links a:focus-visible { color: var(--ink); background: var(--panel); }
+.nav-links a[aria-current='page'] { color: var(--ink); box-shadow: inset 0 -2px 0 var(--amber); border-radius: 4px; }
+.header-actions .btn-ghost { background: transparent; border-color: var(--line-dark); color: var(--ink); }
+.header-actions .btn-solid { background: var(--ink); color: #ffffff; box-shadow: none; }
+.header-actions .btn-solid:hover { background: #000000; }
+.nav-toggle { border-color: var(--line-dark); color: var(--ink); }
+.nav-toggle:hover, .nav-toggle:focus-visible { border-color: var(--ink); color: var(--ink); }
+@media (max-width: 1000px) {
+  .nav-links { background: var(--paper); border-bottom: 1px solid var(--line); }
+  .nav-extra { border-top-color: var(--line); }
+  .nav-extra-heading { color: var(--muted); }
+}
+
+/* One solid action; every other control is a quiet outline or a text link. */
+
+.btn { border-radius: 8px; padding: 0.7rem 1.25rem; min-block-size: 2.6rem; }
+.btn-solid { background: var(--ink); color: #ffffff; box-shadow: none; }
+.btn-solid:hover { background: #000000; box-shadow: none; }
+.btn-ghost { background: transparent; border-color: var(--line-dark); color: var(--ink); }
+.btn-ghost:hover { background: var(--panel); border-color: var(--ink); color: var(--ink); }
+
+/* Reading: 14 px notes on a wider measure, no wall of small print. */
+
+.note { font-size: var(--text-sm); color: var(--muted); max-inline-size: 68ch; }
+.lede { max-inline-size: 56ch; }
+
+/* Sub-page heroes: type, air, one hairline. */
+
+.page-hero { padding: clamp(4rem, 7vw, 7rem) 0 clamp(3rem, 5vw, 4rem); background: transparent; border-bottom: 1px solid var(--line); }
+.page-hero h1 { font-size: clamp(2.5rem, 1.8rem + 2.8vw, 4rem); letter-spacing: -0.045em; }
+.page-hero .lede { color: var(--muted); font-size: var(--text-lg); max-inline-size: 44ch; }
+
+.section, .band { padding-block: clamp(4rem, 7vw, 7rem); }
+.section-head { margin-bottom: clamp(2rem, 3vw, 3rem); }
+.section-note { max-inline-size: 40ch; color: var(--muted); }
+
+/* The landing hero: promise left, the produced file right, nothing decorative. */
+
+.landing-hero { position: static; isolation: auto; overflow: visible; background: transparent; border-bottom: 1px solid var(--line); padding: clamp(3rem, 5vw, 5rem) 0 clamp(3rem, 5vw, 4rem); }
+.landing-hero::before { content: none; }
+.landing-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(2.5rem, 5vw, 5rem); align-items: center; }
+.landing-hero .landing-grid { justify-items: stretch; gap: clamp(2.5rem, 5vw, 5rem); }
+.landing-copy { display: grid; justify-items: start; gap: var(--s-3); }
+.landing-copy h1 { color: var(--ink); font-size: clamp(3rem, 2rem + 3.4vw, 4.75rem); line-height: 1.02; letter-spacing: -0.05em; }
+.landing-copy .lede { color: var(--muted); font-size: var(--text-xl); max-inline-size: 34ch; }
+.landing-copy .note { color: var(--muted); margin-top: 0; }
+.landing-hero .hero-steps { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; width: 100%; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.landing-hero .hero-steps li { background: transparent; border: 0; border-radius: 0; padding: var(--s-3) var(--s-2) var(--s-3) 2rem; color: var(--ink); font-weight: 500; font-size: var(--text-sm); }
+.landing-hero .hero-steps li + li { border-left: 1px solid var(--line); }
+.landing-hero .hero-steps li::before { left: 0.4rem; inline-size: 1.25rem; block-size: 1.25rem; font-size: 0.65rem; background: transparent; border: 1px solid var(--line-dark); color: var(--muted); }
+.landing-hero .price-line { display: block; color: var(--muted); }
+.landing-hero .price-line strong { color: var(--ink); }
+.landing-hero .price-line a { color: var(--ink); }
+.landing-hero .proof-chips { gap: var(--s-4); }
+.landing-hero .proof-chips .chip { background: transparent; border: 0; border-radius: 0; padding: 0; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; }
+.landing-hero .proof-chips .chip:hover { background: transparent; color: var(--ink); }
+
+.landing-art { display: grid; gap: var(--s-4); justify-items: stretch; align-content: center; }
+.proof-sheet { display: grid; gap: var(--s-2); justify-items: center; inline-size: min(17rem, 100%); margin-inline: auto; padding: 0; background: transparent; border-radius: 0; box-shadow: none; transform: none; }
+.proof-sheet img { display: block; inline-size: 100%; block-size: auto; border: 1px solid var(--line-dark); border-radius: 2px; }
+.proof-sheet figcaption { font-size: var(--text-xs); color: var(--muted); text-align: center; line-height: var(--leading-small); }
+.install-card { background: transparent; border: 1px solid var(--line); box-shadow: none; padding: var(--s-2); }
+.install-card .command-row { display: grid; grid-template-columns: 1fr; gap: var(--s-2); background: var(--panel); border: 1px solid var(--line); }
+.install-card .command-row__label, .install-card .command-row__code, .install-card .command-row .btn { inline-size: 100%; min-inline-size: 0; }
+.install-card .command-row__code { white-space: normal; overflow-wrap: anywhere; color: var(--ink); }
+.install-card .command-row__label { color: var(--muted); }
+.install-card .copy-feedback { color: var(--muted); }
+.install-card .btn-solid { background: var(--ink); }
+
+@media (max-width: 980px) {
+  .landing-hero .landing-grid { grid-template-columns: 1fr; gap: var(--s-7); }
+  .landing-copy .lede { max-inline-size: 46ch; }
+}
+@media (max-width: 720px) {
+  .landing-hero .hero-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .landing-hero .hero-steps li:nth-child(3) { border-left: 0; }
+}
+@media (max-width: 420px) {
+  .landing-hero .hero-steps { grid-template-columns: 1fr; }
+  .landing-hero .hero-steps li + li { border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* Surfaces are hairlines on paper, with no lift: the content is the object. */
+
+.card, .tile, .tile-xl, .value-card, .start-card { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; box-shadow: none; }
+.tile:hover, .tile-xl:hover, .value-card:hover, .card:hover, .start-card:hover { transform: none; box-shadow: none; border-color: var(--line-dark); }
+
+/* Numbers on the page, not a dark box. */
+
+.stat-strip { background: transparent; color: var(--ink); border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: var(--s-5) 0; }
+.stat b { color: var(--ink); }
+.stat span { color: var(--muted); }
+
+/* Pricing: one hairline card per plan, the price is the largest mark. */
+
+.plans--dense { grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr)); }
+.plan { gap: var(--s-3); padding: var(--s-5); border-radius: 10px; box-shadow: none; }
+.plan-price { font-size: clamp(2rem, 1.6rem + 1.4vw, 2.75rem); line-height: 1; }
+.plan-price small { display: block; margin-top: var(--s-1); font-size: var(--text-xs); }
+.plan li { font-size: var(--text-sm); color: var(--muted); }
+.proof-line { display: block; margin: 0 0 var(--s-5); padding: var(--s-3) 0; border: 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); border-radius: 0; background: transparent; box-shadow: none; font-size: var(--text-sm); color: var(--muted); }
+
+/* Auth: one centered card, hairline only. */
+
+.auth-stage { display: grid; place-items: center; min-height: 78vh; background: transparent; }
+.auth-shell { inline-size: min(28rem, calc(100% - 2 * var(--gutter))); margin: clamp(3rem, 7vw, 6rem) auto; }
+.auth-shell .card { padding: clamp(1.5rem, 4vw, 2.25rem); border: 1px solid var(--line); box-shadow: none; }
+.provider { border-radius: 8px; }
+.provider:hover { transform: none; box-shadow: none; border-color: var(--ink); }
+.divider { text-transform: none; letter-spacing: 0; font-size: var(--text-sm); }
+
+/* The closing band and the dark permission band become paper with a hairline. */
+
+.cta-band { background: transparent; color: var(--ink); border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; padding: var(--s-7) 0 0; }
+.cta-band h2 { color: var(--ink); }
+.cta-band p { color: var(--muted); }
+.cta-band .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-dark); }
+.cta-band .btn-ghost:hover { background: var(--panel); color: var(--ink); border-color: var(--ink); }
+.band-dark { background: var(--panel); color: var(--ink); }
+.band-dark h2, .band-dark h3, .band-dark .section-title { color: var(--ink); }
+.band-dark p, .band-dark li { color: var(--muted); }
+.band-dark .section-note { color: var(--muted); }
+.band-dark .card, .value-card--dark { background: var(--paper); border-color: var(--line); }
+.band-dark .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-dark); }
+
+/* Footer: the page ends on the same paper. */
+
+.site-footer { background: transparent; color: var(--muted); border-top: 1px solid var(--line); }
+.site-footer h3 { color: var(--ink); }
+.site-footer a { color: var(--muted); }
+.site-footer a:hover { color: var(--ink); }
+.footer-tag { color: var(--muted); }
+.footer-bar { border-top-color: var(--line); color: var(--muted); }
+.footer-bar a { color: var(--muted); }
+.brand--footer { color: var(--ink); }
+
+/* Reading pages keep a calm measure. */
+
+.docs-layout { gap: clamp(2rem, 4vw, 3.5rem); }
+.docs-body :is(p, li) { max-inline-size: 68ch; }
+.article-body :is(p, li) { max-inline-size: 68ch; font-size: var(--text-lg); line-height: 1.7; }
+.article-body h2 { margin-top: var(--s-8); }
+
+.note-details { margin-top: var(--s-3); border: 1px solid var(--line); border-radius: 8px; background: transparent; padding: var(--s-2) var(--s-3); max-inline-size: 68ch; }
+.note-details summary { cursor: pointer; font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+.note-details p { margin-top: var(--s-2); font-size: var(--text-sm); color: var(--muted); }
+.auth-known { display: grid; gap: var(--s-2); padding: var(--s-3); border: 1px solid var(--line); border-radius: 8px; background: transparent; }
+.auth-known .note { margin: 0; }
+
+/* One code surface: the command is ink on paper everywhere, not a navy block. */
+
+.command-row { background: var(--panel); border: 1px solid var(--line); }
+.command-row__label { color: var(--muted); }
+.command-row__code { color: var(--ink); }
+.command-row .btn-solid { background: var(--ink); color: #ffffff; }
+.divider::before, .divider::after { content: ''; }
+
+/* The consent bar is part of the paper, not a dark overlay on it. */
+
+.consent-banner { background: color-mix(in srgb, var(--paper) 96%, transparent); color: var(--ink); border-top: 1px solid var(--line); }
+.consent-banner p { color: var(--muted); }
+.consent-banner code { background: var(--panel); border-color: var(--line); color: var(--ink); }
+.consent-banner .btn-solid { background: var(--ink); color: #ffffff; }
+.consent-banner .btn-ghost { background: transparent; color: var(--ink); border-color: var(--line-dark); }
+.consent-details { flex: 0 0 auto; font-size: var(--text-xs); color: var(--muted); }
+.consent-details summary { cursor: pointer; }
+.consent-details p { margin-top: var(--s-2); max-inline-size: 48ch; }

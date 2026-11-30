@@ -132,7 +132,11 @@ function CookieConsent() {
   return (
     <div className="consent-banner" role="region" aria-label="Persetujuan cookie">
       <div className="wrap consent-inner">
-        <p className="consent-copy">Navego memakai tiga cookie first-party: <code>navego_consent</code> (mengingat pilihan ini), <code>navego_region</code> (mengingat kawasan harga Anda), dan <code>oa_device_id</code> (mengingat instance browser untuk pairing). Tidak ada analytics, iklan, atau pelacakan. <Link to="/privasi#cookie">Detail di Kebijakan Privasi</Link></p>
+        <p className="consent-copy">Tiga cookie first-party. Tidak ada analytics, iklan, atau pelacakan. <Link to="/privasi#cookie">Detail di Kebijakan Privasi</Link></p>
+        <details className="consent-details">
+          <summary>Cookie</summary>
+          <p><code>navego_consent</code> mengingat pilihan ini, <code>navego_region</code> mengingat kawasan harga Anda, dan <code>oa_device_id</code> mengingat instance browser untuk pairing.</p>
+        </details>
         <div className="hero-cta">
           <button className="btn btn-solid btn-sm" type="button" onClick={() => decide('granted')}>Accept cookies</button>
           <button className="btn btn-ghost btn-sm" type="button" onClick={() => decide('denied')}>Tolak</button>

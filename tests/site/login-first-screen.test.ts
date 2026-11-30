@@ -10,7 +10,7 @@ import fs from 'node:fs';
 const page = fs.readFileSync('site/app/routes/masuk.tsx', 'utf8');
 
 test('the login page has one heading and three sign-in paths', () => {
-  assert.equal((page.match(/<h1>/g) ?? []).length, 1);
+  assert.equal((page.match(/<h1[\s>]/g) ?? []).length, 1);
   assert.ok(page.includes('id="googleButton"'));
   assert.ok(page.includes('id="githubButton"'));
   assert.ok(page.includes('Kirim tautan masuk'));

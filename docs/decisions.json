@@ -1120,6 +1120,17 @@
       }
     },
     {
+      "id": "site-minimal-01",
+      "scope": "web/components",
+      "file": "site/app/brand.css",
+      "decision": "The site becomes a minimalist paper surface: a light header and footer, hairline borders instead of shadows and gradients, one ink primary action, and fewer choices on the first screen. The price, the action and the proof sit together, and the four steps move below them as a quiet how-it-works row.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-11-30: 'buat desain web minimalis' and 'gunakan psikologi' - a calm surface with the decision and the proof in one glance",
+        "also": "https://lawsofux.com/hicks-law/ (fewer choices shorten the decision); https://lawsofux.com/von-restorff-effect/ (one distinct action draws the eye); https://www.nngroup.com/articles/minimize-cognitive-load/ (short copy and whitespace keep the page fluent)"
+      }
+    },
+    {
       "id": "site-header-sticky-01",
       "scope": "web/components",
       "file": "site/app/brand.css",

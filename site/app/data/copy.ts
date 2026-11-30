@@ -7,14 +7,14 @@
 // A route that needs the sentence imports it instead of restating it.
 
 export const COPY = {
-  productLine: 'Agent AI di Chrome yang sudah Anda masuki: satu perintah, hasilnya berkas di komputer Anda.',
+  productLine: 'Agent AI di Chrome yang sudah masuk: satu perintah, satu berkas.',
   priceLine: (price: number): string => `Mulai $${price} sekali bayar, berlaku satu bulan.`,
   proofLine: 'Kode MIT, paket npm, dan catatan lima kali jalan bisa Anda periksa.',
   firstAction: 'Lihat harga',
   steps: [
-    'Jalankan perintah pemasangan di komputer Anda.',
-    'Masuk dengan Google, GitHub, atau tautan email.',
-    'Pasangkan browser Anda di dashboard.',
-    'Berikan tugas; hasilnya menjadi berkas.'
+    'Pasang extension',
+    'Masuk',
+    'Pair browser',
+    'Minta berkas'
   ]
 } as const;

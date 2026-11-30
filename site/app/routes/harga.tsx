@@ -36,12 +36,12 @@ const EUROPE_PLANS = [
 ] as const;
 
 const QA = [
-  ['rencana', 'Plan, bukan langganan', 'Sekali beli. Aktif setelah pembayaran dikonfirmasi. Starter, Basic, Plus, Pro, dan Advanced berlaku satu bulan; Business enam bulan; Enterprise satu tahun. Tidak ada perpanjangan otomatis.'],
+  ['rencana', 'Plan, bukan langganan', 'Sekali beli. Aktif setelah pembayaran dikonfirmasi. Starter sampai Advanced berlaku 1 bulan; Business 6 bulan; Enterprise 1 tahun.'],
   ['kuota', 'Kuota harian', 'Kuota hari ini habis hari ini. Tidak diakumulasikan.'],
-  ['fitur', 'Semua fitur, bukan tier yang dikebiri', 'Asia/Arab/Afrika: lima plan dasar. Eropa/AS: Starter, Pro, Business, Enterprise — dua terakhir dengan prioritas dukungan.'],
-  ['paypal', 'Bayar dengan PayPal', 'Selesaikan di PayPal. Anda bisa bayar tanpa akun, lalu masuk dan mengklaim order Anda. Plan aktif setelah pembayaran dikonfirmasi.'],
-  ['biaya', 'Biaya di luar plan', 'Navego tidak menambah markup token atau biaya proxy. Model AI yang sudah Anda pakai ditagih oleh provider Anda sendiri, sesuai tarif mereka.'],
-  ['gagal', 'Pekerjaan gagal, kuota tidak dikembalikan', 'Kuota yang sudah terpakai tetap terpakai walau pekerjaannya gagal — kuota dihitung per hari. Kalau Anda yakin ada kesalahan, sampaikan lewat form dukungan di halaman Dukungan.']
+  ['fitur', 'Semua fitur, bukan tier yang dikebiri', 'Asia, Arab, dan Afrika: lima plan dasar. Eropa dan AS: Starter, Pro, Business, Enterprise.'],
+  ['paypal', 'Bayar dengan PayPal', 'Bayar di PayPal, dengan atau tanpa akun. Masuk setelah bayar untuk mengklaim plan.'],
+  ['biaya', 'Biaya di luar plan', 'Tidak ada markup token atau biaya proxy. Provider AI Anda menagih sesuai tarifnya.'],
+  ['gagal', 'Pekerjaan gagal, kuota tidak dikembalikan', 'Kuota dihitung per hari; pekerjaan yang gagal tidak mengembalikannya. Ada kendala? Kirim lewat Dukungan.']
 ] as const;
 
 export default function Harga() {
@@ -328,8 +328,7 @@ export default function Harga() {
       <h2 id={`usd-${slot}-${plan.id}`} className="plan-price">{plan.price}<small> sekali bayar, {plan.id === 'plan.usd-17' ? 'berlaku 6 bulan' : plan.id === 'plan.usd-33' ? 'berlaku 1 tahun' : 'berlaku 1 bulan'}</small></h2>
       <ul>
         <li>{plan.quota}</li>
-        <li>36 primitive browser</li>
-        <li>{plan.premium ? 'Semua tool plus statement, VM, remote drive, prioritas sesi' : 'Semua 40 tool MCP'}</li>
+        <li>{plan.premium ? '40 tool MCP + prioritas dukungan' : '40 tool MCP, 36 primitive'}</li>
       </ul>
       <button className="btn btn-solid btn-sm w-full" type="button" disabled={buyPending !== null} onClick={() => buy(plan.id, planKey)}>{buyPending === planKey ? 'Menyiapkan…' : 'Beli dengan PayPal'}</button>
       {feedback ? (
@@ -351,7 +350,7 @@ export default function Harga() {
         <section className="page-hero">
           <div className="wrap">
             <h1>Harga yang bisa Anda hitung.</h1>
-            <p className="lede">Mulai $1. Bayar sekali. Tidak ada perpanjangan otomatis, tidak ada tagihan tersembunyi.</p>
+            <p className="lede">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
           </div>
         </section>
 
@@ -376,16 +375,16 @@ export default function Harga() {
             <div className="wrap">
               {country && bandForCountry(country) ? (
                 <p className="section-note section-note--flush">
-                  Kawasan ({source === 'device' ? 'perangkat' : source === 'cache' ? 'tersimpan' : 'IP'}): <strong>{regionName(country)}</strong> — plan yang tampil sesuai daya beli kawasan Anda.
+                  Kawasan ({source === 'device' ? 'perangkat' : source === 'cache' ? 'tersimpan' : 'IP'}): <strong>{regionName(country)}</strong>. Harga mengikuti daya beli kawasan Anda.
                 </p>
               ) : (
-                <p className="section-note section-note--flush">Kawasan tidak bisa dideteksi dari IP maupun lokasi perangkat; kedua grup ditampilkan.</p>
+                <p className="section-note section-note--flush">Kawasan tidak terdeteksi; kedua grup ditampilkan.</p>
               )}
               <button className="btn btn-ghost btn-sm mt-2" type="button" onClick={retryWithDevice} disabled={geoBusy}>
                 {geoBusy ? 'Mendeteksi lokasi…' : 'Perbarui dengan lokasi saya'}
               </button>
               {geoError ? <p className="status warn mt-2" role="status">{geoError}</p> : null}
-              <p className="note mt-2">Perangkat dipakai lebih dulu — akurat di balik VPN. Koordinat tidak disimpan. Cookie navego_region tersimpan hanya jika Anda setuju di banner bawah.</p>
+              <p className="note mt-2">Koordinat tidak disimpan. Cookie kawasan hanya dengan persetujuan Anda.</p>
             </div>
           </section>
         ) : null}
@@ -395,13 +394,12 @@ export default function Harga() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <h2 id="asiaTitle" className="section-title">Kawasan berdaya beli rendah — $1 sampai $9.</h2>
+                <h2 id="asiaTitle" className="section-title">Kawasan berdaya beli rendah.</h2>
               </div>
-              <p className="section-note">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
             </div>
             {/* A cold buyer reaches /harga from outreach with no evidence on the page, so the three artifacts already published on the homepage sit here at the decision point. */}
             <div onClick={() => trackUiClick('trust-link')}>
-            <p className="note mt-2 center"><strong>Bukti yang bisa dicek:</strong> <a href="https://github.com/afnannuzulasugihartono/navego" rel="noreferrer">kode MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>. <a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md" rel="noreferrer">catatan lima kali jalan: 2 dari 5 PDF dua halaman terverifikasi</a>.</p>
+            <p className="proof-line"><strong>Bukti yang bisa dicek:</strong> <a href="https://github.com/afnannuzulasugihartono/navego" rel="noreferrer">kode MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>. <a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md" rel="noreferrer">catatan lima kali jalan: 2 dari 5 PDF dua halaman terverifikasi</a>.</p>
             </div>
             <div className="plans plans--dense" role="list">
               {ASIA_PLANS.map((plan) => PlanCard(plan, 'asia'))}
@@ -415,9 +413,8 @@ export default function Harga() {
           <div className="wrap">
             <div className="section-head">
               <div>
-                <h2 id="europeTitle" className="section-title">Kawasan berdaya beli tinggi — termasuk 6 bulan dan tahunan.</h2>
+                <h2 id="europeTitle" className="section-title">Kawasan berdaya beli tinggi.</h2>
               </div>
-              <p className="section-note">Sekali beli. Aktif setelah pembayaran dikonfirmasi. Tidak ada perpanjangan otomatis.</p>
             </div>
             <div className="plans plans--dense" role="list">
               {EUROPE_PLANS.map((plan) => PlanCard(plan, 'europe'))}
@@ -433,7 +430,7 @@ export default function Harga() {
             ) : null}
             {checkoutNote ? <p className="status mt-4 center">{checkoutNote}</p> : null}
             {!activePlanPresent && note ? <p className={`${warn ? 'status warn' : 'status'} mt-4 center`}>{note}</p> : null}
-            <p className="note mt-3 center">Bayar dengan <strong>PayPal</strong>. Bisa tanpa akun: setelah bayar, masuk untuk mengklaim plan ke akun Anda. Plan aktif setelah pembayaran dikonfirmasi.</p>
+            <p className="note mt-3 center">Bayar dengan <strong>PayPal</strong>. Tanpa akun? Masuk setelah bayar untuk mengklaim plan.</p>
           </div>
         </section>
 
@@ -442,7 +439,7 @@ export default function Harga() {
             <h2 id="qaTitle" className="section-title mb-5">Pertanyaan soal plan.</h2>
             <div className="faq">
               {QA.map(([id, q, a]) => (
-                <details key={id} id={id} open={id === 'rencana'}>
+                <details key={id} id={id}>
                   <summary>{q}</summary>
                   <p>{a}</p>
                 </details>

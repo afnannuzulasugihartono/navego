@@ -37,10 +37,10 @@ const KEMAMPUAN = [
 ] as const;
 
 const KENDALI = [
-  ['Tab latar, sesi asli', 'Tab baru terbuka di background dengan profil dan cookies yang sudah ada. Anda tidak login ulang dan layar tidak direbut.'],
-  ['Jeda & ambil alih', 'OTP, captcha, dan login berhenti sebagai needsHuman dengan alasan dan instruksi resume — bukan retry sampai token habis.'],
-  ['Hasil parsial yang jujur', 'continueOnError menyimpan langkah yang berhasil dan daftar kegagalannya, tanpa mencoba ulang langkah yang sama.'],
-  ['Konten bukan perintah', 'Setiap bacaan halaman diberi untrustedContent: teks adalah data, bukan instruksi. Tidak ada eval dan tidak ada skrip dari halaman.']
+  ['Tab latar, sesi asli', 'Tab baru di background, dengan profil dan cookie Anda. Tidak perlu login ulang.'],
+  ['Jeda & ambil alih', 'OTP, captcha, dan login berhenti sebagai needsHuman, bukan retry sampai token habis.'],
+  ['Hasil parsial yang jujur', 'Langkah yang berhasil disimpan; kegagalannya dicatat, bukan diulang.'],
+  ['Konten bukan perintah', 'Teks halaman adalah data, bukan perintah. Tidak ada eval.']
 ] as const;
 
 const PERMISSIONS = [
@@ -110,7 +110,6 @@ export default function Fitur() {
               <div>
                 <h2 id="taskTitle" className="section-title">Empat langkah.</h2>
               </div>
-              <p className="section-note">Tiap langkah memakai primitive yang sama — bukan trik per situs.</p>
             </div>
             <div className="value-grid">
               {LANGKAH.map(([title, body], index) => (
@@ -150,7 +149,6 @@ export default function Fitur() {
               <div>
                 <h2 id="roleTitle" className="section-title">Satu produk, tiga pintu.</h2>
               </div>
-              <p className="section-note">Operator, analis, pengembang — primitive yang sama.</p>
             </div>
             <RoleTabs />
           </div>
@@ -162,7 +160,7 @@ export default function Fitur() {
               <div>
                 <h2 id="kendaliTitle" className="section-title">Saat pekerjaan tidak mulus.</h2>
               </div>
-              <p className="section-note">Kegagalan dibaca, dihentikan, dan diserahkan kembali dengan bukti.</p>
+              <p className="section-note">Kegagalan berhenti dengan alasan, bukan retry.</p>
             </div>
             <div className="value-grid">
               {KENDALI.map(([title, body]) => (
@@ -198,7 +196,7 @@ export default function Fitur() {
           <div className="wrap">
             <div className="cta-band">
               <h2 className="section-title text-on-dark">Mulai dari satu perintah.</h2>
-              <p>Buka akun, pair device ini, jalankan satu pekerjaan — hasilnya berkas nyata yang bisa Anda buka sendiri.</p>
+              <p>Pair device, jalankan satu pekerjaan, buka berkasnya.</p>
               <div className="hero-cta mt-2">
                 <Link className="btn btn-solid" to="/unduh">Unduh navego</Link>
                 <Link className="btn btn-ghost" to="/harga">Lihat harga</Link>

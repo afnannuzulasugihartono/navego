@@ -27,12 +27,12 @@ const BROWSERS = [
 ];
 
 const PERMISSIONS: Array<[string, string]> = [
-  ['tabs', 'Membuka dan menavigasi tab.'],
-  ['scripting', 'Menjaga skrip di halaman tetap hidup.'],
-  ['storage', 'Token dan pengaturan lokal Anda.'],
-  ['alarms', 'Menjadwalkan pemeriksaan berkala.'],
-  ['debugger', 'Klik tepercaya, tangkapan layar, dan pembacaan aksesibilitas.'],
-  ['downloads', 'Menyimpan berkas hasil kerja ke disk Anda.']
+  ['tabs', 'Buka dan pindah tab.'],
+  ['scripting', 'Skrip tetap hidup di halaman.'],
+  ['storage', 'Token dan pengaturan lokal.'],
+  ['alarms', 'Pemeriksaan berkala.'],
+  ['debugger', 'Klik tepercaya dan tangkapan layar.'],
+  ['downloads', 'Simpan berkas ke disk Anda.']
 ];
 
 const BROWSER_SUPPORT: Array<[string, string, string]> = [
@@ -55,7 +55,7 @@ export default function Unduh() {
         <section className="page-hero">
           <div className="wrap">
             <h1>Mulai dari Chrome Anda.</h1>
-            <p className="lede">Di Windows, satu perintah memasang extension tanpa Node dan tanpa Chrome Web Store. Di macOS dan Linux, satu unduhan. Tidak perlu kartu kredit untuk mencoba.</p>
+            <p className="lede">Satu perintah di Windows. Satu .zip di macOS dan Linux. Tanpa Node, tanpa Chrome Web Store.</p>
             <CopyCommand
               id="install"
               label="PowerShell"
@@ -68,7 +68,10 @@ export default function Unduh() {
               <a className="btn btn-ghost" href={`${DOWNLOAD}.zip?for=chrome`} download onClick={() => track('install.click', { browser: 'chrome', artifact: 'zip' })}>Pasang manual (.zip)</a>
               <a className="btn btn-ghost" href="/download/forceinstall.reg" download="navego-forceinstall.reg" onClick={() => track('install.click', { browser: 'windows', artifact: 'reg' })}>Windows .reg</a>
             </div>
-            <p className="note">macOS dan Linux: ekstrak .zip, lalu pilih Load unpacked. Di Windows, perintah ini menulis policy HKCU: browser lalu melaporkan dirinya dikelola, extension terpasang paksa dan tidak bisa dicabut selama policy itu ada. Tutup lalu buka browser sebelum masuk dan pair. Di mesin yang dikelola admin sekolah atau kantor, policy admin tetap menang.</p>
+            <details className="note-details">
+              <summary>Detail policy Windows</summary>
+              <p>Perintah ini menulis policy HKCU: browser melaporkan dirinya dikelola, extension terpasang paksa dan tidak bisa dicabut selama policy itu ada. Tutup lalu buka browser sebelum masuk dan pair. Di mesin yang dikelola admin sekolah atau kantor, policy admin tetap menang. macOS dan Linux: ekstrak .zip, lalu pilih Load unpacked.</p>
+            </details>
           </div>
         </section>
 
@@ -101,9 +104,9 @@ export default function Unduh() {
               </div>
             </div>
             <div className="value-grid">
-              <div className="value-card"><span className="start-num">1</span><b>Pasang extension</b><p>Windows: jalankan perintah PowerShell di atas. macOS dan Linux: ekstrak .zip, buka <code>chrome://extensions</code>, aktifkan Developer mode, lalu pilih Load unpacked.</p></div>
-              <div className="value-card"><span className="start-num">2</span><b>Masuk</b><p>Masuk dengan Google, GitHub, atau tautan email di <Link to="/masuk">halaman Masuk</Link>. Sesi tersimpan setelah reload.</p></div>
-              <div className="value-card"><span className="start-num">3</span><b>Pair & buktikan</b><p>Dashboard → Pairing → Pasangkan browser ini. Device harus online; jalankan <code>tabs.list</code> dari Aksi.</p></div>
+              <div className="value-card"><span className="start-num">1</span><b>Pasang extension</b><p>Windows: jalankan perintah di atas. macOS dan Linux: ekstrak .zip, lalu Load unpacked.</p></div>
+              <div className="value-card"><span className="start-num">2</span><b>Masuk</b><p>Google, GitHub, atau tautan email di <Link to="/masuk">halaman Masuk</Link>.</p></div>
+              <div className="value-card"><span className="start-num">3</span><b>Pair browser</b><p>Dashboard → Pasangkan browser ini. Jalankan <code>tabs.list</code> untuk membuktikan device online.</p></div>
             </div>
           </div>
         </section>
@@ -163,7 +166,7 @@ export default function Unduh() {
                 </tbody>
               </table>
             </div>
-            <p className="note note--spaced">Belum ada di Chrome Web Store. Windows memakai perintah di atas; macOS dan Linux memakai .zip. Pairing gagal? Buka <Link to="/docs#pairing">panduan pairing</Link> atau <Link to="/dukungan">Dukungan</Link>.</p>
+            <p className="note note--spaced">Belum di Chrome Web Store. Pairing gagal? Buka <Link to="/docs#pairing">panduan pairing</Link> atau <Link to="/dukungan">Dukungan</Link>.</p>
           </div>
         </section>
 

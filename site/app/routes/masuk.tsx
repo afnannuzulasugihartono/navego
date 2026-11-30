@@ -96,49 +96,41 @@ export default function Masuk() {
     <>
       <SiteHeader current="/masuk" />
       <main className="auth-stage">
-        <section className="page-hero">
-          <div className="wrap">
-            <h1>Masuk ke Navego.</h1>
-            <p className="lede">
-              {backIsHarga
-                ? 'Plan terikat ke akun, jadi masuk dulu. Setelah masuk Anda kembali ke halaman harga dengan plan yang tadi Anda pilih.'
-                : 'Akun ini yang memegang plan, device, dan riwayat perintah Anda.'}
-            </p>
+        <section className="auth-shell" aria-labelledby="masuk-title">
+          <div className="card">
+            <h1 id="masuk-title">Masuk.</h1>
+            <p className="auth-intro">{backIsHarga ? 'Masuk dulu, lalu kembali ke halaman harga.' : 'Satu akun untuk plan, device, dan riwayat.'}</p>
 
             {checked && known ? (
-              <div className="auth-card"><div className="card">
+              <div className="auth-known">
                 <p className="note">Anda sudah masuk sebagai <strong>{known}</strong>.</p>
                 <div className="hero-cta">
                   <a className="btn btn-solid" href={next}>Lanjutkan</a>
                   <button className="btn btn-ghost" type="button" onClick={signOut}>Bukan saya</button>
                 </div>
-              </div></div>
+              </div>
             ) : null}
 
-            <div className="auth-card">
-              <div className="card">
-              <a className="provider" id="googleButton" href={`${AUTH_HOST}/authorize?provider=google`}>Lanjutkan dengan Google</a>
-              <a className="provider" id="githubButton" href={`${AUTH_HOST}/authorize?provider=github`}>Lanjutkan dengan GitHub</a>
-              <p className="auth-intro">Atau tautan email - tanpa kata sandi, tautannya berlaku sekali.</p>
-              <form onSubmit={(event) => { event.preventDefault(); void sendMagicLink(); }}>
-                <div className="field">
-                  <label htmlFor="masuk-email">Alamat email</label>
-                  <input
-                    id="masuk-email"
-                    type="email"
-                    autoComplete="email"
-                    inputMode="email"
-                    placeholder="nama@contoh.com"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                  />
-                </div>
-                <button className="btn btn-solid" type="submit">Kirim tautan masuk</button>
-              </form>
-              <p className="status" role="status">{status}</p>
-              <p className="note">Yang disimpan: alamat email dan device yang Anda pasangkan. Tidak ada kata sandi. <Link to="/privasi">Kebijakan privasi</Link>.</p>
+            <a className="provider" id="googleButton" href={`${AUTH_HOST}/authorize?provider=google`}>Lanjutkan dengan Google</a>
+            <a className="provider" id="githubButton" href={`${AUTH_HOST}/authorize?provider=github`}>Lanjutkan dengan GitHub</a>
+            <p className="divider">atau pakai email</p>
+            <form onSubmit={(event) => { event.preventDefault(); void sendMagicLink(); }}>
+              <div className="field">
+                <label htmlFor="masuk-email">Alamat email</label>
+                <input
+                  id="masuk-email"
+                  type="email"
+                  autoComplete="email"
+                  inputMode="email"
+                  placeholder="nama@contoh.com"
+                  value={email}
+                  onChange={(event) => setEmail(event.target.value)}
+                />
               </div>
-            </div>
+              <button className="btn btn-solid w-full" type="submit">Kirim tautan masuk</button>
+            </form>
+            <p className="status" role="status">{status}</p>
+            <p className="note">Tanpa kata sandi. Yang disimpan: email dan device yang Anda pasangkan. <Link to="/privasi">Privasi</Link>.</p>
           </div>
         </section>
       </main>
