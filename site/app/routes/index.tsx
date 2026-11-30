@@ -73,12 +73,17 @@ export default function Index() {
       <main className="auth-stage">
         <section className="page-hero" aria-labelledby="value-title">
           <div className="wrap">
-            <h1 id="value-title">Agent AI di Chrome Anda.</h1>
+            <h1 id="value-title">Dari prompt jadi berkas.</h1>
             <p className="lede">{COPY.productLine}</p>
             <ul className="note">
               {COPY.steps.map((step) => <li key={step}>{step}</li>)}
             </ul>
             <p className="price-line"><strong>{COPY.priceLine(STARTING_PRICE_USD)}</strong> Rincian di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>.</p>
+            <div className="hero-cta">
+              <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
+              <Link className="btn btn-ghost" to="/unduh" onClick={() => trackUiClick('hero-secondary', '/')}>Semua cara memasang</Link>
+            </div>
+            <p className="note">macOS dan Linux: <Link to="/unduh">unduh .zip</Link> dari halaman Unduh. Sudah punya akun? <Link to="/dashboard">Buka dashboard</Link>.</p>
             <p className="note"><a href={REPO_URL} rel="noreferrer">Kode MIT</a> · <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a> · <a href={POPUP_SHOT} rel="noreferrer">Tangkapan layar asli</a></p>
 
             <div className="card">
@@ -119,11 +124,6 @@ export default function Index() {
               <p className="note"><Link to="/panduan-mcp-chrome-login">Panduan: pakai MCP di Chrome yang sudah Anda masuki →</Link></p>
             </div>
 
-            <div className="hero-cta">
-              <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
-              <Link className="btn btn-ghost" to="/unduh" onClick={() => trackUiClick('hero-secondary', '/')}>Semua cara memasang</Link>
-            </div>
-            <p className="note">macOS dan Linux: <Link to="/unduh">unduh .zip</Link> dari halaman Unduh. Sudah punya akun? <Link to="/dashboard">Buka dashboard</Link>.</p>
           </div>
         </section>
 

@@ -10,7 +10,7 @@ import fs from 'node:fs';
 const page = fs.readFileSync('site/app/routes/index.tsx', 'utf8');
 
 test('the hero does not repeat the product sentence in the heading and lede', () => {
-  assert.match(page, /<h1[^>]*>Agent AI di Chrome Anda\.<\/h1>/);
+  assert.match(page, /<h1[^>]*>Dari prompt jadi berkas\.<\/h1>/);
   assert.ok(!page.includes('Agent Anda lanjut di Chrome'), 'the old h1 is gone');
   assert.doesNotMatch(page, /Navego adalah server MCP lokal/, 'the long lede is gone');
 });
