@@ -16,6 +16,8 @@ The objective was to make every browser tool native for an agent, change the sur
 
 Surface: 40 → 43 tools. The benchmark's load-bearing primitives (find 79 refs, click 79, read 69, wait 50) are the ones strengthened; the three new names complete the tab lifecycle the objective named.
 
+No tool was deleted. The benchmark's table says every family carries work (find 79 refs, click 79, read 69, wait 50, artifact 44, refund 17), so removing a name would retire a capability the measurement calls load-bearing; the surface grew where the request named a missing job instead.
+
 ## Evidence (installed package, real browser)
 
 The run below used the globally installed package built from this tree and a live Chrome with the extension linked to the loopback bridge. Every line is a check the harness asserts, not a claim.
