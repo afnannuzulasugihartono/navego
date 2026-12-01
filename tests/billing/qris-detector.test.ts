@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { FEED_URL, TOKEN_URL, feedQuery, feedHeaders, parseFeed, matchOpenInvoices, detectorPlan, sessionHeaders, refreshBody } from '../../hosted/functions/_shared/qris-detector.ts';

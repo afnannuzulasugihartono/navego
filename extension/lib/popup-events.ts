@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 export const POPUP_LOG_LIMIT = 8;
 
 export function recordPopup(log: Map<number, Array<{ tabId?: number | undefined; url: string; at: number }>> | undefined, tab: { openerTabId?: number | undefined; pendingUrl?: string | undefined; url?: string | undefined; id?: number | undefined } | undefined, atMs: unknown, limit = POPUP_LOG_LIMIT) {

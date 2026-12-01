@@ -1,8 +1,3 @@
-
-
-
-
-
 import './lib/agent-log.js';
 import { userErrorMessage } from './lib/error-messages.js';
 import { SITE_ORIGIN } from './lib/endpoints.js';

@@ -1,8 +1,3 @@
-
-
-
-
-
 import { log } from '../lib/log.js';
 import { clamp } from '../lib/protocol.js';
 import { evaluateRules, type WatchRule } from '../lib/watch.js';

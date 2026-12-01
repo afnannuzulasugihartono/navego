@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 const DIGEST_PREFIX = 'sha256:';
 
 type JsonValue = null | boolean | number | string | JsonValue[] | { [key: string]: JsonValue };

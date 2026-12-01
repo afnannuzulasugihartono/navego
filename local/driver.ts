@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { existsSync } from 'node:fs';
 
 import { detectBrowsers, expandPath } from './browsers.js';

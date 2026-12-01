@@ -1,12 +1,3 @@
--- The dashboard's "run one action" button must reach a device that is actually awake, and it must be allowed to wait for the answer.
-
--- WHY the device order changed: opera_run_on_my_device picked the owner's oldest device, so an account with a long device history always landed on a browser that had stopped checking in.
--- The dashboard then answered "Device is offline" while a healthy device was online seconds earlier.
--- The candidates are now ordered by the freshest heartbeat, and the oldest one is only the fallback when nothing has checked in, so the refusal still names a device instead of pretending the account has none.
-
--- WHY the statement timeout moved: this function waits for the device's answer, and the caller's role carried an eight-second statement timeout, so every call died with "canceling statement due to statement timeout" before a browser could answer.
--- The function now carries its own one-minute budget, which is longer than the 55-second await ceiling it can ask for.
-
 create or replace function public.opera_run_on_my_device(
   p_method text,
   p_params jsonb default '{}'::jsonb,

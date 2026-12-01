@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import type { CdpTransport } from './cdp.js';
 import type { JsonRecord } from './types.js';
 

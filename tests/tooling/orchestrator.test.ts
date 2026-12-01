@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { type TaskContract } from '../../scripts/dev/agent-fleet/task-contract.ts';

@@ -1,16 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { isRecord } from './guards.js';
 import { ALLOWED_METHODS } from './protocol.js';
 

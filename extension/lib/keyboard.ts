@@ -1,22 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export type KeyInput =
   | { kind: 'chord'; name: string; key: string; code: string; modifiers: number; modifierNames: string[]; windowsVirtualKeyCode: number; nativeVirtualKeyCode: number }
   | { kind: 'text'; text: string; chunks: string[]; chars: number };

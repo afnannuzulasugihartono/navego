@@ -1,8 +1,3 @@
-# @last-edited: 2026-10-06 08:41 UTC+7.
-# @title: draw-icon — writes the four PNG icon sizes with a hand-rolled encoder.
-# @state: 16/32/48/128 written from one 128px master; verified by decoding the output back.
-# @dependencies: none; zlib is stdlib and Pillow is not installed.
-
 """Draw the extension icons without an image library.
 
 Pillow is not installed and this repository has no dependencies, so both the

@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 declare function setTimeout(handler: () => void, timeoutMs?: number): number;
 declare function clearTimeout(handle: number): void;
 

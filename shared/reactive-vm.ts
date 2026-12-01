@@ -1,8 +1,3 @@
-
-
-
-
-
 import { canonicalJson, digestCanonical } from './digest.js';
 import { makeGuards, ReactiveVmError, type Guards } from './reactive-vm-core.js';
 

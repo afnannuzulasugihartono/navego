@@ -1,8 +1,3 @@
-
-
-
-
-
 import fs from 'node:fs';
 
 const root = new URL('../../', import.meta.url);

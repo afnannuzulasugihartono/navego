@@ -1,9 +1,3 @@
--- The automatic detector: pg_cron calls the billing function every five minutes.
-
--- WHY THE TOKEN LIVES IN VAULT AND NOT IN THIS FILE.
--- The operator token closes invoices, so it is a secret, and a migration file is in git forever.
--- The cron function reads it from vault.decrypted_secrets; until the owner puts it there, the job answers "no token" and moves nothing.
-
 create or replace function public.opera_qris_detect_cron()
 returns jsonb
 language plpgsql
@@ -29,8 +23,8 @@ end $$;
 revoke all on function public.opera_qris_detect_cron() from public, anon, authenticated;
 grant execute on function public.opera_qris_detect_cron() to service_role;
 
--- WHY EVERY FIVE MINUTES.
--- A payment that is noticed five minutes late is not lost, it is late; the invoice stays open until the next run.
--- Shorter than that and the feed's rate limits become the bottleneck, which the 2026-11-02 probe warned about.
+
+
+
 
 select cron.schedule('opera-qris-detect', '*/5 * * * *', 'select public.opera_qris_detect_cron()');

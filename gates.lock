@@ -156,33 +156,33 @@
 #    tests/helpers/canonical-source-hash.ts strips the comment lines and collapses
 #    the whitespace before hashing a tool schema, so the pin holds the tool's
 #    contract and not its indentation.
-scripts/verify/check.ts fd7ecaa33826ecc230b33cfdccb43c1192b987b445059a7c2e5d71eecca3cc34
-scripts/verify/scope.ts 57a98cf51d5963cd9855307b7c173e06b261eeee289b0e5b0e0fedfc43f077ba
-scripts/verify/scope-check.ts 93f5afacbbfd9ba4218e2ec28f4e08629207e4d6450edc458b0505501fbd3ddc
+scripts/verify/check.ts a12ebd54636f9607160555743a3426e84471acb8ff582b18168ede7e8182cd64
+scripts/verify/scope.ts 7d95c6b7d511236542b5ee468c60842232cbd494c97e16da7199946897a6f9cb
+scripts/verify/scope-check.ts 683fb2a95a69b6b3b9d9fe0375b7429078ea5cbec648b2c824015dea4dd931a9
 
 # --- the pins themselves: editing these is how a drift goes unnoticed ---
-tests/helpers/boundary-locks.ts 63b355bc063533df172e399990030fba5c94ad9d94e4da77d0d09a3f5eef506e
-tests/helpers/canonical-source-hash.ts 0b9dcfb4ac15bc11e685736da8a761f441665ac689d4c86b0ebeed8a96b9ec59
-tests/helpers/comment-format.ts 8fbf03c74a599a6b16a65f5c76f856bcb3b093008de3210f0971eb1243d8bf24
+tests/helpers/boundary-locks.ts d21a3be16387fd13026267227b6f51c0149a535c747008c0402007c02cd1e238
+tests/helpers/canonical-source-hash.ts d1ffea702eeac516bb280da9f4486ff5b00cf93bd37425977ad2ef21d8bf857f
+tests/helpers/comment-format.ts a960429b51ddd98d2cc4706205f4277b1d654c0ccf487cc2fac432864279a375
 
 # --- structural rules a human reviewer would otherwise have to remember ---
-tests/tooling/hygiene.test.ts 39efef112c6f0a4767617ada26e14d6323ca1781269e59f9835952ca02ce02bc
-tests/tooling/structure-gates.test.ts 698d0cd428f187db6c8bd6c59693601e1da480220175ecf2836253a43b3e4bba
-tests/tooling/boundary-locks.test.ts c5f64e4b73a6ab91251eb613eb3a699f40e19298c92630794a3824192dd90241
+tests/tooling/hygiene.test.ts 25761eeafe060b894bcd970c73e9a4157cc3f142b5b48f0fa67ac3451958496e
+tests/tooling/structure-gates.test.ts 56c15e5563e3d178af671c0efb66895fde25ff7fe7e07d31af8106d1675e0a35
+tests/tooling/boundary-locks.test.ts b192cfff1c6088136378bdaf90c6a040aa7c75c2682506fdf2504ed5e69c47e9
 # The survival ledger is an acceptance criterion: a session that stops moving money fails here rather than passing quietly.
-tests/tooling/survival-economy.test.ts 61cc2658404cf37eaab6a31ab44e66fc06368bd689c9f3d6ec0f5c20ccab8131
+tests/tooling/survival-economy.test.ts f8c4e5dc23967c864f7e1cba4a89821041a9d8b45faf01a2e2d736d004f90d42
 
 # --- controls that decide what the product accepts at runtime ---
-extension/lib/protocol.ts fbdf6e6b08b507c0884f0b18fff84832a525d0c5bf6190453a028eef5995477c
+extension/lib/protocol.ts 998a9a843e9790c9067ac65721e05c29fe7235f2d8eb7fa24d74d38a672e3a7b
 # The runtime-safety scan moved from shared/secret-pattern.js to shared/secret-pattern.ts when the core became strict TypeScript; the artifact is tsc output and is never committed, so the criterion pins the source.
-shared/secret-pattern.ts 16ff22d28277ff1678aa705dc1ed3da50146edf1b2909838fe7fc6d696e1520e
+shared/secret-pattern.ts bdf1b83f4058e88fde98aedcbc1dd90a4e830d998adf610afbc67da049e4b1d9
 # The one pinned shared edge module moved from .js to .ts unchanged; same bytes, same criterion, new path.
-hosted/functions/_shared/cors.ts d741c10b44b7d918dae67e301e40e36788c357572b447e4d469d41c9685534ee
+hosted/functions/_shared/cors.ts bbee3a7baaaaf387cb38ceabd9013d35e41f393da7e47c45e99338d9717f0d98
 
 # --- surfaces an owner, not an agent, should have to look at ---
 # The merge took main's Kemudi manifest for the file and this branch's .gitleaks.toml bytes; both pins match what the merged tree actually holds.
 extension/manifest.json 5868652b9db07baaa9d1c4975820c2e0e144460e7ae3937f6aaced70699e5063
 .gitleaks.toml 1ed5cc48be59cc0ae08a1fcec8d8e503fc688e24461d2a56831abc871d4a4bc9
 .github/CODEOWNERS 3cb57783d6bc4c8feb45b0a0651b8e84144ab11cc2d1677f4b8e5894e32b4dca
-.github/workflows/ci.yml af42f7a5881891d1d6c543387f49806b4726833c1b56c34daf3fbb9a27c79f28
+.github/workflows/ci.yml 199c3ac6d7494c80692d42c469365e5bff1f3a372f2747c3b059dfcee8f3a796
 tests/tooling/no-comments.test.ts f53911815e0659decd94b0ea598c50bb73ad4001592488193796668ec1a396ff

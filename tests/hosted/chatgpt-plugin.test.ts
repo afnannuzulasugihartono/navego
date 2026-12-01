@@ -1,3 +1,5 @@
+// decisions.json -> D32 (one mark everywhere: component, favicon, badge, og-cover)
+
 
 
 

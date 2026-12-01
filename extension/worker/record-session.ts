@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import { nowIso, sleep } from './utils.js';
 import { HTTP_URL_RE, contentCall, recordScanCall, resolveTabId } from './tab-content.js';
 import { isPrivateTab } from './private-tabs.js';

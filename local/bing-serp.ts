@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 const BING_HOST = /(^|\.)bing\.com$/i;
 const MICROSOFT_FW_LINK = /(^|\.)go\.microsoft\.com$/i;
 

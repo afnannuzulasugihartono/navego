@@ -1,6 +1,3 @@
--- A guest checkout is a quote with no owner, and one account may claim it once.
--- The claim token is stored as a hash, the claim binds the account before a settlement is judged, and a settlement still refuses a mismatch.
--- The PayPal order of a guest checkout carries the owner marker "guest", so a settlement can tell a guest order from an order an account already bought.
 -- decisions.json -> hosted-paypal-guest-checkout-01
 
 alter table public.opera_paypal_orders

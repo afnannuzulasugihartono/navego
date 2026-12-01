@@ -1,8 +1,3 @@
-
-
-
-
-
 import { log } from '../lib/log.js';
 import {
   BURST_ACTION_METHODS,

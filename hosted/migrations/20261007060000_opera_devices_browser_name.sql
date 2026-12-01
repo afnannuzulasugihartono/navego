@@ -1,6 +1,3 @@
--- A device belongs to one browser because the extension runs inside one browser.
--- Add browser_name so the dashboard can list paired browsers separately.
-
 alter table public.opera_devices add column if not exists browser_name text not null default '';
 
 create or replace function public.opera_pair_device(p_code text, p_token_hash text, p_device_name text, p_extension_version text, p_protocol_version integer, p_capabilities jsonb default '[]'::jsonb, p_browser_name text default '')

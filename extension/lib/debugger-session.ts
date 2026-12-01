@@ -1,21 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 interface DebuggerSession {
   tabId: number;
   attached: boolean;

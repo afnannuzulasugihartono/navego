@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { compileGoalPlan } from '../../extension/lib/goal-plan.js';

@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 interface UnknownError {
   code?: unknown;
   message?: unknown;

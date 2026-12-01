@@ -1,21 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export function findOn(page: JsonRecord, query: unknown) {
   return page.evaluate(`(() => {
     const needle = ${JSON.stringify(String(query).toLowerCase())};

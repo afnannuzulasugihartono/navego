@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 declare global {
   var NavegoRecordScan: Record<string, ((payload?: unknown) => unknown) | undefined> | undefined;
   var __oaDocumentId: string | undefined;

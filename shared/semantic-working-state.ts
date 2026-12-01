@@ -1,8 +1,3 @@
-
-
-
-
-
 import { createHash } from 'node:crypto';
 import { codeUnitCompare } from './canonical-order.js';
 

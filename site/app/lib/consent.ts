@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 export type ConsentChoice = 'granted' | 'denied' | null;
 
 function cookieValue(name: string): string | null {

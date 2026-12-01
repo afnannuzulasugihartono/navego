@@ -1,8 +1,3 @@
-
-
-
-
-
 import { digestCanonical } from './digest.js';
 import { SECRET_VALUE } from './secret-pattern.js';
 import { createMultiSignalRelevancePipeline } from './multi-signal-relevance.js';

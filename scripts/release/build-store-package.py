@@ -1,8 +1,3 @@
-# @last-edited: 2026-10-06 08:31 UTC+7.
-# @title: build-store-package — writes the Chrome Web Store zip and its own manifest.
-# @state: the package passes the store's rejection checks; the upload itself needs a Google account.
-# @dependencies: none; the PNG encoder in draw-icon.py and the zipfile stdlib.
-
 """Build the Chrome Web Store package from the extension source.
 
 The store rejects two fields the sideload build needs: `key`, because the store

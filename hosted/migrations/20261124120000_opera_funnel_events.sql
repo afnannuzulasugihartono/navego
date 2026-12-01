@@ -1,22 +1,21 @@
--- Six steps decide whether Navego has a product or a museum piece, and nothing measured them.
 -- decisions.json -> opera-funnel-01
 
--- A TABLE, NOT AN ANALYTICS SCRIPT.
--- The question is not "how many people visited" but "at which step did the ones who visited stop": the download click, the sign-in, the pairing, the first command, the first payment.
--- A pageview script answers the first and none of the others, and it lives in somebody else's dashboard where it cannot be joined to a device row.
--- So the site writes the step itself, next to the account and the device it belongs to, and the dashboard reads it back.
 
--- THE VISITOR IS NAMED BY A RANDOM ID IN THE BROWSER, NOT BY A COOKIE FROM THE SERVER.
--- This site has no cookie banner and should not need one: a random id in localStorage counts the steps of one browser and cannot follow anybody to another site.
--- It carries no email, no IP and no user agent, and it is stamped with auth.uid() only when the same browser is already signed in.
 
--- THE WRITE IS AN RPC SO THE TABLE CAN STAY CLOSED.
--- An insert policy on the table would let any visitor read every other row back; a security definer function that only inserts lets the page report a step and read nothing.
--- The summary is a second function, and it answers only the operator account, because a funnel is the one number that must not be public.
 
--- TWO GUARDS LIVE INSIDE THE WRITE.
--- The name is a closed list, so a typo in the site cannot fill the table with rows nobody can group.
--- One browser cannot report the same step twice in five seconds: a re-render is not a second visitor.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 create table if not exists public.opera_funnel_events (
   id bigserial primary key,
@@ -36,7 +35,7 @@ create index if not exists opera_funnel_events_anon on public.opera_funnel_event
 
 alter table public.opera_funnel_events enable row level security;
 
--- No select, insert or update policy: the table is reachable only through the two functions below.
+
 
 revoke all on public.opera_funnel_events from anon, authenticated;
 revoke all on sequence public.opera_funnel_events_id_seq from anon, authenticated;
@@ -77,9 +76,9 @@ $$;
 revoke all on function public.opera_funnel_record(text, text, text, jsonb) from public;
 grant execute on function public.opera_funnel_record(text, text, text, jsonb) to anon, authenticated;
 
--- The funnel is read as counts per step per day, plus how many distinct browsers reached each step.
--- Distinct browsers is the number that matters at the top: a thousand pageviews from one machine is not a thousand people.
--- The window is clamped to a year, so a caller cannot ask for a range that scans the whole table.
+
+
+
 
 create or replace function public.opera_funnel_summary(p_days integer default 30)
 returns jsonb

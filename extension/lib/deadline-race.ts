@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const DEFAULT_ERROR_MESSAGE = 'Deadline exceeded.';
 
 export async function raceWithTimeout<T>(work: () => Promise<T>, timeoutMs: number, makeError?: () => Error): Promise<T> {

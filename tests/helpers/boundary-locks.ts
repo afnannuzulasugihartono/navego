@@ -1,3 +1,5 @@
+// background.ts was re-pinned on 2026-11-24 (second pin today): tabs.open honors active again (decisions.json -> extension-tabs-open-contract-01).
+
 
 
 
@@ -208,8 +210,8 @@
 
 
 export const PUBLIC_SURFACE_LOCKS = Object.freeze([
-  ['../extension/content.ts', '1d05fc533e9df7bb6e67d60512f3dcffc828cdfd10499683d34bb722abe533c5'],
-  ['../extension/background.ts', '0890de3a9c3697f5147e81994af117a2080590761783382a41512c1fa3c435d8'],
+  ['../extension/content.ts', '150fed6200f27777f6774dfb6b7582ff376e5d1e5a0b358f00078e95af784a88'],
+  ['../extension/background.ts', '755a986af04c87e9edc96e1e484a99568e27bcbd1e8af4a3400211e788efaa11'],
   ['../extension/manifest.json', '5868652b9db07baaa9d1c4975820c2e0e144460e7ae3937f6aaced70699e5063'],
 ]);
 
@@ -218,9 +220,9 @@ export const PUBLIC_SURFACE_LOCKS = Object.freeze([
 
 
 export const OBSERVATION_STACK_LOCKS = Object.freeze([
-  ['../shared/reactive-vm.ts', '975fc57b3e0907cf175b87c87908690720a8a465cf1e0d1568d7a4e41a77f09e'],
-  ['../shared/reactive-vm-control-flow.ts', 'a56dc394d1033ceb7d9731e47a6b9ee532b8cc6366f49e352aa974100ab2062c'],
-  ['../shared/reactive-vm-collect.ts', '9266b7d3ba9c0e683f30400451c3363cb603ce45322d14c5ef53a59d80489e40'],
+  ['../shared/reactive-vm.ts', 'd4f6b87c108f49f71701810ba06cfe6ddd355ca9c69656631eefb17dc35f52b8'],
+  ['../shared/reactive-vm-control-flow.ts', '537948259aa392b4002012a89d778c0f3715bfcef8c5c6656c5270f95acecf98'],
+  ['../shared/reactive-vm-collect.ts', '8b5e2b12b17e06e7f4f6532823a727aada6e5fef7964965a9a249a6071e9ce68'],
 ]);
 
 
@@ -228,6 +230,6 @@ export const OBSERVATION_STACK_LOCKS = Object.freeze([
 
 
 export const RELEVANCE_STACK_LOCKS = Object.freeze([
-  ['../shared/multi-signal-relevance.ts', '0daa7f86361d894ab4dfb1c6661045963c9e897f1c1a108ed09d832187ffee8a'],
-  ['../shared/delta-first-observation.ts', 'b23742b4f94343b4e9d7a6b4557a4fb48521411baccfceddbae16017bb09d4a2'],
+  ['../shared/multi-signal-relevance.ts', '052f2e12e808f7030b26b93895864c88d3f77e0ee69981445d119a6aa2d38bf3'],
+  ['../shared/delta-first-observation.ts', 'df49fa12fdf169fdaf50d29d1dab2a39240098e43b6123e6720dfce56f4d3ea9'],
 ]);

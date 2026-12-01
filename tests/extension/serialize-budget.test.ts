@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { RESULT_BUDGET_BYTES, boundedResult, oversized, fitWithinBudget } from '../../extension/lib/serialize.js';

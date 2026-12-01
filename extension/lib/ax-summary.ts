@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const AX_SUMMARY_LIMITS = Object.freeze({
   maxEntries: 60,
   maxNameChars: 200

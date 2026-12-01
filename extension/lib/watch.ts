@@ -1,14 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
 export const TRIGGER_KINDS = new Set([
   'selectorPresence',
   'selectorGone',

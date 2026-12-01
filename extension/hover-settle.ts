@@ -1,20 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 (() => {
   'use strict';
   const scope = globalThis;

@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 import type { TaskContract } from './task-contract.ts';
 
 export interface Grade {

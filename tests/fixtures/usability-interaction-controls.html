@@ -1,8 +1,3 @@
-<!-- @last-edited: 2026-10-21 UTC+7.
-<!-- @title: usability-interaction-controls.html — the page the four R9 capabilities are accepted against.
-<!-- @state: a fixture for the browser run to act on; it carries no product code.
-<!-- @dependencies: none stated. -->
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -56,7 +51,7 @@
 
 <script>
 
-  // R9-E hover behaviour: opening a level closes its siblings, so the caller has to hover each level in turn rather than clicking once.
+
   const root = document.getElementById('menu-root');
   const insert = document.getElementById('insert');
   const pageElements = document.getElementById('page-elements');
@@ -78,9 +73,9 @@
   insert.addEventListener('mouseenter', () => { closeAll(root); open(root); });
   pageElements.addEventListener('mouseenter', () => { closeAll(root); open(root); open(pageElements); });
 
-  // R9-D relocation: a maps-style redraw.
-  // The original control is DESTROYED and an identical replacement is appended far away, so the minted ref's element is genuinely disconnected.
-  // A CSS transform would not do: a connected element always resolves, and the geometry guard only applies to replacements.
+
+
+
   const moved = document.getElementById('moved');
   document.getElementById('relocate-trigger').addEventListener('click', () => {
     const rect = moved.getBoundingClientRect();

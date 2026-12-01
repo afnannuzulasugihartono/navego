@@ -1,14 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
 const KEY = 'instanceId';
 
 export function newInstanceId() {

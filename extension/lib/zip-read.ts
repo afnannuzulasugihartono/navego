@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 const END_SIGNATURE = 0x06054b50;
 const CENTRAL_SIGNATURE = 0x02014b50;
 const STORED = 0;

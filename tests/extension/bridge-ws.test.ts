@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 process.env.NAVEGO_BRIDGE_TOKEN = 'test-bridge-token';
 
 import test from 'node:test';

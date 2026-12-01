@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const ACTION_CAP = 10;
 const BATCH_SIZE = 10;
 export const HOLD_MS = 30 * 60 * 1000;

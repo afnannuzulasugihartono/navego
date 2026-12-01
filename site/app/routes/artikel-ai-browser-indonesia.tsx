@@ -1,3 +1,5 @@
+// decisions.json -> D35, D36, site-seo-01 (no eyebrows, h1 first; answer first for answer engines)
+
 
 
 import { Link } from 'react-router';

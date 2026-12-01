@@ -1,24 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import readline from 'node:readline';
 
 import { HOSTED_MCP_URL, accessToken, loginInstructions } from './oauth.js';

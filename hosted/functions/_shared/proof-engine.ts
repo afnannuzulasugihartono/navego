@@ -1,8 +1,3 @@
-
-
-
-
-
 import {
   LEDGER_LIMITS,
   LedgerError,

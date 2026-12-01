@@ -1,17 +1,3 @@
--- A device takes the name of the browser it is, not the name of the product that used to make it.
-
--- WHY THE NAMES MOVE.
--- Every device on this account was named "opera-9" or "opera-13": the name came from the server's pairing fallback, which was the old product's name, not from the browser actually holding the extension.
--- The dashboard therefore showed two Brave browsers under a name that names neither of them, and a reader could not tell the product's name from the browser's.
--- The extension already derives the family from what the browser publishes, so the rows take that name and the server stops minting the old one.
-
--- WHY THE RENAME IS SAFE.
--- A device authenticates by name and token, so a row cannot be renamed while its browser still sends the old name.
--- The rename therefore runs only after the browser has redeemed a pairing code under the new name: the pairing function finds the row by its instance identity, and the browser keeps the name it stores.
--- The rename writes the old name to the audit log before the row moves, so the history keeps the name the row carried.
-
--- The device row keeps its own history: the old name is written to the audit log before the row moves.
-
 create or replace function public.opera_devices_rename_to_browser_family()
 returns jsonb
 language plpgsql
@@ -55,7 +41,7 @@ end $$;
 revoke all on function public.opera_devices_rename_to_browser_family() from public, anon, authenticated;
 grant execute on function public.opera_devices_rename_to_browser_family() to service_role;
 
--- The pairing code no longer defaults to the old product's name.
+
 
 create or replace function public.opera_create_pairing_code(p_device_name text default 'browser', p_ttl_minutes integer default 10, p_issued_by uuid default null)
 returns jsonb
@@ -79,7 +65,7 @@ end $$;
 revoke all on function public.opera_create_pairing_code(text, integer, uuid) from public, anon, authenticated;
 grant execute on function public.opera_create_pairing_code(text, integer, uuid) to authenticated, service_role;
 
--- The pairing function's own fallback is the browser's name, not the old product's.
+
 
 create or replace function public.opera_pair_device(p_code text, p_token_hash text, p_device_name text, p_extension_version text, p_protocol_version integer, p_capabilities jsonb default '[]'::jsonb, p_browser_name text default '', p_instance_id text default '', p_cookie_instance_id text default '')
 returns jsonb

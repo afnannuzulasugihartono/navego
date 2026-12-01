@@ -1,8 +1,3 @@
-
-
-
-
-
 const MAX_LOG_MESSAGE = 1000;
 
 interface LogContext {

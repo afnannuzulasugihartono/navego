@@ -1,8 +1,3 @@
-
-
-
-
-
 import { SECRET_VALUE } from '../../../shared/secret-pattern.js';
 
 const SCHEMA_VERSION = 1;

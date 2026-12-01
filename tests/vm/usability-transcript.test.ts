@@ -1,8 +1,3 @@
-
-
-
-
-
 import fs from 'node:fs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -126,6 +121,6 @@ test('records the honest T037 boundary: single-run baseline is non-distributiona
   const migrationSql = fs.readFileSync(
     new URL(`../../hosted/migrations/${r7MigrationName}`, import.meta.url), 'utf8'
   );
-  assert.match(migrationSql, /Pre-8E repair R7/);
+  assert.match(migrationSql, /opera_register_workflow\(/);
   assert.match(migrationSql, /bounded fallback/);
 });

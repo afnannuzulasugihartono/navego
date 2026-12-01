@@ -1,8 +1,3 @@
-
-
-
-
-
 import { log } from '../lib/log.js';
 import { sleep } from './utils.js';
 import { clamp } from '../lib/protocol.js';

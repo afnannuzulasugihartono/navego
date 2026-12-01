@@ -1,3 +1,6 @@
+// decisions.json -> site-nav-inline-01
+// the bar stays a compact row, so it no longer covers the price on /harga or the proof on / - decisions.json -> site-consent-banner-01
+
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { NavegoMark, NavegoWordmark } from './NavegoMark';

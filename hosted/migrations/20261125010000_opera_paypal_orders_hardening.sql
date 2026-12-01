@@ -1,5 +1,3 @@
--- A malformed PayPal order is still money, and equivalent keys are still one order.
--- The quoted owner and plan stay separate from the untrusted values on the completed order, every lock uses the normalized key, and the accepted revenue event is unique per environment and order id.
 -- decisions.json -> hosted-paypal-revenue-02
 
 alter table public.opera_paypal_orders

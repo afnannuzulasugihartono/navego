@@ -1,8 +1,3 @@
-
-
-
-
-
 const TOKEN_PREFIX = 'oavm1';
 const KINDS = new Set(['PROGRAM', 'CHECKPOINT', 'RESULT']);
 

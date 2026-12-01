@@ -1,19 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { detectGate } from './gates.js';
 
 export const BURST_MAX_STEPS = 8;

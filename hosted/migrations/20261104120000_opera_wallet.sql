@@ -1,22 +1,3 @@
--- The wallet: money that arrived before the work, and the hold that says what one task may spend.
-
--- WHY THE BALANCE IS A SUM AND NOT A COLUMN.
--- A column is overwritten by whoever writes it last, and then the number nobody can explain is the one the customer sees.
--- Every movement is a row, the balance is their sum, and a wrong balance is a row that can be read rather than a number that cannot.
--- A correction is another row, never an edit: deleting history is how a wallet becomes unauditable.
-
--- WHY A HOLD IS NOT A LEDGER ROW.
--- A hold moves no money; it only promises that the money is still there when the task finishes.
--- Keeping it in the ledger as well would give two places to disagree about the same promise, so the promise lives in opera_reservations and the ledger holds only money that moved.
-
--- WHY THE HOLD EXPIRES.
--- A client that crashes between reserving and finishing leaves a promise nobody will ever keep or settle, and the customer's balance stays spoken for forever.
--- Thirty minutes is longer than any single task this product accepts, so an expired hold is an abandoned one, and expiry refunds it without asking.
-
--- WHY A TASK CANNOT RESERVE MORE THAN TEN ACTIONS.
--- The price is flat and the promise is one completed job, so a plan that needs more than ten actions is not one job and must be split before any money is held.
--- The bound lives in the table, not only in the client, because a client is the thing being bounded.
-
 create table if not exists public.opera_wallets (
   owner_id uuid primary key references auth.users (id) on delete cascade,
   currency text not null default 'IDR' check (currency ~ '^[A-Z]{3}$'),
@@ -67,9 +48,9 @@ create table if not exists public.opera_ledger (
 comment on table public.opera_ledger is 'Append-only money movements. Balance is the sum of amount_cents; a deposit is positive and a settle is negative.';
 comment on column public.opera_ledger.ref is 'What the money came from, such as a provider order id. Unique per kind, so a repeated notification cannot credit twice.';
 
--- WHY THE UNIQUE INDEX IS ON THE PAIR AND NOT ONLY THE RESERVATION.
--- A network retry sends the same settle twice, and the second one must charge nothing; that is one settle per reservation.
--- A refund after a settle is a different row with a different meaning, so the pair is what must be unique, not the reservation.
+
+
+
 
 create unique index if not exists opera_ledger_once_idx
   on public.opera_ledger (reservation_id, kind) where reservation_id is not null;
@@ -80,9 +61,9 @@ create unique index if not exists opera_ledger_ref_once_idx
 create index if not exists opera_ledger_owner_idx
   on public.opera_ledger (owner_id, created_at desc);
 
--- WHY NOBODY READS THESE TABLES DIRECTLY.
--- A wallet is money, and a browser that can read the table can read every customer's balance by changing one id.
--- So the tables are closed to the anonymous and signed-in roles, and every read and write goes through a function that names its own owner.
+
+
+
 
 alter table public.opera_wallets enable row level security;
 alter table public.opera_reservations enable row level security;
@@ -96,9 +77,9 @@ grant select, insert, update on table public.opera_reservations to service_role;
 grant select, insert on table public.opera_ledger to service_role;
 grant usage, select on sequence public.opera_ledger_id_seq to service_role;
 
--- WHY THE BALANCE HAS A FUNCTION OF ITS OWN.
--- The sum is asked in three places — the reserve check, the settle guard and the dashboard — and three copies of it would drift.
--- It is stable, so the planner can fold it into the same statement that reads the holds.
+
+
+
 
 create or replace function public.opera_wallet_balance(p_owner uuid)
 returns bigint
@@ -112,9 +93,9 @@ as $$
   where owner_id = p_owner;
 $$;
 
--- WHY AVAILABLE IS NOT THE SAME NUMBER AS BALANCE.
--- The balance is what the customer owns; available is what the next task may promise, and an open hold is already promised to a task that is still running.
--- A hold that has passed its window promises nothing, so it is left out here rather than waited on by a sweep that may never come.
+
+
+
 
 create or replace function public.opera_wallet_available(p_owner uuid)
 returns bigint
@@ -130,9 +111,9 @@ as $$
   ), 0)::bigint;
 $$;
 
--- WHY THE OWNER ROW IS LOCKED BEFORE THE BALANCE IS READ.
--- Two reserves that read the same balance both pass, and together they promise money that exists once.
--- The lock serialises them, so the second one reads what the first one left behind; the check and the write that follows it cannot be split by another caller.
+
+
+
 
 create or replace function public.opera_wallet_reserve(
   p_owner uuid,
@@ -171,9 +152,9 @@ begin
   );
 end $$;
 
--- WHY A DEADLINE IS ALSO REFUNDED WHEN THE HOLD IS ASKED AFTER IT.
--- The sweep is a convenience, not the rule; a settle that arrives after the window must not charge a task that overran.
--- So the same closure happens on the way in, and the hold is refunded exactly once whichever path reaches it first.
+
+
+
 
 create or replace function public.opera_wallet_expire(p_owner uuid default null)
 returns jsonb
@@ -243,9 +224,9 @@ begin
   return jsonb_build_object('ok', true, 'amountCents', v_res.amount_cents, 'balanceCents', public.opera_wallet_balance(p_owner));
 end $$;
 
--- WHY A SETTLED TASK IS NEVER REFUNDED.
--- The money was spent on work that finished; a later refund would give back money for a job the customer already received.
--- A refund is terminal and idempotent: asking twice returns the same answer and moves the money once.
+
+
+
 
 create or replace function public.opera_wallet_refund(
   p_reservation uuid,
@@ -273,9 +254,9 @@ begin
   return jsonb_build_object('ok', true, 'amountCents', v_res.amount_cents, 'balanceCents', public.opera_wallet_balance(p_owner));
 end $$;
 
--- WHY A DEPOSIT TAKES A REFERENCE.
--- The provider sends the same settlement more than once; the reference is the provider's order id, so the second one is the same row and credits nothing.
--- The wallet is created here, because a person who has just paid has a wallet whether or not they had one before.
+
+
+
 
 create or replace function public.opera_wallet_credit(
   p_owner uuid,
@@ -318,9 +299,9 @@ grant execute on function public.opera_wallet_settle(uuid, uuid, text, integer) 
 grant execute on function public.opera_wallet_refund(uuid, uuid, text) to service_role;
 grant execute on function public.opera_wallet_credit(uuid, bigint, text, text) to service_role;
 
--- WHY THE TOP-UP IS A PRICE ROW AND NOT A CONSTANT IN THE PAGE.
--- The smallest deposit that makes the wallet worth opening is a business decision, not a rendering detail.
--- It lives with every other price, so the page and the invoice cannot disagree and raising it needs no release.
+
+
+
 
 insert into public.opera_price_list (kind, unit, amount_cents, currency, active)
 values

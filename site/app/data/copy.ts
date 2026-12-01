@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 export const COPY = {
   productLine: 'Agent AI di Chrome yang sudah masuk: satu perintah, satu berkas.',
   priceLine: (price: number): string => `Mulai $${price} sekali bayar, berlaku satu bulan.`,

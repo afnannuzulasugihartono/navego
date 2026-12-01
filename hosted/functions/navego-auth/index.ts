@@ -1,8 +1,3 @@
-
-
-
-
-
 import "@supabase/edge-runtime";
 import { CORS_DEFAULT_ORIGINS, resolveAllowedOrigin } from "../_shared/cors.ts";
 import { requiredEnv } from "../_shared/required-env.ts";

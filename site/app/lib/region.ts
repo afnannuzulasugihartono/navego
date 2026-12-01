@@ -1,14 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
 const PREMIUM_COUNTRIES = new Set([
 
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT', 'LV', 'LT',

@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 import fs from 'node:fs';
 import { validateContract, type TaskContract } from './task-contract.ts';
 import { advance, type Gate } from './orchestrator.ts';

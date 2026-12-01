@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { COPY, LOCALES, localeFromPath } from '../../site/app/lib/languages.ts';

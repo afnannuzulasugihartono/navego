@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import { createServer } from 'node:http';
 import { readdir, readFile } from 'node:fs/promises';
 import { extname, join, resolve, sep } from 'node:path';

@@ -1,21 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { SELECTION_STATE_EXPRESSION } from './page-expressions.js';
 import { HARM_CARET_MOVE, HARM_NONE } from './read-strategy.js';
 

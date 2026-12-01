@@ -1,8 +1,3 @@
--- @last-edited: 2026-11-18 UTC+7.
--- @title: rename dark and private schemas - the private namespaces now speak Navego.
--- @state: renames opera_agent_tx_candidate and opera_agent_private to navego_* forms by moving every object; all function definitions that reference the old schema names are recreated with the new names.
--- @dependencies: 20260913143306_transaction_journal_8d_dark.sql, 20260911162525_navego_goal_head.sql, 20260914043049_transaction_operator_fence_8d.sql.
-
 CREATE SCHEMA navego_tx_candidate;
 CREATE SCHEMA navego_private;
 
@@ -46,7 +41,7 @@ ALTER FUNCTION opera_agent_tx_candidate.assert_dark(text, text) SET SCHEMA naveg
 ALTER FUNCTION opera_agent_tx_candidate.assert_lease(navego_tx_candidate.runs, integer, text) SET SCHEMA navego_tx_candidate;
 ALTER FUNCTION opera_agent_tx_candidate.assert_live_identity(text, text, jsonb) SET SCHEMA navego_tx_candidate;
 
--- Recreate every function that references the old schema names, with the new ones in place.
+
 
 DO $$
 DECLARE r record;

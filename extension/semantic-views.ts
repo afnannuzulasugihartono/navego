@@ -1,8 +1,3 @@
-
-
-
-
-
 (() => {
   'use strict';
   if (globalThis.NavegoSemanticViews) return;

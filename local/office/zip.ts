@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const CRC_TABLE: Uint32Array = (() => {
   const table = new Uint32Array(256);
   for (let index = 0; index < 256; index += 1) {

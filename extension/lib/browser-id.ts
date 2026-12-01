@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const readBrands = () => {
   try {
     return (globalThis.navigator?.userAgentData?.brands ?? []).map((brand) => String(brand?.brand ?? ''));

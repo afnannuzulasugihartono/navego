@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 export const ACTION_DOM = 'dom';
 export const ACTION_COORDINATE = 'coordinate';
 

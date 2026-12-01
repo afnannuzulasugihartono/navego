@@ -1,8 +1,3 @@
-
-
-
-
-
 import type { AxRow } from './types.js';
 
 

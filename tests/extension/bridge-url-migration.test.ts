@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_BRIDGE_URL } from '../../extension/lib/endpoints.js';

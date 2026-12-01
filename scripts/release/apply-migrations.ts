@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
 

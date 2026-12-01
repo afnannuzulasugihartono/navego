@@ -1,8 +1,3 @@
-
-
-
-
-
 export const FRAME_MAX_BYTES: number;
 export const DEVICE_PROTOCOL_VERSION: number;
 export const GZIP_FRAME_VERSION: number;

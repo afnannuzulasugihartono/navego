@@ -1,22 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { Buffer } from 'node:buffer';
 
 const KEY_CODES: Record<string, KeyDescriptor> = Object.freeze({

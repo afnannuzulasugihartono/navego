@@ -1,21 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const FUNCTION_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-billing';
 const PAGE_PATH = '/invoice';
 const PAGE_POLICY = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";

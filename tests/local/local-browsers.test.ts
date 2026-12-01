@@ -1,24 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BROWSERS, detectBrowsers, expandPath, findBrowser, launchArgs, protocolsFor } from '../../local/browsers.js';

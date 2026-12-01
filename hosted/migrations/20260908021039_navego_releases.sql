@@ -1,6 +1,3 @@
--- Opera Agent signed extension release registry.
--- CRX payloads are stored privately and served only through the public update Edge function.
-
 create table if not exists public.opera_releases (
   version text primary key check (version ~ '^[0-9]+\.[0-9]+\.[0-9]+$'),
   extension_id text not null check (extension_id ~ '^[a-p]{32}$'),

@@ -1,6 +1,3 @@
--- A purchased plan now carries an expiry.
--- WHY additive only: one new column with a safe default (never expires), one new RPC for the billing function to call on settlement, and the three plan readers learn to degrade to pilot when the expiry has passed.
-
 alter table public.opera_account_plans
   add column if not exists expires_at timestamptz;
 alter table public.opera_account_plans
@@ -9,8 +6,8 @@ alter table public.opera_account_plans
 comment on column public.opera_account_plans.expires_at is 'When this plan stops applying; null means never expires (manual grants stay grants forever unless revoked). A purchase sets now()+30 days and every later purchase extends from the current expiry, or from now when none is set or it has passed.';
 comment on column public.opera_account_plans.source is 'How this plan row was granted: grant = owner/operator decision, purchase = a paid invoice, trial = a time-boxed trial.';
 
--- WHY THE READERS DEGRADE IN PLACE AND NOT AT READ TIME ELSEWHERE.
--- Every gate that reads a plan goes through one of these three functions; teaching them to treat an expired plan as the safe pilot is the whole change, and no caller has to know dates exist.
+
+
 
 create or replace function public.opera_device_session_open(p_device_name text, p_token_hash text)
 returns jsonb
@@ -163,9 +160,9 @@ end $$;
 revoke all on function public.opera_my_plan() from public, anon;
 grant execute on function public.opera_my_plan() to authenticated, service_role;
 
--- WHY A HANDLE ON ACTIVATION INSTEAD OF AN UPDATE IN THE BILLING FUNCTION.
--- The function holds no write path into account state outside an RPC, and a half-written plan row (right plan, absent expiry, absent source) would silently make a purchase permanent — the worst defect money can produce here.
--- One SQL body owns the rule: manual grants never expire, an active purchase extends from its own expiry, an expired or pilot row starts from now.
+
+
+
 
 create or replace function public.opera_plan_activate_purchase(p_owner uuid, p_kind text default 'plan.firm')
 returns jsonb

@@ -1,8 +1,3 @@
-
-
-
-
-
 import crypto from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';

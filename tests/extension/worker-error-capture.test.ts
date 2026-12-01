@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { captureWorkerErrors } from '../../extension/lib/error-capture.js';

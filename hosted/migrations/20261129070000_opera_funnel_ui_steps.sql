@@ -1,9 +1,8 @@
--- The site already posts ui.click, ui.scroll and ui.dwell from the hero and the page root, but the write RPC drops them before insert.
 -- decisions.json -> hosted-funnel-ui-steps-01
 
--- The three step names are already declared in site/app/lib/funnel.ts and already sent with label, depth and seconds in meta.
--- Only the closed name list in this function is missing them, so this migration replaces that function and changes nothing else: the table, its indexes and RLS, the summary reader and every grant keep the shape they have.
--- The three names join the same dedupe, clipping, auth.uid() stamp and privacy rules as the fourteen already there; a made-up name is still refused.
+
+
+
 
 create or replace function public.opera_funnel_record(
   p_name text,

@@ -1,3 +1,5 @@
+// decisions.json -> D32 (one mark everywhere) Renders site/scripts/og-cover.svg into site/public/og-cover.png.
+
 
 
 

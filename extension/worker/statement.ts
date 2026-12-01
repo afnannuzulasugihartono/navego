@@ -1,20 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { isRecord } from '../lib/guards.js';
 import { log } from '../lib/log.js';
 import { resolveTabId } from './tab-content.js';

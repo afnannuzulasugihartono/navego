@@ -1,19 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { readZip } from './zip-read.js';
 import { UPDATE_BASE_URL } from './endpoints.js';
 

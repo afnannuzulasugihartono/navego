@@ -1,11 +1,3 @@
--- A notification that leaves no trace cannot be told apart from one that never came.
-
--- WHY THIS TABLE EXISTS.
--- A provider notification is the only thing that closes an invoice, so "the invoice is still open" has two completely different causes: the provider never reached the endpoint, or it reached the endpoint and the endpoint refused what it sent.
--- Measured on 2026-10-26: the provider's own history showed eleven notifications, every one marked undelivered, and the function's console said nothing at all — so the two causes were indistinguishable for four payment attempts.
--- Every notification-shaped request is written here before it is judged, accepted or refused, with the answer and the reason.
--- The signature itself is not stored: which field carried it is enough to diagnose a name mismatch, and the value is derived from the server key.
-
 create table if not exists opera_notification_log (
   id bigserial primary key,
   received_at timestamptz not null default now(),

@@ -1,16 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
 export function windowUpdateFor(window: { state?: string | undefined; focused?: boolean | undefined } | undefined, options: { focus?: boolean } = {}) {
   if (options.focus === false) return null;
   const state = String(window?.state || '');

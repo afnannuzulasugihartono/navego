@@ -1,19 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export interface CaptchaSettings {
   baseUrl: string;
   apiKey: string;

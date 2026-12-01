@@ -1,6 +1,3 @@
--- Add user_id to opera_workflow_runs so authenticated users can only see their own runs.
--- Discovering device_name from the run, then joining through opera_devices to user_id.
-
 alter table public.opera_workflow_runs
   add column if not exists user_id uuid references auth.users(id) on delete set null;
 

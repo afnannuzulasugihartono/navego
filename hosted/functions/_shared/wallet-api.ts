@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { DEPOSIT_KIND, quotePlan } from './wallet.ts';
 
 export interface WalletDeps {

@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 declare const Deno: { env: { get(name: string): string | undefined } };
 
 export function requiredEnv(name: string): string {

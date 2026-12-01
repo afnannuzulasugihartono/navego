@@ -1,8 +1,3 @@
-
-
-
-
-
 export const SUPABASE_PROJECT_REF: string;
 export const DEFAULT_BRIDGE_URL: string;
 export const BILLING_URL: string;

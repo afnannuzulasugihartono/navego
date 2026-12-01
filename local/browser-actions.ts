@@ -1,8 +1,3 @@
-
-
-
-
-
 import { runLocalBurst } from './burst.js';
 import type { BurstStep } from './burst.js';
 import { parseBingSerp } from './bing-serp.js';

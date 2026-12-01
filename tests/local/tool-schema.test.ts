@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { validateArguments, type ArgumentSchema } from '../../local/tool-schema.js';

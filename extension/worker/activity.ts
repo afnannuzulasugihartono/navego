@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import { isRecord } from '../lib/guards.js';
 
 export interface AgentActivity {

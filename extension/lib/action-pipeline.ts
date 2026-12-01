@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const ACTION_RAMP_MS = [25, 50, 100, 200, 400];
 
 export function pollDelays(deadlineMs: number, elapsedMs: number = 0) {

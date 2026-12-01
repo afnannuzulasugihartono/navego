@@ -1,3 +1,5 @@
+// decisions.json -> D32, D34, D35, D36, D38, site-design-01, local-doctor-verdict-01 (one mark, no eyebrows, h1 first; the proof and the doctor state are honest)
+
 
 
 import { useEffect } from 'react';

@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 (function () {
   'use strict';
   var CHIP_ID = 'oa-agent-chip';

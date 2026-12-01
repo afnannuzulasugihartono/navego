@@ -1,9 +1,3 @@
--- The scheduled detector asks pg_net for a request, not for an answer.
-
--- WHY THE FIRST VERSION WAS WRONG.
--- net.http_post returns the id of the request it queued, not the response, so reading the HTTP status off its result raised a column error on every run and the schedule moved nothing.
--- The response arrives in net._http_response under that id, and the operator reads it there.
-
 create or replace function public.opera_qris_detect_cron()
 returns jsonb
 language plpgsql

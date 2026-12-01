@@ -1,17 +1,14 @@
--- A device belongs to one browser, and a browser keeps one identity of its own.
--- Without this, two browsers present one name: the second pairing replaces the first browser's token, and that browser is refused on its next connection.
-
 alter table public.opera_devices add column if not exists instance_id text not null default '';
 
 create unique index if not exists opera_devices_instance_id_key on public.opera_devices (instance_id) where instance_id <> '';
 
--- WHY the pairing code no longer has to match the name it was minted with.
--- The name is a label the dashboard asks for once; the browser that redeems the code may already carry a suffixed name from an earlier pairing.
--- The code still proves the account, the expiry still bounds it, and the ownership check still refuses a name that belongs to another account.
 
--- WHY a second browser gets a suffixed name instead of replacing the first.
--- Every command path addresses a device by name, so two live rows cannot share one.
--- The first free name wins, and an existing row with no identity yet is adopted rather than duplicated, which is what turns the browser that is already paired into the first holder of this identity.
+
+
+
+
+
+
 
 create or replace function public.opera_pair_device(p_code text, p_token_hash text, p_device_name text, p_extension_version text, p_protocol_version integer, p_capabilities jsonb default '[]'::jsonb, p_browser_name text default '', p_instance_id text default '')
 returns jsonb

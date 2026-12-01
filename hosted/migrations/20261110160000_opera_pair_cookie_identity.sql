@@ -1,16 +1,3 @@
--- A device belongs to one browser, and a browser keeps its identity across reinstalls.
--- The per-profile id in chrome.storage.local is wiped when the extension is removed, so every reinstall minted a new device row (opera-2 .. opera-7) and the old rows kept counting as "online".
--- The cookie jar of the browser profile survives the uninstall; the pairing page now sets `oa_device_id`, and the extension mirrors it into storage for the service worker.
--- At pair time the browser sends its cookie identity as p_cookie_instance_id and the pre-upgrade storage id as p_instance_id (the legacy).
--- Re-pairing then adopts the legacy row in place: the cookie identity replaces the legacy one, the device keeps its name, and no new row is minted.
-
--- WHY the legacy id still matters and is never deleted.
--- A browser that never saw the cookie (cookie blocked, first pair since the upgrade) falls back to the storage id, exactly like the 9-argument overload did before.
--- An identity the browser itself no longer holds is not proof enough to rename a row; the adoption below requires the row's owner to match the pairing code's issuer, or the row to be unowned, so one account's stale identity can never adopt another account's device.
-
--- WHY a defaulted 10th argument, mirrored semantics.
--- The 9-argument form keeps its exact behaviour for bridge builds that do not send the cookie identity; the new overload is what the deployed bridge calls.
-
 create or replace function public.opera_pair_device(p_code text, p_token_hash text, p_device_name text, p_extension_version text, p_protocol_version integer, p_capabilities jsonb default '[]'::jsonb, p_browser_name text default '', p_instance_id text default '', p_cookie_instance_id text default '')
 returns jsonb
 language plpgsql security definer set search_path = public, extensions as $$

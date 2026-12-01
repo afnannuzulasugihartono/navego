@@ -1,26 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export interface AxNode {
   nodeId: string;
   backendDOMNodeId?: number | null | undefined;

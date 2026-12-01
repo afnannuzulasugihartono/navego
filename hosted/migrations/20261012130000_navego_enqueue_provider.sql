@@ -1,15 +1,3 @@
--- WHY THE PROVIDER RIDES ALONG.
-
--- Every tool call recorded which client made it with a second write after the command finished: the edge function enqueued, waited, then issued an UPDATE to stamp the provider column.
--- That UPDATE is a full HTTPS crossing to the data API on the critical path, after the answer is already known, and measured at roughly 250 ms against a command the browser answers in under a millisecond.
--- It also forced the hot path to load the database client library for a single statement it otherwise never needs.
-
--- The provider is known before the command exists, so it is set at INSERT instead.
--- The separate UPDATE is gone and nothing reads differently: the column holds the same value it always held, only written once.
--- Callers that do not pass a provider keep the column default exactly as before, so this is backward compatible with every existing caller.
-
--- The old five-argument overload must go explicitly: create or replace with a new signature adds an overload instead of replacing, and two overloads leave PostgREST unable to resolve calls that omit the new argument.
-
 drop function if exists public.opera_enqueue(text, jsonb, integer, text, text);
 
 create or replace function public.opera_enqueue(

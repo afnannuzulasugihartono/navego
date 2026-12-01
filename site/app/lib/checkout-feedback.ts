@@ -1,3 +1,5 @@
+// decisions.json -> site-checkout-intent-01, site-checkout-feedback-02
+
 
 
 export type CheckoutTone = 'signin' | 'pending' | 'warn' | 'info';

@@ -1,9 +1,3 @@
-
-
-
-
-
-
 import { existsSync, readdirSync, renameSync, rmdirSync, statSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 

@@ -1,8 +1,3 @@
-
-
-
-
-
 import { screenshotCache } from './capture.js';
 
 export const PRIVATE_TABS_KEY = 'privateTabIds';

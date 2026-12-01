@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 const LINE_MARKERS: Record<string, string[]> = {
   '.js': ['//', '/*'],
   '.ts': ['//', '/*'],

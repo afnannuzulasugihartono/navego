@@ -1,26 +1,3 @@
-# @last-edited: 2026-11-11 UTC+7.
-# @title: publish-npm - publishes the local MCP package with the runner's own identity.
-# @state: the version it publishes, the gates it waits for, and the registry answer it confirms.
-# @dependencies: npm trusted publishing (OIDC), the package in local/.
-# WHY THE RUNNER INSTALLS npm@11: node 22 ships npm 10, which cannot do the OIDC exchange the trusted publisher needs; npm >= 11.5.1 is required, and without it the PUT leaves without a token and the registry answers 404.
-
-# WHY THIS PUBLISHES WITHOUT A TOKEN.
-
-# WHY THIS PUBLISHES WITHOUT A TOKEN.
-# npm is restricting the tokens that bypass two-factor authentication, and direct publishing with one ends in January 2027.
-# Trusted publishing replaces the token with the runner's own identity: the workflow asks GitHub for a signed token, npm reads the repository and the workflow out of it, and nothing is stored on any machine.
-# So the identity lives in the npm package settings (GitHub Actions: afnannuzulasugihartono / navego / publish-npm.yml) and this file is the other half of that pair.
-
-# WHY THERE IS A TOKEN FALLBACK, 2026-11-18.
-# The publish on the runner answered E404 on npm's side, which is what a missing or mismatched trusted-publisher entry looks like; the npm package settings are the owner's page to edit and the agent cannot see them.
-# Until npm answers OIDC, the step below falls back to the NPM_TOKEN secret (which the 1.7.5 release used) and says so in the job log.
-# The token stays inside GitHub secrets; nothing is printed, nothing is copied to a workstation.
-# When the npm trusted-publisher entry matches this repo and this workflow again, the OIDC path wins and the fallback is never taken.
-# The January 2027 sunset for 2FA-bypass tokens is unchanged; the fallback must not become the road.
-# WHY THE INSTALL IS IN THE GATES STEP.
-# `npm test` compiles the tree at pretest and then biome and the auditors walk it; a bare runner has none of those binaries, and the job exited 127 before the registry was ever reached.
-# The install goes first, exactly as CI does it.
-
 name: Publish npm
 
 on:

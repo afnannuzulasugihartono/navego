@@ -1,6 +1,3 @@
--- The bridge verifies a device by token hash; the gate needs to know the plan that device's account holds.
--- WHY one RPC and not two: the hash is already computed on both paths, and a plan read is one join, not a round trip per call site.
-
 create or replace function public.opera_device_plan(p_device_name text, p_token_hash text)
 returns jsonb
 language plpgsql security definer set search_path = public as $$

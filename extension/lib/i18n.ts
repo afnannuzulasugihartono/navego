@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 const ID = {
   'status.starting': 'Memulai…',
   'status.connected': 'Terhubung',

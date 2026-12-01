@@ -1,22 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const MENU_ROLES = ['menuitem', 'menuitemcheckbox', 'menuitemradio'];
 
 

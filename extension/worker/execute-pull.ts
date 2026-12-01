@@ -1,8 +1,3 @@
-
-
-
-
-
 import { log } from '../lib/log.js';
 import { browserFamily, deviceNameFor } from '../lib/browser-id.js';
 import { socketUrl, SITE_ORIGIN } from '../lib/endpoints.js';

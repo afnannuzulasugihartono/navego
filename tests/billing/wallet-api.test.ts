@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handleWalletAction, isWalletAction } from '../../hosted/functions/_shared/wallet-api.ts';

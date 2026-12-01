@@ -1,8 +1,3 @@
-
-
-
-
-
 import { DEFAULT_BRIDGE_URL } from './lib/endpoints.js';
 import { loadOptions, saveBridgeUrl, saveLogLevel, saveModelEndpoint, saveModelName, MODEL_PROVIDERS } from './lib/options-store.js';
 import { userErrorMessage } from './lib/error-messages.js';

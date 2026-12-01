@@ -1,32 +1,20 @@
--- A revoked device must leave the account, not sit on the dashboard wearing an offline badge.
--- "Cabut device ini" cut the credentials and set the row offline, and the account's device list still carried it, so the reader saw the same card after the button and concluded that nothing happened.
--- The state now says what it means: a revoked row is one whose token was cut on purpose, and the account's list does not count it as a device.
-
--- WHY THE ROW IS KEPT AND ONLY MARKED.
--- The commands a device ran belong to the account's history, and a deleted row would leave them pointing at nothing.
--- The row stays, the token stays cut, and the account's device list stops carrying it.
-
--- WHY THE STATUS CARRIES A WORD OF ITS OWN.
--- "offline" says a browser is not answering right now; "revoked" says this browser was cut off on purpose.
--- The two must not read the same, because one is a moment and the other is a decision.
-
 alter table public.opera_devices
   drop constraint if exists opera_devices_status_check;
 alter table public.opera_devices
   add constraint opera_devices_status_check check (status = any (array['offline'::text, 'online'::text, 'disabled'::text, 'revoked'::text]));
 
--- WHY THE ALREADY REVOKED ROWS ARE MARKED NOW.
--- Two devices were revoked before this migration, with the old wording: status offline and a cut token.
--- They are the same state, so they are named the same way, and they leave the list with the rest.
--- The rows are named after the check knows the word, because a row cannot carry a state its own table refuses.
+
+
+
+
 
 update public.opera_devices
 set status = 'revoked', updated_at = now()
 where token_hash = repeat('0', 64) and status <> 'revoked';
 
--- WHY THE REVOKE SETS THAT STATE.
--- The button says "cut this off", so the row is cut off: the token is replaced by a value no browser holds, the presence is cleared, and the row is marked revoked so no list counts it.
--- The token was already the real authority, so a revoked device cannot authenticate and cannot claim a command; the state is what the reader sees.
+
+
+
 
 create or replace function public.opera_revoke_my_device(p_device_id uuid)
 returns jsonb
@@ -51,9 +39,9 @@ end $$;
 revoke all on function public.opera_revoke_my_device(uuid) from public;
 grant execute on function public.opera_revoke_my_device(uuid) to authenticated, service_role;
 
--- WHY THE LIST LEAVES THE REVOKED OUT.
--- A revoked browser is not one of the account's devices any more, and the count that answers "how many browsers am I driving" must not carry it.
--- The row stays in the table for the history; the list is what the reader reads.
+
+
+
 
 create or replace function public.opera_my_devices()
 returns jsonb

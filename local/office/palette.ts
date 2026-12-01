@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 export const PALETTE = {
   accent: '3ECF8E',
   ink: '17181C',

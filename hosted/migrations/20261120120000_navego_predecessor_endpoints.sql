@@ -1,13 +1,3 @@
--- The live surfaces that still carried the predecessor product's endpoints.
-
--- opera-keepwarm-mcp called opera-agent-mcp, which was deleted with the hosted MCP surface on 2026-11-14, so the job failed every two minutes against a function that is not there.
--- opera-keepwarm-bridge called opera-agent-bridge, which was renamed to navego-bridge; the old slug still answers because the platform keeps an old deployment, so the job warmed a build nobody ships.
--- The QRIS detector called opera-agent-billing, and the workflow starter called opera-agent-runner: both still answer from an old deployment, so both ran code nobody ships.
-
--- The mcp job is unscheduled: there is no hosted MCP to warm.
--- The bridge job is repointed at navego-bridge and renamed, so the edge isolate stays warm for the road that exists.
--- The detector and the starter are given the endpoints that are deployed, with the same secrets, the same bodies and the same answers.
-
 do $$
 declare
   jid bigint;

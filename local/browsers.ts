@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { readdirSync } from 'node:fs';
 
 const CHROMIUM_FLAGS = Object.freeze([

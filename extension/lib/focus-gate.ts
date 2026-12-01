@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 export const FOCUS_GATE_ATTEMPTS = 3;
 export const FOCUS_GATE_SETTLE_MS = 100;
 

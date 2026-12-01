@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const AMP = String.fromCharCode(38);
 
 export function escapeXml(value: unknown): string {

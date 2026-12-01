@@ -1,16 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const FEED_URL = 'https://api.gojekapi.com/merchant-analytics/v2/merchants/transactions';
 export const TOKEN_URL = 'https://api.gobiz.co.id/goid/token';
 

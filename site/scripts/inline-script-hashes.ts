@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { createHash } from 'node:crypto';

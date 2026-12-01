@@ -1,23 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { execFileSync } from 'node:child_process';
 
 export const EXTENSION_ID = 'ofgemipoobcnbjkfanmofjbdonjapmgl';

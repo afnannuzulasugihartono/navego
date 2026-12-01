@@ -1,6 +1,3 @@
--- The loopback bridge meters the local drive session: this migration is where the session opens, where the usage report lands, and where both fold into the one daily count the hosted surface reads.
--- WHY additive only: the two new RPCs are new doors on existing tables, and the two replaced RPCs compute the same shape they always did, with one more term.
-
 create table if not exists public.opera_usage_reports (
   id uuid primary key default gen_random_uuid(),
   user_id uuid not null references auth.users(id) on delete cascade,
@@ -14,10 +11,10 @@ revoke all on public.opera_usage_reports from anon, authenticated;
 create index if not exists opera_usage_reports_user_day_idx
   on public.opera_usage_reports (user_id, created_at);
 
--- WHY THE NUMBERS ARE RESTATED HERE, AGAIN.
--- The plans module in JavaScript is the canonical statement, and this SQL cannot import it, so the quotas and the allowances are repeated.
--- tests/session-usage.test.mjs pins the JavaScript and this file to the same numbers, which is how the readers stop drifting apart.
--- The daily count adds two terms: rows in opera_commands (the hosted surface) and rows in opera_usage_reports (the local surface, reported at session end).
+
+
+
+
 
 create or replace function public.opera_device_session_open(p_device_name text, p_token_hash text)
 returns jsonb
@@ -106,8 +103,8 @@ grant execute on function public.opera_device_session_open(text, text) to servic
 revoke all on function public.opera_device_session_report(text, text, integer) from public, anon, authenticated;
 grant execute on function public.opera_device_session_report(text, text, integer) to service_role;
 
--- WHY THE EXISTING READERS CHANGE IN THE SAME FILE.
--- The hosted gate and the hosted status read their daily count from here; an account that spends locally and is answered as if it had spent nothing is one quota in name only.
+
+
 
 create or replace function public.opera_device_plan(p_device_name text, p_token_hash text)
 returns jsonb

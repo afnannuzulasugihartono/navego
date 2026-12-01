@@ -1,8 +1,3 @@
-# @last-edited: 2026-11-11 UTC+7.
-# @title: publish-crx - packs, signs and publishes a release row, on dispatch.
-# @state: the version it resolves, the build it validates, the CRX it verifies, the checksums it writes, the paired devices it nudges, and the release it publishes with its four files counted and the Latest mark given to the newest version.
-# @dependencies: Chrome, CRX_SIGNING_KEY, and SUPABASE_ACCESS_TOKEN secrets.
-
 name: Publish CRX
 
 on:

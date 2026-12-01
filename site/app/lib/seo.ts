@@ -1,3 +1,5 @@
+// decisions.json -> site-canonical-01 (a rel="canonical" signal must be a link element)
+
 
 
 

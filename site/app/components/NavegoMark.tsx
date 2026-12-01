@@ -1,3 +1,5 @@
+// decisions.json -> D28, D29, D30, D31, D33 (hand-drawn stroke, symmetric underline, handwritten wordmark, mark palette) Navego — written, not set.
+
 
 
 

@@ -1,15 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
 export interface QrisField {
   tag: string;
   value: string;

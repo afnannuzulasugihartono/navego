@@ -1,14 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
 import { completionFrame, handshakeFrame, normalizeCommand, pongFrame } from '../../extension/lib/socket-protocol.js';
 import type { SocketCommand } from '../../extension/lib/socket-protocol.js';
 

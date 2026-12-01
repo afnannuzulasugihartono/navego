@@ -1,8 +1,3 @@
-
-
-
-
-
 import { log } from '../lib/log.js';
 import { LISTEN_BASE_URL } from '../lib/endpoints.js';
 import { getConfig } from './utils.js';

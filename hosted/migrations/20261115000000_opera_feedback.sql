@@ -1,13 +1,3 @@
--- The answers from the pilot page: what the market says before there is a customer.
-
--- WHY THIS TABLE EXISTS.
--- The pilot page asks three questions - which portal the clients use, how many clients a month, and which part wears them out - and the answers decide which bank gets built first.
--- An answer kept in somebody else's form service is an answer that disappears with that service, and the first three customers are worth keeping in the product's own database, beside the price list and the invoices they turn into.
-
--- WHY THE CONTACT IS THE IDENTITY.
--- A bookkeeper who answers twice - once from a phone, once from the desk - is one person with one need, not two leads.
--- So the newest answer replaces the older one and the first time we heard from them stays.
-
 create table if not exists public.opera_feedback (
   id uuid primary key default gen_random_uuid(),
   created_at timestamptz not null default now(),
@@ -28,8 +18,8 @@ comment on table public.opera_feedback is 'One row per person who answered the p
 comment on column public.opera_feedback.wants_slot is 'True when the answer says they want a pilot slot, which is the line between a note and a customer.';
 comment on column public.opera_feedback.portal is 'The bank portal the clients use. The answers here decide which portal is built first.';
 
--- WHY NOBODY READS THIS TABLE DIRECTLY.
--- An answer holds a person's name and a way to reach them, so the anonymous and signed-in roles are closed out and only the service role - the function that writes them - may touch the rows.
+
+
 
 alter table public.opera_feedback enable row level security;
 

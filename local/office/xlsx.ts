@@ -1,22 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { zipBytes } from './zip.js';
 import { cellAddress, escapeXml } from './xml.js';
 import { PALETTE } from './palette.js';

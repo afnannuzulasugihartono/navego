@@ -1,8 +1,3 @@
-
-
-
-
-
 import { createDeltaFirstObservationPipeline } from './delta-first-observation.js';
 import type { DeltaFirstObservationResult, ReasoningObservation } from './delta-first-observation.ts';
 import { codeUnitCompare } from './canonical-order.js';

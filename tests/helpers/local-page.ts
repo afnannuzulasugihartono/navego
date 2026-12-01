@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 export interface RecordedCdpCall {
   method: string;
   params: Record<string, unknown>;

@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 const MENU_SELECTOR = "[role='menu'], [role='menuitem']";
 const DIALOG_SELECTOR = "[role='dialog']";
 const PICKER_SELECTOR = "[role='menuitem'][aria-label], [role='gridcell'], [role='menu'] [role='menuitem']";

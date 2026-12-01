@@ -1,16 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
 const KNOWN = new Map([
   ['Pairing failed.', 'Pairing gagal. Periksa kode lalu coba lagi.'],
   ['Unable to update tab privacy.', 'Tab ini tidak bisa diperbarui. Muat ulang halaman lalu coba lagi.'],

@@ -1,15 +1,3 @@
--- The dashboard's "run one action" button must reach a device that is actually awake, and it must be allowed to wait for the answer.
-
--- The enqueue and the wait cannot live in one function.
--- A SQL function runs inside one transaction, so the row the device is supposed to claim stays invisible to every other connection until the function returns, and the function returns only when its wait has already timed out.
--- The measured result was a command that expired unclaimed while the dashboard reported a timeout, on a browser that was awake and answering commands in about a tenth of a second.
-
--- The dashboard therefore asks for the command first and waits for the answer in a second call, and the two functions below are that pair.
-
--- The device order is the freshest heartbeat first, and the oldest one is only the fallback when nothing has checked in, so the refusal still names a device instead of pretending the account has none.
-
--- The wait reads a command only when it belongs to the caller's own account, so one account cannot wait on another account's command id.
-
 create or replace function public.opera_start_on_my_device(
   p_method text,
   p_params jsonb default '{}'::jsonb,

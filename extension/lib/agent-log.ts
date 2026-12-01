@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 interface LogEntry {
   t: string;
   level: 'debug' | 'warn' | 'error';

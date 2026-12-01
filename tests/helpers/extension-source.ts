@@ -1,8 +1,3 @@
-
-
-
-
-
 import { readFile } from 'node:fs/promises';
 
 const FILES = [

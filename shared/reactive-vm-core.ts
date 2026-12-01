@@ -1,8 +1,3 @@
-
-
-
-
-
 import { canonicalJson } from './digest.js';
 import { SECRET_VALUE } from './secret-pattern.js';
 

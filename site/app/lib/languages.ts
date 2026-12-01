@@ -1,7 +1,3 @@
-
-
-
-
 export type Locale = 'id' | 'en' | 'ar' | 'es' | 'fr' | 'de' | 'pt';
 
 export const LOCALES: Locale[] = ['id', 'en', 'ar', 'es', 'fr', 'de', 'pt'];

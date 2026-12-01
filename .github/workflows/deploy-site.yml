@@ -1,13 +1,3 @@
-# @last-edited: 2026-11-18 UTC+7.
-# @title: deploy-site — builds site/ and publishes its build/client to Cloudflare Pages.
-# @state: manual only; CI runs on every push and this decides when the site moves.
-# @dependencies: wrangler, the site/ React Router + TypeScript project, CF_TOKEN and CF_ACCOUNT_ID secrets.
-
-# WHY THE TOOLCHAIN INSTALLS FIRST.
-# The gates are the repo's own: `npm test` runs biome and compiles the strict TypeScript core at pretest, so a clean runner with no node_modules dies on `biome: not found` (exit 127) before a single test runs, and the dispatch fails with the site still on the old build.
-# The install is `npm ci` against the tracked lockfile, with --ignore-scripts: it is byte-identical every time and never runs lifecycle scripts, exactly as CI does it.
-# After the gates pass, the site is installed and built; its build/client carries every prerendered route plus _worker.js and _headers.
-
 name: Deploy site
 
 permissions:

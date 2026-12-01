@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 export type Surface = 'website' | 'extension' | 'mcp-server' | 'local-cli' | 'hosted-function' | 'shared-core';
 
 export interface TaskContract {

@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createSocketClient, connectionPatch } from '../../extension/lib/socket-client.js';

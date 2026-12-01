@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { crc16CcittFalse, parseQris, serializeQris, toDynamicQris, qrisAmount, qrisCategory } from '../../hosted/functions/_shared/qris.ts';

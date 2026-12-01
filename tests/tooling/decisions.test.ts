@@ -1,3 +1,5 @@
+// Every value in the repo either cites a decision (decisions.json -> D<n>) or is an ordinary expression of one; nothing gets to be a number or a string that answers to nobody.
+
 
 
 

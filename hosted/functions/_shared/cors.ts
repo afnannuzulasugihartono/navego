@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 const FALLBACK_ORIGINS = Object.freeze([
   'chrome-extension://ofgemipoobcnbjkfanmofjbdonjapmgl',
   'chrome-extension://ohbbpamcljckmjhcpkcmefdobkoeaick',

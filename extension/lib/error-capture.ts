@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 export function captureWorkerErrors({ target, log }: { target?: Pick<EventTarget, 'addEventListener'> | null | undefined; log?: { error?: (code: string, message: string) => void } | undefined }) {
   if (!target || typeof target.addEventListener !== 'function' || !log || typeof log.error !== 'function') return { installed: false };
   const logError = log.error.bind(log);

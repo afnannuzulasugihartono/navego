@@ -1,26 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const HANDSHAKE_TIMEOUT_MS = 8000;
 const VERIFY_TIMEOUT_MS = 30000;
 

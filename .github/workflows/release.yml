@@ -1,12 +1,3 @@
-# @last-edited: 2026-11-05 UTC+7.
-# @title: release — the signed CRX and the extension zip, published when a tag is pushed.
-# @state: the version it resolves, the build it validates, the CRX it verifies, the checksums it writes, and the release it publishes with its four files counted and the Latest mark given to the newest version.
-# @dependencies: none stated.
-
-# WHY THE RELEASE IS COUNTED AND NOT ASSUMED: a release without its files is a dead download for every buyer who clicks it, and the tags v1.6.25 and v1.6.26 published exactly that on 2026-10-25.
-# WHY A DRAFT IS PUBLISHED: a release made by hand can sit as a draft, and a draft is invisible to the person who needs the file.
-# WHY LATEST FOLLOWS THE VERSION AND NOT THE DATE: GitHub points Latest at the newest release by date, so an old tag published late becomes the download a buyer gets.
-
 name: Release
 
 on:

@@ -1,4 +1,3 @@
-
 alter table public.opera_workflows add column if not exists ephemeral boolean not null default false;
 alter table public.opera_workflows add column if not exists lease_until timestamptz;
 alter table public.opera_workflows add column if not exists request_id text;

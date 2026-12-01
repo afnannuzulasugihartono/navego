@@ -1,4 +1,3 @@
-
 create or replace function public.opera_resolve_json(p_value jsonb, p_context jsonb)
 returns jsonb
 language plpgsql

@@ -1,8 +1,3 @@
-
-
-
-
-
 import crypto from 'node:crypto';
 import { commentLineMask } from './comment-format.ts';
 

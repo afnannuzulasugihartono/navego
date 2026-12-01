@@ -1,13 +1,3 @@
-
-
-
-
-
-
-
-
-
-
 export type McpFrame = {
   jsonrpc?: string;
   id?: unknown;

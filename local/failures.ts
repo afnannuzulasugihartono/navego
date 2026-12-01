@@ -1,8 +1,3 @@
-
-
-
-
-
 import { readRecords, recordFeedback, summarize } from './tool-failures.js';
 import type { FailureReport } from './tool-failures.js';
 

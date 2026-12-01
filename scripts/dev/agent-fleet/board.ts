@@ -1,10 +1,3 @@
-
-
-
-
-
-
-
 import type { Gate } from './orchestrator.ts';
 import type { Surface } from './task-contract.ts';
 

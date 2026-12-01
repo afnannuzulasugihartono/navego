@@ -1,3 +1,5 @@
+// decisions.json -> D35, D36 (no eyebrows, h1 first)
+
 
 
 import { SiteFooter, SiteHeader } from '../components/Chrome';

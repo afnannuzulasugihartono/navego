@@ -1,11 +1,3 @@
--- The browser chip on the dashboard was written once, at pairing, and never again.
--- A browser that changed since then, or a browser whose own name the user agent string hides, kept the name it was paired with, so the list showed the same word for browsers that are not the same.
--- The heartbeat already comes every thirty seconds, so it is the honest place to say which browser is talking, and the name it writes is the one the dashboard reads.
-
--- WHY THE BEAT TAKES A NEW ARGUMENT AND THE OLD ONE IS DROPPED.
--- Postgres keeps an overload with the old signature when a function is replaced under a new one, and two candidates for the same call are ambiguous.
--- The new beat carries the browser name with a default, so every older caller still works, and the old signature is dropped so there is exactly one beat.
-
 create or replace function public.opera_heartbeat(p_device_name text, p_token_hash text, p_extension_version text, p_protocol_version integer, p_capabilities jsonb default '[]'::jsonb, p_browser_name text default '')
 returns jsonb
 language plpgsql

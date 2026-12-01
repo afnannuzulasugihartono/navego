@@ -1,31 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { focusWindow, windowState } from './window-focus.js';
 import type { FocusResult, WindowStateResult } from './window-focus.js';
 

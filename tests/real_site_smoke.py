@@ -1,8 +1,3 @@
-# @last-edited: 2026-10-21 UTC+7.
-# @title: real_site_smoke — the extension against live sites: comment, like, transcript, Docs, GitHub and Wikipedia.
-# @state: the sites it drives by hand, and what it prints for each.
-# @dependencies: asyncio, hashlib, json, os, re.
-
 """Real-site smoke: navego against live pages, opt-in.
 
 WHY separate from browser_extension_test.py: that suite is deterministic and

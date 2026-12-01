@@ -1,18 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const CLOSED = 'CDP client is closed';
 
 

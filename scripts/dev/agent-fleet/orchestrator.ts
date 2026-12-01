@@ -1,11 +1,3 @@
-
-
-
-
-
-
-
-
 import { validateContract, type TaskContract } from './task-contract.ts';
 
 export type Gate = 'defining' | 'building' | 'verifying' | 'done' | 'blocked';

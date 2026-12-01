@@ -1,12 +1,3 @@
-
-
-
-
-
-
-
-
-
 import { statementCard, statementDelivered } from './statements.js';
 import { reportFromFile } from './reports.js';
 import { spreadsheetFromFile } from './spreadsheets.js';

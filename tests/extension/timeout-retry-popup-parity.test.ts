@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { recordPopup, popupsSince, resolvePopupOpener } from '../../extension/lib/popup-events.js';

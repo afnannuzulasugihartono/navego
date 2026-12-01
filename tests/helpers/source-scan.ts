@@ -1,24 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export function stripComments(src: any, kind: any) {
   const out = [];
   let i = 0;

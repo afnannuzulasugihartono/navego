@@ -1,24 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { resolveBridgeToken } from './bridge-token.js';

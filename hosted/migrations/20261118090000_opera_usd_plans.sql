@@ -1,17 +1,13 @@
--- USD plans for international buyers: seven tiers, priced in dollars.
--- WHY additive only and in one file: one check constraint widened to fit the new plan names, the new price rows, and the three plan readers rewritten to quote the same quotas from the same order.
--- The plans module in JavaScript is the canonical statement; the test suite pins the two copies to the same values.
-
 drop function if exists public.opera_plan_activate_purchase(uuid, text);
 
--- Widen the plan check constraint to admit the USD tiers.
+
 
 alter table public.opera_account_plans drop constraint if exists opera_account_plans_plan_check;
 alter table public.opera_account_plans
   add constraint opera_account_plans_plan_check
   check (plan in ('plan.usd-1', 'plan.usd-3', 'plan.usd-5', 'plan.usd-7', 'plan.usd-9', 'plan.usd-17', 'plan.usd-33'));
 
--- Price rows the billing function will read when a buyer checks out with PayPal.
+
 
 insert into public.opera_price_list (kind, unit, amount_cents, currency) values
   ('plan.usd-1', 'usd-month', 100, 'USD'),
@@ -23,9 +19,9 @@ insert into public.opera_price_list (kind, unit, amount_cents, currency) values
   ('plan.usd-33', 'usd-year', 3300, 'USD')
 on conflict (kind) do nothing;
 
--- WHY THE QUOTAS ARE RESTATED HERE.
--- The plans module in JavaScript is the canonical statement, and this RPC cannot import it, so the numbers are repeated.
--- tests/billing/plans.test.ts pins the two copies to the same values, which is how the bridge and this function stop drifting apart.
+
+
+
 
 create or replace function public.opera_plan_activate_purchase(p_owner uuid, p_kind text)
 returns jsonb

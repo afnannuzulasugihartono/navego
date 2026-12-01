@@ -1,27 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const RECIPES = Object.freeze([
   {
     task: 'See what is on the page, and every button on it',

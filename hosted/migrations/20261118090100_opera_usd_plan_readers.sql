@@ -1,8 +1,3 @@
--- USD plans for international buyers: the three plan readers learn the new names, the unlimited tiers, and the firm-shaped ones.
--- WHY the readers sit in one file: they are the contract a paired device and the dashboard ask about the same account, and they must not disagree about a quota when the midnight clock crosses a plan boundary.
--- WHY null means unlimited: usd-33 promises no daily cap, and "no cap" reads faster as null than as a billion.
--- The daily count adds two terms: rows in opera_commands (the hosted surface) and rows in opera_usage_reports (the local surface, reported at session end).
-
 create or replace function public.opera_my_plan()
 returns jsonb
 language plpgsql security definer set search_path = public as $$

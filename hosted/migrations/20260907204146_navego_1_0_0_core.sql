@@ -1,6 +1,3 @@
--- Opera Agent 1.0.0 core schema.
--- Legacy loa_v3_* objects are intentionally left untouched.
-
 create extension if not exists pgcrypto with schema extensions;
 
 create table if not exists public.opera_methods (

@@ -1,26 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export const FRAME_MAX_BYTES = 4 * 1024 * 1024;
 
 export const DEVICE_PROTOCOL_VERSION = 2;

@@ -1,6 +1,3 @@
--- One table holds the plan; one RPC reads it for the account asking.
--- WHY additive only: plans are new state, nothing existing is re-keyed or rewritten.
-
 create table if not exists public.opera_account_plans (
   user_id uuid primary key references auth.users(id) on delete cascade,
   plan text not null default 'plan.pilot' check (plan in ('plan.pilot', 'plan.firm')),
@@ -13,9 +10,9 @@ revoke all on public.opera_account_plans from anon, authenticated;
 create policy opera_account_plans_owner_read on public.opera_account_plans
   for select to authenticated using (user_id = auth.uid());
 
--- WHY THE QUOTAS ARE RESTATED HERE.
--- The plans module in JavaScript is the canonical statement, and this RPC cannot import it, so the numbers are repeated.
--- tests/plans.test.mjs pins the two copies to the same values, which is how the bridge and this function stop drifting apart.
+
+
+
 
 create or replace function public.opera_my_plan()
 returns jsonb

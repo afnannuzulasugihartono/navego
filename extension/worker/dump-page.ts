@@ -1,8 +1,3 @@
-
-
-
-
-
 import { codedError, assertCaptureFramesSafe } from './capture.js';
 import { recordScanCall, resolveTabId, HTTP_URL_RE } from './tab-content.js';
 

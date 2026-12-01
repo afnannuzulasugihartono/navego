@@ -1,9 +1,8 @@
--- A pairing code is random, and code_hash is the hash of that code, never the hash of the device name.
 -- decisions.json -> hosted-pairing-code-01
 
--- 20261122160000_opera_devices_browser_names.sql replaced this whole function to change only its default name.
--- That replacement hashed upper(trim(p_device_name)) into code_hash: the second code for one name violated opera_pairing_codes_code_hash_key, and opera_pair_device could never redeem the code because it hashes the code.
--- The issuer-first rate limit and the ownership fence from 20261007030000 are restored verbatim with the browser default.
+
+
+
 
 create or replace function public.opera_create_pairing_code(p_device_name text default 'browser', p_ttl_minutes integer default 10, p_issued_by uuid default null)
 returns jsonb

@@ -1,8 +1,3 @@
-
-
-
-
-
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { writeExtensionKey, deleteExtensionKey, parseForcelistEntries, EXTENSION_ID, UPDATE_URL } from '../../local/registry.js';

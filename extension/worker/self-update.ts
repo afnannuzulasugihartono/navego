@@ -1,17 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 import { applyBuild, newerThan, servedVersion } from '../lib/self-update.js';
 import type { BuildFolderHandle } from '../lib/self-update.js';
 import { t, applyI18n } from '../lib/i18n.js';
