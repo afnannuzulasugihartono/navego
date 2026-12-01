@@ -40,7 +40,7 @@ test('the launch carries the extension and the profile, and nothing else surpris
 });
 
 test('the install stages the unpacked build and starts the test browser with it', async () => {
-  const { server, url } = await serveZip();
+  const { server } = await serveZip();
   const root = await mkdtemp(path.join(os.tmpdir(), 'navego-agent-install-'));
   const commands: string[] = [];
   const started: Array<{ cmd: string; args: string[] }> = [];
@@ -53,7 +53,7 @@ test('the install stages the unpacked build and starts the test browser with it'
       exec: (cmd, args) => {
         commands.push(`${cmd} ${args.join(' ')}`);
         if (cmd === 'powershell') {
-          const destination = args[args.length - 1].match(/DestinationPath '([^']+)'/)?.[1] ?? '';
+          const destination = args[args.length - 1]?.match(/DestinationPath '([^']+)'/)?.[1] ?? '';
           mkdirSync(destination, { recursive: true });
           writeFileSync(path.join(destination, 'manifest.json'), '{}');
         }
