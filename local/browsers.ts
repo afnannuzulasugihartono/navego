@@ -1,4 +1,4 @@
-import { readdirSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 
 const CHROMIUM_FLAGS = Object.freeze([
   '--no-first-run',
@@ -127,6 +127,42 @@ export function detectBrowsers({ platform, exists, env = process.env, readdir = 
 
 export function findBrowser(id: unknown): BrowserEntry | null {
   return BROWSERS.find((entry) => entry.id === id) || null;
+}
+
+export function resolveBrowserExe(entry: BrowserEntry, { platform = process.platform, env = process.env, exists = existsSync, readdir = defaultReaddir }: { platform?: string; env?: NodeJS.ProcessEnv; exists?: (path: string) => boolean; readdir?: (path: string) => import('node:fs').Dirent[] } = {}): string | null {
+  for (const pattern of entry.paths[platform] ?? []) {
+    const expanded = expandPath(pattern, env);
+    if (!expanded.includes('*')) {
+      if (exists(expanded)) return expanded;
+      continue;
+    }
+    const segments = expanded.split(/[\\/]/).filter((part) => part && part !== '.');
+    let dirs = [expanded.startsWith('/') ? '/' : expanded.slice(0, 2)];
+    for (let index = 0; index < segments.length; index++) {
+      const segment = segments[index] as string;
+      const last = index === segments.length - 1;
+      const next: string[] = [];
+      for (const dir of dirs) {
+        let entries: import('node:fs').Dirent[] = [];
+        try { entries = readdir(dir); } catch { continue; }
+        for (const entry of entries) {
+          if (segment.includes('*')) {
+            const re = new RegExp('^' + segment.split('*').map(escapeRe).join('.*') + '$');
+            if (!re.test(entry.name)) continue;
+            if (!last && !entry.isDirectory()) continue;
+            next.push(joinPath(dir, entry.name));
+            continue;
+          }
+          if (entry.name !== segment) continue;
+          next.push(joinPath(dir, entry.name));
+        }
+      }
+      dirs = next;
+      if (dirs.length === 0) break;
+    }
+    for (const candidate of dirs) if (exists(candidate)) return candidate;
+  }
+  return null;
 }
 
 export function protocolsFor(options: Parameters<typeof detectBrowsers>[0]): string[] {

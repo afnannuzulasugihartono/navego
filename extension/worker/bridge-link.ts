@@ -35,6 +35,7 @@
 
 
 
+// decisions.json -> extension-local-pairing-01
 import { log } from '../lib/log.js';
 import { createSocketClient } from '../lib/socket-client.js';
 import { PRODUCT_VERSION, safeUrl } from '../lib/protocol.js';
@@ -87,6 +88,27 @@ export async function discoverBridge(candidates: number[] | null = null): Promis
     if (await probePort(port)) return { url: `ws://127.0.0.1:${port}`, port, discovered: port !== Number(configured?.[1] ?? -1) };
   }
   return { url: '', port: 0, discovered: false };
+}
+
+async function adoptLocalPairing(baseUrl: string): Promise<Awaited<ReturnType<typeof getConfig>> | null> {
+  try {
+    const response = await fetch(`${baseUrl.replace(/^ws/, 'http')}/pairing`, NO_STORE_GET);
+    if (!response.ok) return null;
+    const body: unknown = await response.json();
+    if (!isRecord(body) || body.ok !== true) return null;
+    const token = typeof body.token === 'string' ? body.token.trim() : '';
+    const deviceName = typeof body.deviceName === 'string' ? body.deviceName.trim() : '';
+    if (!/^[a-f0-9]{64}$/i.test(token) || !deviceName) return null;
+    await chrome.storage.local.set({
+      paired: true,
+      deviceName,
+      deviceToken: token,
+      deviceId: typeof body.deviceId === 'string' ? body.deviceId : ''
+    });
+    return await getConfig();
+  } catch {
+    return null;
+  }
 }
 
 const BRIDGE_ALARM = 'opera-bridge-link';
@@ -242,7 +264,7 @@ export function ensureBridgeLink() {
       if (isRecord(retry) && typeof retry.unref === 'function') retry.unref();
       return;
     }
-    const [mineId, pairing] = await Promise.all([
+    const [mineId, stored] = await Promise.all([
       instanceId().catch(() => ''),
       getConfig().catch(() => null)
     ]);
@@ -250,6 +272,8 @@ export function ensureBridgeLink() {
     bridgePort = found.port;
     bridgeUrl = found.url;
     note(found.discovered ? `port ${found.port} discovered` : `port ${found.port} configured`);
+    const pairing = (await adoptLocalPairing(found.url)) ?? stored;
+    if (mine !== generation) return;
     const paired = pairing?.paired === true ? pairing : null;
     client = createSocketClient({
       url: found.url,

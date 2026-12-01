@@ -124,11 +124,11 @@
         "retry-in-5s",
         "stopped"
       ],
-      "writers": "ensureBridgeLink, onState, the BRIDGE alarm, tab activation, startup",
+      "writers": "ensureBridgeLink, onState, the BRIDGE alarm, tab activation, startup, adoptLocalPairing (the bridge's /pairing answer writes paired/deviceToken/deviceName before the socket opens)",
       "readers": "browser.ping, debugger idle release, the alarm",
-      "wrongIfConfused": "socket closes at 00:00:10 and the alarm only fires at 00:00:30 → loopback commands silently take the cloud road for ~20s; three entry roads race and generation arbitrates invisibly",
+      "wrongIfConfused": "socket closes at 00:00:10 and the alarm only fires at 00:00:30 → loopback commands silently take the cloud road for ~20s; three entry roads race and generation arbitrates invisibly; a stored token that the server no longer recognises leaves the extension paired but refused, so the person is told to pair again while the machine already holds the right token",
       "decision": "model",
-      "why": "one starter, one alarm, everyone else calls the starter; the 30-second blind spot is paid for in every slow call — UX first",
+      "why": "one starter, one alarm, everyone else calls the starter; the 30-second blind spot is paid for in every slow call — UX first; the pairing token is written by the loopback bridge that holds this machine's device file, so a stale token is replaced instead of asking the person to pair again",
       "rank": 1
     },
     {

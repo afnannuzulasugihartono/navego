@@ -1,3 +1,4 @@
+// decisions.json -> local-install-agent-path-01
 import crypto from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
@@ -6,6 +7,18 @@ import path from 'node:path';
 export const ZIP_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/download/navego.zip?for=chrome';
 export const SHA256_HEADER = 'x-opera-sha256';
 export const EXTENSION_ID = 'ofgemipoobcnbjkfanmofjbdonjapmgl';
+export const UNPACKED_FOLDER = 'extension';
+
+export function stageUnpackedArgs(zipPath: string, folder: string): string[] {
+  return ['-NoProfile', '-Command', `Expand-Archive -LiteralPath '${zipPath}' -DestinationPath '${folder}' -Force`];
+}
+
+export function unpackedLaunchArgs(extensionDir: string, profileDir?: string | null): string[] {
+  const args: string[] = [];
+  if (profileDir) args.push(`--user-data-dir=${profileDir}`);
+  args.push('--no-first-run', '--no-default-browser-check', `--load-extension=${extensionDir}`);
+  return args;
+}
 
 export async function fetchVerifiedZip({ url = ZIP_URL, sha256Header = SHA256_HEADER, fetchImpl = globalThis.fetch }: { url?: string; sha256Header?: string; fetchImpl?: typeof fetch } = {}): Promise<Buffer> {
   if (!url) throw new Error('fetchVerifiedZip: url is required');
@@ -54,7 +67,7 @@ export async function installCrxInto(root: string, browser: string, bytes: Uint8
 
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { detectBrowsers } from './browsers.js';
+import { detectBrowsers, resolveBrowserExe } from './browsers.js';
 import { writeExtensionKey } from './registry.js';
 
 const NON_WINDOWS = 'Navego installs its extension only into Windows browsers. On this platform, install from the Chrome Web Store or the Navego download page (https://navego.pages.dev/unduh).';
@@ -73,6 +86,9 @@ export interface InstallOptions {
   existsAt?: (path: string) => boolean;
   root?: string;
   print?: (message: string) => void;
+  spawnImpl?: (cmd: string, args: string[], opts: import('node:child_process').SpawnOptions) => import('node:child_process').ChildProcess;
+  profileDir?: string | null;
+  launch?: boolean;
 }
 
 export interface BrowserInstallRow {
@@ -81,6 +97,8 @@ export interface BrowserInstallRow {
   crx: 'written' | 'failed' | 'skipped';
   destination?: string | undefined;
   error?: string | undefined;
+  staged?: string | undefined;
+  launched?: string | undefined;
 }
 
 export async function install({
@@ -91,45 +109,70 @@ export async function install({
   existsAt = fs.existsSync,
   root = env.LOCALAPPDATA ? path.join(env.LOCALAPPDATA, 'Navego') : path.join(os.homedir(), 'Navego'),
   print = () => {},
+  spawnImpl = defaultSpawn,
+  profileDir = null,
+  launch = true,
 }: InstallOptions = {}) {
   if (platform !== 'win32') return { ok: false, browsers: [], message: NON_WINDOWS };
   const found = detectBrowsers({ platform: 'win32', exists: existsAt, env }).filter((entry) => ['chrome', 'brave', 'edge', 'chromeForTesting'].includes(entry.id));
   if (found.length === 0) return { ok: false, browsers: [], message: NO_BROWSER };
 
   const results: BrowserInstallRow[] = [];
+
   for (const browser of found) {
-    if (browser.id === 'chromeForTesting') {
-      results.push({ id: browser.id, keyWritten: false, crx: 'skipped', error: 'not force-installed - no verified policy path for the test binary; use Load unpacked' });
-      continue;
-    }
-    const key = writeExtensionKey({ vendor: browser.id, exec });
-    if (!key.ok) {
+    const key = browser.id === 'chromeForTesting'
+      ? { ok: false, error: 'the test binary reads no policy path; it runs with the unpacked build instead' }
+      : writeExtensionKey({ vendor: browser.id, exec });
+    if (!key.ok && browser.id !== 'chromeForTesting') {
       results.push({ id: browser.id, keyWritten: false, crx: 'failed', error: key.error });
       continue;
     }
+
     let crx: 'written' | 'failed' = 'written';
     let error: string | undefined;
     let destination: string | undefined;
+    let staged: string | undefined;
+    let launched: string | undefined;
     try {
       const bytes = await fetchVerifiedZip({ fetchImpl });
       const written = await installCrxInto(root, browser.id, bytes);
       destination = written.folder;
+      const unpacked = path.join(written.folder, UNPACKED_FOLDER);
+      try {
+        exec('powershell', stageUnpackedArgs(written.crx, unpacked));
+        if (existsAt(path.join(unpacked, 'manifest.json'))) staged = unpacked;
+      } catch {
+        staged = undefined;
+      }
+      if (browser.id === 'chromeForTesting') {
+        const exe = resolveBrowserExe(browser, { platform: 'win32', env, exists: existsAt });
+        if (staged && exe && launch) {
+          spawnImpl(exe, unpackedLaunchArgs(staged, profileDir), { detached: true, stdio: 'ignore' });
+          launched = exe;
+        }
+      }
     } catch (caught: unknown) {
       crx = 'failed';
       error = String((caught as Error)?.message || caught);
     }
-    results.push({ id: browser.id, keyWritten: true, crx, destination, error });
+    results.push({ id: browser.id, keyWritten: key.ok, crx, destination, staged, launched, error });
   }
 
-  const ok = results.filter((entry) => entry.crx !== 'skipped').every((entry) => entry.keyWritten && entry.crx === 'written');
+  const ok = results.every((entry) => entry.crx === 'written' && (entry.id === 'chromeForTesting' || entry.keyWritten));
   const message = [
     ...results.map((entry) => {
-      if (entry.crx === 'skipped') return `${entry.id}: ${entry.error}`;
-      if (!entry.keyWritten) return `${entry.id}: policy entry not written (${entry.error})`;
-      if (entry.crx === 'written') return `${entry.id}: force-installed on the next browser start; backup written to ${entry.destination}`;
-      return `${entry.id}: force-installed on the next browser start (the backup ZIP failed: ${entry.error})`;
+      if (entry.crx === 'failed' && !entry.keyWritten) return `${entry.id}: policy entry not written (${entry.error})`;
+      if (entry.crx === 'failed') return `${entry.id}: the backup ZIP failed (${entry.error})`;
+      const parts = [`${entry.id}: verified build at ${entry.destination}`];
+      if (entry.staged) parts.push(`unpacked build at ${entry.staged}`);
+      if (entry.keyWritten) parts.push('policy entry written');
+      if (entry.launched) parts.push(`started ${entry.launched} with the extension loaded and no clicks`);
+      else if (entry.staged) parts.push(`start it with --load-extension="${entry.staged}"`);
+      else parts.push('the unpacked build could not be staged, so only the policy path remains');
+      if (entry.error) parts.push(entry.error);
+      return parts.join('; ');
     }),
-    'Sign in with `navego auth`, then open the extension and pair the device.',
+    'The bridge serves this machine\'s paired device at http://127.0.0.1:9451/pairing, so the extension pairs itself when it starts.'
   ].join('\n');
   print(message);
   return { ok, browsers: results, message };

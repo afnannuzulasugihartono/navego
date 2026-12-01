@@ -1,6 +1,8 @@
+// decisions.json -> local-bridge-pairing-01, local-bridge-session-limit-01
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { resolveBridgeToken } from './bridge-token.js';
+import { readDevice } from './wallet-client.js';
 import { EventEmitter } from 'node:events';
 
 import { parseFrame } from './lib/socket-protocol.js';
@@ -56,6 +58,7 @@ export interface BridgeDevice {
   verifying?: boolean;
   meter?: DeviceMeter | null;
   replaced?: boolean;
+  closeWhenIdle?: boolean;
 }
 
 export interface BridgeFrameWaitEntry {
@@ -85,6 +88,7 @@ export interface BridgeServerOptions {
   allowedOrigins?: readonly string[];
   now?: () => number;
   cloud?: CloudMeter;
+  device?: () => { deviceName: string; token: string } | null;
 }
 
 export interface BridgeServer {
@@ -142,7 +146,7 @@ const BRIDGE_ORIGINS = Object.freeze([
   'chrome-extension://ohbbpamcljckmjhcpkcmefdobkoeaick'
 ]);
 
-export function createBridgeServer({ port = 9451, host = '127.0.0.1', heartbeatMs = 20000, allowedOrigins = BRIDGE_ORIGINS, now = () => Date.now(), cloud = createCloudMeter() }: BridgeServerOptions = {}): BridgeServer {
+export function createBridgeServer({ port = 9451, host = '127.0.0.1', heartbeatMs = 20000, allowedOrigins = BRIDGE_ORIGINS, now = () => Date.now(), cloud = createCloudMeter(), device = () => readDevice({}) }: BridgeServerOptions = {}): BridgeServer {
   const state = new EventEmitter();
   const devices = new Map<string, BridgeDevice>();
   const attached = new Set<import('./ws-server.js').BridgeSocket>();
@@ -235,9 +239,26 @@ export function createBridgeServer({ port = 9451, host = '127.0.0.1', heartbeatM
     }
   });
 
+  const inFlightFor = (device: BridgeDevice): number => {
+    let count = 0;
+    for (const entry of waiting.values()) if (entry.deviceId === device.id) count += 1;
+    return count;
+  };
+
+  const closeWhenIdle = (device: BridgeDevice): void => {
+    device.closeWhenIdle = true;
+    if (inFlightFor(device) > 0) return;
+    if (!device.socket.closed) device.socket.close(4002, 'the session allowance is spent');
+  };
+
   const takeToken = (device: BridgeDevice, method: string): Record<string, unknown> | null => {
     if (method === 'ping') return null;
-    if (!device.meter || device.meter.sent >= device.meter.allowance) return refusalFor(device);
+    if (!device.meter || device.meter.sent >= device.meter.allowance) {
+      const refusal = refusalFor(device);
+      if (!device.socket.closed) device.socket.send(JSON.stringify({ type: 'error', error: refusal.error }));
+      closeWhenIdle(device);
+      return refusal;
+    }
     device.meter.sent += 1;
     return null;
   };
@@ -555,6 +576,15 @@ export function createBridgeServer({ port = 9451, host = '127.0.0.1', heartbeatM
       }
       return;
     }
+    if (req.method === 'GET' && req.url === '/pairing') {
+      const held = device();
+      if (!held) {
+        json(res, 404, { ok: false, error: { message: 'this machine has no paired device file; run `navego install` or pair from the dashboard' } });
+        return;
+      }
+      json(res, 200, { ok: true, deviceName: held.deviceName, token: held.token });
+      return;
+    }
     if (req.method === 'POST' && req.url === '/command') {
       if (!requireBridge(req, res)) return;
       void (async () => {
@@ -711,6 +741,9 @@ export function createBridgeServer({ port = 9451, host = '127.0.0.1', heartbeatM
       entry.resolve(message.ok === true
         ? { ok: true, result: message.result ?? {}, ms: now() - entry.sentAt }
         : { ok: false, error: message.error ?? { code: 'EXECUTION_ERROR', message: 'Command failed.' }, ms: now() - entry.sentAt });
+      if (device.closeWhenIdle && inFlightFor(device) === 0 && !device.socket.closed) {
+        device.socket.close(4002, 'the session allowance is spent');
+      }
     });
 
     next.on('close', () => {

@@ -1307,6 +1307,50 @@
       }
     },
     {
+      "id": "local-bridge-pairing-01",
+      "scope": "local/bridge",
+      "file": "local/bridge-ws.ts",
+      "decision": "The loopback bridge serves this machine's paired device at GET /pairing, so an extension that starts on this machine reads the token the machine already holds and replaces a stale one instead of asking the person to pair again. The answer is loopback-only and carries no other machine's data; a machine with no paired device is told so by name.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-01: \"tolong fix supaya ekstensi bisa dipasang oleh agent tanpa tangan manusia\" - the extension held a token the server no longer recognised, so the agent could not finish a drive no matter how often the browser was restarted",
+        "also": "tests/local/bridge-pairing.test.ts (the bridge hands over the machine's device, and refuses when there is none) and tests/extension/bridge-local-pairing.test.ts (the extension stores what the bridge serves)"
+      }
+    },
+    {
+      "id": "local-bridge-session-limit-01",
+      "scope": "local/bridge",
+      "file": "local/bridge-ws.ts",
+      "decision": "When the session allowance is spent the bridge refuses the command and closes the device socket, so the extension reconnects and opens the next session on its own. The daily quota still bounds the day; before this the refusal left the socket standing, the message told the person to reconnect, and the work stopped until a human did it.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-01: \"tolong fix supaya ekstensi bisa dipasang oleh agent tanpa tangan manusia\" - the install path was blocked by a session that could only be restarted by hand",
+        "also": "tests/local/bridge-session-limit.test.ts (the spent session closes, so the next one can start)"
+      }
+    },
+    {
+      "id": "local-install-agent-path-01",
+      "scope": "local/install",
+      "file": "local/install.ts",
+      "decision": "The install writes the verified build, unpacks it next to the backup, and starts a browser that honours --load-extension with that folder, so an agent installs the extension without a person clicking Load unpacked. The policy entry is still written and still reported, but the message says what is true: the unpacked build is staged, and the browser that carries it is started.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-01: \"tolong fix supaya ekstensi bisa dipasang oleh agent tanpa tangan manusia\" - Chrome 153 ignores --load-extension in the branded build and ignored the HKCU policy, so the only working road was the test binary with the unpacked build",
+        "also": "tests/release/install-agent-path.test.ts (the build is unpacked on disk and the browser is started with it)"
+      }
+    },
+    {
+      "id": "extension-local-pairing-01",
+      "scope": "extension/worker",
+      "file": "extension/worker/bridge-link.ts",
+      "decision": "Before the extension opens its socket to the loopback bridge it reads the bridge's /pairing answer and stores that device name and token, so pairing happens on start with no popup and no dashboard. A stored token that the server rejects is replaced by the machine's own, and a machine with no paired device keeps the pairing it already had.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-01: \"tolong fix supaya ekstensi bisa dipasang oleh agent tanpa tangan manusia\" - pairing by hand was the last click between the agent and a working browser",
+        "also": "tests/extension/bridge-local-pairing.test.ts (the extension pairs itself from the bridge)"
+      }
+    },
+    {
       "id": "hosted-consent-origin-01",
       "scope": "hosted/auth",
       "file": "hosted/config.toml",
