@@ -136,8 +136,9 @@ export function resolveBrowserExe(entry: BrowserEntry, { platform = process.plat
       if (exists(expanded)) return expanded;
       continue;
     }
-    const segments = expanded.split(/[\\/]/).filter((part) => part && part !== '.');
-    let dirs = [expanded.startsWith('/') ? '/' : expanded.slice(0, 2)];
+    const posix = expanded.startsWith('/');
+    const segments = expanded.slice(posix ? 0 : 3).split(/[\\/]/).filter((part) => part && part !== '.');
+    let dirs = [posix ? '/' : expanded.slice(0, 2)];
     for (let index = 0; index < segments.length; index++) {
       const segment = segments[index] as string;
       const last = index === segments.length - 1;
