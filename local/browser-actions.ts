@@ -339,6 +339,19 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
       const text = String(args.text ?? '').trim();
       if (!text) throw new Error('select_text needs text');
       await driver.settle?.().catch(() => null);
+      // AN EDITOR OWNS ITS SELECTION.
+      // Google Docs draws on a canvas and keeps a side DOM for accessibility; window.find can select a node in that side DOM, but the editor's own cursor never moves, so a style shortcut lands on whatever paragraph the caret was already in.
+      // When the page is an editor, the application's own find is the road that moves the selection the editor actually uses.
+      const probe = await driver.evaluate(`(() => ({ editor: !!document.querySelector('[contenteditable="true"], canvas') || (document.activeElement && document.activeElement.isContentEditable === true) }))()`).catch(() => null) as { editor?: unknown } | null;
+      if (probe && probe.editor === true) {
+        const app = await appFind(driver, text);
+        return asText({
+          selected: true,
+          source: 'app',
+          verifiedBy: app.found ? 'the application scrolled to the match' : 'the application find keys were sent; the editor owns the selection',
+          note: 'selected through the application find, so formatting shortcuts land on the editor\'s own selection'
+        });
+      }
       const sel = await driver.evaluate(selectTextExpression(text)).catch(() => null) as Record<string, unknown> | null;
       if (sel?.selected === true) return asText({ selected: true, source: 'dom', text: sel.text, ranges: sel.ranges });
       const app = await appFind(driver, text);

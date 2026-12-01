@@ -10,6 +10,12 @@ The request: `read_page` must return every surface without an option, each part 
 - `browser_read_page` is the whole surface with no flag: `headings` (the document outline), `controls` and `hiddenControls` (with the reason hidden), every control carrying `kind` (button, link, field, control), and every top-level menu opened, read and closed again. `menus:false` is the only way to skip the menus.
 - `browser_find_text` walks text nodes, open shadow roots, same-origin frames and the aria labels a canvas editor keeps as its hidden text; when none of them holds the text it falls back to the application find (Ctrl+F, type, Enter, Escape). The answer names `source` (dom, aria, app), the matches with boxes, and whether the match is selected.
 - `browser_select_text` selects through the same roads, and `browser_apply_style` sends the application shortcut (heading 1-6, normal, bold, italic, underline, alignment, bullet, number, clear) to that selection.
+
+## The editor owns its selection (found on a real paper)
+
+Measured on Google Docs: `window.find` selected a node in the side DOM, but the editor's own cursor never moved, so a style shortcut landed on whatever paragraph the caret already sat in — and a heading search followed by Enter replaced the matched text. The fix: when the page is an editor (`[contenteditable]`, a canvas, or a focused contenteditable), `select_text` drives the application's own find instead, which moves the selection the editor actually uses. A style applied to a heading search then lands on that heading, and alignment shortcuts (which never change text) can correct a paragraph safely.
+
+The paper in Google Docs was rebuilt after that finding: title bold and centred, author plus affiliation and email centred, abstract justified, keywords and section headings bold on the left, highlights bulleted, references numbered. The document reads 9,418 characters with every section in order and no concatenation.
 - Search settles the page first: a canvas editor writes its hidden text a beat after the keystroke, and a search sent in the same breath used to answer "not found".
 
 The surface is 46 tools. `decisions.json -> local-find-surface-01` records the request.
