@@ -2,7 +2,7 @@
 
 Cap 30 lines.
 
-- main = at the 1.8.1 release commit (everything 1.8.1). See [docs/releases/1.8.1.md](releases/1.8.1.md).
+- main = at the 1.8.2 release commit (everything 1.8.2). See [docs/releases/1.8.2.md](releases/1.8.2.md).
 
 All agent-lane automations were **retired 2026-11-29** by owner request. The role register, handoff queue, dispatch scripts and lane watchers no longer exist in the repository. The predecessor name `opera-agent` survives only here as the record of what the retired fleet automated.
 

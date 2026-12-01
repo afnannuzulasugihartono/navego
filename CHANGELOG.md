@@ -8,6 +8,7 @@ What each release contained, and why. The notes live in
 
 | Release | Date | Notes |
 | --- | --- | --- |
+| 1.8.2 | 2026-12-01 | [the release notes are written in the PR that carries this bump](docs/releases/1.8.2.md) |
 | 1.8.1 | 2026-11-21 | [the release notes are written in the PR that carries this bump](docs/releases/1.8.1.md) |
 | 1.8.0 | 2026-11-20 | [the release notes are written in the PR that carries this bump](docs/releases/1.8.0.md) |
 | 1.7.7 | 2026-11-19 | [the release notes are written in the PR that carries this bump](docs/releases/1.7.7.md) |

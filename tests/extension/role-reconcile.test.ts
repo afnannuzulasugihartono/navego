@@ -239,7 +239,7 @@ test('the manifest loads the role runtime before the content script', async () =
     scripts.indexOf('role-reconcile.js') < scripts.indexOf('content.js'),
     'the role runtime must load before content.js reads it'
   );
-  assert.equal(manifest.version, '1.8.1');
+  assert.equal(manifest.version, '1.8.2');
 });
 
 test('background shares the one content-script copy instead of duplicating it', async () => {
