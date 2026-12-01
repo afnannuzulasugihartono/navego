@@ -54,18 +54,18 @@ export function buildEnumeration(current: string, newVersion: string): BumpEntry
   ];
 }
 
-export function buildWhyBlock(today: string, version: string): string {
-  return `// WHY these three were re-pinned on ${today}: the ${version} release rode them.\n// The version constants moved (manifest.json version, index.ts SERVER_VERSION); nothing about the public contract moved with them.\n\n`;
+export function buildRePinReason(today: string, version: string): string {
+  return `The public-surface pins in tests/helpers/boundary-locks.ts were re-pinned on ${today}: the ${version} release moved the version constants (extension/manifest.json version, index.ts SERVER_VERSION) and nothing about the public contract moved with them. The reason for the re-pin lives in the release note and in the commit that carries it, because this file carries no comment.`;
 }
 
 export function buildChangelogRow(version: string, today: string): string {
   return `| ${version} | ${today} | [the release notes are written in the PR that carries this bump](docs/releases/${version}.md) |`;
 }
 
-export function buildReleaseNote(version: string, today: string, recentCommits: string): string {
+export function buildReleaseNote(version: string, today: string, recentCommits: string, rePinReason: string): string {
   return `# @last-edited: ${today} UTC+7.
 # @title: ${version} - the release note is written in the PR that carries this file.
-# @state: the release note for the version the tree now reads; the prose is filled by the reviewer before it merges.
+# @state: the release note for the version the tree now reads; the prose is filled in by the reviewer before it merges.
 # @dependencies: none.
 
 # WHAT REACHED THE SURFACE
@@ -79,6 +79,10 @@ filled in review.
 # WHAT IT COSTS THE READER
 
 filled in review.
+
+# THE RE-PIN
+
+${rePinReason}
 
 # RECENT COMMITS
 

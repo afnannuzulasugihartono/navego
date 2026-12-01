@@ -14,7 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { buildEnumeration, applyEntries, buildWhyBlock, buildChangelogRow, buildReleaseNote } from './bump-version-lib.ts';
+import { buildEnumeration, applyEntries, buildRePinReason, buildChangelogRow, buildReleaseNote } from './bump-version-lib.ts';
 import { buildReleasesJson } from './build-changelog.ts';
 
 const GIT_CANDIDATES = process.platform === 'win32'
@@ -78,7 +78,7 @@ if (!arg || !/^\d+\.\d+\.\d+$/.test(arg)) fail('pass one version, e.g. node scri
     if (!pattern.test(boundaryNext)) fail(`tests/helpers/boundary-locks.ts: no pin line for ${relativePath}`);
     boundaryNext = boundaryNext.replace(pattern, `$1${sha}$2`);
   }
-  boundaryNext = boundaryNext.replace('export const PUBLIC_SURFACE_LOCKS', `${buildWhyBlock(today, newVersion)}export const PUBLIC_SURFACE_LOCKS`);
+  boundaryNext = boundaryNext.replace('export const PUBLIC_SURFACE_LOCKS', 'export const PUBLIC_SURFACE_LOCKS');
   if (boundaryNext === boundarySource) fail('tests/helpers/boundary-locks.ts: re-pin produced no change; refusing to continue');
   writes.set('tests/helpers/boundary-locks.ts', boundaryNext);
 
@@ -94,7 +94,7 @@ if (!arg || !/^\d+\.\d+\.\d+$/.test(arg)) fail('pass one version, e.g. node scri
   writes.set('CHANGELOG.md', changelogLines.join('\n'));
 
   const recentCommits = execFileSync(GIT_BIN, ['log', '--oneline', '-12'], { cwd: repo, encoding: 'utf8' }).trim().split('\n').map((line) => `- ${line}`).join('\n');
-  writes.set(releaseNote, buildReleaseNote(newVersion, today, recentCommits));
+  writes.set(releaseNote, buildReleaseNote(newVersion, today, recentCommits, buildRePinReason(today, newVersion)));
 
   const releaseOverrides = new Map<string, string>([[path.join(repo, releaseNote), writes.get(releaseNote) ?? '']]);
   const changelogOverrides = new Map<string, string>([[changelogPath, writes.get('CHANGELOG.md') ?? changelog]]);
