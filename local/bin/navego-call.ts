@@ -32,17 +32,20 @@ const ENTRY = join(dirname(fileURLToPath(import.meta.url)), 'navego.js');
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
-async function bridgeLinked(port: number): Promise<boolean> {
+export type BridgeState = 'linked' | 'unlinked' | 'down';
+
+export async function bridgeState(port: number): Promise<BridgeState> {
   try {
     const response = await fetch(`http://127.0.0.1:${port}/health`, {
       headers: { 'x-opera-bridge-token': resolveBridgeToken() },
       signal: AbortSignal.timeout(1000)
     });
-    if (!response.ok) return false;
+    if (!response.ok) return 'down';
     const body = await response.json() as { ok?: unknown; linked?: unknown };
-    return body.ok === true && body.linked === true;
+    if (body.ok !== true) return 'down';
+    return body.linked === true ? 'linked' : 'unlinked';
   } catch {
-    return false;
+    return 'down';
   }
 }
 
@@ -51,17 +54,18 @@ async function bridgeLinked(port: number): Promise<boolean> {
 
 
 
-export async function ensureBridge(timeoutMs = 20000): Promise<boolean> {
+export async function ensureBridge(timeoutMs = 20000): Promise<BridgeState> {
   const port = bridgePort();
-  if (await bridgeLinked(port)) return true;
+  const first = await bridgeState(port);
+  if (first !== 'down') return first;
   const child = spawn(process.execPath, [ENTRY, 'bridge'], { detached: true, stdio: 'ignore', cwd: homedir(), env: { ...process.env } });
   child.unref();
   const deadline = Date.now() + timeoutMs;
   while (Date.now() < deadline) {
     await wait(500);
-    if (await bridgeLinked(port)) return true;
+    if (await bridgeState(port) === 'linked') return 'linked';
   }
-  return false;
+  return await bridgeState(port) === 'unlinked' ? 'unlinked' : 'down';
 }
 
 export function parseCallArgs(argv: string[]): CallOptions {
@@ -231,9 +235,14 @@ export async function callOnce(argv: string[]): Promise<number> {
   let options: CallOptions;
   try {
     options = parseCallArgs(argv);
-    if (options.mode === 'local' && !(await ensureBridge())) {
-      process.stderr.write('the bridge did not come up; run navego doctor (the extension has to be connected)\n');
-      return 1;
+    if (options.mode === 'local') {
+      const state = await ensureBridge(Math.min(options.timeoutMs, 20000));
+      if (state !== 'linked') {
+        process.stderr.write(state === 'unlinked'
+          ? 'the bridge is running but no browser is linked; open the Navego extension (or load it unpacked) and retry\n'
+          : 'the bridge did not come up; run navego doctor\n');
+        return 1;
+      }
     }
   } catch (error: unknown) {
     process.stderr.write(`${String((error as Error)?.message ?? error)}\n`);

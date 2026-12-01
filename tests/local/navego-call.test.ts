@@ -3,7 +3,9 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { parseCallArgs, callRequest, readReply, plainResult } from '../../local/bin/navego-call.js';
+import { createServer } from 'node:http';
+import type { AddressInfo } from 'node:net';
+import { parseCallArgs, callRequest, readReply, plainResult, ensureBridge } from '../../local/bin/navego-call.js';
 
 test('a tool name alone calls the local road with empty arguments', () => {
   const options = parseCallArgs(['browser_status']);
@@ -57,6 +59,23 @@ test('a success answers ok, a refused tool and an rpc error answer not-ok', () =
   assert.equal(refused.ok, false);
   assert.match(String(refused.error), /no page/);
   assert.equal(readReply('not json').ok, false);
+});
+
+test('a bridge that is up but unlinked fails at once instead of burning the whole budget', async () => {
+  const server = createServer((_request, response) => {
+    response.writeHead(200, { 'content-type': 'application/json' });
+    response.end(JSON.stringify({ ok: true, linked: false }));
+  });
+  await new Promise<void>((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = (server.address() as AddressInfo).port;
+  process.env.NAVEGO_BRIDGE_PORT = String(port);
+  const started = Date.now();
+  const state = await ensureBridge(30000);
+  const elapsed = Date.now() - started;
+  delete process.env.NAVEGO_BRIDGE_PORT;
+  await new Promise<void>((resolve) => server.close(() => resolve()));
+  assert.equal(state, 'unlinked');
+  assert.ok(elapsed < 2000, `unlinked bridge answered in ${elapsed} ms`);
 });
 
 test('the shell sees the tool answer, not the protocol envelope', () => {
