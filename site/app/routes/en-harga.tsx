@@ -1,6 +1,6 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: English pricing - the same honest one-payment plans, no subscription.
-// @dependencies: node:test-compatible imports; seoMeta, site header and footer.
+
+
+
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';

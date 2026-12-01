@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: page-map.test — the map's rules: seventeen classes, one class per element, a projection that says once, and a pull that pages.
-// @state: the classification table, the class fields, the projection, the pagination, and the class summary.
-// @dependencies: node:test, strict, ../extension/lib/page-map.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

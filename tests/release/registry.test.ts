@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-15 UTC+7.
-// @title: registry - the one place a policy gets written, and the one it removes.
-// @state: HKCU only; a failing registry must not take the process down with it.
-// @dependencies: test, assert, ../local/registry.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

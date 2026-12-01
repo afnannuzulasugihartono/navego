@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: docs-chrome.test — chrome workflow migrations embed valid, proven JSON.
-// @state: locks footnote, header/footer, and page setup shapes and proofs.
-// @dependencies: node:test, strict, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

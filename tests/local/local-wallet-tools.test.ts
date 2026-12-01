@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: local-wallet-tools — a declared wallet tool is a branch the job-tools module the server delegates to answers.
-// @state: the seven tools, their required arguments, and the order that keeps them reachable with the browser closed.
-// @dependencies: node:test, node:assert/strict, node:fs, ../local/tools.js.
 
-// THE DECLARATION AND THE BRANCH ARE CHECKED TOGETHER.
-// A tool listed but not handled answers nothing, and the agent reads that as a refusal with no reason.
-// The wallet tools are also the only ones that must work with no tab open, so their branch has to be answered before the tab is resolved - the dispatcher hands the job tools over before it asks for the tab.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

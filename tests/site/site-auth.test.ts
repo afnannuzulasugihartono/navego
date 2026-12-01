@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: site-auth — one renewal per document, one rotation per refresh token.
-// @state: concurrent callers share the in-flight refresh; a refused token clears the session; a network failure keeps it.
-// @dependencies: node:test, strict, ../../site/app/lib/auth.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

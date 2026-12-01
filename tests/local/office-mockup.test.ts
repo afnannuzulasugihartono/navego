@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-05 UTC+7.
-// @title: office-mockup - the four business jobs run on a mock company, and the files they leave behind.
-// @state: a workbook, a deck and two Word files, each checked against the rows the figures came from.
-// @dependencies: node:test, strict, node:fs, node:os, node:path, node:child_process, ../local/office/zip.js, ../local/office/xml.js, ../local/office/xlsx.js, ../local/office/pptx.js, ../local/office/docx.js, ../local/spreadsheets.js, ../local/decks.js, ../local/documents.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

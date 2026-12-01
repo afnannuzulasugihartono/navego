@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-11 UTC+7.
-// @title: self-update - the build is read, checked, and written over the reader's own folder.
-// @state: the version comparison, the refusal of a build that is not ours, and the write that puts the files in place.
-// @dependencies: node:test, node:assert/strict, node:fs, node:zlib, ../extension/lib/self-update.js, ../extension/lib/zip-read.js.
 
-// THIS GATE RUNS THE WRITE.
-// The promise is that a newer build lands in the reader's folder and nothing else does.
-// That promise is about bytes and paths, so it is proved with bytes and paths: a zip is built here, read here, and written here into a folder that records what it was given.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,8 +36,8 @@ const crc32 = (bytes: Uint8Array) => {
   return (crc ^ 0xffffffff) >>> 0;
 };
 
-// THE FIXTURE IS BUILT HERE AND NOT READ FROM A FILE.
-// The build the update service serves is packed by Chrome and deflated, so the reader has to read that shape; a fixture made by the same writer as the office files would be stored and would prove nothing about it.
+
+
 
 const buildZip = (entries: Array<{ name: string; text: string }>) => {
   const encoder = new TextEncoder();
@@ -197,7 +197,7 @@ test('a build that is not ours is refused', async () => {
 });
 
 test('a build that carries the name an old install shipped under is still ours', async () => {
-  // An install from the predecessor product's era verifies the download against the name it was shipped as; refusing it would strand those machines on the browser updater for good.
+
   const zip = buildZip([{ name: 'manifest.json', text: '{"name":"Opera Agent","version":"1.6.38"}' }]);
   const folder = fakeFolder();
   const outcome = await applyBuild({ folder, installedVersion: '1.6.37', fetchImpl: fetchImpl('1.6.38', zip) });

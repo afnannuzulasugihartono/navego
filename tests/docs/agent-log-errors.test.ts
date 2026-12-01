@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: agent-log-errors.test — the fault list: one row per distinct fault, and a count that never lies.
-// @state: the dedupe, the cap, the clear, and the ring it must not disturb.
-// @dependencies: node:test, strict, ../extension/lib/agent-log.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

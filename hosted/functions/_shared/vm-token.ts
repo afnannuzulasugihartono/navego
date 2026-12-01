@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: vm-token - the sealed token that carries a program, a checkpoint or a result.
-// @state: the token shape, its size bound, and the failure it raises when one is broken.
-// @dependencies: none.
+
+
+
+
 
 const TOKEN_PREFIX = 'oavm1';
 const KINDS = new Set(['PROGRAM', 'CHECKPOINT', 'RESULT']);
@@ -31,8 +31,8 @@ function toBase64Url(bytes: Uint8Array<ArrayBuffer>): string {
   for (let offset = 0; offset < bytes.length; offset += 0x8000) {
     binary += String.fromCharCode(...bytes.subarray(offset, offset + 0x8000));
   }
-  // A LOOP AND NOT /=+$/ FOR THE PADDING STRIP.
-  // /=+$/g is the shape flagged for variable-length backtracking on hostile strings; a one-pass scan removes the padding without that shape.
+
+
   let padded = btoa(binary).replace(/\+/g, '-').replace(/\//g, '_');
   while (padded.endsWith('=')) padded = padded.slice(0, -1);
   return padded;

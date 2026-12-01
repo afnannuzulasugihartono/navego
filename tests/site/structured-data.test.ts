@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: honest software structured data - name, price, category, OS; never a fabricated rating.
-// @state: failing before the homepage and guide carry JSON-LD, passing after it.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

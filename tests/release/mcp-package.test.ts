@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: mcp-package.test — the published package carries every module it imports, or it is a broken install.
-// @state: the package name and binary, the file list against the imports, and the packed tarball's contents.
-// @dependencies: node:test, strict, promises, node:fs, node:path, node:child_process.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

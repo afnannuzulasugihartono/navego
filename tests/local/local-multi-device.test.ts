@@ -1,13 +1,13 @@
-// @last-edited: 2026-11-09 UTC+7.
-// @title: multi-device-bridge — two browsers on one machine, carried at once, addressed apart.
-// @state: the merged list, the routed CDP call, and the health report, each proven against two scripted devices over real sockets.
-// @dependencies: node:test, strict, ../local/bridge-ws.js, ./helpers/scripted-device.ts, ../extension/lib/socket-protocol.js.
 
-// THIS FILE EXISTS
 
-// Chrome and Brave on one machine used to fight over one device slot, so the second browser was closed out and the first was told nothing about it.
-// The bridge now keeps every browser it is given, hands each a numeric namespace, and carries each command to the browser that owns the target it names.
-// A namespace cannot collide because the slot rides in the upper digits of a decimal number, while a Chromium build numbers tab ids across the whole 32-bit range; the stride is sized past that range, not past a comfortable guess.
+
+
+
+
+
+
+
+
 
 process.env.NAVEGO_BRIDGE_TOKEN = 'test-bridge-token';
 const realFetch = globalThis.fetch;
@@ -47,8 +47,8 @@ interface ScriptedCommand {
 const makeDevice = (options: { url: string; instanceId: string; deviceName?: string; handle?: (command: ScriptedCommand) => unknown }) =>
   createScriptedDevice(options as unknown as Parameters<typeof createScriptedDevice>[0]);
 
-// BOTH DEVICES ARE STARTED AT ONCE.
-// The race the old bridge lost was the second browser's arrival while the first held the slot; starting both together proves neither is closed out by the other connecting first.
+
+
 
 test('two browsers connect at once, and the merged list names both', async () => {
   const bridge = createBridgeServer({ cloud: fakeCloud(), port: 0, heartbeatMs: 1000 });
@@ -145,7 +145,7 @@ test('a command for one browser reaches only that browser, and carries its tab n
 });
 
 test('a 32-bit tab id from a real Chromium build round trips without crossing the namespace', async () => {
-  // THIS TEST EXISTS Chrome and Brave mint tab ids that fill a 32-bit int now; a namespace stride that sits inside that range makes every routed id ambiguous, and the drive blackholes every per-tab command.
+
   const BIG = 1517047131;
   const bridge = createBridgeServer({ cloud: fakeCloud(), port: 0, heartbeatMs: 1000 });
   const { port } = await bridge.listen();
@@ -176,7 +176,7 @@ test('a 32-bit tab id from a real Chromium build round trips without crossing th
 });
 
 test('two sockets from the same browser collapse to one device', async () => {
-  // THIS TEST EXISTS A browser that reconnects before its old socket is reaped was listed twice, and every caller that counts devices counted a phantom: the merged list returned the same tabs twice and the meter charged both sockets for one list.
+
   const bridge = createBridgeServer({ cloud: fakeCloud(), port: 0, heartbeatMs: 1000 });
   const { port } = await bridge.listen();
 

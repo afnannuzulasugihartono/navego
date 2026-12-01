@@ -1,4 +1,4 @@
-// decisions.json -> D35, D36 (no eyebrows, h1 first)
+
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
@@ -13,8 +13,8 @@ export function meta() {
   });
 }
 
-// THIS PAGE IS A VIEW OF THE RELEASE NOTES.
-// The rows are generated from docs/releases/<version>.md into site/app/data/releases.json by `npm run changelog`; the version bump regenerates the same file, so a release cannot ship without its row.
+
+
 
 export default function Changelog() {
   return (

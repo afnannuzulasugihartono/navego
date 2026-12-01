@@ -1,12 +1,12 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: role-reconcile.test — a control role is read from the page, and a missing one says so.
-// @state: the roles it reconciles, the empty role it returns, and the shape the page sees.
-// @dependencies: node:test, strict, promises, extension-source.
 
-// Role reconciliation contracts.
 
-// Root cause under test: `serialize()` reported `role: clean(el.getAttribute ('role'), 80)`, so any control without an explicit role attribute reported `role: ''` and was invisible to a role-filtered find.
-// These tests lock the repair: implicit roles from markup, AX fallback for custom widgets, and the safety properties that keep reconciliation read-only.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-18 UTC+7.
-// @title: chatgpt-plugin.test — the ChatGPT plugin bundle names the hosted files it serves.
-// decisions.json -> D32 (one mark everywhere: component, favicon, badge, og-cover)
-// @state: the manifest, the OpenAPI file and the OAuth authorization URL, all same-origin.
-// @dependencies: node:test, strict, promises.
 
-// The ChatGPT plugin bundle lets any ChatGPT user drive their own paired browser through OAuth: the manifest points at the hosted OpenAPI file, and the gateway accepts a Supabase user JWT alongside the device token, resolving the caller's own device by user_id.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,9 +1,9 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: error-capture — the worker's own faults, handed to the logger instead of only to Chrome.
-// @state: two listeners over an injected target, and the message each one carries whole.
-// @dependencies: none.
 
-// The target and the logger arrive as arguments, so this runs under node:test without a worker and without Chrome.
+
+
+
+
+
 
 export function captureWorkerErrors({ target, log }: { target?: Pick<EventTarget, 'addEventListener'> | null | undefined; log?: { error?: (code: string, message: string) => void } | undefined }) {
   if (!target || typeof target.addEventListener !== 'function' || !log || typeof log.error !== 'function') return { installed: false };

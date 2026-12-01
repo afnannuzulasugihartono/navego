@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: bing-serp.test - the Bing SERP parser: the local driver's one parser, gated on the real page it was built from.
-// @state: the parser lives in local/bing-serp.ts; these locks hold it to the real page and fail if it drifts.
-// @dependencies: node:test, strict, node:fs, ../local/bing-serp.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,7 +12,7 @@ const fixture = JSON.parse(
   await readFile(new URL('../fixtures/bing-serp-page1.json', import.meta.url), 'utf8')
 );
 
-// THE EXPECTED TITLE CARRIES THE OLD BRAND: the fixture is a captured Bing SERP (2026-11-14) and the ranked card was titled 'Navego: ...' when the search engine served it; the fixture is evidence of what the parser read, not a claim about what the site calls itself today.
+
 
 test('the parser reads the real page-1 SERP into the external results, in order, with snippets', () => {
   const { results, nextFirst } = parseBingSerp(fixture, { currentFirst: 1 });

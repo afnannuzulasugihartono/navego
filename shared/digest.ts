@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: digest - the canonical digest both roads share.
-// @state: the one encoder; the VM digests itself with this, nothing else does.
-// @dependencies: none.
 
-// THIS FILE EXISTS.
-// The VM digests a program with the same function on both roads, and the digests are pinned by gates.
-// A second implementation would drift; one file keeps them byte-identical by construction.
+
+
+
+
+
+
+
 
 const DIGEST_PREFIX = 'sha256:';
 
@@ -26,8 +26,8 @@ class DigestError extends Error {
   }
 }
 
-// The encoder validates arbitrary untrusted input itself, including the root value; the cast only introduces it.
-// Every key in its object branch comes from Object.keys(item), so the lookup is always present.
+
+
 
 export function canonicalJson(value: unknown): string {
   const active = new WeakSet<object>();

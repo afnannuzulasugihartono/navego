@@ -1,14 +1,14 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: statement-device — the device side of a delivery, proved against a fake browser.
-// @state: the download, the wait, the proof, the manifest, and the refusals.
-// @dependencies: node:test, strict, node:fs, node:os, node:path, ../extension/worker/statement.js.
 
-// THIS FILE EXISTS.
-// The device is the side that delivers: it downloads the file with the name the card chose, waits until the browser says it is whole, and writes one line into a manifest on the person's own machine.
-// None of that had a test, and the pieces that can be tested without a browser are exactly the pieces that decide whether a delivery is honest: the name rule, the wait, the refusals, and the row.
 
-// The fake is a browser that answers what Chrome answers: a download record with a state and a size, a storage that keeps what it was given, and a scripting API that runs the page verification and answers with the bytes it read.
-// The scripting answer is an InjectionResult per frame, wrapped the way Chrome wraps it, so the fake cannot agree with a worker that reads the wrapper instead of the value.
+
+
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

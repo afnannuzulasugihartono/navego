@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: navego-listen — the listen edge: audio in, transcripts out, audio deleted behind them.
-// @state: the live session it holds, the segments it stores, and the window it transcribes.
-// @dependencies: edge-runtime, supabase-js, edge-log, request-body.
+
+
+
+
 
 import "@supabase/edge-runtime";
 import { createClient } from "@supabase/supabase-js";
@@ -138,7 +138,7 @@ async function transcribeDue(session: { id: string; device_id: string; window_se
 async function handle(req: Request) {
   if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (req.method !== "POST") return json({ ok: false, error: "Use POST." }, 405);
-  // decisions.json -> hosted-request-body-01
+
   const parsed = await readJsonObject(req);
   if (!parsed.ok) {
     return json({ ok: false, error: "Body must be JSON." }, 400);

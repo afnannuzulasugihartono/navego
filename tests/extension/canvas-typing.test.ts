@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: canvas-typing — a canvas editor gets its editing host focused before the text goes in.
-// @state: the worker asks the page for its editable host and focuses it before every text insertion, so a canvas editor (Google Docs) takes the text instead of its chrome.
-// @dependencies: node:test, strict, node:fs, node:path, node:url.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: mcp-output-kr — every answer says each fact once, and every collection is an array under a name.
-// @state: the envelope rule, the array rule, the flat map answer, and the capture that names its size once.
-// @dependencies: node:test, strict, node:fs, node:module.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

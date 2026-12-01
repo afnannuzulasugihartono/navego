@@ -1,12 +1,12 @@
-// @last-edited: 2026-10-22 UTC+7.
-// @title: readme — the README's numbers are measured, so the file cannot drift from the code.
-// @state: three gates: the primitive count, the local tool count, and the deployed edge functions.
-// @dependencies: node:test, node:assert/strict, node:fs, node:path.
 
-// THE README IS CHECKED.
-// A README that states a number the code no longer holds is worse than no number, because a reader trusts it and sizes their work by it.
-// The three counts here had already gone stale before this file existed: 29 primitives where there are 31, 31 tools where there are 34, and 8 edge functions where there are 9.
-// So the numbers are read from the code, and a drift fails the suite rather than ageing in the file.
+
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,23 +17,23 @@ const repo = (p: string) => new URL(p, root);
 const read = (name: string) => fs.readFileSync(repo(name), 'utf8');
 const readme = read('README.md');
 
-// The primitives: the allowlist the protocol actually exports, read from the source, not the emit's indent style.
+
 
 const protocol = read('extension/lib/protocol.ts');
 const specs = /METHOD_SPECS[^{]*\{([\s\S]*?)\n\}\)/.exec(protocol)?.[1] ?? '';
 const primitives = [...specs.matchAll(/^\s*'([a-z_]+\.[a-z_]+)':/gm)].map((m) => m[1]);
 
-// The local tools: what the local server registers.
+
 
 const localTools = new Set([...read('local/tools.js').matchAll(/name:\s*'([a-z_]+)'/g)].map((m) => m[1]));
 
-// The edge functions: the directories that hold an entrypoint.
+
 
 const edgeFunctions = fs.readdirSync(repo('hosted/functions'))
   .filter((name) => name !== '_shared')
   .filter((name) => fs.readdirSync(repo(`hosted/functions/${name}`)).includes('index.ts'));
 
-// The row of the contract table that says what this is.
+
 
 const row = (label: string) => {
   const line = readme.split('\n').find((candidate) => candidate.startsWith(`| ${label} |`));

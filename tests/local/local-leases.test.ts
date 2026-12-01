@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-28 UTC+7.
-// @title: local-leases — the tab claim: who holds a tab, who is refused, and when a silent agent loses it.
-// @state: one claim per tab, renewed by every call, released by its owner, and expired by the clock.
-// @dependencies: ../local/leases.js.
+
+
+
+
 
 import assert from 'node:assert/strict';
 import { describe, test } from 'node:test';

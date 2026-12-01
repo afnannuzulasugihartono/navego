@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-05 00:05 UTC+7.
-// @title: goal-plan — the boundary between model text and an executable program.
-// @state: A model may only supply the shape of a task; identity, budgets and method limits stay with the caller.
-// @dependencies: test, assert, goal-plan, reactive-vm-contract.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

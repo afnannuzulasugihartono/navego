@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: orchestrator - the deterministic gate order one graded worker follows.
-// @state: failing before advance exists, passing after the gate rules are implemented.
-// @dependencies: ../../scripts/dev/agent-fleet/task-contract.ts.
 
-// The grader's final state decides the gate.
-// A worker message never does.
+
+
+
+
+
+
 
 import { validateContract, type TaskContract } from './task-contract.ts';
 

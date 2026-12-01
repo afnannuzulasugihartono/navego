@@ -1,18 +1,13 @@
-/*
- * @last-edited: 2026-11-13 UTC+7.
- * @title: dump-page - the whole page's content as one readable object: text, headings, links, scripts, styles; agent-native.
- * @state: page.dump primitive; mirrors what `read` shows but reads the whole page, not one viewport, and returns no bytes.
- * @dependencies: tab-content.js, capture.js.
- */
 
-// The agent today can see the page in viewports (`read`) or as an offline copy on disk (save_page).
-// Neither is the tool for "answer a question about the whole page": the dump is the page reduced to the facts an agent needs to reason - title, text, headings, links, scripts, styles - with no images, fonts or assets.
+
+
+
 
 import { codedError, assertCaptureFramesSafe } from './capture.js';
 import { recordScanCall, resolveTabId, HTTP_URL_RE } from './tab-content.js';
 
 function toCodedError(error: unknown) {
-  // THE CAST: chrome.* throws untyped faults; the negotiated field list is the browser's contract with us.
+
   const record = error as Record<string, unknown> | null;
   const message = record && 'message' in record ? String(record.message) : String(error);
   return codedError('DUMP_FAILED', message.slice(0, 300), {});

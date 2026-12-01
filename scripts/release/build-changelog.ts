@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
-// @last-edited: 2026-11-22 UTC+7.
-// @title: build-changelog - the site's release list is generated from the release notes.
-// @state: reads docs/releases/<version>.md, sorts by semver, and writes site/app/data/releases.json.
-// @dependencies: node:fs, node:path, node:url.
 
-// THE SITE READS THE SAME NOTES THE REPOSITORY KEEPS.
-// The changelog page used to carry a hand-written copy of the release list, so it stopped at 1.7.6 while the product shipped 1.8.1.
-// This generator makes the page a view of docs/releases: one source, one generator, and a diff that shows every change.
+
+
+
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';

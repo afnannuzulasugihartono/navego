@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: action-focus — the foreground focus gate, the action pipeline and trusted input.
-// @state: owns the popup focus log and its floor.
-// @dependencies: utils, tab-content, capture, log, protocol, action-pipeline, focus-gate, keyboard, popup-events.
+
+
+
+
 
 import { log } from '../lib/log.js';
 import { METHOD_SPECS, clamp } from '../lib/protocol.js';
@@ -317,10 +317,10 @@ export async function trustedPointer(tabId: number, params: Record<string, unkno
       if (!scroll) throw new Error('No response from page.scroll_settle.');
       scroll.inputMethod = 'debugger';
 
-      // THE BOUNDARY IS READ PER AXIS AND PER DIRECTION.
-      // A wheel that moved down asks whether the bottom was reached, and a wheel that moved up asks about the top; asking the wrong one reports a scroll that stopped when it had room.
-      // Written as one expression over four directions it is unreadable, and the answer it gives is what the caller uses to decide whether to scroll again.
-      // It is read after the fallback rather than before it, so the boundary describes the scroll the caller ended up with rather than the one the debugger attempted.
+
+
+
+
       const boundaryFor = (axis: 'X' | 'Y', delta: number) => {
         if (!scroll) return false;
         const after = scroll.after;
@@ -349,9 +349,9 @@ export async function trustedPointer(tabId: number, params: Record<string, unkno
   })));
 }
 
-// TEXT SOMETIMES TRAVELS ONE CHARACTER AT A TIME.
-// An IME insert carries no key events, and canvas editors commit off key-event sequences, so the insert reports success and paints nothing.
-// One keyDown carrying text plus keyUp per character is the shape such editors accept; the caller opts in per call because native inputs are faster and correct on plain inserts.
+
+
+
 
 async function sendTextAsKeys(target: chrome.debugger.DebuggerSession, text: string) {
   const keys = resolveTextKeys(text);
@@ -364,7 +364,7 @@ async function sendTextAsKeys(target: chrome.debugger.DebuggerSession, text: str
   return { ok: true, method: 'debugger', input: 'text-keys', valueLength: keys.length, keys: keys.length };
 }
 
-// A canvas editor (Google Docs) holds the focus on its chrome while the caret waits in a hidden host, so a text insertion asks the page for its editing host and focuses it first.
+
 
 const FOCUS_EDITABLE_EXPRESSION = `(() => {
   try {

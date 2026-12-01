@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: local-oauth — the loopback callback accepts one request and survives the ones that are not it.
-// @state: a stray callback is answered and ignored; the real one resolves; the timeout rejects when none arrives.
-// @dependencies: node:test, strict, node:http, ../../local/oauth.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

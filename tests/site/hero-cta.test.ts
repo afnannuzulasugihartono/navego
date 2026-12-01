@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: hero-cta.test - the public first screen states its result once and backs it with real files.
-// @state: one sentence, four compact steps, one price, one proof line, no repeated cards.
-// @dependencies: node:test, strict, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

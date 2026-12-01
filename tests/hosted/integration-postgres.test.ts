@@ -1,12 +1,12 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: integration-postgres - the migration contract, proven against a disposable database.
-// @state: asserts against the live database only when NAVEGO_TEST_DATABASE_URL is set - the ci.yml postgres job sets it after applying every migration under ON_ERROR_STOP; without it the test skips.
-// @dependencies: node:test, strict, pg.
 
-// decisions.json -> tests-hosted-integration-postgres-01
 
-// The migration files are plain SQL: the opera_commands lifecycle check and the billing RLS lockdown.
-// A reader of the text proves the text; this lane proves the engine that would run it.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

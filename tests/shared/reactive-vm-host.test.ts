@@ -1,8 +1,8 @@
-// @last-edited: 2026-10-11 UTC+7.
-// @title: reactive-vm-host — the VM host's state contract.
-// @state: 8 locks; idempotency key, shape, secrets, cycles, clock, limits.
-// @dependencies: node:test, assert, fs, shared/reactive-vm-host.js.
-// The import loads the built artifact pretest emits; the source text the assertions read is the .ts file.
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,8 +24,8 @@ const idempotency = (over = {}) => ({
   requestDigest: OTHER, attemptClass: 'FIRST_ATTEMPT', ...over
 });
 
-// Assembled at runtime: no credential-shaped literal appears in this file, so gitleaks has nothing to object to, and each sample stays exactly the string the runtime scan must recognise.
-// Mangling them to dodge a gate would break the thing under test.
+
+
 
 const BODY = '0123456789abcdefghijklmnopqrstuvwxyz0123456789abcdefghijklm';
 const NUM = '012345678901';

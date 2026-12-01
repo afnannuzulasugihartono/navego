@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-24 UTC+7.
-// @title: adoption-features - the agent stops for people, keeps honest partial work, and never trusts page instructions.
-// @state: background opens, continueOnError, OTP handoff, and untrusted read results.
-// @dependencies: node:test, strict, ../local/burst.js, ../local/browser-actions.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: tool-schema — the runtime check a tool call passes before its branch reads a key.
-// @state: the schema table is the only contract; a required key, a type, a bound, an enum and an unknown key each refuse by name.
-// @dependencies: node:test, strict, ../../local/tool-schema.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

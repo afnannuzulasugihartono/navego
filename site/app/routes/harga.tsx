@@ -1,4 +1,4 @@
-// decisions.json -> D35, D36 (no eyebrows, h1 first)
+
 
 import { useEffect, useRef, useState } from 'react';
 import { readConsent, readRegionCookie, storeRegionCookie } from '../lib/consent.js';
@@ -70,8 +70,8 @@ export default function Harga() {
     setDetected(true);
   }
 
-  // Reverse-geocode the device's coords to a country: the one honest way to know where a visitor behind a VPN actually is.
-  // Only the country code is read; the coordinates go to bigdatacloud.net (no key, no account) and are never stored or logged.
+
+
   async function applyDeviceLocation(latitude: number, longitude: number): Promise<boolean> {
     try {
       const response = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=id`, { cache: 'no-store' });
@@ -127,7 +127,7 @@ export default function Harga() {
       setLastPlan(pending);
       if (getStoredToken()) setNote('Lanjutkan plan pilihan Anda. Klik Beli dengan PayPal.');
     }
-    // The cookie a consented visitor carries pre-fills the correct group instantly; the mandatory detection still runs and corrects it if the device moved.
+
     if (readConsent() === 'granted') {
       const cached = readRegionCookie();
       if (cached) void applyRegion(cached, 'cache');
@@ -137,8 +137,8 @@ export default function Harga() {
       if (detail === 'granted' && countryRef.current) storeRegionCookie(countryRef.current);
     };
     window.addEventListener('navego:consent', onConsent);
-    // THE PAGE ASKS FOR LOCATION IMMEDIATELY because the owner requires the region to come from the device geolocation whenever the browser can answer it - a visitor behind a VPN is priced by where they actually are, not by where the VPN exits.
-    // The browser owns the final say: a denial, a timeout or a missing API falls back to the IP the edge reports, and nothing here blocks the page from rendering either way.
+
+
     detectFromDevice();
     return () => {
       window.removeEventListener('navego:consent', onConsent);
@@ -172,9 +172,9 @@ export default function Harga() {
   };
 
   async function finishCheckout() {
-    // PAYPAL RETURNS TO THE TAB IT OPENED, AND THAT TAB HAS NO sessionStorage COPY.
-    // The approval page is opened with `noopener`, so on return it is a browsing context without the opener's sessionStorage: the order id saved at buy time is not there, and the capture call never happened because of it.
-    // PayPal appends `token=<order id>` to return_url, which is the order id the capture needs; localStorage is the fallback for a return that arrives without it.
+
+
+
     const guest = readGuestCheckout();
     const orderId = guest?.orderId || new URLSearchParams(window.location.search).get('token') || window.localStorage.getItem('navego-paypal-order');
     if (!orderId) {
@@ -191,7 +191,7 @@ export default function Harga() {
       if (guest && guest.orderId === orderId) {
         const claimed = await claimGuestCheckout(guest, `${REST}/rpc/opera_paypal_claim_order`, headersFor(token));
         if (!claimed.ok) {
-          // A claim that already succeeded is not a failure: the browser may have reloaded between the claim and the capture, and the quote is the one that decides who owns it.
+
           if (!/already claimed/i.test(String(claimed.error || ''))) {
             setWarn(true);
             setNote(`Order belum bisa diklaim: ${claimed.error || 'tidak diketahui'}. Hubungi dukungan dengan order ID ${orderId}.`);
@@ -223,8 +223,8 @@ export default function Harga() {
   }
 
   async function startGuestOrder(planKind: string, planKey: string): Promise<boolean> {
-    // A BUYER WITHOUT AN ACCOUNT MAY STILL PAY.
-    // The order is quoted without an owner, and one account claims it after signing in, so the conversion wall before PayPal is gone.
+
+
     setBuyPending(planKey);
     setWarn(false);
     setNote('Menyiapkan halaman PayPal...');
@@ -287,9 +287,9 @@ export default function Harga() {
       if (answer?.ok && url) {
         const orderId = String(answer.orderId || '');
         if (orderId) window.localStorage.setItem('navego-paypal-order', orderId);
-        // A WINDOW OPENED WITH `noopener` IS NOT RETURNED, EVEN WHEN IT OPENED.
-        // The null this call gives back was read as a blocked popup, so a visitor whose PayPal tab did open was told it did not, and no wording could tell the two apart.
-        // The tab carries the order id in localStorage and PayPal hands the order back as `token`, so the purchase completes whether this tab watches it or not.
+
+
+
         window.open(url, '_blank', 'noopener,noreferrer');
         forgetPendingPlan();
         setNote('Halaman PayPal terbuka di tab baru. Selesaikan pembayaran di sana; plan aktif setelah pembayaran dikonfirmasi. Jika tabnya tidak terbuka, izinkan popup untuk situs ini lalu klik beli lagi.');
@@ -397,7 +397,7 @@ export default function Harga() {
                 <h2 id="asiaTitle" className="section-title">Kawasan berdaya beli rendah.</h2>
               </div>
             </div>
-            {/* A cold buyer reaches /harga from outreach with no evidence on the page, so the three artifacts already published on the homepage sit here at the decision point. */}
+            {}
             <div onClick={() => trackUiClick('trust-link')}>
             <p className="proof-line"><strong>Bukti yang bisa dicek:</strong> <a href="https://github.com/afnannuzulasugihartono/navego" rel="noreferrer">kode MIT</a>, <a href="https://www.npmjs.com/package/navego" rel="noreferrer">npm navego {VERSION}</a>. <a href="https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md" rel="noreferrer">catatan lima kali jalan: 2 dari 5 PDF dua halaman terverifikasi</a>.</p>
             </div>

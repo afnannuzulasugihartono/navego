@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-09 UTC+7.
-// @title: private-tabs — the incognito tab-id set and the screenshot memo it clears.
-// @state: owns PRIVATE_TABS_KEY; reads screenshotCache from capture, one way only.
-// @dependencies: capture.
+
+
+
+
 
 import { screenshotCache } from './capture.js';
 

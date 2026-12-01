@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: behaviour signals are wired into the live pages, not left as unused helpers.
-// @state: failing before root and homepage import them, passing after.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

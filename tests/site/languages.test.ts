@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: many languages are a default, not a request.
-// @state: seven locales share one product promise; Arabic is right-to-left; no rating is invented.
-// @dependencies: node:test, node:assert, site/app/lib/languages.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: manifest-pins.test — the extension manifest keeps the shape the compiler needs.
-// @state: the content security policy, the permissions, and the version the manifest carries.
-// @dependencies: node:test, strict, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,10 +16,10 @@ test('the worker may reach exactly the hosted bridge and loopback, nothing wider
   assert.match(csp, /https:\/\/\*\.supabase\.co/);
 });
 
-// this lock exists.
-// connect-src governs WebSocket the same as fetch, and the two schemes never substitute for each other: `https://*.supabase.co` does not admit `wss://`, and `http://127.0.0.1:*` does not admit `ws://`.
-// The device opened no socket at all, with no error anywhere, because of exactly that.
-// A silent transport that never connects is the worst shape of failure there is, so the permission is pinned rather than left to be rediscovered.
+
+
+
+
 
 test('the worker may open a socket to the loopback bridge and to Supabase', () => {
   assert.match(csp, /ws:\/\/127\.0\.0\.1:\*/, 'the test and dev bridge socket is blocked');

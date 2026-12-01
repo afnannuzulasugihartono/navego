@@ -1,4 +1,4 @@
-// decisions.json -> D35, D36, D37 (no eyebrows, h1 first, commas not middle dots)
+
 
 import { useEffect, useState } from 'react';
 import { seoMeta } from '../lib/seo.js';
@@ -63,7 +63,7 @@ export default function Consent() {
           const response = await fetch(`${REST}/rpc/opera_my_consents`, { method: 'POST', headers: headersFor(token), body: '{}' });
           const data = await response.json();
           if (data?.ok && Array.isArray(data.consents)) setConsents(data.consents);
-        } catch { /* the list is a comfort; absence is not an error */ }
+        } catch {  }
       }
       if (!id) {
         setWarn(!token);
@@ -94,7 +94,7 @@ export default function Consent() {
             const u = await response2.json();
             if (u?.email) setAccount(u.email);
           }
-        } catch { /* optional line */ }
+        } catch {  }
         setStatus('Tinjau dan pilih izin.');
       } catch (error) {
         if (/jwt|bad_jwt|expired/i.test(String((error as Error)?.message))) clearSession();
@@ -235,7 +235,7 @@ export default function Consent() {
   );
 }
 
-// Render-time safe: returns '' outside the browser (prerender) and null when no token is stored.
+
 
 function getStoredTokenSafe(): boolean {
   if (typeof window === 'undefined') return true;

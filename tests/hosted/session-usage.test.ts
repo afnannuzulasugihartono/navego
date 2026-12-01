@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-18 UTC+7.
-// @title: session-usage.test — one daily count across both surfaces, pinned to the numbers the module states.
-// @state: the report table is sealed, both RPCs are service-role doors, the daily count adds the two surfaces, and the restated numbers match the module.
-// @dependencies: node:test, strict, node:fs, ../../hosted/functions/_shared/plans.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

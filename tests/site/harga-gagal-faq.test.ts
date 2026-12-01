@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the failed-job FAQ tells the truth about quota and points to the real dispute channel.
-// @state: failing while the gagal summary promises no harm; passing once it states the daily-quota rule.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/harga.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-12-01 UTC+7.
-// @title: native-tools - the tool surface an agent can use without guessing: a read that names every button, a click that finds a word, a type that names its field, and a tab that reloads and walks its history.
-// @state: the controls a read carries, the scroll-then-click path, the named-field typing path, and the three tab lifecycle tools.
-// @dependencies: node:test, strict, ../../local/browser-actions.js, ../../local/tools.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

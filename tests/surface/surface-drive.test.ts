@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-27 UTC+7.
-// @title: surface-drive — the assembled driver, proved against a fake CDP client.
-// @state: the profile tool, the gated read, and the answer that names what it skipped and why.
-// @dependencies: node:test, node:assert/strict, ../local/primitives.js, ../local/read-strategy.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -39,7 +39,7 @@ const fakeCdp = ({ probe, ax = richAx, copy, domText = '', caret = null, clipboa
     async send(method: string, params: Record<string, unknown> = {}) {
       sent.push({ method, expression: params.expression });
       const expression = String(params.expression ?? '');
-      // The probe is keyed on the canvas-coverage arithmetic, which no other expression in the driver contains, so readState is not mistaken for it.
+
       if (method === 'Runtime.evaluate' && expression.includes('window.innerHeight')) {
         return { result: { value: probe } };
       }
@@ -47,7 +47,7 @@ const fakeCdp = ({ probe, ax = richAx, copy, domText = '', caret = null, clipboa
       if (method === 'Runtime.evaluate' && expression.includes('innerText')) {
         return { result: { value: { title: 'Fake', url: 'https://example.invalid/', text: domText, ready: 'complete' } } };
       }
-      // The clipboard is a small machine of its own: focus gates it, a write replaces it, and Ctrl+C is the only thing that puts the page's text in it.
+
       if (method === 'Runtime.evaluate' && expression.includes('document.hasFocus()')) {
         return { result: { value: clipboard?.focused !== false } };
       }
@@ -63,7 +63,7 @@ const fakeCdp = ({ probe, ax = richAx, copy, domText = '', caret = null, clipboa
         clipboardText = clipboard.copyText;
         return { result: { value: null } };
       }
-      // The one selection state, read by both the copy and the caret guard.
+
       if (method === 'Runtime.evaluate' && expression.includes('richest')) {
         return { result: { value: { ...(caret ?? { frame: -1, hostPath: '', rangeCount: 0, collapsed: null, anchorOffset: 0, hostTextLength: 0 }), text: typeof copy === 'string' ? copy : '' } } };
       }
@@ -102,7 +102,7 @@ test('a read with no consent skips the caret-moving step and says why', async ()
 });
 
 test('a read with consent runs the caret-moving step', async () => {
-  // A canvas caret: offset 0 on a node with no text, which is what the real measurement found, so the verdict must report it could not be restored.
+
   const canvasCaret = { rangeCount: 1, collapsed: true, anchorOffset: 0, hostTextLength: 0 };
   const cdp = fakeCdp({
     probe: canvasProbe,

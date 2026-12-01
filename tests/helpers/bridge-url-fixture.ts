@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: bridge-url-fixture — the predecessor bridge URL and the chrome storage fake the migration tests share.
-// @state: the stored URL a device paired before the rename carries, and an in-memory storage area that records every write.
-// @dependencies: none.
 
-// The predecessor slug is spelled here once so the tests that prove the migration do not each carry their own copy.
-// decisions.json -> extension-bridge-url-migration-01
+
+
+
+
+
+
 
 import { DEFAULT_BRIDGE_URL } from '../../extension/lib/endpoints.js';
 

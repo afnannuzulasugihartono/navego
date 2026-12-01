@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 WIB.
-// @title: guest-copy - a buyer is told the new path exists before clicking buy.
-// @state: failing before the pricing page explains that a guest can pay and claim later, passing after it.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/harga.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: recon-workflows.test — the unknown-site order: detect, map, act, verify, and the CAPTCHA stop.
-// @state: the steps in that order, the stop it takes on a CAPTCHA, and the proof it carries back.
-// @dependencies: node:test, strict, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,8 +1,8 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: copy-command - one clipboard promise owns one visible result and one cleanup timer.
-// @state: idle, copied, or failed; success expires, failure waits for the next attempt, and each identical announcement differs.
-// @dependencies: none.
-// decisions.json -> site-install-cta-01
+
+
+
+
+
 
 export type CopyFeedback = {
   message: string;

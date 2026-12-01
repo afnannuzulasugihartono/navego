@@ -1,16 +1,16 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: plan-gate — the questions the bridge asks before it moves a command.
-// @state: the plan check, the profile quota with the bundled plan table as fallback (null = unlimited), the firm-only methods, and the refusal that names the plan.
-// @dependencies: ./index.ts through the claim path.
 
-// THIS FILE EXISTS
 
-// The gate lives in the service, and the service is the bridge: a device whose account has no active plan should never see a command, and one whose quota is spent should never see another one today.
-// The checks are plain functions here so a unit test can refuse every bad door without a socket, a database, or a browser.
 
-// THE REFUSAL IS INTENTIONAL.
-// A silent refusal is a bug report nobody writes; a named one is a support question that names the fix.
-// Every refusal below carries the plan that ran out.
+
+
+
+
+
+
+
+
+
+
 
 import { DEFAULT_PLAN, planFor } from '../_shared/plans.ts';
 
@@ -44,8 +44,8 @@ export function capabilityAllowed(plan: unknown, method: unknown, params: unknow
   return { ok: true };
 }
 
-// The account profile is the source of truth for its quota, and the bundled table remains the fallback for profiles that do not carry one.
-// decisions.json -> hosted-plan-quota-01
+
+
 
 export function dailyQuota(plan: unknown, profileQuota?: unknown): number | null {
   if (typeof profileQuota === 'number' && Number.isFinite(profileQuota)) return profileQuota;

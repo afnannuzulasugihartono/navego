@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: failures - the navego command that prints what broke, and collects what the agent observed while driving.
-// @state: read-mostly; feedback appends one line; nothing leaves this machine.
-// @dependencies: ./tool-failures.js.
+
+
+
+
 
 import { readRecords, recordFeedback, summarize } from './tool-failures.js';
 import type { FailureReport } from './tool-failures.js';

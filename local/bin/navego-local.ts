@@ -1,21 +1,21 @@
 #!/usr/bin/env node
 
-// @last-edited: 2026-10-13 UTC+7.
-// @title: navego-local — the installed entry point: a local CDP driver behind an MCP stdio server.
-// @state: binds the protocol to a real browser and to the environment it was given.
-// @dependencies: ../mcp-server.js, ../driver.js, ../sessions.js, ../transport.js.
 
-// THIS FILE EXISTS
-//
-// The server speaks MCP and the driver speaks CDP; this is the only place the two are joined.
-// It is separate so the protocol stays testable without a browser.
-//
-// the session is made lazily.
-// status has to answer on a machine where no browser is listening, which is exactly when someone needs to be told that.
-// Connecting eagerly would turn a useful diagnosis into a crash.
-//
-// the port comes from the environment.
-// npx must work without a config file, so the two things a user may need to override, which port and which browser, are environment variables rather than arguments a client would have to know about.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 import { dirname, join } from 'node:path';
 import { readFileSync } from 'node:fs';
@@ -35,9 +35,9 @@ const pkg = JSON.parse(readFileSync(join(here, '..', 'package.json'), 'utf8')) a
 
 const PORT = Number(process.env.NAVEGO_LOCAL_PORT || 9333);
 
-// THE LINK IS ASKED PER CALL.
-// One `BRIDGED` constant decided the pipe at startup and then decided it for good: an extension that was asleep at that moment lost the run to a debugging port, which opens a profile nobody is logged into.
-// Asking each time costs one field read and means a worker that wakes up late is simply used.
+
+
+
 
 async function bridged() {
   return bridgeReachable();
@@ -87,9 +87,9 @@ const driver = {
     return (await attach()).openMenu(options);
   },
 
-  // THE READ'S OPTIONS ARE THE READ.
-  // This wrapper used to call read() with nothing, so every consent, cap and selector the caller passed was dropped here and the read answered as if it had been asked for none of them.
-  // Passing the options through is what makes browser_read_page's selection copy and maxChars real on the local road rather than only in the driver.
+
+
+
   async read(options?: { allowCaretMove?: boolean; allowVision?: boolean; maxChars?: unknown; selector?: unknown }) {
     return (await attach()).read(options);
   },
@@ -220,23 +220,23 @@ const driver = {
   }
 };
 
-// the bridge listens before the first tool call.
-// A lazy server makes the first command pay the whole link wait, and leaves the extension polling a dead port until then.
-// Listening here links the worker while the client is still shaking hands.
-// A failure is swallowed on purpose: the port may belong to another session, and every tool call retries with a named error anyway.
+
+
+
+
 
 await bridgeReachable().catch(() => false);
 
-// THE STARTUP PROBE MAY NOT KILL THE SERVER.
-// Asking which pipe is right is asking whether a port is free, and the honest answer to "another driver owns it" is to say so.
-// Dying here instead said it by refusing to start at all, which is what happened when the person toggled the server on while a previous instance was still holding the loopback port: the conflict was real and the only visible result was a dead MCP with a stack trace instead of a server that starts and names the conflict on the first tool call.
 
-// THE PORT IS A FUNCTION AND NOT A VALUE.
-// The pipe is chosen per call, because a worker that was asleep at startup picks itself up thirty seconds later.
-// A port read once at startup reports the debugging port long after the drive has moved to the bridge — which is a wrong answer about a port nothing is listening on.
 
-// The hand-built wrapper carries the verbs this CLI road exposes; the server's Driver names the full primitive surface.
-// The gap is pre-existing and outside a type-only stage, so the object is asserted here and the debt is named rather than hidden.
+
+
+
+
+
+
+
+
 
 startStdio({
   context: {

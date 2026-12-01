@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-12 UTC+7.
-// @title: install - the trusted path from "npm install -g" to a browser that has the extension.
-// @state: the fetch verifies the header hash and the magic bytes before anything touches the disk; a failed verify writes no folder.
-// @dependencies: node:crypto, node:fs/promises.
+
+
+
+
 
 import crypto from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -66,7 +66,7 @@ const NON_WINDOWS = 'Navego installs its extension only into Windows browsers. O
 
 const NO_BROWSER = 'No Chrome, Brave, Edge or Chrome for Testing was found on this machine. Install one of them, or grab the signed build from https://navego.pages.dev/unduh.';
 
-// The registry rows are told the same caveat: the exec answers utf8 strings or throws.
+
 
 const defaultExec = (cmd: string, args: string[]): string => execFileSync(cmd, args, { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 
@@ -207,10 +207,10 @@ export async function uninstall({
   } else {
     steps.push({ step: 'device pairing', result: 'not found' });
   }
-  // THREE NAMES: the package was published as navego-mcp, then as kemudi, and now ships as navego; a machine that installed before today carries either legacy name.
-  // `npm uninstall -g navego` alone would leave the legacy installs behind.
-  // the three are uninstalled together: one command feels cleaner than three separate lines.
-  // One spawn, both specs.
+
+
+
+
   try {
     spawnImpl('npm', ['uninstall', '-g', 'navego', 'kemudi', 'navego-mcp'], { detached: true, stdio: 'ignore' });
     steps.push({ step: 'npm package', result: 'uninstall spawned in its own process (both names, new and legacy); it finishes after this command exits' });
@@ -227,8 +227,8 @@ export async function uninstall({
   return { ok: true, steps, message };
 }
 
-// A MISSING BROWSER OR A FOREIGN OS IS NOT A FAILURE.
-// `install` reports information the user may act on, and exits 0; anything exit 1 names a thing that was attempted and failed.
+
+
 
 export async function installFromCli() {
   const report = await install();

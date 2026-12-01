@@ -1,15 +1,15 @@
-// @last-edited: 2026-11-14 UTC+7.
-// @title: device-switch - the pinned browser answers tab-less commands until another pin says otherwise.
-// @state: the pin, the clear, the loud refusal, and the door's validation, each proven against two scripted devices over real sockets.
-// @dependencies: node:test, strict, ../local/bridge-ws.js, ./helpers/scripted-device.ts, ../extension/lib/socket-protocol.js.
 
-// THIS FILE EXISTS
 
-// Tab-less commands used to follow the first ready browser, so an agent asked to drive Brave typed into Chrome whenever both were up.
-// The pin is the answer: a person names the browser, every tab-less command follows it until another pin says otherwise, and a missing pin is refused by name instead of falling back into the wrong signed-in profile.
-// Tab-scoped commands never consult the pin; a tab id already names its browser, so a drive never jumps mid-drive.
 
-// THE WRAPPER: the loopback bridge gates its /health and /prefer doors on a bridge token; every fetch in this file then carries it.
+
+
+
+
+
+
+
+
+
 
 process.env.NAVEGO_BRIDGE_TOKEN = 'test-bridge-token';
 const realFetch = globalThis.fetch;
@@ -75,7 +75,7 @@ test('a pinned browser answers tab-less commands until the pin is cleared', asyn
   await brave.connected;
   await sleep(50);
 
-  // Connected in order, so the slots are deterministic: chrome is slot 1, brave slot 2.
+
   const health0 = (await fetch(`http://127.0.0.1:${port}/health`).then((response) => response.json())) as HealthAnswer;
   assert.equal(health0.preferredSlot, null, 'no pin starts unset');
 
@@ -83,7 +83,7 @@ test('a pinned browser answers tab-less commands until the pin is cleared', asyn
   assert.equal(first.ok, true);
   assert.equal(first.result?.where, 'chrome', 'the first ready browser answers when nothing is pinned');
 
-  // Pin Brave by its device name; the answer names the slot it chose.
+
   const pin = (await fetch(`http://127.0.0.1:${port}/prefer`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
@@ -107,7 +107,7 @@ test('a pinned browser answers tab-less commands until the pin is cleared', asyn
   assert.equal(chrome.seen.filter((frame: any) => frame.method === 'cdp').length, 1, 'the tab names its own browser');
   assert.equal(brave.seen.filter((frame: any) => frame.method === 'cdp').length, 0, 'the pin did not steal a tab-scoped command');
 
-  // Clear the pin; the first ready browser answers again.
+
   const cleared = (await fetch(`http://127.0.0.1:${port}/prefer`, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },

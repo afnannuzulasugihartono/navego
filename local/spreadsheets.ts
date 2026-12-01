@@ -1,17 +1,17 @@
-// @last-edited: 2026-11-05 UTC+7.
-// @title: spreadsheets - an exported sheet becomes a workbook a bookkeeper opens, with every figure naming its rows.
-// @state: CSV in, a checked workbook and a checked plan out, both written beside the source.
-// @dependencies: node:fs, node:path, ./reports.js, ./office/xlsx.js.
 
-// THE WORKBOOK HOLDS THREE SHEETS.
-// The report lines are what the customer reads, the source rows are what the customer checks, and the figure ledger is what says which rows produced which line.
-// A workbook with only the first sheet is a claim, and a claim a bookkeeper cannot check is a claim they will not pay for.
 
-// THE TOTALS ARE NUMBERS AND NOT TEXT.
-// A total that is a sentence cannot be added to another sheet, so the cell holds the rupiah value as a number and the format shows it as rupiah.
 
-// THE PLAN IS WRITTEN BESIDE THE WORKBOOK.
-// A deck, a paper or a later month may need the same figures, and recomputing them from the CSV each time is how two documents end up disagreeing.
+
+
+
+
+
+
+
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -19,7 +19,7 @@ import path from 'node:path';
 import { buildReport, parseDelimited, verifyReport } from './reports.js';
 import { buildWorkbook } from './office/xlsx.js';
 
-// The two cell shapes this writer makes: a header and a rupiah number.
+
 
 interface SheetCell {
   value: unknown;
@@ -64,7 +64,7 @@ export function spreadsheetFromFile({
   }
 
   const groups = report.figures.filter((figure) => figure.id.startsWith('group:'));
-  // buildReport always writes the total figure first; a report without one is a buildReport bug, not a caller error.
+
   const total = report.figures.find((figure) => figure.id === 'total');
   if (total === undefined) throw new Error('buildReport did not write the total figure; this is a bug in the report builder, not in your call.');
 

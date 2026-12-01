@@ -1,12 +1,12 @@
-// @last-edited: 2026-11-11 UTC+7.
-// @title: i18n - every word the extension shows, in one table per language.
-// @state: id and en; the next language is a table of the same keys, nothing else.
-// @dependencies: none.
 
-// THE WORDS LIVE IN A TABLE AND NOT IN THE MARKUP.
-// One reader opens the popup in Indonesian and another in English, and the layout does not change with the language - the words must not change it either.
-// A table per language keeps the swap total, and a new language is a new table of the same keys and nothing else.
-// The reader's language is the browser's language; anything that is not Indonesian falls back to English, which is the table every key is checked against.
+
+
+
+
+
+
+
+
 
 const ID = {
   'status.starting': 'Memulai…',
@@ -129,8 +129,8 @@ export function t(key: string, vars: Record<string, unknown> = {}) {
   return String(template).replace(/\{(\w+)\}/g, (_, name) => String(vars[name] ?? ''));
 }
 
-// THE APPLIER IS ONE PASS OVER THE MARKUP.
-// The words are declared where they are shown, so the layout can never drift from the table; one pass fills them on load.
+
+
 
 export function applyI18n(root: I18nRoot | undefined = globalI18nDocument()) {
   if (typeof root?.querySelectorAll !== 'function') return;

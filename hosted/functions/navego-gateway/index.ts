@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: navego-gateway — the gateway a browser reaches when the caller is a person, not a device.
-// @state: the CORS answer, the token it accepts, and the command it enqueues for the device.
-// @dependencies: edge-runtime, supabase-js, cors, request-body.
+
+
+
+
 
 import "@supabase/edge-runtime";
 import { createClient } from "@supabase/supabase-js";
@@ -99,7 +99,7 @@ async function command(req: Request, _url: URL) {
   if (raw === null) {
     return json(req, { ok: false, error: { code: "TOO_LARGE", message: "Request too large." } }, 413);
   }
-  // decisions.json -> hosted-request-body-01
+
   const parsed = parseJsonObject(raw);
   if (!parsed.ok) {
     return json(req, { ok: false, error: { code: "INVALID_JSON", message: "Body must be JSON." } }, 400);

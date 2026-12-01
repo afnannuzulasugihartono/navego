@@ -1,12 +1,12 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: request-body - the one edge-runtime rule for a JSON request body that must be a plain object.
-// @state: the parsed object, or the reason the body was malformed JSON or valid JSON that was not an object.
-// @dependencies: none.
 
-// decisions.json -> hosted-request-body-01
 
-// The helper separates the two refusals so each function can keep its own error envelope.
-// A malformed body and a JSON array are different failures, and neither may reach typed action code.
+
+
+
+
+
+
+
 
 export type RequestBodyResult =
   | { ok: true; body: Record<string, unknown> }

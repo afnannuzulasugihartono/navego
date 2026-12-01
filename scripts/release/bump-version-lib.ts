@@ -1,12 +1,12 @@
-// @last-edited: 2026-11-12 UTC+7.
-// @title: bump-version-lib - the pure core of the version bump; no fs, no exec, no process.
-// @state: every decision the engine makes that can be computed in isolation lives here so the gate can pin it.
-// @dependencies: none.
 
-// THIS FILE EXISTS.
-// The first draft of the engine kept its rewrite table inside the orchestrator, and a file with two entries in the table (the handoff carries three) had every entry reading the original file from disk and overwriting the previous entry's result.
-// Two clock anchors vanished silently, the gates stayed green, and only the diff showed the loss.
-// Splitting the table application into a pure function is what makes that failure impossible to write by accident: one text in, one text out, entries applied in order.
+
+
+
+
+
+
+
+
 
 export interface BumpEntry {
   file: string;
@@ -25,7 +25,7 @@ export function countOccurrences(text: string, needle: string): number {
   return count;
 }
 
-// Applies one entry; returns the replaced text or throws naming the file and the expected count.
+
 
 export function applyEntry(text: string, entry: BumpEntry): string {
   const found = countOccurrences(text, entry.from);
@@ -35,7 +35,7 @@ export function applyEntry(text: string, entry: BumpEntry): string {
   return text.split(entry.from).join(entry.to);
 }
 
-// Applies every entry for one file, in order, each seeing the previous entry's result.
+
 
 export function applyEntries(text: string, entries: BumpEntry[]): string {
   return entries.reduce((acc, entry) => applyEntry(acc, entry), text);

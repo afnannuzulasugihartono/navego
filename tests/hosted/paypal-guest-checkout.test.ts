@@ -1,13 +1,13 @@
-// @last-edited: 2026-11-28 WIB.
-// @title: paypal-guest-checkout.test - a guest quote has no owner, one account claims it once, and a settlement still refuses a mismatch.
-// @state: the migration adds the guest columns, creates the guest quote and the claim, keeps the settle locked to the claimed quote, and grants each function to exactly one role.
-// @dependencies: node:test, strict, node:fs.
 
-// The money path needs a database claim, not an application-side hopeful insert.
-// A buyer without an account may still pay, so the quote is stored without an owner and one account binds itself to it after signing in.
-// The token that proves the claim is stored as a hash, so a leaked database row cannot be replayed as a claim.
 
-// decisions.json -> hosted-paypal-guest-checkout-01
+
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

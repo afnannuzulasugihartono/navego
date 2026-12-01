@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: serialize-budget.test — a result too large for the wire keeps its head and says it was cut.
-// @state: the fitting list, the trimmed list, and the empty list.
-// @dependencies: node:test, strict, ../extension/lib/serialize.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

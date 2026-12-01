@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: socket-protocol — declarations for the generated copy beside it, never committed at runtime.
-// @state: compiles against the emitted socket-protocol.js copy; names mirror extension/lib/socket-protocol.js exactly.
-// @dependencies: none.
+
+
+
+
 
 export const FRAME_MAX_BYTES: number;
 export const DEVICE_PROTOCOL_VERSION: number;

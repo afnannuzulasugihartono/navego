@@ -1,11 +1,11 @@
-// Injects the CSP hashes of React Router's prerendered boot scripts into build/client/_headers.
-// The checked-in public/_headers carries script-src 'self'; each prerendered page also ships RR's inline hydration boot, which Cloudflare must allow by hash, never by 'unsafe-inline'.
-// The rewrite is deterministic per build, and per page: a hash list belongs to the page whose bytes produced it.
 
-// THE HASH LIST IS PER PAGE, NEVER ONE LIST FOR THE WHOLE SITE.
-// A Content-Security-Policy is enforced as an intersection: two CSP headers do not add hashes, they require every policy to allow the script.
-// One union list also outgrew Cloudflare's per-header ceiling, and an overlong header is dropped entirely, which blocked the boot script and left every page as static HTML.
-// Each page here carries only the hashes it emitted, so the policy stays closed and every header stays short.
+
+
+
+
+
+
+
 
 import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
@@ -17,7 +17,7 @@ const walk = (dir: string): string[] => readdirSync(dir, { withFileTypes: true }
   return entry.isDirectory() ? walk(full) : [full];
 });
 
-// The header ceiling Cloudflare enforces before it drops the whole header.
+
 
 const MAX_HEADER_BYTES = 1900;
 
@@ -40,7 +40,7 @@ if (pageHashes.size === 0) {
   process.exit(1);
 }
 
-// A block path names the page it protects: `/` and `/index.html` are the index page, `/beranda` and `/beranda.html` are beranda.html, and a nested route keeps its folders.
+
 
 const pageForBlock = (path: string): string => {
   const bare = path.replace(/^\//, '');

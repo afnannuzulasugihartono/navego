@@ -1,13 +1,13 @@
-// @last-edited: 2026-11-09 UTC+7.
-// @title: local-bridge-plan.test — the meter in the loopback bridge: refuse when the cloud cannot answer, enforce the allowance, report at the end.
-// @state: an unaccounted session is refused, the allowance refuses the command past it, the ping proof pays nothing, and the report lands once when the session ends.
-// @dependencies: node:test, strict, ../local/bridge-ws.js, ./helpers/scripted-device.ts, ./helpers/fake-cloud.ts.
 
-// THIS FILE EXISTS
 
-// The drive is local, but the meter is not: a session that cannot reach the cloud is a session no plan authorises.
-// The bridge asks once per session, counts locally, refuses past the allowance with the plan named, and reports the usage when the session ends.
-// Every assertion below runs against a real socket with an in-process cloud, so the meter itself is what is under test.
+
+
+
+
+
+
+
+
 
 process.env.NAVEGO_BRIDGE_TOKEN = 'test-bridge-token';
 const realFetch = globalThis.fetch;
@@ -42,9 +42,9 @@ const makeDevice = (options: { url: string; instanceId: string; deviceName?: str
 
 const sleep = (ms: any) => new Promise((resolve) => setTimeout(resolve, ms));
 
-// THE RACE.
-// A bridge that never refuses a session never closes the socket, and a test that waits for the close would hang the file instead of failing it.
-// Bounded waits fail with the reason, which is the point of a red run.
+
+
+
 
 const waitFor = (promise: any, ms: any, what: any) => Promise.race([
   promise,

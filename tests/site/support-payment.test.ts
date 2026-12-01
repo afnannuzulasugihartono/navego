@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: support page - a paid buyer can find the claim path without writing to support.
-// @state: failing before the payment fix is listed, passing after it.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/dukungan.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

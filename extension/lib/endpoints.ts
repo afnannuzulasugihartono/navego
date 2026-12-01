@@ -1,19 +1,19 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: endpoints — the single source of deployment endpoint truth for the deploy unit.
-// @state: the Supabase project ref, the function URLs derived from it, the Cloudflare Pages site origin, and the compatibility migration for the predecessor bridge slug; tests/extension/endpoint-source.test.ts asserts the derivation.
-// @dependencies: none.
 
-// Single source of deployment endpoint truth for the extension deploy unit.
-// The OAuth consent screen is a page of the site rather than its own deployment, so the site origin below is its only literal, locked equal by tests/extension/endpoint-source.test.ts.
-// manifest.json update_url is static by platform rule (documented exception), as are applied migrations (never rewritten), release.yml, and historical docs.
+
+
+
+
+
+
+
 
 export const SUPABASE_PROJECT_REF = 'nenmkmtvjremqphfqnfw';
 const SUPABASE_URL = `https://${SUPABASE_PROJECT_REF}.supabase.co`;
 export const DEFAULT_BRIDGE_URL = `${SUPABASE_URL}/functions/v1/navego-bridge`;
 
-// Devices paired before the function rename stored the predecessor bridge slug, which now resolves to a stale deployment.
-// The compatibility literal stays here so every reader applies the same migration.
-// decisions.json -> extension-bridge-url-migration-01
+
+
+
 
 const PREDECESSOR_BRIDGE_SLUG = 'opera-agent-bridge';
 const CURRENT_BRIDGE_SLUG = DEFAULT_BRIDGE_URL.slice(DEFAULT_BRIDGE_URL.lastIndexOf('/') + 1);
@@ -36,10 +36,10 @@ export const LISTEN_BASE_URL = `${SUPABASE_URL}/functions/v1/navego-listen`;
 export const UPDATE_BASE_URL = `${SUPABASE_URL}/functions/v1/navego-update`;
 export const CONSENT_CONFIG_URL = `${SUPABASE_URL}/functions/v1/navego-auth/config`;
 
-// every cloud call is pinned to Singapore.
-// Edge functions run closest to the requester, and from this machine that is Tokyo while the database sits in Singapore — measured live as DENO_REGION ap-northeast-1 against a db host in ap-southeast-1.
-// Every database crossing then pays Tokyo-Singapore instead of rack-local, several times per command.
-// The pin rides a header on HTTPS and a query parameter on sockets, where no header can be set; any gateway that does not understand it ignores it.
+
+
+
+
 
 const EDGE_REGION = 'ap-southeast-1';
 

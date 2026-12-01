@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: install-cta.test - the download page leads with the install that needs no Node or store.
-// @state: the hero carries the PowerShell command, a successful copy records install intent, and copy failure is visible and announced.
-// @dependencies: node:test, strict, node:fs.
 
-// The page promised one command but made the visitor download a zip first, and the funnel recorded no install click.
-// The hero now carries the command, its copy result is observable, and only a successful copy records the install step.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

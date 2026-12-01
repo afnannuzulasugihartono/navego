@@ -1,4 +1,4 @@
-// decisions.json -> site-answer-01 (one page answers one real query with first-hand evidence)
+
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';

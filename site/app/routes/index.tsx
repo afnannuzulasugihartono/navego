@@ -1,4 +1,4 @@
-// decisions.json -> D32, D34, D35, D36, D38, site-design-01, local-doctor-verdict-01 (one mark, no eyebrows, h1 first; the proof and the doctor state are honest)
+
 
 import { useEffect } from 'react';
 import { Link } from 'react-router';
@@ -13,7 +13,7 @@ import popupProof from '../../../docs/store/screenshots/popup-pair-1280x800.png'
 import portalProof from '../../../docs/proof/extension-portal.jpg';
 import '../components/proof-shot.css';
 
-// The screenshots and the five-run numbers are read from files already in the repo, not from a claim written for this page.
+
 
 const REPO_URL = 'https://github.com/afnannuzulasugihartono/navego';
 const POPUP_SHOT = `${REPO_URL}/blob/main/docs/store/screenshots/popup-pair-1280x800.png`;
@@ -32,8 +32,8 @@ export function meta() {
 type Phase = 'form' | 'signedIn';
 
 export default function Index() {
-  // A public landing page has no account card.
-  // Sign-in lives in the header; this effect only finishes an OAuth return that lands back on `/`.
+
+
   const phase: Phase = 'form';
   const returnTo = () => getReturnTo();
 

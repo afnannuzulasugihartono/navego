@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: local-transport-target.test — a drive names its tab, because the first page is not a target.
-// @state: the tab a target names, and the socket it is looked up in.
-// @dependencies: none.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -56,8 +56,8 @@ test('a browser with no page target fails loudly', async () => {
   );
 });
 
-// A session that names its tab must land on that tab's socket, not the first page's.
-// Measured live: every tabId call before this fix drove the same first tab, because the session resolved before it looked at the name.
+
+
 
 function stubBrowser(sockets: any, { reachable = true, urls = [] as string[] } = {}) {
   const realFetch = globalThis.fetch;
@@ -87,9 +87,9 @@ function stubBrowser(sockets: any, { reachable = true, urls = [] as string[] } =
   };
 }
 
-// THE PORT ROAD IS GONE AND THE LINK IS THE ONLY WAY.
-// Chrome refuses a debugging port on the profile the person is signed into, so that road could only ever open a fresh profile with nothing in it.
-// The bridge reaches the everyday profile at the same speed, over the same commands, and it is the road the plan is metered on.
+
+
+
 
 test('a session with no extension linked fails with the link error that names the extension', async () => {
   const sockets: any = [];

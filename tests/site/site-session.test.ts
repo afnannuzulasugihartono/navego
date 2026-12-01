@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-22 UTC+7.
-// @title: site-session — the header tells the visitor whether this browser is signed in, and the session survives a restart.
-// @state: the session store, the header's branch on the account, and the sign-out that clears it.
-// @dependencies: node:test, strict, ../../site/app/lib/auth.ts, ../../site/app/components/Chrome.tsx.
 
-// THIS GATE EXISTS.
-// The header always said "Masuk", so a signed-in visitor could not tell whether the browser held a session; and the session itself lived in a token the site never renewed once the access token aged out, so a restart ended it.
-// The session is now one store: the token, the rotating refresh token, and the account email, all in localStorage, and the header reads the account from it on every page.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,14 +1,14 @@
-// decisions.json -> site-checkout-guest-01
 
-// THE TOKEN LIVES IN THE BROWSER AND NOT ON THE SERVER.
-// The PayPal approval opens in a tab without an opener, and the sign-in link may open in another tab, so a tab-scoped copy never reaches the tab that signs in.
-// The token dies with the claim, and the database keeps only its hash.
 
-// THE ENDPOINT AND THE HEADERS COME FROM THE CALLER.
-// The publishable key and the REST host live in auth.ts, and this module is also read by the Node test project, which resolves files literally.
-// A second copy of the key in this file would be a third source for it and a secret the scanner has to be taught to ignore.
 
-// THE PRICING PAGE SELLS ON THE LIVE PAYPAL RAIL, so the claim looks in the live environment.
+
+
+
+
+
+
+
+
 
 export const PAYPAL_ENVIRONMENT = 'live';
 
@@ -34,7 +34,7 @@ type StoreLike = {
   removeItem: (key: string) => void;
 };
 
-// The site runs in a browser and this module is also read by the Node test project, which has no DOM lib.
+
 
 const globals = globalThis as {
   localStorage?: StoreLike;
@@ -82,8 +82,8 @@ export function forgetGuestCheckout(target: StoreLike | null = store()): void {
   }
 }
 
-// THE CLAIM IS THE DATABASE'S DECISION, not the browser's.
-// The account comes from the session token in the header, so a browser cannot claim an order for somebody else.
+
+
 
 export function claimBody(record: GuestCheckout): Record<string, unknown> {
   return {

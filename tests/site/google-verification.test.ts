@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: Google verification file is served from the site root and is never edited.
-// @state: failing before the verification file is placed in site/public, passing after it.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

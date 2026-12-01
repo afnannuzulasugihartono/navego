@@ -1,16 +1,16 @@
-// @last-edited: 2026-11-14 UTC+7.
-// @title: browsers - the Chromium browsers the local driver launches, where each lives, and the flags that make its port work.
-// @state: seven Chromium browsers on one protocol; paths normalised so a caller's separator does not matter.
-// @dependencies: node:fs.
 
-// Scope is the Chromium family, and the reason is not tidiness: Chrome, Edge, Brave, Opera, Vivaldi and Chromium are one engine speaking one protocol, so one driver genuinely covers all seven.
-// Firefox and Safari are deliberately absent rather than listed as partial.
-// A browser named in a list is a promise, and a partial entry would still be a promise this driver does not keep yet.
 
-// Path comparison is normalised because the caller does not control the separator it hands over: a config file on Windows carries forward slashes, the installed binary path carries backslashes, and a driver that compared them literally would report no browser on a machine that plainly has three.
 
-// The launch flags are locked because getting them wrong is silent.
-// A browser started against a profile that already has a running instance opens a second window and ignores the debugging port, and the only symptom is a connection refused with no hint as to why.
+
+
+
+
+
+
+
+
+
+
 
 import { readdirSync } from 'node:fs';
 
@@ -68,8 +68,8 @@ export const BROWSERS = Object.freeze([
     darwin: ['/Applications/Chromium.app/Contents/MacOS/Chromium'],
     linux: ['/usr/bin/chromium', '/usr/bin/chromium-browser']
   }),
-  // Chrome for Testing has no installer and no canonical path: it is a set of pinned test binaries, usually unzipped somewhere the person keeping it decided - most commonly Playwright's cache (chromium-<rev>/chrome-win[64]) or a tool folder.
-  // The wildcard covers any chromium-<rev> folder the person may have; the Google folder is the official zip unzipped by hand.
+
+
   browser('chromeForTesting', 'Chrome for Testing', {
     win32: [
       '%LOCALAPPDATA%\\ms-playwright\\chromium-*\\chrome-win64\\chrome.exe',
@@ -90,8 +90,8 @@ const escapeRe = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
 
 const joinPath = (base: string, segment: string): string => `${base === '' || base.endsWith('/') ? base : `${base}/`}${segment}`;
 
-// A segment carrying `*` is a one-level glob (`chromium-*`), because Chrome for Testing ships only as pinned zips addressed by their revision.
-// Matching it needs the parent directory listing, not a static exists check, so the check walks the pattern segment by segment.
+
+
 
 function globPathExists(pattern: string, exists: (path: string) => boolean, readdir: (path: string) => import('node:fs').Dirent[]): boolean {
   const posix = pattern.startsWith('/');

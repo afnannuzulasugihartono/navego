@@ -1,7 +1,7 @@
-// decisions.json -> D28, D29, D30, D31, D33 (hand-drawn stroke, symmetric underline, handwritten wordmark, mark palette) Navego — written, not set.
-// One pen stroke: left stem, the diagonal, right stem; one amber underline beneath.
-// The wordmark is the same hand, one motion per letter.
-// Legible at 16 px; the underline is the warm point at every size.
+
+
+
+
 
 const DISC = '#233259';
 const CREAM = '#f4f1e9';
@@ -19,8 +19,8 @@ export function NavegoMark({ size = 22, title = 'Navego' }: NavegoMarkProps) {
   );
 }
 
-// The wordmark is the same hand: one stroke per letter, round caps, no tittle.
-// viewBox is 384 × 124; the aspect is carried by NavegoWordmark.
+
+
 
 export function NavegoWordmark({ size = 16 }: { size?: number }) {
   return (

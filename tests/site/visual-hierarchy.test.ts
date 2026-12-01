@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: the landing first screen reads as a designed sequence, not a bullet list.
-// @state: failing while the steps and proof use the tiny note style.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

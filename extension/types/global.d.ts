@@ -1,8 +1,8 @@
-// @last-edited: 2026-11-14 UTC+7.
-// @title: global.d.ts — the contract between the classic content scripts and the worker: every helper a manifest classic script publishes on globalThis, declared once, here.
-// @state: owns every `Navego*` global the extension publishes; a classic script cannot import, so it publishes, and the worker reads the value back through this type.
-// @dependencies: none.
-// @why-no-casts: reading a global through a double assertion closes this file's eyes and the type then lies by omission; declaring the global here is the one place the shape is named, and both sides check against it.
+
+
+
+
+
 
 export {};
 

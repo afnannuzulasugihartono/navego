@@ -1,4 +1,4 @@
-// decisions.json -> D35, D36 (no eyebrows, h1 first)
+
 
 import { useState } from 'react';
 import { seoMeta } from '../lib/seo.js';

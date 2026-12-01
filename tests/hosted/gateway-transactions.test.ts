@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: gateway-transactions.test — the gateway admits a signed-in person and a device, and nothing else.
-// @state: the token it accepts, the device it resolves, and the command it enqueues.
-// @dependencies: node:test, strict, node:fs, node:module, node:vm, cors, request-body.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -12,9 +12,9 @@ import { CORS_DEFAULT_ORIGINS, resolveAllowedOrigin } from '../../hosted/functio
 import { requiredEnv } from '../../hosted/functions/_shared/required-env.ts';
 import { parseJsonObject } from '../../hosted/functions/_shared/request-body.ts';
 
-// THE PROCESS GETS A Deno AND THESE TWO.
-// required-env is the real module the edge bundle uses, not a stand-in; it reads Deno from its own closure, which is this process.
-// The bundle demands the same two vars the deploy demands; everything else unset, so the CORS default path runs.
+
+
+
 
 process.env.SUPABASE_URL ??= 'test';
 process.env.SUPABASE_SERVICE_ROLE_KEY ??= 'test';

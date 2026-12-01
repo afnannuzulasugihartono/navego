@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: feedback.test — the pilot door: one answer in, one row stored, nothing else readable.
-// @state: the handler accepts a POST with a name and a contact, stores the newest answer per contact, and refuses everything else with a named reason.
-// @dependencies: node:test, strict, fs, module, vm, cors, required-env, request-body.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

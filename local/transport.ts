@@ -1,17 +1,17 @@
-// @last-edited: 2026-10-11 UTC+7.
-// @title: transport — the WebSocket the CDP client rides on, and the browser endpoints that hand it out.
-// @state: discovery, a named page, a connect with a timeout, and a wait that refuses to report a browser it did not reach.
-// @dependencies: node:none — fetch and WebSocket arrive from the platform.
 
-// A CDP client is a request/response multiplexer over one socket.
-// This file owns the socket half: one URL in, one transport out, with the timeout the driver relies on.
-// Everything here is injectable, so the transport rules are checked without a browser installed.
+
+
+
+
+
+
+
 
 import type { CdpTransport } from './cdp.js';
 import type { JsonRecord } from './types.js';
 
-// A page target as Chrome's /json endpoints answer it.
-// Only the four fields this file reads are named; the rest of the answer is ignored on purpose.
+
+
 
 export interface PageSocket {
   id: string;
@@ -63,11 +63,11 @@ export async function discoverWebSocket(port: number, { fetch = globalThis.fetch
   return String(url);
 }
 
-// THE TARGET MUST BE NAMED
 
-// discoverPageWebSocket returns whichever page happens to be first, and a drive that targets "the first page" writes into whatever the person happens to have open.
-// That is how a latency test once left a run of x characters in the title of an unrelated document.
-// A tab is therefore chosen by id, or by asking, never by position.
+
+
+
+
 
 export async function listPageWebSockets(port: number, { fetch = globalThis.fetch }: FetchOptions = {}): Promise<PageSocket[]> {
   let list: unknown[] = [];
@@ -92,7 +92,7 @@ export async function listPageWebSockets(port: number, { fetch = globalThis.fetc
 export async function pageWebSocketById(port: number, targetId: unknown, options: FetchOptions = {}) {
   const pages = await listPageWebSockets(port, options);
   if (!pages.length) throw new Error(`Browser on port ${port} has no page target to drive.`);
-  // pages[0]!: the length check above just proved one exists.
+
   if (targetId === undefined || targetId === null || targetId === '') {
     const firstPage = pages[0];
     if (firstPage === undefined) throw new Error('bridge: the browser has no page to drive');
@@ -154,7 +154,7 @@ export function connect(url: string, { Socket = globalThis.WebSocket as unknown 
       settled = true;
       clearTimeout(timer);
 
-      // The socket hands back a string; the CDP client parses it, so the frame is opaque here.
+
       const transport: CdpTransport = {
         send: (raw: string) => socket.send(raw),
         onMessage: (fn) => { socket.onmessage = (event) => fn((event?.data ?? event) as { id: unknown }); },
@@ -189,9 +189,9 @@ export async function discoverPageWebSocket(port: number, { fetch = globalThis.f
   return String(page.webSocketDebuggerUrl);
 }
 
-// Opening a tab is the one thing a drive must never do to the person using the browser: navigating the page they already had open destroys whatever they were looking at.
-// A new target leaves that page alone.
-// The endpoint takes PUT and refuses GET, so a driver built on GET reports every open as a failure.
+
+
+
 
 export async function openTab(port: number, url: string, { fetch = globalThis.fetch }: FetchOptions = {}) {
   const target = String(url || '').trim();
@@ -247,7 +247,7 @@ export async function waitForPage(port: number, options: WaitOptions = {}) {
 }
 
 export async function attachToPage(port: number, { timeoutMs = 10000, Socket, fetch }: ConnectOptions & WaitOptions = {}) {
-  // exactOptionalPropertyTypes: an injected fetch or Socket is only forwarded when the caller supplied one.
+
   const url = await waitForPage(port, { timeoutMs, ...(fetch ? { fetch } : {}) });
   const transport = await connect(url, { timeoutMs, ...(Socket ? { Socket } : {}) });
   return { url, transport };

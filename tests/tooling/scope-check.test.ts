@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-10 UTC+7.
-// @title: scope-check — a brief declares the files it may touch; this counts what actually moved.
-// @state: proves the parser reads the repo's real brief grammar and that an undeclared tests/ edit is named, not waved through.
-// @dependencies: node:fs, node:node:test, node:url, strict, scripts/scope-check.
+
+
+
+
 
 import fs from 'node:fs';
 import test from 'node:test';

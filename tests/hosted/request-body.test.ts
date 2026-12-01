@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: request-body.test — one edge-runtime rule for JSON bodies, and each hosted refusal that follows it.
-// @state: the helper's parsed-object result, its malformed and not-object refusals, and the seven function-specific 400 answers.
-// @dependencies: node:test, strict, node:fs, node:module, node:vm, request-body, cors, required-env, sha256.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,24 +1,24 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: options-store — validation and persistence for the Options page.
-// @state: The normalized bridge URL, log level, and the user's own model endpoint, name and key, kept in local storage.
-// @dependencies: endpoints.
 
-// Validation and persistence for the Options page: the bridge URL override and the log level, stored in chrome.storage.local.
 
-// https only: the bridge URL is where the device token is posted, so plain http to a remote host is refused.
-// Loopback is served over http and is handled by the caller, not here.
 
-// The model endpoint, key and model name are the user's own, entered here and kept in chrome.storage.local so they never reach our server.
-// Two consequences shape this file: the endpoint is held to the same https rule as the bridge, because it receives page content, and the key is never handed back to the page.
-// The page is told whether a key exists, not what it is, so opening Options cannot read it out of the DOM.
+
+
+
+
+
+
+
+
+
+
 
 import { DEFAULT_BRIDGE_URL, normalizeBridgeUrl } from './endpoints.js';
 import { isString } from './guards.js';
 
-// NOT chrome.storage.StorageArea.
-// lib/ is the chrome-free home: the storage area is injected so the module loads without a browser.
-// Naming the chrome namespace here would chain the type dependency through every caller.
-// This is the structural slice of the injected area those callers pass.
+
+
+
+
 
 export interface StorageAreaLike {
   get(keys: string[]): Promise<Record<string, unknown>>;
@@ -112,8 +112,8 @@ function isLoopbackHttp(value: unknown) {
   }
 }
 
-// The Options page reads the same compatibility rewrite as the worker, so the two surfaces name one bridge.
-// decisions.json -> extension-bridge-url-migration-01
+
+
 
 export async function loadOptions(storage: StorageAreaLike) {
   const cfg = await storage.get(['bridgeUrl', 'logLevel', 'modelEndpoint', 'modelName', 'modelKey']);

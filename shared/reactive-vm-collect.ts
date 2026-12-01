@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: reactive-vm-collect — the collector that turns a run of a program into the evidence it leaves.
-// @state: the collection state, the evidence it builds, and the bounds every collection holds.
-// @dependencies: digest, proof-engine, reactive-vm, reactive-vm-control-flow.
+
+
+
+
 
 import { canonicalJson, digestCanonical } from './digest.js';
 import {
@@ -15,12 +15,12 @@ import {
 } from './reactive-vm-control-flow.js';
 import { makeGuards } from "./reactive-vm-core.js";
 
-// WHY A GUARD FACTORY AND NOT A LIBRARY OF NINETY EXPORTS.
-// The collect, control-flow and host modules used to carry these helpers verbatim; the factory hands each module the exact same guards with its own default code, and the semantics stay byte-identical.
 
-// WHY THE GUARDS ARE RE-TYPED HERE.
-// The factory hands back untyped helpers, and this module is where a JSON value becomes a checked shape: `fail` is declared never-returning so the compiler trusts that a guarded branch does not continue, and the object checks are declared as assertion functions so a checked value narrows.
-// Each adapter forwards to the shared guard, so the runtime is unchanged.
+
+
+
+
+
 
 const guards: ReturnType<typeof makeGuards> = makeGuards('INVALID_SEMANTICS');
 
@@ -47,7 +47,7 @@ function assertSafeInteger<T>(value: T, path: string, min: number, max: number):
 
 const byteLength: (value: string) => number = (value) => guards.byteLength(value);
 
-// The factory's cloneJson returns unknown by design; the JSON it produced is by construction the same value T was before serialization.
+
 
 function cloneJson<T>(value: unknown, path?: string): T {
   return guards.cloneJson(value, path) as T;
@@ -55,8 +55,8 @@ function cloneJson<T>(value: unknown, path?: string): T {
 const deepFreeze: <T>(value: T) => T = (value) => guards.deepFreeze(value);
 const assertNoSensitive: (value: unknown, path?: string) => void = (value, path) => guards.assertNoSensitive(value, path);
 
-// WHY THE SHAPES ARE STRUCTURAL.
-// Every value here arrives as JSON that this module checks with the guards above, so the types name the checked shape, `unknown` marks the true edge, and the checks themselves stay the runtime truth.
+
+
 
 type JsonObject = Record<string, unknown>;
 type VmPathSegment = string | number;
@@ -361,7 +361,7 @@ function assertSafeBindingName(value: unknown, path: string): asserts value is s
   }
 }
 
-// The cursor walks plain JSON whose segments are each checked to exist before the step, so the two casts here name verified facts: the segment lookup, and the instruction type the plain-object check demanded.
+
 
 function nodeAtPath(program: ReactiveProgram, path: readonly VmPathSegment[] | null): ReactiveNode {
   if (!Array.isArray(path) || path.length < 1 || path[0] !== 'root') fail('INVALID_SEMANTICS', 'VM cursor path is invalid.');
@@ -390,8 +390,8 @@ function mapControlFlowNode(node: ReactiveNode): ReactiveNode {
   }
   if (node.type === 'SEQUENCE') return { ...node, children: node.children.map(mapControlFlowNode) };
   if (node.type === 'IF') {
-    // WHY the THEN branch is written exactly as the schema pins it.
-    // The V1 VM schema carries the THEN branch under the literal key 'then'; every digest and VM test pins those bytes, so the key is not negotiable.
+
+
     const thenKey = 'then';
     return {
       ...node,
@@ -437,7 +437,7 @@ function walk7DNode(node: ReactiveNode, budgets: ProgramBudgets, path = 'program
 }
 
 export async function validateCollectProgram(programInput: unknown): Promise<ReactiveProgram> {
-  // validateReactiveProgram returns the program it produced; this cast names that.
+
   const program = (await validateReactiveProgram(programInput)) as ReactiveProgram;
   walk7DNode(program.root, program.budgets);
   const shadow = await shadowControlFlowProgram(program);
@@ -567,7 +567,7 @@ async function fromInnerState(program: ReactiveProgram, innerState: unknown, obs
   return deepFreeze(state);
 }
 
-// externalizeTransition replays a transition whose request digest is rewritten from the public state when pending; an EFFECT_REQUEST always carries the request it was cloned from.
+
 
 async function externalizeTransition(_program: ReactiveProgram, innerTransition: unknown, publicState: CollectState, previousPublicPending: PendingEffect | null = null): Promise<VmTransition> {
   const transition = cloneJson<VmTransition>(innerTransition);
@@ -589,7 +589,7 @@ function sourceBindingForExpression(expr: VmExpression): string | null {
   return expr.path[0];
 }
 
-// normalizeSource accepts a raw array or a checked collection envelope; when the version and item array are both checked, the envelope is a collection.
+
 
 function normalizeSource(source: unknown, path = 'collection source'): { items: JsonObject[]; inherited: Collection | null } {
   if (Array.isArray(source)) return { items: source, inherited: null };
@@ -618,7 +618,7 @@ function ambiguityFromItems(items: JsonObject[]): Ambiguity[] {
   return ambiguities;
 }
 
-// Observation metadata reaches this function only through validateObservationMetaEntry, which asserts a non-null plain provenance before storing it — the provenance bang and its documentGeneration read rest on that fact.
+
 
 function normalizeCollectionMeta(observationMeta: ObservationMetaEntry | null | undefined, sourceBinding: string | null): CollectionMeta {
   if (!observationMeta) {
@@ -904,7 +904,7 @@ function dedupSemanticRecords(sourceInput: unknown, keySpec: string[], options: 
       output.push(item);
       continue;
     }
-    // The identity map only holds keys it was given, so the entry and its output slot are both present.
+
     const prior = identities.get(identity.key);
     if (prior === undefined) continue;
     const existing = output[prior.outputIndex];
@@ -957,7 +957,7 @@ function dedupSemanticRecords(sourceInput: unknown, keySpec: string[], options: 
   return deepFreeze(cloneJson<Collection>(result));
 }
 
-// The COMMAND pending effect always carries a string method; null is only the WAIT_EVENT placeholder, and observation metadata is never derived for that case.
+
 
 function deriveEffectObservationMeta(_program: ReactiveProgram, pending: { method: string | null }, effectResult: EffectResult, logicalNowMs: number): ObservationMetaEntry {
   const method = pending.method;
@@ -989,7 +989,7 @@ function observationMetaForSource(state: CollectState, node: CollectNode): { bin
   if (binding && state.observationMeta[binding]) return { binding, meta: state.observationMeta[binding] };
   const source = evaluateReactiveExpression(node.source, state.bindings);
   if (isPlainObject(source) && source.schemaVersion === COLLECTION_VERSION) {
-    // isPlainObject plus the schemaVersion check above is the runtime truth for this shape; the cast narrows the read-only view of it.
+
     const bag = source as Record<string, unknown> & {
       provenance?: JsonObject;
       observationKind?: string;
@@ -1038,7 +1038,7 @@ function stateBytesWithinBudget(program: ReactiveProgram, state: CollectInnerSta
   return byteLength(canonicalJson(state)) <= program.budgets.persistedCheckpointBytes;
 }
 
-// Both COLLECT branches write through the checked collectors, so the binding just written is a Collection: a pre-existing value on the destination was itself written by an earlier COLLECT, and the receipt reads the item count and the completion summary straight off it.
+
 
 async function executeCollectionNode(program: ReactiveProgram, shadow: ReactiveProgram, state: CollectState, input: AdvanceCollectInput, node: CollectNode | DedupNode): Promise<CollectStep> {
   const inner = await toInnerState(program, shadow, state);

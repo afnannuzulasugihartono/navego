@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: mcp page links the signed-in Chrome answer people actually search for.
-// @state: failing before the link exists, passing after it.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/mcp.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

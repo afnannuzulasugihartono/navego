@@ -1,18 +1,18 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: burst — dependent steps on one tab, with one page look at the end.
-// @state: the action vocabulary, a checked step list, and a stop-on-failure runner.
-// @dependencies: ./gates.js.
 
-// THIS FILE EXISTS
 
-// The local surface sends one action per call, and every call pays the same fixed cost: the protocol turn, the settle, and the page read that rides back with the answer.
-// A menu walk is three or four dependent moves, so the cost is paid three or four times for a page that has not been looked at since the first move.
-// The cloud burst already proved the shape on the other side of the wire; this is the same shape without the wire.
 
-// IT IS NOT THE CLOUD BURST.
-// The cloud burst can switch tabs and carry a reference to a row created by an earlier action.
-// This one stays on the tab the tool was given, because a local drive that silently moves to another tab is how a batch lands in the wrong document.
-// It still carries a handle from an earlier find step, which is the part that removes the stale-coordinate problem.
+
+
+
+
+
+
+
+
+
+
+
+
 
 import { detectGate } from './gates.js';
 
@@ -29,8 +29,8 @@ export const BURST_ACTIONS = Object.freeze([
   'browser_wait_until'
 ]);
 
-// A read-only burst must not bring a window forward.
-// The person may be reading something else, and a wait has no reason to take the machine's attention.
+
+
 
 export const BURST_INPUT_ACTIONS = Object.freeze([
   'browser_click',
@@ -56,7 +56,7 @@ const MODIFIERS = new Set(['Control', 'Alt', 'Shift', 'Meta']);
 
 import type { JsonRecord } from './types.js';
 
-// A burst step as the normalizer leaves it: one action verb plus the keys that verb owns.
+
 
 export interface BurstStep {
   action: string;
@@ -410,11 +410,11 @@ export async function runLocalBurst({ driver, steps, timeoutMs = BURST_MAX_TIMEO
     }
   };
 
-  // A failed step is recorded once, never retried in a loop: the caller gets the work that did finish and the exact step that failed.
+
 
   for (let index = 0; index < steps.length; index += 1) {
-    // THE CAST IS SAFE HERE.
-    // the array is a local snapshot; nothing in this loop resizes it.
+
+
     const step = steps[index] as BurstStep;
     const remaining = deadline - clock();
     if (remaining < 50) {
@@ -425,8 +425,8 @@ export async function runLocalBurst({ driver, steps, timeoutMs = BURST_MAX_TIMEO
       break;
     }
     const stepStarted = clock();
-    // THE STEP'S OWN ANSWER IS NOT BOXED IN ANOTHER BOX.
-    // The step already says what it did - the row it found, the key it sent - and a `result` wrapper only makes the reader open one more door to find it.
+
+
     try {
       const result = await runStep(driver, step, results, remaining);
       results.push({ ...(result && typeof result === 'object' ? result : { value: result }), index, action: step.action, ok: true, timingMs: Math.max(0, clock() - stepStarted) });
@@ -438,9 +438,9 @@ export async function runLocalBurst({ driver, steps, timeoutMs = BURST_MAX_TIMEO
     }
   }
 
-  // A BURST THAT SETTLED TELLS THE LOOK.
-  // A wait step ends on a settled page, and a chord-only stream returns a verdict that it watched the page go quiet.
-  // The look after the burst would settle the same page again, which is one round trip billed twice, so the burst passes the verdict it already has.
+
+
+
   const settledStep = results.some((entry) => entry.action === 'browser_wait_until' && (entry.found === true || entry.still === true || entry.present === true) || (entry.action === 'stream' && entry.settled === true));
 
   if (errors.length) {

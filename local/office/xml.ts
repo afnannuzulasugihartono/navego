@@ -1,16 +1,16 @@
-// @last-edited: 2026-11-05 UTC+7.
-// @title: xml - the two helpers every Office part needs: escaping and a cell address.
-// @state: one escape for text, one name for a column, both pure.
-// @dependencies: none.
 
-// THE ESCAPE COVERS EVERY MARK.
-// A cell holding "P&L and <2026>" is normal in a business sheet, and an unescaped ampersand makes the workbook refuse to open.
 
-// A COLUMN NAME IS BUILT BY ARITHMETIC.
-// A sheet with more than twenty-six columns is ordinary, so the name has to continue into AA, AB and past.
 
-// THE ENTITIES ARE BUILT FROM CHARACTER CODES.
-// The five marks are written as code points so the file holds no literal entity that a reader or a formatter could mistake for markup.
+
+
+
+
+
+
+
+
+
+
 
 const AMP = String.fromCharCode(38);
 

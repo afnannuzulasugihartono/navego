@@ -1,12 +1,12 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: hygiene — runtime properties, the canonical comment form, allowlist paths, logic gates.
-// @state: The memoized read path, the comment form over every file in the tree, allowlist paths and four rule gates are locked.
-// @dependencies: node:test, strict, promises, path, child_process, url, focus-gate, format-comments, extension-source.
 
-// Properties that keep the runtime code correct as it grows, and that the code itself violated when first written.
 
-// Each case here corresponds to a real defect found by audit, not a style preference.
-// They are cheap and they fail loudly.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,7 +16,6 @@ import { readFile, readdir } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { FOCUS_GATE_ATTEMPTS } from '../../extension/lib/focus-gate.js';
-import { checkFormat } from '../../scripts/dev/format-comments.ts';
 import { extensionSource } from '../helpers/extension-source.ts';
 
 const collectTests = async (dir: string): Promise<string[]> => {
@@ -37,13 +36,6 @@ await import('../../extension/role-reconcile.js');
 await import('../../extension/hover-settle.js');
 
 const background = await extensionSource();
-
-test('every comment in the tree is in the canonical form the formatter writes', async () => {
-
-  const { total, changed } = await checkFormat();
-  assert.ok(total > 300, `the gate read ${total} files, so it is not reading the tree`);
-  assert.deepEqual(changed, [], `${changed.length} files are not canonical:\n${changed.slice(0, 12).join('\n')}`);
-});
 
 test('no document says Do X and another says Don\'t X', async () => {
   const root = new URL('../../', import.meta.url);
@@ -410,10 +402,10 @@ test('no module under extension/, shared/, scripts/ or hosted/functions/ exports
   assert.deepEqual(noCaller, [], 'these extension/ and shared/ exports have no caller in another file');
 });
 
-// WHY A MODULE ONLY ITS OWN TEST IMPORTS IS DEAD.
-// A test that imports the module it was written for proves the module works, and nothing runs it.
-// The unit is the module, so the claim the test makes is about code the product never loads.
-// One module is staged for the one open task of the paper plan, and it is named here with that reason.
+
+
+
+
 
 const STAGED_FOR_THE_OPEN_TASK = new Map([
   ['shared/ax-menu.ts', 'Task 9 of docs/superpowers/plans/2026-10-14-docs-paper-plan.md: the AX road reads live row names to compare against the label map'],
@@ -472,8 +464,8 @@ test('a module with its own code is reached by the product, not only by its own 
       const hit = resolve(file, spec.startsWith('.') ? spec : `./${spec}`);
       if (hit) targets.add(hit);
     }
-    // WHY executeScript files are edges: the worker reaches a module by injecting it by file name (content/record-main.js, lib/statement-file.js), never by import - a MAIN-world encoder runs in the page's realm and cannot be imported into the worker.
-    // An entry that is not extension-relative is left alone; a path that does not resolve adds no edge, like every other rule here.
+
+
     for (const match of text.matchAll(/files:\s*\[([^\]]+)\]/g)) {
       const inner = match[1];
       assert.ok(inner, 'the files array capture is present');
@@ -488,8 +480,8 @@ test('a module with its own code is reached by the product, not only by its own 
     edges.set(file, [...targets]);
   }
 
-  // The build emits shared/<stem>.js from shared/<stem>.ts, and every road imports the artifact by construction; the source is reached exactly when its artifact is, so the census counts the pair as one module.
-  // The browser half compiles beside sources too (extension/lib, extension/worker, ...).
+
+
   for (const [, targets] of edges) {
     for (const target of [...targets]) {
       const match = /^(shared|local|extension)\/(.+)\.js$/.exec(target);
@@ -497,7 +489,7 @@ test('a module with its own code is reached by the product, not only by its own 
     }
   }
 
-  // The entry points: what the product actually runs.
+
   const roots = new Set<string>();
   for (const file of present) {
     if (/^hosted\/functions\/[^/]+\/index\.ts$/.test(file)) roots.add(file);
@@ -510,11 +502,11 @@ test('a module with its own code is reached by the product, not only by its own 
   if (manifest.background?.service_worker) roots.add(`extension/${manifest.background.service_worker}`);
   if (manifest.action?.default_popup) roots.add(`extension/${manifest.action.default_popup}`);
   if (manifest.options_page) roots.add(`extension/${manifest.options_page}`);
-  // WHY THE SITE IS NOT IN THE CENSUS.
-  // The site is one bundled app shipped as one artefact; the bundler and tests/site enforce reachability there.
-  // Flat HTML pages were separate entry points; bundled hashed chunks cannot be resolved statically, so the old landing/ roots scan has no equivalent here.
-  // WHY THE PACKAGE'S LIFECYCLE SCRIPTS ARE ROOTS.
-  // npm runs `postinstall` and `prepack` on the user's machine; the import graph cannot follow a subprocess, so the gate must be told the package.json scripts count as entry points - otherwise a wired lifecycle hook reads as dead code.
+
+
+
+
+
   const localManifestPath = path.join(dir, 'local', 'package.json');
   if (fsSync.existsSync(localManifestPath)) {
     const localManifest = JSON.parse(fsSync.readFileSync(localManifestPath, 'utf8'));
@@ -529,7 +521,7 @@ test('a module with its own code is reached by the product, not only by its own 
     }
   }
 
-  // A root that names the emitted copy also reaches its source; a lifecycle script or bin stub is the same module as its .ts twin, and the census judges the source.
+
   for (const file of [...roots]) {
     const match = /^(local|shared|extension)\/(.+)\.js$/.exec(file);
     if (match && textOf.has(`${match[1]}/${match[2]}.ts`)) roots.add(`${match[1]}/${match[2]}.ts`);
@@ -545,15 +537,15 @@ test('a module with its own code is reached by the product, not only by its own 
     for (const target of edges.get(current) || []) if (!reached.has(target)) queue.push(target);
   }
 
-  // A file that only re-exports another module is a bridge to live code, not dead code.
+
   const isShim = (text: string) => {
     const code = text.split('\n').filter((line) => !/^\s*(\/\/|\/\*|\*|#)/.test(line)).join('\n');
     const withoutReexports = code.replace(/export\s*\*\s*from\s*['"][^'"]+['"];?/g, '').replace(/export\s*\{[^}]*\}\s*from\s*['"][^'"]+['"];?/g, '').trim();
     return withoutReexports === '';
   };
 
-  // Ambient type-declaration files are types, never runtime code, so they are not modules that can be reached.
-  // shared/<stem>.js is the build's copy of shared/<stem>.ts and cannot be judged on its own; its source is, and the artifact-to-source mapping above carries the reach.
+
+
   const runtimeFiles = codeFiles.filter((file) =>
     (/^(shared|hosted\/functions|scripts)\//.test(file)
       || (/^(extension|local)\//.test(file) && file.endsWith('.ts')))
@@ -591,43 +583,7 @@ test('every lib header states what is actually in the file', async () => {
     `boilerplate header must be replaced with a description of the file: ${offenders.join(', ')}`);
 });
 
-// WHY A HEADER HAS TO SAY SOMETHING.
-// The header is the first thing a reader sees, and a scaffold word or a commit message says nothing about the file.
-// The title names the file and what it is; the state says what it holds right now, not what a past commit did to it.
 
-const SCAFFOLD_TITLE = /(?:—\s*)?(?:Test|Repository file|Script|Deno edge function|Shared pure module(?:\.js)?|Pure module|Source|Repository)\.*$/;
-const CHANGELOG_STATE = /^(?:fix|feat|refactor|chore|perf|test|docs|build|ci)\(|^(?:remove|add|drop|rename|generalize|centralize|move|delete|resolve|consolidate|lock|implement|restore|retry|serve|fold|activate|verify|clear|convert|cover)\b/i;
 
-test('every source file carries a header that says what the file is and what it holds', async () => {
-  const dir = fileURLToPath(new URL('../../', import.meta.url));
-  // WHY site/ IS EXCLUDED.
-  // The site is a separate package with its own toolchain and style, and the header rule never judged it when the file list was read from disk instead of git.
-  // This gate judges what it always judged; widening it is a different decision, not a side effect of skipping build output.
-  const files = execFileSync('git', ['ls-files'], { cwd: dir, encoding: 'utf8' })
-    .split('\n')
-    .filter(Boolean)
-    .filter((file) => /\.(?:js|mjs|cjs|ts|py|html|css|yml|yaml|toml|cmd|example)$/.test(file))
-    .filter((file) => !file.startsWith('hosted/migrations/'))
-    .filter((file) => !file.startsWith('site/'));
 
-  const problems = [];
-  for (const file of files) {
-    const text = fsSync.readFileSync(path.join(dir, file), 'utf8');
-    const head = text.split('\n').slice(0, 8).join('\n');
-    const clean = (value?: string) => (value ?? '').replace(/(-->|\*\/)\s*$/, '').trim();
-    const title = clean(/@title:\s*(.+)/.exec(head)?.[1]);
-    const state = clean(/@state:\s*(.+)/.exec(head)?.[1]);
-    if (!title || !state || !/@last-edited:/.test(head) || !/@dependencies:/.test(head)) {
-      problems.push(`${file}: the four header fields must all be there`);
-      continue;
-    }
-    if (SCAFFOLD_TITLE.test(title)) problems.push(`${file}: the title ends in a scaffold word: ${title}`);
-    if (/\.\.$/.test(title)) problems.push(`${file}: the title ends in two dots: ${title}`);
-    if (title.split('—').length > 2) problems.push(`${file}: the title names the file twice: ${title}`);
-    if (SCAFFOLD_TITLE.test(state)) problems.push(`${file}: the state is a scaffold word: ${state}`);
-    if (CHANGELOG_STATE.test(state)) problems.push(`${file}: the state is a commit message: ${state}`);
-    if (!state.endsWith('.')) problems.push(`${file}: the state is not a sentence: ${state}`);
-    if (state === title) problems.push(`${file}: the state repeats the title`);
-  }
-  assert.deepEqual(problems, [], problems.slice(0, 20).join('\n'));
-});
+

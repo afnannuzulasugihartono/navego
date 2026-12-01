@@ -1,14 +1,14 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: reactive-vm-core - the one guard factory the VM family shares.
-// @state: the three VM modules (collect, control-flow, host) carried the same eleven helpers verbatim; this is the only copy.
-// @dependencies: ./secret-pattern.js, ./digest.js.
+
+
+
+
 
 import { canonicalJson } from './digest.js';
 import { SECRET_VALUE } from './secret-pattern.js';
 
-// A FACTORY AND NOT A DEFAULT CODE ARGUMENT.
-// The collect and control-flow modules fail programs with INVALID_SEMANTICS; the host fails with INVALID_SCHEMA.
-// One guard set, parameterized at construction, keeps the call sites byte-identical.
+
+
+
 
 export class ReactiveVmError extends Error {
   code: string;

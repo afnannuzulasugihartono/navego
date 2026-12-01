@@ -1,6 +1,6 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: English install - the exact command and the exact cost of the policy it writes.
-// @dependencies: seoMeta, site header and footer, CopyCommand, funnel recorder, install command.
+
+
+
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';

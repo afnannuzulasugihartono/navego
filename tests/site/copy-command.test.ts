@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: copy-command.test - a copy result is visible, retryable, and recorded only after the clipboard resolves.
-// @state: one clipboard result, one announcement, and one cleanup timer per command.
-// @dependencies: node:test, strict, node:fs, node:url.
 
-// The copy button owns a promise and a timer, so the behavior that matters is not its markup.
-// This controller test drives resolve, reject, repeated feedback, and cleanup without a browser or a new test dependency.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: multi-signal-relevance — the signals that say a page changed, and whether the change matters.
-// @state: the signal kinds, the epochs they group into, and the relevance each epoch produces.
-// @dependencies: delta-first-observation, canonical-order.
+
+
+
+
 
 import { createDeltaFirstObservationPipeline } from './delta-first-observation.js';
 import type { DeltaFirstObservationResult, ReasoningObservation } from './delta-first-observation.ts';

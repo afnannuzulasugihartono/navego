@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: stub-grep — the regression that a stub a reviewer can read is never shipped.
-// @state: product code (shared/, local/, extension/, hosted/functions/) fails the stub scan.
-// @dependencies: node:test, strict, node:fs, node:path, node:url, node:child_process.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -13,8 +13,8 @@ import { execFileSync } from 'node:child_process';
 const root = fileURLToPath(new URL('../../', import.meta.url));
 const PRODUCT_DIRS = ['shared', 'local', 'extension', 'hosted/functions'];
 
-// The CLI entry is the product's front door: exiting with a status code is its job.
-// The CLI entry and the package hook are entries whose exit status is the product's or the package manager's signal, not library behavior.
+
+
 
 const EXCLUDED = ['local/bin/', 'local/postinstall.ts'];
 const STUBS = ['todo!', 'unimplemented!', 'panic!', 'process.exit'];

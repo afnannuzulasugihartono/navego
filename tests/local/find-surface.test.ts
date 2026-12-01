@@ -1,7 +1,7 @@
-// @last-edited: 2026-12-01 UTC+7.
-// @title: find-surface - the whole surface by default, and a search that names the road that answered.
-// @state: read_page opens menus without a flag, carries headings and kinds; find/select/style reach the DOM and fall back to the application find.
-// @dependencies: node:test, strict, ../../local/browser-actions.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

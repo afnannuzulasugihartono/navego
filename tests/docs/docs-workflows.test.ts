@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: docs-workflows.test — the docs append workflow navigates and types without vision.
-// @state: the navigation step, the typing it does, and the proof it carries back.
-// @dependencies: node:test, strict, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

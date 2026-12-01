@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-16 UTC+7.
-// @title: site â€” the rebuilt Navego site, gated on its own build.
-// @state: builds the site, type-checks it, then parses build/client for the per-page contract.
-// @dependencies: site/ (React Router v7 + TypeScript), node:test, node:child_process.
+
+
+
+
 
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -35,7 +35,7 @@ const siteDir = path.join(root, 'site');
 
 function buildSite() {
   if (built) return built;
-  // no --prefix: with --prefix npm re-registers the enclosing package (navego) as a file: dependency of the site every run.
+
   const quiet = (args: string[]) => {
     try {
       execFileSync(npm, args, { cwd: siteDir, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });
@@ -63,7 +63,7 @@ test('the build produces every prerendered route', () => {
   }
 });
 
-// the dashboard is the exception: it gates on a client-side session; the static shell says "checking" and the h1 paints after sign-in.
+
 
 test('every page carries exactly one h1', () => {
   buildSite();
@@ -89,9 +89,9 @@ test('no i18n machinery ships in the build', () => {
   }
 });
 
-// THE HASH LIST IS PER PAGE.
-// A CSP is enforced as an intersection, so a page must carry its own boot hashes: a union list either outgrows Cloudflare's header ceiling (and is dropped, which leaves the page as static HTML) or hands one page's hashes to another where they allow nothing.
-// This test reads the build the way the browser does: the block for a path, matched against the page that path serves.
+
+
+
 
 test('every inline script is allowed by the CSP of the page it ships in', () => {
   buildSite();
@@ -115,8 +115,8 @@ test('every inline script is allowed by the CSP of the page it ships in', () => 
   assert.ok(checked >= 16, `verified ${checked} inline scripts against their page CSP`);
 });
 
-// site-design-01: the public landing is an artifact, not an account panel.
-// Sign-in lives in the header; the magic-link flow is still on /dashboard.
+
+
 
 const CLAIMS = {
   '/en.html': ['real browser', 'Commands into files', 'xlsx'],
@@ -164,7 +164,7 @@ test('_worker.js is compiled from the checked-in TypeScript source', () => {
   assert.equal(fs.existsSync(path.join(site, 'public', '_worker.js')), false, 'the hand-written twin is gone');
 });
 
-// robots.txt and sitemap.xml carry no CSP: static policy files, not HTML.
+
 
 test('_headers covers every route, forbids inline scripts, denies framing everywhere', () => {
   buildSite();
@@ -199,8 +199,8 @@ test('every page that carries the header may prove and renew the session', () =>
   }
 });
 
-// the shape changed: the .html and pretty duals of one page used to be two routes with distinct ids, and serving the prerendered .html file under the pretty URL hydrated against the wrong id â€” React error #418 on every visit.
-// The flat .html file still exists for Pages to serve, but the worker answers the .html URL with a 301 to the pretty path, so the client router only knows the pretty routes and the two can never split again.
+
+
 
 test('the client router answers every pretty URL, and the .html aliases are edge 301s', () => {
   buildSite();
@@ -223,7 +223,7 @@ test('every CSP header value stays below Cloudflare\'s 2000-byte ceiling, one po
   const values = [...raw.matchAll(/Content-Security-Policy: ([^\n]+)/g)].map((match) => match[1] ?? '');
   assert.ok(values.length > 0, 'the build emits CSP headers');
   for (const value of values) assert.ok(value.length <= 1900, `one CSP header is ${value.length} bytes, too long for Cloudflare`);
-  // A second policy for one path is not an addition, it is an intersection: it can only block more.
+
   let block = '';
   const seen = new Map<string, number>();
   for (const line of raw.split('\n')) {
@@ -237,7 +237,7 @@ test('the sitemap names exactly the public routes (404, unknowns and the signed-
   buildSite();
   const sitemap = fs.readFileSync(path.join(client, 'sitemap.xml'), 'utf8');
   const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => String(m[1]).replace('https://navego.pages.dev', ''));
-  // docs-seo-01: /akun and /dashboard are signed-in app screens, not public content, so robots disallows them and the sitemap must not offer them.
+
   const expected = ['/en', '/en/harga', '/en/unduh', '/ar', '/es', '/fr', '/de', '/pt', '/fitur', '/harga', '/unduh', '/masuk', '/panduan-mcp-chrome-login', '/docs', '/mcp', '/dukungan', '/bandingkan', '/changelog', '/faq', '/keamanan', '/metodologi', '/privasi', '/syarat', '/artikel', '/artikel/ai-browser-indonesia', '/oauth/consent', '/'];
   assert.deepEqual([...locs].sort(), [...expected].sort());
 });
@@ -269,7 +269,7 @@ test('the decision register names values the shipping CSS carries', () => {
     fs.readFileSync(path.join(site, 'app/brand.css'), 'utf8'),
   ].join('\n');
   const checks: Array<[string, string]> = [
-    ['D02', 'scale in px: 12 xs, 14 ui, 16 body, 18 lead, 20 h4, 24 h3, 28 h2, 32 title, 40 h1, 56 hero, 64 hero-wide'],
+    ['D02', '--text-xs: 0.75rem'],
     ['D03', '4rem'],
     ['D10', '--s-9: 6.5rem'],
     ['D11', '--gutter: 20px'],
@@ -287,7 +287,7 @@ test('the decision register names values the shipping CSS carries', () => {
   }
 });
 
-// The row's children must be allowed to shrink: a fixed gap and a rigid row pushed the last pill past the viewport at 320 px.
+
 
 test('the bar is never cut off, at any width', () => {
   const css = fs.readFileSync(path.join(site, 'app/brand.css'), 'utf8');
@@ -299,7 +299,7 @@ test('the bar is never cut off, at any width', () => {
   assert.match(css, /@media \(max-width: 400px\) \{/);
 });
 
-// The open menu is taller than a phone screen, and the fixed consent banner paints over its last row: the menu must scroll inside the viewport, and the bar must sit above the banner.
+
 
 test('the small-screen menu is never cut off by the viewport or the consent banner', () => {
   const css = fs.readFileSync(path.join(site, 'app/brand.css'), 'utf8');

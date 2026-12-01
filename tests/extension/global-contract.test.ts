@@ -1,12 +1,12 @@
-// @last-edited: 2026-11-14 UTC+7.
-// @title: global-contract - the type declarations and the classic scripts agree on every global, key for key.
-// @state: one test per global the extension publishes; the key list mirrors extension/types/global.d.ts and changes in the same commit.
-// @dependencies: node:test, node:assert/strict, the built .js publishers.
 
-// THIS GATE EXISTS.
-// extension/types/global.d.ts names the shape of every classic-script global; tsc checks assignment at publish time and reads in modules.
-// It cannot see a typed key the publisher never wrote, or a publisher that publishes under a different name: the classic script fails before anyone reads it, in a browser the test suite never drove.
-// So this file imports the real publishers and reads back what they left on globalThis.
+
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

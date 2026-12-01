@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-24 UTC+7.
-// @title: funnel.test - the step is written once, named correctly, and never in the page's way.
-// @state: a pageview counts once per session per path, the payload carries the step and the random browser id, and a blocked storage or a failed fetch is silent.
-// @dependencies: node:test, strict, ../../site/app/lib/funnel.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,7 +35,7 @@ const sent: Array<{ url: string; body: Record<string, unknown> }> = [];
 (globalThis as Record<string, unknown>).localStorage = store;
 (globalThis as Record<string, unknown>).location = { pathname: '/harga' };
 
-// Node's crypto is a getter-only global, so the deterministic id is defined over it rather than assigned.
+
 
 Object.defineProperty(globalThis, 'crypto', { value: { randomUUID: () => 'browser-1' }, configurable: true });
 (globalThis as Record<string, unknown>).fetch = async (url: string, init?: { body?: string }) => {

@@ -1,16 +1,16 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: edge-syntax.test — every edge-function entrypoint parses, so a broken build cannot boot.
-// @state: the instructions literal, and the parse of every function entrypoint in the tree.
-// @dependencies: node:test, strict, promises, node:fs, node:module.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readdir, readFile } from 'node:fs/promises';
 import { stripTypeScriptTypes } from 'node:module';
 
-// THE ENTRYPOINTS ARE PARSED HERE.
-// A duplicate declaration is a SyntaxError, and a SyntaxError in an edge function is a BOOT_ERROR in production: the function answers nobody, and nothing in the suite says so.
-// This gate caught exactly that: a constant declared twice in index.ts passed every other test and took the function down.
+
+
+
 
 function parses(source: any) {
   const withoutImports = source.replace(/^\s*import[^;]*;?$/gm, '');

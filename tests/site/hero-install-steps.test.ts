@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: the landing steps are one compact list from the canonical copy source.
-// @state: failing while a second numbered paragraph repeats the steps under the command.
-// @dependencies: node:test, node:assert, node:fs, ../../site/app/data/copy.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

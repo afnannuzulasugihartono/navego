@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: run - the one-shot driver for a graded task contract.
-// @state: failing before run.ts exists, passing after the runner is implemented.
-// @dependencies: ./task-contract.ts, ./orchestrator.ts, ./grade-website.ts, ./board.ts.
 
-// The runner grades the artifact, not the worker's report.
-// It is the whole workflow: define, verify, close or stop.
+
+
+
+
+
+
 
 import fs from 'node:fs';
 import { validateContract, type TaskContract } from './task-contract.ts';

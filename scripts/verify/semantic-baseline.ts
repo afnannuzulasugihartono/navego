@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: semantic-baseline — the semantic replay corpus and the numbers it must not move.
-// @state: the corpus fingerprint, the thresholds, and the runner it starts.
-// @dependencies: node:crypto, node:fs, node:path, node:child_process, node:url.
+
+
+
+
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';

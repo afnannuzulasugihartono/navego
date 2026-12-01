@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: login first screen - one heading, three ways in, one return line.
-// @state: failing before the pricing note is removed, passing after the rewrite.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

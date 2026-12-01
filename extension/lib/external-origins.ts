@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-17 UTC+7.
-// @title: external-origins — the origin allowlist for chrome.runtime.onMessageExternal.
-// @state: exports originAllowed; the site origin and the exact Vite dev origin match exactly.
-// @dependencies: endpoints.
 
-// The origins allowed to push model config into the extension through chrome.runtime.onMessageExternal (applyModelConfig).
-// The official site is the owner's own page; local development is limited to the exact Vite dev origin so a bare localhost prefix cannot reconfigure the extension from any locally-served page.
+
+
+
+
+
+
 
 import { SITE_ORIGIN } from './endpoints.js';
 

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: checkout-intent.test - a chosen plan survives sign-in, including a magic link opened in a new tab.
-// @state: one pending plan key is remembered in browser-local storage, read on return, and cleared after an order opens.
-// @dependencies: node:test, strict, ../../site/app/lib/checkout-intent.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

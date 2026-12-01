@@ -1,10 +1,10 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: comment-format — one structural rule for comment spacing and sentence lines.
-// @state: A comment block at column zero is a section header and gets a blank line before and after.
-// An indented block documents the code below it and is left alone.
-// A sentence is written on one line; the formatter joins a wrapped sentence and splits a line that holds two.
-// The classifier tracks block comments, templates, Python docstrings and YAML block scalars so embedded data is never rewritten.
-// @dependencies: none.
+
+
+
+
+
+
+
 
 const LINE_MARKERS: Record<string, string[]> = {
   '.js': ['//', '/*'],
@@ -389,10 +389,10 @@ function findSentenceCuts(text: any) {
 }
 
 function trailingToken(text: string) {
-  // WHY A MANUAL SCAN AND NOT /([A-Za-z][\w.]*|\d[\w.]*)$/.
-  // The two alternatives both swallow word characters and dots, which is the overlapping-alternation shape the linear-runtime rules forbid.
-  // The scan walks back over [\w.]
-  // once and then steps to the first letter or digit, which is the same string the regex found.
+
+
+
+
   let end = text.length;
   let start = end;
   while (start > 0) {

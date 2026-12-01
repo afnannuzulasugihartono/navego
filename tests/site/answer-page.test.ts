@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: answer-page test - one public page answers one real search question.
-// @state: failing before the route exists, passing after it ships.
-// @dependencies: node:test, node:assert, fs, path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

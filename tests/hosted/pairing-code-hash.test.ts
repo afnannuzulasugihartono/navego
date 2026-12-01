@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-23 UTC+7.
-// @title: pairing-code-hash - the pairing code is random, and its hash is the hash of that code.
-// @state: the last migration that defines opera_create_pairing_code keeps the issuer rules and hashes v_code, never the device name.
-// @dependencies: node:test, strict, fs, path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

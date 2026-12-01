@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: burst — run a burst of actions against a tab, bounded by time and result size.
-// @state: owns MAX_BURST_RESULT_BYTES; background.js reads runBurst through this export.
-// @dependencies: action-focus, tab-content, background, log, protocol, debugger-session.
+
+
+
+
 
 import { log } from '../lib/log.js';
 import {

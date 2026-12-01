@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: one canonical copy source - no route restates the product sentence.
-// @state: failing before copy.ts exists, passing after the canonical strings are defined.
-// @dependencies: node:test, node:assert, node:fs, ../../site/app/data/copy.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

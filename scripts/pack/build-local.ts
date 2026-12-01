@@ -1,8 +1,8 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: build-local - compiles the npm product both roads ship from this tree.
-// @state: cleans every emitted .js under local/, then compiles the .ts sources; a removed source leaves no artefact.
-// local/lib is deliberate: the pack-mcp program owns it, compiles nothing into it, and the clean never touches it.
-// @dependencies: node:fs, node:path, node:child_process, node:url.
+
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,9 +17,9 @@ if (!fs.existsSync(path.join(repo, 'node_modules', 'typescript'))) {
   process.exit(1);
 }
 
-// THE CLEAN RUNS FIRST, AND WHY IT REFUSES.
-// tsc writes beside the sources, so a file deleted from the source tree would keep its old emitted twin forever, and a stale twin is a module the tests can still import and pass with.
-// The clean therefore removes every emitted twin under local/ except the lockstep-copied module copies under local/lib (owned by pack-mcp), and refuses to remove a .js that has no .ts source beside it, because that file is either a hand-written second copy (the drift this whole design removes) or a stale artefact whose source is gone, and both must stop the build rather than be deleted quietly.
+
+
+
 
 function* walk(dir: string): Generator<string, void, unknown> {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

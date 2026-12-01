@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: paypal-settlement-hardening.test - malformed payments, equivalent keys, and replayed events fail closed.
-// @state: actual quote values are separate from untrusted order values, every lock uses the normalized key, and PayPal revenue events are unique per environment and order.
-// @dependencies: node:test, strict, node:fs.
 
-// A real payment can carry a malformed owner or unknown plan, so those values cannot be written into constrained quote columns.
-// Equivalent environment and order spellings must also reach one lock, and the database must refuse a second accepted revenue event for that order.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

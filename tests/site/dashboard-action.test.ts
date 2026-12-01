@@ -1,15 +1,15 @@
-// @last-edited: 2026-11-22 UTC+7.
-// @title: dashboard-action - the dashboard's run button reaches the device, because the enqueue and the wait are two transactions.
-// @state: the client asks for the command first and waits for the answer in a second call, and the server functions are that pair.
-// @dependencies: node:test, strict, fs, ../../hosted/migrations/20261122140000_opera_dashboard_action_two_phase.sql.
 
-// THE DEFECT THIS FILE LOCKS.
 
-// opera_run_on_my_device enqueued the command and waited for the answer inside one SQL function, so both happened in one transaction.
-// The row the browser was supposed to claim stayed invisible to every other connection until the function returned, and the function returned only when its own wait had timed out.
-// The measured result was a command that expired unclaimed while the dashboard reported a timeout, on a browser that was awake and claiming a directly committed command in about a tenth of a second.
 
-// The fix is two functions and two client calls: one transaction enqueues, the next one waits.
+
+
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

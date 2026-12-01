@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: delta-first-observation — the first observation of a change, sent as a patch instead of a snapshot.
-// @state: the patch builder, the bounds it holds, and why a change was judged relevant.
-// @dependencies: semantic-working-state.
+
+
+
+
 
 import {
   SemanticWorkingStateError,
@@ -81,7 +81,7 @@ interface ScopeEntry {
   identity: unknown;
 }
 
-// The observation envelope is untyped at the edge, so narrow the bag once per function and read with isPlainObject as the code already does.
+
 
 function asBag(value: unknown): Record<string, unknown> {
   return isPlainObject(value) ? value : {};

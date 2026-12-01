@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-18 UTC+7.
-// @title: plans.test — what each plan allows, pinned to the one place that states it.
-// @state: only the USD plans exist, the firm-shape tiers unlock what the cheap ones refuse, the daily quotas are the ones the price names, and the default is the safe one.
-// @dependencies: node:test, strict, node:fs, ../../hosted/functions/_shared/plans.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: reactive-vm-host — the host side of the reactive VM: what it may persist and what it must refuse.
-// @state: the persistence classification, the idempotency key, and the limits every host request holds.
-// @dependencies: digest, multi-signal-relevance.
+
+
+
+
 
 import { digestCanonical } from './digest.js';
 import { SECRET_VALUE } from './secret-pattern.js';
@@ -59,7 +59,7 @@ export const REACTIVE_VM_HOST_LIMITS = Object.freeze({
 const hostRelevancePipeline = createMultiSignalRelevancePipeline();
 
 export function reconcileVmEffectObservation(identityInput: unknown, observationInput: unknown, programContext: Record<string, unknown> = {}): VmReconciliation {
-  void programContext; // accepted for forward compatibility; the relevance pipeline reasons about the observation alone.
+  void programContext;
   const envelope = (isPlainObject(identityInput) ? identityInput : {}) as Record<string, unknown>;
   const identity: HostIdentity = {
     tenantId: String(envelope.tenantId || ''),

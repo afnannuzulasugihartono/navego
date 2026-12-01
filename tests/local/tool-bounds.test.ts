@@ -1,9 +1,9 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: tool-bounds — every cap the tool catalog advertises is a bound the runtime validator enforces.
-// @state: the real catalog and the real validator, proving a call past an advertised cap is refused and a call at the cap is accepted.
-// @dependencies: node:test, strict, ../../local/tools.js, ../../local/tool-schema.js.
 
-// decisions.json -> local-tools-bounds-01
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

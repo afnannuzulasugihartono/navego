@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: guest edge wiring - a signed-out buyer reaches PayPal, and only the account that claimed the quote can activate it.
-// @state: failing before the billing edge carries the guest branch, passing after it.
-// @dependencies: node:test, node:assert, node:fs, hosted/functions/navego-billing/index.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

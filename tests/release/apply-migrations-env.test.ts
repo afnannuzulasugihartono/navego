@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: apply-migrations env validation - refuse a missing or malformed credential before the first request.
-// @state: the script exits 2 naming the problem when SUPABASE_ACCESS_TOKEN is unset or shorter than eight characters, or when SUPABASE_PROJECT_REF is set to a non-20-character reference; with a well-formed token and no files it reaches the usage message.
-// @dependencies: node:test, strict, node:child_process, node:path, node:url.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-12 UTC+7.
-// @title: install-orch - the sequence: detect, register, fetch the CRX, lay it down.
-// @state: every outcome maps to exactly one line of the report; the postinstall swallows them all and exits 0.
-// @dependencies: test, assert, node:crypto, node:fs/promises, node:os, node:path, node:http, ../local/install.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

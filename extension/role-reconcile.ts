@@ -1,42 +1,42 @@
-// @last-edited: 2026-10-04 18:25 UTC+7.
-// @title: role-reconcile — role reconciliation, as a classic content script.
-// @state: hygiene pass over this file.
-// @dependencies: none.
 
-// Role reconciliation, as a classic content script.
 
-// This file is loaded by the manifest BEFORE content.js and publishes its pure helpers on globalThis, exactly like semantic-identity.js and semantic-views.js.
-// Content scripts are classic scripts and cannot use ES imports, so the same pattern is used here rather than duplicating the logic inline or adding a second, drifting copy.
-// It stays importable in Node for tests via import-for-side-effect, the same way the semantic engines are tested.
 
-// `serialize()` read the role straight off the DOM attribute: `role: clean(el.getAttribute('role'), 80)`.
-// A plain <button>Send</button> therefore reported `role: ''`, and any control the author did not annotate was invisible to a role-filtered find.
-// That is not a Google Docs quirk, it is most of the web — and it is why the Page numbers dialog reported `Footer` and `Show on first page` as text but never as a radio or a checkbox.
 
-// Two layers, deliberately separated:
 
-// 1. IMPLICIT ROLE.
-//    Derive the role the platform would report from the element's own tag, type, href, and contenteditable state.
-//    This needs no accessibility tree and fixes ordinary markup outright.
 
-// 2. AX RECONCILIATION.
-//    Where the DOM still says nothing, fall back to the accessibility role of a control that shares an unambiguous accessible name with an AX entry.
-//    This handles custom widgets whose semantics live in the AX tree rather than in attributes.
 
-// Safety invariants (regression-locked in tests/extension/role-reconcile.test.ts):
-// - A real, explicit DOM role is never downgraded or overwritten.
-//   AX only ever fills a gap.
-// - Reconciliation is read-only.
-//   It never creates, moves, or invalidates a ref and never makes an element clickable; it only annotates a role fact.
-// - An ambiguous name (two different AX roles share it) is never adopted.
-// - A sensitive element is never annotated at all.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 (() => {
   'use strict';
   if (globalThis.NavegoRoleReconcile) return;
 
-  // A LOCAL GUARD: this file ships as a classic content script the manifest loads directly; a static import would be a SyntaxError at load time.
-  // Mirrors extension/lib/guards.ts.
+
+
   function isRecord(value: unknown): value is Record<string, unknown> {
     return typeof value === 'object' && value !== null && !Array.isArray(value);
   }
@@ -97,7 +97,7 @@
     return TAG_ROLES[tag] || '';
   }
 
-  // The canonical role is ASCII words joined by single dashes; splitting cannot backtrack.
+
   function normalizeAxRole(role: unknown): string {
     const value = String(role == null ? '' : role).trim().toLowerCase();
     if (!value) return '';

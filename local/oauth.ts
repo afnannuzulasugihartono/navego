@@ -1,20 +1,20 @@
-// @last-edited: 2026-11-09 UTC+7.
-// @title: oauth — a browser login for the hosted server, with the token kept beside it.
-// @state: the authorise URL, the loopback callback, the code exchange, the refresh, and where the token file lives.
-// @dependencies: node:crypto, node:fs, node:http, node:os, node:path, node:child_process, node:url.
-// decisions.json -> local-oauth-session-state-01
 
-// THIS FILE EXISTS
 
-// The hosted MCP asks for an OAuth token before it answers anything.
-// A machine that has a browser signs in through it once and is remembered; a machine without one sets NAVEGO_MCP_TOKEN instead.
-// One flow, one file; both doors open the same URL, and neither one needs a secret.
 
-// A LOOPBACK CALLBACK.
-// The OAuth client this package uses is public and its only accepted redirect is OpenCode's own loopback address, so the callback is served on the same loopback port, for as long as the login takes, and then the port is free again.
 
-// PKCE.
-// The flow crosses a browser and a code on a redirect; nothing that leaves the machine is usable anywhere else, because the verifier never left the CLI.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 import crypto from 'node:crypto';
 import fs from 'node:fs';
@@ -36,7 +36,7 @@ const SCOPE = 'openid email offline_access';
 const CALLBACK_TIMEOUT_MS = 180000;
 const SKEW_MS = 60000;
 
-// The token file as it is written: fields a login reads, string values, nothing claiming more than it knows.
+
 
 interface StoredToken {
   access_token: string;
@@ -132,7 +132,7 @@ export function waitForCode({ url, state, open, port = REDIRECT_PORT, timeoutMs 
       }
       const code = asked.searchParams.get('code');
       const got = asked.searchParams.get('state');
-      // A wrong state is not this sign-in, so the listener stays up: closing on the first stray request would let any page on the machine end a login that is still expected.
+
       if (!code || got !== state) {
         res.writeHead(400, { 'content-type': 'text/html; charset=utf-8' });
         res.end('<h1>Sign-in did not match the request.</h1>');
@@ -201,8 +201,8 @@ function persistentToken(payload: Record<string, unknown>, previousRefresh: unkn
   };
 }
 
-// THE SESSION IS WHAT THE MACHINE CAN STILL USE.
-// A token file on disk says the machine signed in once; only a live access token or a stored refresh says it can sign in again, and the doctor and the cloud client must not answer that question differently.
+
+
 
 export interface CloudSession {
   live: boolean;
@@ -234,7 +234,7 @@ export async function accessToken({ env = process.env, fetchImpl = fetch, now = 
   return refreshed.access_token;
 }
 
-// The login is the part a person watches: one URL, one click, one file.
+
 
 export async function login({ env = process.env, fetchImpl = fetch, open = openBrowser, write = writeStoredToken }: { env?: NodeJS.ProcessEnv; fetchImpl?: typeof fetch; open?: (url: string) => unknown; write?: (token: StoredToken, env?: NodeJS.ProcessEnv) => string } = {}) {
   const verifier = b64url(crypto.randomBytes(32));

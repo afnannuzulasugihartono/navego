@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-09 UTC+7.
-// @title: watch-registry — event-triggered watchers: persistence, arming and firing.
-// @state: owns the WATCH_* caps and both watcher tables; dispatch reads MAX_WATCHERS_PER_TAB and MAX_WATCHERS_GLOBAL from here.
-// @dependencies: utils, tab-content, capture, action-focus, burst, background, log, protocol, watch, debugger-session.
+
+
+
+
 
 import { log } from '../lib/log.js';
 import { clamp } from '../lib/protocol.js';
@@ -90,7 +90,7 @@ async function tabExists(tabId: number) {
   try { await chrome.tabs.get(tabId); return true; } catch (error) { log.debug('TAB_EXISTS_PROBE_FAILED', error instanceof Error ? error.message : String(error)); return false; }
 }
 
-// A watcher with no target tab can never arm and can never have armed.
+
 
 export async function armWatchersForTab(tabId: number | undefined) {
   const w = await pruneWatchers();
@@ -126,7 +126,7 @@ export interface WatchFire {
   matched?: boolean | undefined;
 }
 
-// evaluateRules' inferred fired-item shape; WatchFire above is the older exported contract.
+
 
 type EvaluateFire = ReturnType<typeof evaluateRules>['fired'][number];
 

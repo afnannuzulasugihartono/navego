@@ -1,16 +1,16 @@
-// @last-edited: 2026-10-04 19:08 UTC+7.
-// @title: action-pipeline — adaptive poll delays and resolve classification for the action engine.
-// @state: Pure Resolve-Wait-Heal-Verify policy; refusals carry the ref state.
-// @dependencies: none.
 
-// Action pipeline: pure policy engine for Resolve -> Wait -> Heal -> Verify.
-// NO DOM and NO chrome dependency: the host supplies resolve snapshots and executes decisions, so the engine stays deterministic and testable in Node (pattern of lib/watch.js).
 
-// Semantics locked by tests/extension/action-pipeline.test.ts:
-// - poll ramp 25 -> 400 ms adaptive, last step repeating, clipped to budget
-// - classification ready / not-found / not-actionable / ambiguous
-// - TARGET_NOT_READY carries candidates only for ambiguity
-// - resolved telemetry is a superset field; verified omitted when absent
+
+
+
+
+
+
+
+
+
+
+
 
 export const ACTION_RAMP_MS = [25, 50, 100, 200, 400];
 

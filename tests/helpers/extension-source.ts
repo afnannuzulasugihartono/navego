@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: extension-source — every source file the worker graph spans, in one string.
-// @state: order is load-bearing — serialize before watch-registry, execute-pull last; both are asserted by extension-source.test.ts.
-// @dependencies: node:fs/promises.
+
+
+
+
 
 import { readFile } from 'node:fs/promises';
 

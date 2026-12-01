@@ -1,15 +1,10 @@
-/*
- * @last-edited: 2026-11-13 UTC+7.
- * @title: record-scan - the scan pipeline and the scroll, inside the page: the scan harvest and rewrite (outerHTML + inline), the dump the agent reads, and the smooth scroll the recorder rides on.
- * @state: exposed as globalThis.NavegoRecordScan; scan pipeline collect/inline, dumpPage, record_scroll.scroll; no network from the page's own realm, no mutation of the live DOM.
- * @dependencies: none.
- */
 
-// A SEPARATE CONTENT SCRIPT FOR THE PAGE-SIDE WORK: most of the pipeline belongs to the page's main realm (the encoder), what remains here is what needs a DOM copy to parse and the scroll that plays a sequence; the worker drives both through this one scope.
-// THE LIVE DOM IS NEVER MUTATED FOR THE SCAN: a scan is a reading, not a visit - the rewrite happens on a parsed copy, so the open page keeps its state, its handlers and its scroll.
 
-// A LOCAL GUARD: this file ships as a classic content script the manifest loads directly; a static import would be a SyntaxError at load time.
-// Mirrors extension/lib/guards.ts.
+
+
+
+
+
 
 declare global {
   var NavegoRecordScan: Record<string, ((payload?: unknown) => unknown) | undefined> | undefined;
@@ -94,7 +89,7 @@ declare global {
       var anchor = anchors[j];
       if (!anchor) continue;
       var href = String(anchor.getAttribute('href') || '').trim();
-      try { href = new URL(href, document.baseURI).href; } catch { /* keep the raw href if the URL parse fails */ }
+      try { href = new URL(href, document.baseURI).href; } catch {  }
       var anchorText = String(anchor.innerText || '').replace(/\s+/g, ' ').trim().slice(0, 160);
       var key = href + '|' + anchorText;
       if (!href || seen.has(key)) continue;

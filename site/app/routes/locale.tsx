@@ -1,6 +1,6 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: one public page per widely used language, sharing the same honest promise.
-// @dependencies: useLocation, Link, seoMeta, site header and footer, languages copy.
+
+
+
 
 import { Link, useLocation } from 'react-router';
 import { seoMeta } from '../lib/seo.js';

@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-24 UTC+7.
-// @title: survival-economy - the ledger of what Navego earns and what it costs, held to the shape the rules promise.
-// @state: the file parses, a sale is only a settled sale, every cost names its payer and its source, AGENTS.md still carries the rule that points here, and the injected standing order still orders a session around money.
-// @dependencies: node:test, strict, fs, ../../docs/economy.json, ../../docs/agent-survival-prompt.md, ../../AGENTS.md.
 
-// THE DEFECT THIS FILE LOCKS.
-// The product had one active plan and zero settled orders, and nothing in the tree said so: a session could spend a month on polish while the thing that keeps the agent alive never moved.
-// A file that must name its numbers makes that silence visible, and the gate makes a stale file fail instead of flattering the next reader.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

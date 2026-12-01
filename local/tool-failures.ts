@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: tool-failures - the append-only log an AI driver leaves when a tool broke, and the report a maintainer reads from it.
-// @state: never throws; corrupt lines are skipped, not fatal; the file stays on this machine and is only read by the person who opens it.
-// @dependencies: node:fs, node:path, node:os.
+
+
+
+
 
 import fs from 'node:fs';
 import os from 'node:os';
@@ -25,9 +25,9 @@ const KEEP_LINES = 1000;
 const homeOf = (): string => process.env.NAVEGO_AGENT_HOME || path.join(os.homedir(), '.navego');
 const fileOf = (home: string): string => path.join(home, 'tool-failures.jsonl');
 
-// decisions.json -> local-tool-failures-01
 
-// A failure message is the one place a driver can still carry a secret, so every string is redacted before it is written.
+
+
 
 const SECRET_SHAPES: Array<[RegExp, string]> = [
   [/(authorization\s*[:=]\s*)(bearer\s+)?[^\s,;]+/gi, '$1$2[redacted]'],
@@ -43,7 +43,7 @@ const redact = (text: string): string => SECRET_SHAPES.reduce((kept, [shape, rep
 
 const sanitize = (value: unknown, max: number): string => redact(String(value ?? '')).replace(/[\u0000-\u001f\u007f]/g, ' ').slice(0, max).trim();
 
-// Windows files carry no POSIX bits, so the private mode is enforced by denying everyone but the writing account through icacls - the equivalent of the 0700/0600 the POSIX paths set.
+
 
 const privateMode = (target: string, mode: number): void => {
   if (process.platform === 'win32') {
@@ -78,7 +78,7 @@ const append = (home: string, file: string, line: string, capBytes: number): voi
   privateMode(file, 0o600);
 };
 
-// a failure log that cannot keep the record must never turn a refusal into a crash
+
 
 export function recordFailure({ tool, code, message }: { tool: string; code?: string; message?: string }, options: { home?: string; capBytes?: number } = {}): void {
   try {
@@ -97,7 +97,7 @@ export function recordFailure({ tool, code, message }: { tool: string; code?: st
   }
 }
 
-// a feedback note follows the same rule: the log never breaks the caller
+
 
 export function recordFeedback({ tool, note }: { tool: string; note: string }, options: { home?: string; capBytes?: number } = {}): void {
   try {
@@ -110,7 +110,7 @@ export function recordFeedback({ tool, note }: { tool: string; note: string }, o
   }
 }
 
-// a corrupt line is skipped; the log is an observation channel, not a ledger
+
 
 export function readRecords(options: { home?: string; limit?: number | undefined } = {}): ToolFailureRecord[] {
   try {

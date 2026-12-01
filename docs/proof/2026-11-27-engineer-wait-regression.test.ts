@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: engineer-wait-regression - a wait that never met its condition cannot claim the page settled.
-// @state: text, row, url and stable waits report settled:false when their condition was not met.
-// @dependencies: node:test, strict, ../../local/browser-actions.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

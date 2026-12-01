@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: grade-website - outcome graders for every surface, with the website HTML grader first.
-// @state: failing before the graders exist, passing after the final-artifact checks are implemented.
-// @dependencies: ./task-contract.ts, tests/tooling/grade-website.test.ts.
 
-// The artifact is the evidence.
-// A message that claims success is not.
+
+
+
+
+
+
 
 import type { TaskContract } from './task-contract.ts';
 

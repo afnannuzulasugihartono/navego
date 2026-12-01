@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: English conversion pages, not just an English landing page.
-// @state: failing before /en/harga and /en/unduh exist, passing after.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

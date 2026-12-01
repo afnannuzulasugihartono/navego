@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: semantic-views — the semantic views a page publishes: regions, items and completion status.
-// @state: the view builders, the bounds they hold, and the completion status a proof carries.
-// @dependencies: none.
+
+
+
+
 
 (() => {
   'use strict';

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
-// @last-edited: 2026-11-08 UTC+7.
-// @title: navego - the installed entry point: one command, two modes.
-// @state: the mode comes from the first argument; each mode starts the server it names.
-// @dependencies: ./navego-local.js for the local mode.
 
-// THE MODE IS AN ARGUMENT AND NOT A FLAG.
-// A caller that has to remember a flag has two ways to get it wrong; a caller that names the mode cannot.
-// The modes share every tool name and every answer shape, so the choice is only about who drives the browser.
+
+
+
+
+
+
+
 
 const USAGE = `navego <mode>
 

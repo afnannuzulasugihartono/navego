@@ -1,8 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router';
 
-// Pratinjau alur: pengunjung memilih perintah, lalu melihat jejak primitive yang akan dipakai Navego.
-// Tidak menjalankan browser siapa pun, tidak mengarang hasil — tautan docs tetap jujur.
+
+
 
 const DEFAULT_COMMAND = 'Ringkas halaman yang sedang saya buka jadi tiga poin.';
 const PRESETS = [

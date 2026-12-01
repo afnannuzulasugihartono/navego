@@ -7,8 +7,8 @@ import './consent-banner.css';
 
 export const VERSION = '1.8.1';
 
-// one navigation surface: a slim dark bar with product links and one CTA; a Menu button opens the same list on a small screen.
-// decisions.json -> site-nav-inline-01
+
+
 
 const PRODUK = [
   { href: '/fitur', label: 'Fitur' },
@@ -33,7 +33,7 @@ const SUMBER = [
   { href: '/bandingkan', label: 'Bandingkan' }
 ];
 
-// Unduh stays the amber action on the right; these are the ordinary first-level links, and the small-screen extras.
+
 
 const NAV_LINKS = [...PRODUK.filter((item) => item.href !== '/unduh'), { href: '/en', label: 'EN' }];
 const NAV_EXTRA = [
@@ -108,9 +108,9 @@ export function SiteHeader({ current }: { current?: string }) {
   );
 }
 
-// the banner is a sibling of the footer because every page already ends there - a page-level overlay would double the markup on every page, and the page a search engine sees carries no consent UI.
-// It renders nothing on the server and nothing for anyone who already chose, so the page a search engine sees carries no consent UI at all.
-// the bar stays a compact row, so it no longer covers the price on /harga or the proof on / - decisions.json -> site-consent-banner-01
+
+
+
 
 function CookieConsent() {
   const [ready, setReady] = useState(false);

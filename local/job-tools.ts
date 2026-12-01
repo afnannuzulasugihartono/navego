@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: job-tools — the calls that are server or disk work, so they never open a tab.
-// @state: delivery_plan, delivery_record, artifact_build and the wallet_* calls are answered from disk and the server; the browser dispatcher hands these off before it resolves a tab.
-// @dependencies: ./statements.js, ./reports.js, ./spreadsheets.js, ./decks.js, ./documents.js, ./wallet-client.js, ./tidy.js, ./types.js.
 
-// THE SAME TIDY FUNCTION THE HOSTED SURFACE USES, AND WHY IT RIDES THE PACKAGE.
-// The rejections that keep a model from wasting tokens on envelopes, transport keys and duplicated chain fields apply to the local stdio surface too - a rule that lives in one place stays consistent and changes for one reason.
-// The copy is written at pack time (scripts/pack/pack-mcp.ts) because a path outside the package does not exist on the machine that runs the install: reading ../supabase at run time died with ENOENT for every installed user.
+
+
+
+
+
+
+
 
 import { statementCard, statementDelivered } from './statements.js';
 import { reportFromFile } from './reports.js';
@@ -19,13 +19,13 @@ import type { JsonRecord } from './types.js';
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
-// The tool result is the same envelope mcp-server.ts returns: the driver returns the payload, the dispatcher wraps it.
+
 
 const asText = (value: unknown) => ({ content: [{ type: 'text', text: JSON.stringify(isObject(value) ? tidyForAi(value) : value) }] });
 
-// A PLAN IS BUILT FIELD BY FIELD.
-// The server prices what it is told the job will produce, so an object passed straight through is an object a caller could widen with a price or an owner the server would then read.
-// Three named fields are the whole vocabulary of a quote, and a fourth is refused by not being read.
+
+
+
 
 function planFrom(args: JsonRecord): { artifact: string; estSteps: number; items?: number } {
   const plan: { artifact: string; estSteps: number; items?: number } = { artifact: String(args.artifact), estSteps: Number(args.estSteps) };
@@ -37,9 +37,9 @@ export interface JobToolsContext {
   version?: string | undefined;
 }
 
-// THESE CALLS NEVER RESOLVE A TAB.
-// A wallet lives on the server, so a wallet call that needed a tab would refuse to answer with the browser closed — which is exactly when a person checks their balance or pays for the last job.
-// The plan is assembled from named fields rather than passed through, so a caller cannot smuggle a price or an owner into the object the server prices.
+
+
+
 
 export async function runJobTools(name: string, args: JsonRecord, context: JobToolsContext): Promise<{ handled: boolean; result?: unknown }> {
   if (name === 'delivery_plan') {

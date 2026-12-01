@@ -43,3 +43,4 @@ local/primitives-file.ts :: target :: fs.rmdirSync(dir); :: } catch {} :: The te
 local/transport.ts :: timer :: try { socket.close(); } catch {} :: The socket is closed when the page goes away, and closing a socket that is already closed throws in some browsers.
 local/window-focus.ts :: shells :: try { shell.kill(); } catch { } :: The shell that launched the browser may already be gone, and the browser it launched is what the caller asked for.
 local/window-focus.ts :: drop :: try { child.kill(); } catch { } :: The child is dropped from the list of windows whatever the kill answers, because the window it opened is already gone.
+extension/content/record-scan.ts :: dumpPage :: try { href = new URL(href, document.baseURI).href; } catch { } :: A relative href can fail to parse against the page base; the scan keeps the page and the link is left as it was.

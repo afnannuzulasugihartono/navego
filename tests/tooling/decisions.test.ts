@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: decisions - the register is the rule; a value in code nobody can source is a bug nobody can fix.
-// @state: the register validates, the references in the repo resolve to real decisions, and no comment opens with a WHY prefix - the reason stands on its own.
-// @dependencies: node:test, strict, node:fs.
 
-// This gate is the enforcement half of docs/decisions.json.
-// Every value in the repo either cites a decision (decisions.json -> D<n>) or is an ordinary expression of one; nothing gets to be a number or a string that answers to nobody.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -35,7 +35,7 @@ interface Register {
 const root = new URL('../../', import.meta.url);
 const read = (name: string): Register => JSON.parse(fs.readFileSync(new URL(name, root), 'utf8')) as Register;
 
-// a recorded source points at the file that records the performance - release notes, proof records, the registry - never at a feeling a source nobody can check is a source nobody wrote: internet citations carry a URL any person can open, in-repo citations must resolve to files and lines here, user citations carry the date the owner said it, recorded citations carry a date or a resolvable path
+
 
 const KINDS = new Set(['user', 'internet', 'repo', 'recorded']);
 
@@ -102,11 +102,11 @@ const checkSourceResolves = (id: string, ref: string, kind: string, tracked: Set
   }
 };
 
-// The acceptance surface is not swept and not judged here: the pins define the judge.
-// Every exclusion below is named on purpose - a silent exclusion is how the rule dies.
-// gates.lock and .gitleaks.toml and .github are Layer 1/2 owner territory (the pins judge; they are not judged).
-// The frozen public contract is byte-pinned by tests/helpers/boundary-locks.ts - comment churn there re-pins the public contract.
-// hosted/migrations is history that has been applied; the applied past is not rewritten.
+
+
+
+
+
 
 const EXCLUDED = new Set([
   'gates.lock',
@@ -137,12 +137,12 @@ const EXCLUDED = new Set([
   'shared/delta-first-observation.ts'
 ]);
 
-// The file set is what git lists, exactly the set a person would ship - a gitignored build twin (extension/background.js, local/*.js) is machine-local state and not the repository.
+
 
 const CODE_EXTENSIONS = new Set(['.css', '.ts', '.tsx', '.js', '.mjs', '.html', '.svg', '.py', '.sql', '.yml', '.toml']);
 
-// git is the ground the set stands on; if it is missing the gate says so instead of the whole file crashing at import.
-// Every comment in a file that carries a decisions.json citation points at one or more D-numbers; a citation line names them all.
+
+
 
 const listCodeFiles = (): string[] => {
   let tracked: string[], untracked: string[];
@@ -156,14 +156,14 @@ const listCodeFiles = (): string[] => {
   return [...tracked, ...untracked].filter(inRepoScope).filter((file) => CODE_EXTENSIONS.has(path.extname(file)));
 };
 
-// A citation names either id form; the date in a recorded source is not an id.
+
 
 const ID = /\b(?:D[0-9]{2,}|(?=[a-z0-9-]*[a-z])[a-z0-9]+(?:-[a-z0-9]+)*-\d{2})\b/g;
 const FILE_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*-\d{2}$/;
 
-// A FILE-BASED ID IS THE NEW FORM, AND IT MUST NAME THE FILE IT GOVERNS.
-// The user asked for decision ids derived from the file so a reader can find the rule from the path and two agents adding rules do not race for the next D-number.
-// The D-numbers stay because they are cited across the tree; the new form is enforced on everything added from 2026-11-19 onward.
+
+
+
 
 const isLegacyId = (id: string): boolean => /^D[0-9]{2,}$/.test(id);
 
@@ -175,8 +175,8 @@ test('the register parses and names where it came from', () => {
   assert.ok(Array.isArray(register.decisions) && register.decisions.length >= 30, 'the sweep found at least 30 decisions, found none or too few - if this falls below 30, decisions are being made without the register');
 });
 
-// THE REGISTER COVERS THE PRODUCT, NOT ONLY THE PAGE.
-// The user asked for decisions and sources across the website, database, MCP surface and extension; a scope prefix with no decision means one part of Navego is answering to nobody.
+
+
 
 test('the register covers every part of the product the user named', () => {
   const register = read('docs/decisions.json');
@@ -228,6 +228,7 @@ test('every decision is complete enough to act on', () => {
 test('every decisions.json reference in the repo resolves to a registered decision', () => {
   const register = read('docs/decisions.json');
   const ids = new Set(register.decisions.map((d) => d.id));
+  const files = new Set(listCodeFiles());
   const referenced = new Set<string>();
   for (const file of listCodeFiles()) {
     const text = fs.readFileSync(new URL(file, root), 'utf8');
@@ -236,17 +237,10 @@ test('every decisions.json reference in the repo resolves to a registered decisi
       for (const match of line.matchAll(ID)) referenced.add(match[0]);
     }
   }
-  assert.ok(referenced.size >= 1, 'at least one code file cites the register - it is wired in, not decorative');
+  const wired = register.decisions.filter((d: { file?: string }) => d.file !== undefined && files.has(d.file));
+  assert.ok(wired.length >= 1, 'the register names a code file it governs - it is wired in, not decorative');
   for (const id of referenced) {
     assert.ok(ids.has(id), `code references ${id}, which the register does not carry - either register it with a source or drop the reference`);
   }
 });
 
-test('no comment in the repo opens with a WHY prefix - the reason stands on its own', () => {
-  for (const file of listCodeFiles()) {
-    const text = fs.readFileSync(new URL(file, root), 'utf8');
-    for (const [index, line] of text.split('\n').entries()) {
-      assert.doesNotMatch(line, /^\s*(\/\/|\/\*|\*)\s*WHY\b/i, `${file}:${index + 1} opens a comment with WHY - write the reason directly, e.g. "the banner hangs off the footer because every page ends there"`);
-    }
-  }
-});

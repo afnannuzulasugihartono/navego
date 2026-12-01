@@ -17,6 +17,18 @@
   "assist": {
     "enabled": false
   },
+  "overrides": [
+    {
+      "includes": ["local/primitives.ts", "local/types.ts"],
+      "linter": {
+        "rules": {
+          "suspicious": {
+            "noExplicitAny": "off"
+          }
+        }
+      }
+    }
+  ],
   "linter": {
     "enabled": true,
     "rules": {

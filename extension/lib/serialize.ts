@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: serialize — bound and memoize a command result before it crosses the wire.
-// @state: owns the single memo that executeCommand clears per command and the result budget derived from the frame budget; chrome-free, so it lives in lib/.
-// @dependencies: socket-protocol.js.
+
+
+
+
 
 import { FRAME_MAX_BYTES } from './socket-protocol.js';
 
-// The result budget is the frame budget less room for the command envelope, so one number moves the whole chain.
+
 
 const RESULT_ENVELOPE_BYTES = 256 * 1024;
 const RESULT_BUDGET_BYTES = FRAME_MAX_BYTES - RESULT_ENVELOPE_BYTES;
@@ -38,7 +38,7 @@ function clearSerializedResult() {
   serializedResult = { value: null, text: '' };
 }
 
-// The cut is found by halving, because a longer prefix only ever serializes longer, and stringifying every prefix is that work squared.
+
 
 function fitWithinBudget(elements: unknown, budget: unknown) {
   const list = Array.isArray(elements) ? elements : [];

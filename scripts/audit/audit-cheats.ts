@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: audit-cheats - the anti-cheat gate: nothing AI or human slips in through the holes a typechecker cannot see.
-// @state: fails the build on any @ts-ignore, @ts-expect-error, @ts-nocheck, as any, require() in product code, or an unsanctioned `as unknown as`.
-// @dependencies: node:fs, node:path, node:url.
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,13 +12,13 @@ const productRoots = ['shared', 'local', 'hosted', 'extension'];
 const siteRoots = ['site/app'];
 const SOURCE_EXTENSIONS = ['.ts', '.tsx', '.mts', '.cts'];
 
-// site is a separate list.
-// The site is a standalone React app under site/ with its own TypeScript project, Vite pipeline and tsconfig.json; its files still carry product value (dasbor, akun, unduhan) and must be held to the same anti-cheat rules as the browser-half code.
 
-// PER-OCCURRENCE AND NOT PER-FILE.
-// A file in this list is not a blanket pass: the gate fails when a file carries MORE matches than its declared count, so one added cast stops the build.
-// A cast removed from a file leaves its sanction stale, and the gate says so; deleting the cast means lowering the count in the same commit.
-// Adding a count means naming why, in this file, with the same care the original asked for.
+
+
+
+
+
+
 
 const SANCTIONED = new Map([
   ['shared/delta-first-observation.ts', { count: 1, reason: 'the frozen delta-first VM hands back an untyped result for the caller - every field is validated above the cast by construction; the cast restores the named type once.' }],

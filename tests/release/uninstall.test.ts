@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-15 UTC+7.
-// @title: uninstall - every step reported, nothing thrown, exit always 0.
-// @state: honest scrubbing: the forcelist entries are removed, and the installed copy stays until the person removes it.
-// @dependencies: test, assert, node:fs/promises, node:os, node:path, ../local/install.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

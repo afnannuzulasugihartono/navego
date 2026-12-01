@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: install-command.test - one Windows command can start an install from the landing page.
-// @state: the command is exact, and a successful landing copy records install intent on the landing path.
-// @dependencies: node:test, strict, ../../site/app/lib/install-command.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

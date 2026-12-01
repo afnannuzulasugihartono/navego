@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: every scannable activation claim on /harga states the confirmation rule a buyer can actually expect.
-// @state: failing while the notes, FAQ answer and meta description promise instant activation.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/harga.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

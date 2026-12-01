@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 
-// @last-edited: 2026-11-17 UTC+7.
-// @title: navego-agent — the thin harness I drive Navego through from an agent with a shell.
-// @state: one process owns one driver lease; `serve` keeps it alive on loopback for interactive drives; explicit tabId on every write.
-// @dependencies: node:fs, node:http, node:path, node:url, ../proof/proof-run.ts (speakMcp).
-// Every write needs an explicit tabId; a separate process per call would collide on the tab claim.
+
+
+
+
+
 
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { createServer } from 'node:http';
@@ -84,7 +84,7 @@ async function execute(cmd: string, args: string[]) {
   }
 }
 
-// `serve` holds one lease across independent shell calls: POST /call {"name","args"} -> answer.
+
 
 if (command === 'serve') {
   const port = Number(rest[0] || 9478);

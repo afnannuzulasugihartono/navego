@@ -1,23 +1,23 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: funnel — the steps a stranger takes, written where the operator can read them.
-// decisions.json -> site-install-cta-01, site-install-cta-02
-// @state: one random browser id, one whitelisted step name, and a fire-and-forget write that never blocks the page.
-// @dependencies: none at runtime; the endpoint and the publishable key mirror auth.ts, and funnel.test.ts fails when the two drift apart.
 
-// THE BROWSER REPORTS ITS OWN STEPS, because a pageview script cannot.
-// The site cannot tell a download click from a pageview, and the dashboard cannot tell a pairing attempt from a pairing that worked.
-// So each surface names the step it just reached, and the row lands beside the account and the device it belongs to.
 
-// NOTHING HERE THROWS, because a measurement that breaks the page it measures is worse than no measurement.
-// Every call is caught, capped and silent.
 
-// THE ID IS RANDOM AND LOCAL.
-// It lives in localStorage, names one browser, and carries nothing else: no email, no IP, no fingerprint.
-// Clearing site data changes the id, which undercounts a returning visitor; that is the trade this site makes to stay cookie-banner free.
 
-// THE ENDPOINT IS WRITTEN HERE AND PINNED BY A TEST.
-// Importing auth.ts would drag the whole session machinery into a tracker that must never be able to throw, and this module is also read by a Node test that resolves files literally.
-// So the two literals live here and funnel.test.ts asserts they still equal PUBLISHABLE_KEY and `${REST}/rpc/opera_funnel_record`.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export const FUNNEL_ENDPOINT = 'https://nenmkmtvjremqphfqnfw.supabase.co/rest/v1/rpc/opera_funnel_record';
 export const FUNNEL_KEY = 'sb_publishable_jAbS_QIQsmXQA-Rj8RWPcg_JVeBedJ6';
@@ -36,7 +36,7 @@ export type FunnelStep =
   | 'ui.scroll'
   | 'ui.dwell';
 
-// A driver that identifies as ours is our check; any other driver or known crawler is a crawler; the rest is a visitor, so a funnel read can separate a buyer from our own tests.
+
 
 export type FunnelActor = 'own' | 'crawler' | 'visitor';
 export const OWN_CHECK_KEY = 'navego-own-check';
@@ -58,7 +58,7 @@ type StoreLike = {
   removeItem?: (key: string) => void;
 };
 
-// The site runs in a browser and this module is also read by the Node test project, which has no DOM lib.
+
 
 const globals = globalThis as {
   crypto?: { randomUUID?: () => string };
@@ -159,7 +159,7 @@ export function track(name: FunnelStep, meta: Record<string, unknown> = {}, path
       userAgent: globals.navigator?.userAgent,
       ownCheck: store()?.getItem(OWN_CHECK_KEY) ?? null,
     });
-    // The same step from the same browser in the same page is one step; a re-render is not a second visitor.
+
     const stamp = `${name}:${path}`;
     const sent = readJson(SENT_KEY);
     const now = Date.now();
@@ -177,7 +177,7 @@ export function track(name: FunnelStep, meta: Record<string, unknown> = {}, path
   }
 }
 
-// A pageview is counted once per path per browser session: a reload is the same visit, and a scroll is not a visit at all.
+
 
 export function trackView(path = currentPath()): void {
   const views = readJson(VIEW_KEY);

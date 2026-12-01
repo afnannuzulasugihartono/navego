@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-06 UTC+7.
-// @title: proof-run — a real browser drive that has to leave the same four files the site ships.
-// @state: the fixture portal over loopback, a throwaway browser, the MCP client, the four artifacts, and the record the suite rechecks.
-// @dependencies: node:test, strict, node:fs, node:os, node:path, ../local/driver.js, ../scripts/proof/proof-run.ts.
 
-// THIS FILE EXISTS.
-// The product claims it drives a browser and hands back designed office files, and until this run the claim rested on separate tests: one drove a fake page, another wrote a workbook.
-// A run that does both in one breath is the only thing that answers "can it actually do the job", and the hashes are what make the answer checkable instead of a story.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -134,7 +134,7 @@ test('the recorded run still leaves the files the site ships', () => {
     assert.ok(!path.isAbsolute(row.file), 'the record carries a repository path, not a machine path');
   }
 
-  // The record is as recorded: at the time this record was taken the deck tool was named `deck_build`.
+
   const deck = rows.find((row) => row.tool === 'deck_build');
   assert.ok(deck, 'the record carries the deck step');
   const written = fs.readFileSync(path.join(root, 'docs', 'proof', '2026-11-06-product-five-runs.md'), 'utf8');

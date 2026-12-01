@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: board - one row per task with the gate, artifact and last failure.
-// @state: failing before board.ts exists, passing after the renderer is implemented.
-// @dependencies: node:test, node:assert, ../../scripts/dev/agent-fleet/board.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

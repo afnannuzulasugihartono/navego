@@ -1,5 +1,5 @@
-// Typed fetchers for the dashboard's owner-scoped RPCs and the billing function.
-// Server responses are never fully trusted: fields are optional and the UI degrades to dashes.
+
+
 
 import { AUTH_HOST, BILLING, REST, ensureSession, headersFor } from './auth';
 
@@ -40,7 +40,7 @@ export interface AwaitAnswer {
   timing?: { queuedMs?: number; totalMs?: number };
 }
 
-// The funnel is the operator's map of where strangers stop: counts per step, and how many distinct browsers reached each one.
+
 
 export interface FunnelTotal {
   name?: string;
@@ -85,7 +85,7 @@ export function say(raw: unknown): string {
   return SERVER_ERRORS[s] || s || 'Terjadi kesalahan.';
 }
 
-// the second pass exists because an access token ages out in about an hour and a caller page can stay open across that hour.
+
 
 async function rpc<T = Record<string, unknown>>(name: string, body: Record<string, unknown> = {}): Promise<(T & { ok?: boolean; error?: unknown }) | null> {
   const token = await ensureSession();
@@ -116,10 +116,10 @@ export const fetchDevices = () => rpc<{ devices?: Device[] }>('opera_my_devices'
 export const fetchListen = () => rpc<{ sessions?: Array<{ id?: string; deviceName?: string; status?: string; startedAt?: string; segments?: number }> }>('opera_my_listen');
 export const revokeDevice = (deviceId: string) => rpc('opera_revoke_my_device', { p_device_id: deviceId });
 
-// The command and the answer are two calls because one SQL call cannot do both.
-// The enqueue and the wait in one function share one transaction, so the paired device cannot see the row until the wait has already timed out; the device then claims the command in a tenth of a second on the next transaction.
 
-// decisions.json -> site-dashboard-action-two-phase-01
+
+
+
 
 export const startOnDevice = (method: string) => rpc<{ commandId?: string; deviceName?: string; status?: string }>('opera_start_on_my_device', { p_method: method });
 export const awaitMyCommand = (commandId: string, timeoutMs = 45000) => rpc<AwaitAnswer>('opera_await_my_command', { p_command_id: commandId, p_timeout_ms: timeoutMs });

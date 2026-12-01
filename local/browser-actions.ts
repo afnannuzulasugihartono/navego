@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: browser-actions — the browser tool cases, their own module; the dispatcher asks it for the answer.
-// @state: runBrowserAction dispatches the browser cases; every case returns the final result the dispatcher returns; the window-truth, budget clamp and meter reads are browser-shaped and live here too.
-// @dependencies: ./burst.js, ./bing-serp.js, ./page-expressions.js, ./bridge.js, ./bridge-token.js, ./gates.js, ./captcha-solver.js, ./tidy.js, ./tools.js, ./types.js.
+
+
+
+
 
 import { runLocalBurst } from './burst.js';
 import type { BurstStep } from './burst.js';
@@ -16,16 +16,16 @@ import { tidyForAi } from './tidy.js';
 import { STRAY_FILE_TAB } from './tools.js';
 import type { Driver, JsonRecord } from './types.js';
 
-// The same envelope as mcp-server.ts returns; kept here so this module does not import back and create a cycle.
+
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   typeof value === 'object' && value !== null && !Array.isArray(value);
 
 const asText = (value: unknown) => ({ content: [{ type: 'text', text: JSON.stringify(isObject(value) ? tidyForAi(value) : value) }] });
 
-// THE BUDGETS ARE CLAMPED WHERE THEY ARE.
-// A wait that is asked for in milliseconds and a wait that is asked for in hours both have to come back: an agent that asks for a minute and waits ten is not measuring the page, it is measuring its own typing.
-// Bounds keep a wait a wait.
+
+
+
 
 const budgetOf = (value: unknown, fallback: number, cap = 30000): number => {
   const asked = Number(value ?? fallback);
@@ -42,13 +42,13 @@ const quietOf = (value: unknown, fallback: number): number => {
   return Number.isFinite(asked) ? Math.min(5000, Math.max(50, asked)) : fallback;
 };
 
-// "SOME BROWSER IS IN FRONT" WAS A LIE.
-// This machine has Chrome and Brave on it, and the answer said focused true with Brave in front while the drive was on a Chrome tab - an agent that reads that would never learn that the window it is driving is somewhere else entirely.
-// So the answer names which browser has the machine, and "focused" means the window in front is one holding a tab of ours.
 
-// THE TITLES ARE THE EVIDENCE.
-// Nothing in the bridge says which browser a tab belongs to, but the window in front carries the title of the page in it, and the tabs we drive carry their titles too.
-// The one case this cannot tell is two windows showing the same page title, and it answers that with what it knows - the browser in front - rather than a yes it cannot back.
+
+
+
+
+
+
 
 const windowTruth = (window: { platform?: string; foreground?: unknown; windows?: unknown[]; minimized?: unknown[]; why?: string }, browsers: Array<Record<string, unknown>> = [], tabs: Array<Record<string, unknown>> = []) => {
   const foreground = String(window?.foreground ?? '');
@@ -70,8 +70,8 @@ const nextUtcMidnight = (): string => {
   return new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate() + 1)).toISOString();
 };
 
-// THE METER RIDES THE SAME READ.
-// The bridge already knows each device's plan headroom; a caller that could only learn it after the first refused command would waste the very commands the check exists to protect.
+
+
 
 const linkedDevices = async (port: number): Promise<{ devices: Array<Record<string, unknown>>; preferredSlot: number | null } | null> => {
   if (!Number.isInteger(port) || port <= 0) return null;
@@ -93,8 +93,8 @@ const linkedDevices = async (port: number): Promise<{ devices: Array<Record<stri
 
 const livePort = async (context: { port?: unknown }): Promise<unknown> => (typeof context.port === 'function' ? await context.port() : context.port);
 
-// THE TEXT IS FOUND, SCROLLED TO AND THEN CLICKED.
-// A word below the fold has a position the page has not drawn yet, so the click needs the scroll first; this is the ctrl+F path, made into a call.
+
+
 
 const clickText = async (driver: Driver, text: string): Promise<unknown> => {
   await driver.scroll({ text }).catch(() => null);
@@ -104,8 +104,8 @@ const clickText = async (driver: Driver, text: string): Promise<unknown> => {
   return driver.click(at.x, at.y);
 };
 
-// THE APPLICATION'S FIND IS TRIED WHEN THE DOM HAS NOTHING TO OFFER.
-// Ctrl+F, the query, Enter and Escape are the four keys every editor and viewer answers; the scroll moving is the only proof this process can see.
+
+
 
 const appFind = async (driver: Driver, text: string): Promise<{ found: boolean; before: number; after: number }> => {
   const scrollY = async () => Number(await driver.evaluate('Math.round(window.scrollY)').catch(() => 0)) || 0;
@@ -118,9 +118,9 @@ const appFind = async (driver: Driver, text: string): Promise<{ found: boolean; 
   return { found: after !== before, before, after };
 };
 
-// THE FIELD IS NAMED, THEN FOCUSED, THEN MEASURED.
-// Three ways to name a field, because pages name them three ways: a role and a name (a button in the tree), a selector (a form field in the markup), or the text on it (a placeholder or a label).
-// Whichever way it was named, the field is clicked before the text goes in, so the caret is where the caller said it was and the answer can name where the text landed.
+
+
+
 
 const resolveTypeTarget = async (driver: Driver, args: JsonRecord): Promise<JsonRecord | null> => {
   if (args.role && args.name) {
@@ -174,9 +174,9 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
       const linked = await linkedDevices(live);
       const devices = linked?.devices ?? null;
       const exhausted = devices?.filter((d) => isObject(d.plan) && Number(d.plan.remaining) <= 0).map((d) => d.name);
-      // THE ANSWER SAYS WHICH BROWSER IS CONNECTED AND WHETHER IT HAS A WINDOW.
-      // "the browser has no page to drive" is a fact about a browser with no open window, and an agent that only sees that sentence opens another tab into the same empty browser.
-      // So the status names the linked browsers, the tabs each one holds, and the reason a drive finds nothing.
+
+
+
       const connected = devices?.map((d) => ({ name: d.name, slot: d.slot, extensionVersion: d.extensionVersion })) ?? [];
       const why = devices?.length && pages.length === 0
         ? `the linked browser (${connected.map((d) => String(d.name ?? 'browser')).join(', ')}) has no open window; open one and the tabs appear`
@@ -229,9 +229,9 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
     case 'browser_open_url': {
       const opener = deps.fallback ?? driver;
       const opened = await opener.open(args.url, { background: args.background !== false });
-      // THE LOOK AFTER THE OPEN READS THE TAB THAT WAS OPENED.
-      // The fallback driver keeps whatever page it was last pointed at, so reading through it after a bridge-opened tab read a chrome:// extensions page and failed instead of answering - the tab had opened fine, and the agent was told otherwise.
-      // The per-tab driverFor names the new tab by its own id, so the look after the open sees the page the caller asked for.
+
+
+
       const openedId = isObject(opened) ? opened.id : null;
       const openedDriver = openedId === null || openedId === undefined ? driver : await deps.driverFor(String(openedId), { background: args.background !== false });
       return deps.afterAction(openedDriver, opened);
@@ -245,17 +245,17 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
     }
     case 'browser_read_page': {
       const read = await driver.read({ allowCaretMove: args.allowCaretMove !== false, allowVision: args.allowVision === true, maxChars: args.maxChars, selector: args.selector });
-      // THE CONTROLS RIDE WITH THE TEXT.
-      // A read that carries only the words leaves the agent to guess which button it may press, and the buttons are often the whole job.
-      // So the read names the controls too, including the ones the page hides until a pointer goes over them: a hidden control is the one no screenshot can show.
+
+
+
       const controls = (typeof driver.controls === 'function'
         ? await driver.controls({ limit: 300 }).catch(() => [])
         : []) as Array<Record<string, unknown>>;
       const visible = controls.filter((row: Record<string, unknown>) => row.hidden !== true);
       const hidden = controls.filter((row: Record<string, unknown>) => row.hidden === true);
-      // A MENU IS OPENED AND READ, ON EVERY READ.
-      // The items of a menu that the page builds when it opens are in no DOM until it opens, so a read that skipped them would answer as if they did not exist - and the caller would have to know to ask again.
-      // Every read opens each top-level branch, reads its tree, and closes it again; the page is left as it was found, and the answer carries the items.
+
+
+
       const menus: Array<Record<string, unknown>> = [];
       if (args.menus !== false && visible.some((row) => String(row.haspopup ?? '') !== '' || String(row.role ?? '') === 'menuitem')) {
         const triggers = visible
@@ -266,8 +266,8 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
         for (const trigger of triggers) {
           const name = String(trigger.name ?? '');
           if (!name) continue;
-          // A MENU THIS PAGE REFUSES TO OPEN IS NAMED IN THE ANSWER.
-          // The page may keep a branch shut, or the trigger may move under the click; the read still answers with the controls it has, and the refusal travels with the trigger instead of disappearing.
+
+
           try {
             await driver.openMenu({ path: [name], clickLeaf: false, limit: 60 });
             const tree = await driver.menuTree({ limit: 60 });
@@ -298,13 +298,13 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
         }
         : read);
     }
-    // THE SETTLE IS ASKED FOR, BOUNDED AND OPTIONAL.
-    // tabs.open already waits for the tab's load event, but load and settled-for-readers are different facts: Bing renders its cards server-side, and the first innerText read is only as fresh as whatever the page did after DOMContentLoaded.
-    // The optional call keeps a fake session in the tests working while the real one measures quiet before the read.
-    // THE APPLICATION'S OWN FIND IS THE LAST ROAD FOR TEXT THE DOM DOES NOT HOLD.
-    // A canvas editor draws its words and answers Ctrl+F itself; the scroll moving is the only proof this process can see, so the answer says verified by the move rather than by a DOM selection.
-    // THE PAGE IS SETTLED BEFORE IT IS SEARCHED.
-    // A canvas editor writes its text into its hidden DOM a beat after the keystroke, so a search sent in the same breath finds nothing and reports the page empty.
+
+
+
+
+
+
+
     case 'browser_find_text': {
       const text = String(args.text ?? '').trim();
       if (!text) throw new Error('find_text needs text');
@@ -339,9 +339,9 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
       const text = String(args.text ?? '').trim();
       if (!text) throw new Error('select_text needs text');
       await driver.settle?.().catch(() => null);
-      // AN EDITOR OWNS ITS SELECTION.
-      // Google Docs draws on a canvas and keeps a side DOM for accessibility; window.find can select a node in that side DOM, but the editor's own cursor never moves, so a style shortcut lands on whatever paragraph the caret was already in.
-      // When the page is an editor, the application's own find is the road that moves the selection the editor actually uses.
+
+
+
       const probe = await driver.evaluate(`(() => ({ editor: !!document.querySelector('[contenteditable="true"], canvas') || (document.activeElement && document.activeElement.isContentEditable === true) }))()`).catch(() => null) as { editor?: unknown } | null;
       if (probe && probe.editor === true) {
         const app = await appFind(driver, text);
@@ -383,8 +383,8 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
       if (!query) throw new Error('search needs a non-empty query string.');
       const pages = Math.min(3, Math.max(1, Math.floor(Number(args.pages) || 1)));
       const firstUrl = `https://www.bing.com/search?q=${encodeURIComponent(query)}`;
-      // ONE TAB AND WHY IT IS ALWAYS CLOSED.
-      // The everyday browser is visible while an agent works: the search walks at most three pages in one background tab (foreground on the direct-CDP fallback, which cannot order one) and closes it on every exit path; what remains is one structured answer.
+
+
       const withDeadline = <T>(promise: Promise<T>, ms: number, what: string): Promise<T> => {
         let timer: ReturnType<typeof setTimeout> | undefined;
         const clock = new Promise<never>((_resolve, reject) => {
@@ -408,24 +408,24 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
         tabId = String(isObject(opened) ? opened.id ?? '' : '');
         if (!tabId) throw new Error('the search tab could not be confirmed; the browser may be asleep - check status - and the open may have happened without this process hearing back; tabs shows whether a Bing tab is sitting there.');
         const searchDriver = await deps.driverFor(tabId, { background: true });
-        // THE TAB IS ASKED WHERE IT IS BEFORE IT IS READ.
-        // A background tab at about:blank reports zero rows and zero changes, which is the most still a page can be, so the old wait reported "settled" immediately and the Bing read ran before Bing loaded - every search answered count: 0.
-        // Waiting for the url to carry bing.com/search closes the race, and a page that never reaches it is refused by name instead of answered with silence.
+
+
+
         if (typeof searchDriver.waitForUrl === 'function') {
           const loaded = (await searchDriver.waitForUrl({ contains: 'bing.com/search', timeoutMs: 8000 }).catch(() => null)) as { found?: unknown } | null;
           if (!loaded || loaded.found !== true) {
             throw new Error('the search tab did not reach Bing within 8 seconds; the everyday browser may throttle or discard background tabs - open a visible Bing search or retry');
           }
         }
-        // THE WAIT IS ON THE PAGE, NOT ON A STILL FRAME.
-        // A background tab at about:blank reports zero rows and zero changes, which is the most still a page can be, so a stillness pass answered before Bing had rendered and the read came back with count: 0.
-        // The poll asks the page how many characters of text it actually carries; a page that never reaches them is refused by name, not answered with silence.
+
+
+
         const rawBudget = Number(args.timeoutMs ?? 10000);
         const contentBudgetMs = Number.isFinite(rawBudget) ? Math.min(30000, Math.max(1000, rawBudget)) : 10000;
         if (typeof searchDriver.pageState === 'function') {
           const contentDeadline = Date.now() + contentBudgetMs;
           for (;;) {
-            // A meter refusal or any hard page error is propagated as it is: an agent whose budget is spent must read the reason, not a timer's.
+
             const probe = (await searchDriver.pageState().catch((error: unknown) => { throw error; })) as { textChars?: unknown; title?: unknown } | null;
             const chars = Number(probe?.textChars ?? 0);
             if (Number.isFinite(chars) && chars >= 500) break;
@@ -524,9 +524,9 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
     case 'browser_press_key':
       return deps.afterAction(driver, await driver.key(args.key, args.modifiers ?? []));
     case 'browser_type_text': {
-      // THE FIELD IS NAMED BEFORE THE TEXT IS SENT.
-      // Text typed into whatever happens to hold focus lands on a button, on nothing, or on the wrong box - and the answer "typed 5 characters" says nothing about where they went.
-      // So a target is resolved and clicked first, and the answer says which target it typed into.
+
+
+
       const target = await resolveTypeTarget(driver, args);
       const typed = await (args.atEnd === true ? driver.append(args.text) : driver.type(args.text));
       return deps.afterAction(driver, {
@@ -673,7 +673,7 @@ export async function runBrowserAction(name: string, args: JsonRecord, deps: Bro
         return asText(await detectGate(driver as unknown as import('./gates.js').GateDriver));
       }
       if (action === 'wait') {
-        // The drive's verbs accept unknown arguments; the gate driver's narrow surface is the same object at runtime.
+
         const out = await waitForGateClear(driver as unknown as import('./gates.js').GateDriver, {
           timeoutMs: budgetOf(args.timeoutMs, 30000, 300000),
           intervalMs: gapOf(args.intervalMs, 500, 50)

@@ -1,4 +1,4 @@
-// decisions.json -> D35, D36, D37 (no eyebrows, h1 first, commas not middle dots)
+
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';

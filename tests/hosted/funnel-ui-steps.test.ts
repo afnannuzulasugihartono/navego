@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: funnel-ui-steps - the three UI steps the site already sends must reach the funnel table.
-// @state: 5 integration locks; skipped unless NAVEGO_TEST_DATABASE_URL points at a disposable database with the migrations applied.
-// @dependencies: node:test, node:assert/strict, pg.
 
-// The site already posts ui.click, ui.scroll and ui.dwell with label, depth and seconds in meta.
-// opera_funnel_record drops every name outside its closed whitelist, so those rows never land and the decision point stays invisible.
-// These assertions drive the real function: the whitelist, the meta passthrough, the closed-list guard and the dedupe have to hold together.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

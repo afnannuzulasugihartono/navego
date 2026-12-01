@@ -1,61 +1,61 @@
-// @last-edited: 2026-10-26 UTC+7.
-// @title: billing — what a delivery is worth, and how an invoice proves it.
-// @state: the price of a unit, the amount of an invoice, the two signatures that make a payment claim true, the provider order id an attempt carries, and the one rule that says whether a payment link is still payable.
-// @dependencies: node:crypto.
 
-// THE MONEY IS DATA AND NOT CODE.
-// The unit that is sold is the delivered client-month, and its price changes between a pilot, a market and a country.
-// So the price lives in a table, and this module only knows how to read it: one rule that turns a list of deliveries into an amount, and two rules that decide whether a payment claim is worth believing.
 
-// THE AMOUNT IS COMPUTED FROM THE DELIVERIES, NOT STORED.
-// An invoice that says "Rp 25.000" and lists nothing cannot be checked by the person paying it.
-// An invoice that carries the deliveries it charges for can be checked line by line, and a delivery that was not made is not charged: the rule is that only what the proof says was delivered is priced.
 
-// A LINE WITH NO PRICE IS NOT CHARGED AND NOT HIDDEN.
-// A delivery of a kind that has no price yet is real work, and silently dropping it would be a lie; pricing it at zero would be a discount nobody agreed to.
-// So it comes back as an unpriced line, and the invoice says so.
 
-// THE INVOICE IS DERIVED FROM THE MANIFEST AND NOT FROM A TYPED LIST.
-// A list typed by hand is a claim; the manifest is a record, and it already holds one row per delivered client-month with the file, the bytes and the page count.
-// So the invoice takes those rows and gives each one a line, and it refuses the whole request when a row has no client or when one client-month appears twice: a bill that quietly drops a month, or charges it twice, is worse than a bill that was never sent.
 
-// THE TOKEN IS AN HMAC AND NOT A RANDOM STRING.
-// A random token has to be looked up, which means the server has to trust its own storage.
-// An HMAC over the invoice id carries the same authority in the link itself: the server can tell a token it made from a token somebody guessed, without a lookup.
 
-// THE NOTIFICATION SIGNATURE IS OVER THE ORDER, NOT THE WHOLE BODY.
-// The provider computes a signature over the order id, the status code and the gross amount with the server key.
-// Checking exactly those three fields means a tampered body cannot pass, and a different amount cannot pass.
 
-// ONLY A SETTLED STATUS COUNTS AS PAID.
-// A provider sends many notifications for one order, and most of them are not the payment.
-// Only the settled one means the money moved, and the invoice is marked paid from that one.
-// Midtrans spells that status "settlement", and a card payment arrives as "capture" only when the fraud check accepted it, so both spellings are handled and neither is guessed at.
 
-// THE COMPARISON DOES NOT USE Buffer.
-// The same rules run in the edge function, where Node's Buffer does not exist: the first deploy built invoices fine and then answered "Buffer is not defined" to every customer who opened one.
-// Comparing two hex strings character by character costs nothing and runs everywhere, and it still takes the same time whether the first character is wrong or the last one is.
 
-// A SMALL INVOICE OFFERS ONLY QRIS.
-// Midtrans charges a percentage for QRIS and a fixed fee for a virtual account (Rp 4.000) or a card (Rp 2.000 plus a percentage).
-// On a Rp 10.000 invoice the fixed fee is 40% of the money, so offering every method would let the customer choose to hand the margin to the bank.
-// QRIS is the one method with no fixed fee, and it is accepted by every Indonesian bank and e-wallet app, so below Rp 100.000 the checkout opens straight into QRIS.
-// Above it, a fixed fee is small enough that choice is worth more than the fee, and the provider's own list is used.
 
-// THE PROVIDER GETS ITS OWN ORDER ID.
-// Midtrans accepts only letters, digits and dash, underscore, tilde and dot in an order id, and refuses the whole transaction on any other character.
-// The invoice id is "<customer>:<period>" and a customer name has spaces, so the id that a person reads cannot be the id the provider is given.
-// The provider id is derived from the invoice id, the amount and the currency: it is stable for an unchanged invoice, it changes when the amount changes, and it is always legal.
 
-// A RETRY HAS ITS OWN ORDER ID.
-// One invoice may need more than one payable transaction: a link runs out, or the customer asks for a new one after the first attempt was closed.
-// The provider refuses a second charge under an order id it already knows, and a notification names the attempt, so from the second attempt on the number is part of the hash input.
-// The first attempt keeps the id it has always had, because an invoice that never retried must not change the id under a link already in a customer's hands.
 
-// THE PROVIDER AMOUNT IS NOT THE LEDGER AMOUNT.
-// The ledger stores cents, because a price can have a fractional unit; Midtrans charges whole rupiah, because the rupiah has no subunit in a card transaction.
-// Sending 500000 for a Rp 5.000 invoice would ask the customer for Rp 500.000, so the conversion happens at the provider boundary in both directions: out to the charge, and back from the notification before it is compared.
-// A notification for Rp 500.000 therefore cannot close a Rp 5.000 invoice.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 import { createHash, createHmac } from 'node:crypto';
 
@@ -141,18 +141,18 @@ export function providerOrderId(invoiceId: unknown, amountCents: unknown, curren
     .digest('hex')
     .slice(0, 10);
   const readableRaw = String(invoiceId || '').replace(/[^A-Za-z0-9._~-]+/g, '-').slice(0, 36);
-  // A LOOP AND NOT /^[-.]+|[-.]+$/ FOR THE EDGE STRIP.
-  // The alternation is the shape flagged for variable-length backtracking on hostile strings; two one-pass scans trim the ends without that shape.
+
+
   let readable = readableRaw;
   while (readable.startsWith('-') || readable.startsWith('.')) readable = readable.slice(1);
   while (readable.endsWith('-') || readable.endsWith('.')) readable = readable.slice(0, -1);
   return `oa-${stamp}-${readable}`.slice(0, 50);
 }
 
-// THE LINK'S LIFE IS ONE CONSTANT AND NOT A NUMBER IN TWO PLACES.
-// The provider is asked for a 24-hour link and the page promises the same 24 hours; two numbers would drift apart and the page would either promise time it does not have or hide a link that still works.
-// Midtrans accepts a duration from minutes to seven days, so a day is inside the range, and it accepts the unit in the singular or the plural.
-// The deadline is computed from this constant instead of read back from the provider, because the charge answer carries no expiry field and the clock starts when the charge is created.
+
+
+
+
 
 export const PAY_LINK_EXPIRY = Object.freeze({ unit: 'hour', duration: 24 });
 
@@ -164,10 +164,10 @@ export function payLinkDeadline(now: number = Date.now()): string {
   return new Date((Number.isFinite(start) ? start : Date.now()) + step * PAY_LINK_EXPIRY.duration).toISOString();
 }
 
-// ONE RULE DECIDES WHAT A LINK IS.
-// The page, the create path and the refresh action all have to answer the same question about the same row, and three answers would disagree the day one of them moved.
-// So the state is computed here from the link and its deadline: nothing to pay, a deadline nobody knows, a deadline still ahead, or one that has passed.
-// A deadline that cannot be parsed is "unknown" rather than "expired": an honest page shows the link and says it does not know when it stops working.
+
+
+
+
 
 export function payLinkState(invoice: unknown, now: number = Date.now()): 'none' | 'unknown' | 'live' | 'expired' {
   if (!invoice) return 'none';
@@ -182,13 +182,13 @@ export function payLinkState(invoice: unknown, now: number = Date.now()): 'none'
 
 export const SNAP_QRIS_ONLY_BELOW_CENTS = 10_000_000;
 
-// THE RAIL IS A PARAMETER AND NOT A SECOND FUNCTION.
-// The default stays the fee-based choice for callers that do not ask; a caller that asks chooses what the buyer picked, and the rest of the flow cannot tell the two apart.
+
+
 
 export function snapPaymentMethods(amountCents: unknown, currency = 'IDR', rail?: string): { chargeable: boolean; enabled: string[] | null; why: string } {
   const amount = Number(amountCents);
   const wanted = String(rail || '').trim().toLowerCase();
-  // An explicit rail is the buyer's choice, so it overrides the fee-based default: a card is allowed below the QRIS-only threshold, and QRIS is allowed above it.
+
   if (wanted === 'card') {
     return { chargeable: true, enabled: ['credit_card'], why: 'the buyer chose a card; the fee rides along' };
   }
@@ -215,16 +215,16 @@ export function snapPaymentMethods(amountCents: unknown, currency = 'IDR', rail?
   return { chargeable: true, enabled: null, why: 'the amount can carry a fixed fee, so the provider lists the methods' };
 }
 
-// THE SNAP REQUEST IS A FUNCTION AND NOT AN INLINE FETCH.
-// The one step nobody had driven was the request itself, and the reason was that it was a fetch inside a Deno handler, so no test could reach it.
-// Building the request here means the shape - the legal order id, the whole rupiah, the QRIS-only list, the Basic header - is checkable against a provider that is stood up in a test, and only the network call stays in the function.
-// The provider is still Midtrans and the URL is still theirs: the function decides nothing this module did not decide first.
 
-// THE ENVIRONMENT IS NAMED AND NOT GUESSED FROM THE KEY.
-// Midtrans serves sandbox and production on different hosts and each refuses the other's key.
-// The first version read the environment from the key's prefix, and a key that did not belong to the host it was sent to was turned away with 401 and no charge.
-// The prefix does name the environment today - sandbox keys start SB-Mid-server-, production keys Mid-server- - but a host inferred from a string the provider controls breaks silently the day the format changes, and the failure looks like a bad key.
-// So the environment is stated, and the refusal log names the host that was used so a mismatch is visible instead of silent.
+
+
+
+
+
+
+
+
+
 
 const SNAP_PRODUCTION_URL = 'https://app.midtrans.com/snap/v1/transactions';
 
@@ -237,10 +237,10 @@ export function snapUrlFor(environment: unknown): string {
   return SNAP_ENVIRONMENTS[String(environment || 'production')] ?? SNAP_PRODUCTION_URL;
 }
 
-// THE EXPIRY IS PASSED IN AND NOT INVENTED HERE.
-// The page has to print the moment the link stops working, and the provider has to stop it at that moment.
-// So the caller passes one expiry - the same constant the stored deadline is computed from - and this function only carries it in the body.
-// A request without one keeps the provider's own default, which is what an invoice written before a stored deadline already has.
+
+
+
+
 
 export function snapChargeRequest(args: { orderId: unknown; amountCents: unknown; currency?: string; customerId?: unknown; enabled?: string[] | null; serverKey?: unknown; environment?: unknown; expiry?: unknown }): { url: string; method: string; headers: Record<string, string>; body: string } | null {
   const orderId = String(args.orderId ?? '');
@@ -268,11 +268,11 @@ export function snapChargeRequest(args: { orderId: unknown; amountCents: unknown
   };
 }
 
-// A REFUSED SIGNATURE ASKS THE PROVIDER INSTEAD OF ENDING THE CONVERSATION.
-// A signature that does not match has two causes that look identical from the body: it was not signed by the provider, or it was signed with a different secret than the one stored here.
-// Measured live on 2026-10-26: real notifications arrived from the provider's own user agent, carried signature_key and the right amount, and every one was refused, with nothing in the body able to say which cause it was.
-// The provider records the transaction and will say what happened to it, over the same key the charge already used, so the answer to a refused signature is a question, not a rejection.
-// A forged body cannot pass this: the provider answers about its own transaction, never about the claim in the request.
+
+
+
+
+
 
 const SNAP_STATUS: Record<string, string> = Object.freeze({
   production: 'https://api.midtrans.com/v2',
@@ -304,21 +304,21 @@ export function snapStatusRequest(args: { orderId: unknown; serverKey?: unknown;
   };
 }
 
-// A 404 HIDES INSIDE A 200.
-// Midtrans documents this endpoint as answering 200 with a body whose status_code is 404 and whose status_message is "Transaction doesn't exist.".
-// Measured live on 2026-10-26: a live Snap transaction answered exactly that through the status endpoint while its payment page still showed a pending QRIS.
-// The HTTP status therefore cannot say whether the transaction exists, and a caller that trusts only it refuses to close an attempt that is not there to close.
-// A missing transaction is nothing to close: a charge with this key cannot open a payable link for an order the provider does not know, so treating it as closed cannot leave a second payable transaction behind.
+
+
+
+
+
 
 export function providerSaysMissing(payload: unknown): boolean {
   if (!payload || typeof payload !== 'object') return false;
   return String((payload as Record<string, unknown>).status_code || '') === '404';
 }
 
-// A RETRY ASKS THE PROVIDER TO EXPIRE THE OLD ATTEMPT.
-// A customer who asks for a second link has said the first one is not the one they will pay, and two payable transactions for one invoice is how somebody pays twice.
-// The provider accepts an expire call while the transaction is still pending, and answers with that transaction's own status, so the answer says whether the first attempt is dead.
-// The path sits beside the status path on the host the stated environment names; only POST is accepted there, and the key never travels in the URL.
+
+
+
+
 
 export function snapExpireRequest(args: { orderId: unknown; serverKey?: unknown; environment?: unknown }): { url: string; method: string; headers: Record<string, string> } | null {
   const orderId = String(args.orderId ?? '');
@@ -335,10 +335,10 @@ export function snapExpireRequest(args: { orderId: unknown; serverKey?: unknown;
   };
 }
 
-// THE SETTLEMENT ANSWER CARRIES HOW THE MONEY CAME.
-// "Paid" is the fact the invoice needs, and it is also the least an operator can be told: a QRIS settlement, a card capture and a transfer are different evidence.
-// The provider names the method and the transaction in every answer, so both are carried back and stored when the invoice closes.
-// An absent field is an empty string rather than undefined, so a caller never has to tell "missing" from "not read".
+
+
+
+
 
 export function providerSettlement(payload: unknown): { settled: boolean; status: string; grossAmount: string; paymentType: string; transactionId: string } {
   if (!payload || typeof payload !== 'object') return { settled: false, status: '', grossAmount: '', paymentType: '', transactionId: '' };
@@ -355,9 +355,9 @@ export function providerSettlement(payload: unknown): { settled: boolean; status
   };
 }
 
-// THE REDIRECT IS READ BY ONE RULE.
-// The provider answers with a redirect_url and a token, and either one missing means the charge was not opened even though the HTTP status said otherwise.
-// One function decides what a good answer is, so the function cannot accept a 200 that carries no way to pay.
+
+
+
 
 export function snapRedirect(response: unknown): { payUrl: string; token: string } | null {
   if (!response || typeof response !== 'object') return null;
@@ -396,9 +396,9 @@ export function linesFromDeliveries(deliveries: unknown, kind: string = 'stateme
   return { lines, refused };
 }
 
-// A TRANSFER IS THE FIRST ROAD AND NOT A SPECIAL CASE.
-// The first customer pays before a provider account exists, and an invoice that cannot record that money is a page that lies.
-// So a transfer follows the same rules the provider does: only an open invoice, only the amount it says, and a note that names who confirmed it, because the ledger has to be checkable a year later.
+
+
+
 
 export function manualSettlement(invoice: Record<string, unknown> | null | undefined, args: { amountCents?: number | null; note?: string } = {}): { ok: boolean; why?: string } {
   if (!invoice) return { ok: false, why: 'no invoice to settle' };
@@ -415,15 +415,15 @@ export function manualSettlement(invoice: Record<string, unknown> | null | undef
 }
 
 
-// THE FIELD IS signature_key AND NOT signature.
-// Midtrans names the field signature_key, and the first version of this rule read notification.signature instead.
-// Measured live: a sandbox payment settled, Midtrans said PAID, and the invoice stayed open, because the signature it sent arrived in a field this code did not read and the comparison was made against nothing.
-// A notification is the only way an invoice becomes paid, so a field name that does not match the provider's contract is a payment that silently never lands.
-// The alias is accepted because the value still has to match the signature; the field name is not the secret.
 
-// THE SHAPE OF A STORED SECRET IS MEASURED AND ITS VALUE IS NOT.
-// A paste artifact is invisible: a length that is one too long, or a character outside the alphabet a provider key uses, says what no amount of staring at a masked field can.
-// The shape is a count and a boolean, so it can be written to a log without putting any part of the key there.
+
+
+
+
+
+
+
+
 
 export function secretShape(secret: unknown): string {
   const raw = secret === undefined || secret === null ? '' : String(secret);
@@ -432,12 +432,12 @@ export function secretShape(secret: unknown): string {
   return `${raw.length} chars, prefix ${prefix}, ${outside} outside the key alphabet`;
 }
 
-// THE SIGNATURE IS A HASH AND NOT AN HMAC.
-// Midtrans documents signature_key as SHA512(order_id + status_code + gross_amount + ServerKey): the key is appended to the string and the whole thing is hashed in one pass.
-// The first version used the key as an HMAC secret, which produces a different value for every notification and can never match one.
-// Measured live on 2026-10-26: four sandbox payments settled and every notification was refused, while the same key opened the charge and answered the status question.
-// That combination is what a wrong formula looks like, because a wrong key cannot open a charge.
-// The test agreed with the code because it was written from the same belief, so the vector below was produced by another implementation and the retired rule is asserted to fail.
+
+
+
+
+
+
 
 export function providerSignature(notification: Record<string, unknown> | null | undefined, serverKey: unknown): string {
   if (!notification || !serverKey) return '';
@@ -448,11 +448,11 @@ export function providerSignature(notification: Record<string, unknown> | null |
   return createHash('sha512').update(`${orderId}${statusCode}${grossAmount}${serverKey}`).digest('hex');
 }
 
-// A LONG DIGIT RUN IS NOT RESTORED FROM THE NUMBER IT ARRIVED AS.
-// The provider JSON-encodes every field as a string except a digest of only digits, which it sends bare and JSON.parse reads as a double: 15 to 16 significant digits where the digest has 128, so the tail is lost.
-// Measured live on 2026-11-03: a "still pending" for a QRIS charge carried its signature as a number, was refused, and the invoice stayed open while the provider had nothing to correct.
-// Refusing is the right answer for a bare long number: nothing can prove it was the provider's digest, and one accepted proves nothing about the next.
-// A short run of digits is a digest the code base value already carries — the pinned vector begins with 4 digits — and that same text is still compared.
+
+
+
+
+
 
 export function notificationSignatureValid(notification: Record<string, unknown> | null | undefined, serverKey: unknown): boolean {
   if (!notification || !serverKey) return false;
@@ -461,15 +461,15 @@ export function notificationSignatureValid(notification: Record<string, unknown>
   return sameText(providerSignature(notification, serverKey), String(given));
 }
 
-// THE ANSWER TO A NOTIFICATION IS NOT THE PAYMENT RESULT.
-// The provider reads a non-2xx answer as "not delivered" and sends the same body again.
-// So the status code answers one question — did this endpoint receive and understand it — while the body says whether money moved.
-// Measured live: a correctly signed "still pending" answered 400, and the provider's history showed it as undelivered beside a real rejection, which buried the rejection.
-// A body the function cannot act on and a human should look at still answers no.
 
-// A CLOSED INVOICE IS NOT CLOSED AGAIN.
-// The provider repeats itself, so the same settlement arrives more than once and a late notification can follow the one that closed the invoice.
-// The moment money landed is evidence: a second notification may confirm it, never move it.
+
+
+
+
+
+
+
+
 
 export function needsClosing(invoice: { status?: string; paid_at?: string | null } | null | undefined): boolean {
   if (!invoice) return false;

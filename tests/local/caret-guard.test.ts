@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-27 UTC+7.
-// @title: caret-guard — the gate that keeps a read from moving a user's caret, and the verdict that says so when it did.
-// @state: the gate as a table, and the restore verdict on the case the measurement proved impossible.
-// @dependencies: node:test, node:assert/strict, ../local/caret-guard.js, ../local/read-strategy.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -40,9 +40,9 @@ test('a canvas caret that is not in the DOM cannot be promised back', () => {
   assert.ok(String(verdict.why).length > 0);
 });
 
-// THE OFFSET ALONE IS NOT ENOUGH TO SAY A CARET IS BACK.
-// Every node of the same length answers with the same offset, so a caret that moved to a different node of the same length would be reported as restored.
-// Measured on a real page while writing the verdict: two adjacent paragraphs of equal length hold the same anchorOffset, and only the path to the host tells them apart.
+
+
+
 
 test('a DOM selection with a real position is restorable', () => {
   const mark = rememberedState({ rangeCount: 1, collapsed: true, anchorOffset: 42, hostTextLength: 300, hostPath: '0/3/2:1' });
@@ -64,7 +64,7 @@ test('a caret that moved to another node of the same length is reported as moved
 });
 
 test('the guard remembers a position and reports it back', async () => {
-  // The fake evaluate walks the frames the expression names, so the expression itself is what is under test rather than a stubbed answer.
+
   const evaluate = async () => ({
     frame: 0,
     hostPath: '0/3/2:1',

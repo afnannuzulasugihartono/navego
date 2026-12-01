@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: worker-error-capture.test — the worker's own faults reach the logger, without a worker.
-// @state: the two listeners, the message each carries, and the report Chrome keeps.
-// @dependencies: node:test, strict, ../extension/worker/error-capture.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the landing first screen states the real starting price from one source.
-// @state: failing until the landing cost line and the JSON-LD offer share one constant.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/index.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

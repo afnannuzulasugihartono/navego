@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: tool-schema - the runtime validator every tool call passes before its branch reads an argument.
-// @state: pure and total; it either returns the argument bag or throws one message that names the tool, the path and the value.
-// @dependencies: ./types.js.
+
+
+
+
 
 import type { JsonRecord } from './types.js';
 
-// decisions.json -> local-tool-schema-01
+
 
 export interface ArgumentSchema {
   type?: string | string[];

@@ -1,4 +1,4 @@
-// decisions.json -> site-checkout-intent-03 The sign-in link can open in a new tab, so the plan a buyer picked must live in browser-local storage, not in the tab that opened the link.
+
 
 type StorageLike = {
   getItem: (key: string) => string | null;

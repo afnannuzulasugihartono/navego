@@ -1,18 +1,18 @@
-// @last-edited: 2026-11-11 UTC+7.
-// @title: self-update - the build the server serves, and the files it writes over the reader's own folder.
-// @state: the version the server serves, the entries of the build, and the write that puts them in place.
-// @dependencies: zip-read, endpoints.
 
-// THE LOGIC LIVES IN LIB AND NOT IN THE WORKER.
-// The part that decides what is written and what is refused is the part that must be provable, and lib/ is the part Node can read without a browser.
-// The chrome.* parts - the alarm, the folder permission, the restart - live in the worker beside them.
 
-// THE BUILD IS CHECKED BEFORE IT IS WRITTEN.
-// The folder is the reader's own installation, so a wrong file there breaks their browser until they notice.
-// The build is therefore read first, and it is only written when it carries this extension's name and a version higher than the running one.
 
-// THE PATHS ARE CHECKED.
-// The folder handle is the reader's, but the bytes that name the paths are the server's, and a path that walks out of the folder would write where nobody asked it to.
+
+
+
+
+
+
+
+
+
+
+
+
 
 import { readZip } from './zip-read.js';
 import { UPDATE_BASE_URL } from './endpoints.js';
@@ -40,10 +40,10 @@ export const newerThan = (installed: string | undefined, served: string | undefi
   return false;
 };
 
-// THE VERSION COMES FROM THE BUILD, NOT FROM THE HEALTH PAGE.
-// The update service's /health answers for the legacy extension id by design, and a caller that reads its version as "what this extension should run" asks the wrong endpoint and is told 1.0.1 forever - which is why an update that looked wired up never happened.
-// The served version of this extension rides on the build itself: a HEAD on the archive carries it in a header, and the archive is one call away when the header cannot be read.
-// A caller that cannot learn the version therefore does the read that decides anyway, and the write stays refused unless the manifest inside the build says it is this product and it is newer.
+
+
+
+
 
 const NO_STORE_HEAD = { method: 'HEAD', cache: 'no-store' as const };
 const NO_STORE = { method: 'GET', cache: 'no-store' as const };
@@ -88,7 +88,7 @@ async function writeBuild(folder: BuildFolderHandle, entries: ReadonlyArray<{ na
     }
     const handle = await place.getFileHandle(fileName, { create: true });
     const writable = await handle.createWritable();
-    // THE COPY: entry.bytes may wrap a SharedArrayBuffer, and only a plain ArrayBuffer satisfies FileSystemWriteChunkType.
+
     const payload = new Uint8Array(entry.bytes.length);
     payload.set(entry.bytes);
     await writable.write(payload);
@@ -97,9 +97,9 @@ async function writeBuild(folder: BuildFolderHandle, entries: ReadonlyArray<{ na
   return true;
 }
 
-// THE NAMES AN INSTALL MAY CARRY.
-// The zip this build serves is named Navego, and an install that shipped under the predecessor product's name verifies the download against the name it was shipped as.
-// Without the old name in this list those installs refuse every folder-apply and are stranded on the browser updater, so the predecessor's name is carried here on purpose and nowhere else in the tree.
+
+
+
 
 const ACCEPTED_MANIFEST_NAMES = ['Navego', 'Opera Agent'];
 
@@ -113,7 +113,7 @@ export async function applyBuild({ folder, installedVersion, fetchImpl = fetch }
   const response = await fetchImpl(`${UPDATE_BASE_URL}/download/navego.zip`, NO_STORE);
   if (!response.ok) return { ok: false, reason: 'download-failed' };
   const entries = await readZip(new Uint8Array(await response.arrayBuffer()));
-  // The bytes it writes over the folder are still required to carry a version, and the browser CRX road never consulted this name at all.
+
   const manifest = manifestOf(entries);
   if (!manifest || !ACCEPTED_MANIFEST_NAMES.includes(String(manifest.name ?? ''))) return { ok: false, reason: 'not-ours' };
   if (!newerThan(installedVersion, String(manifest.version ?? ''))) {

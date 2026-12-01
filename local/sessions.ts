@@ -1,20 +1,20 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: sessions — one cached driver per tab, and the tab the agent touches comes forward.
-// @state: keyed cache, adapter shape, front-on-switch (background for a tab the caller owns outright).
-// @dependencies: none.
 
-// THIS FILE EXISTS
 
-// The MCP server speaks in driver verbs and the CDP session speaks in primitives; this is the only place the two are joined per tab, and it is separate from the entry point so the joining is testable without a browser behind it.
 
-// each tab gets its own session and keeps it.
-// A single shared session that re-points at whichever page the browser lists first is how a latency run once typed into an unrelated document.
-// Naming the tab removes that, and caching the session removes the websocket handshake from every later call.
 
-// the touched tab comes forward.
-// The person watching has sixty tabs and the agent works one of them; bringing it forward on the first touch of each tab is the cheapest possible "the agent is here" sign.
-// Only the switch fronts, never every call, so a long drive on one tab never yanks the screen twice.
-// A tab that refuses still gets driven: the indicator must not break the drive.
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export function findOn(page: JsonRecord, query: unknown) {
   return page.evaluate(`(() => {
@@ -32,10 +32,10 @@ export function findOn(page: JsonRecord, query: unknown) {
   })()`);
 }
 
-// EXACT MATCHES WIN OVER SUBSTRING ONES.
-// A submenu container carries the concatenated names of everything inside it, so a substring search for an item also matches its own container — and overlay-first ordering puts that container first.
-// Clicking it hits dead menu background instead of the row, which dismisses the menu and looks exactly like a missed click.
-// The exact row is tried first; the substring stays as the fallback it always was.
+
+
+
+
 
 import { guide } from './agent-guide.js';
 import { createFocusGuard } from './focus-guard.js';
@@ -43,28 +43,28 @@ import type { Driver, JsonRecord } from './types.js';
 
 const isRecord = (value: unknown): value is JsonRecord => typeof value === 'object' && value !== null && !Array.isArray(value);
 
-// THE RESULT IS ASSERTED RATHER THAN WIDENED.
-// A per-tab session carries the page verbs; opening and listing tabs belong to the entry point, and this adapter has never carried them.
-// The full Driver type names both, so the gap is asserted here and named, not papered over by adding verbs the session does not have.
 
-// THE CLICK'S OWN ANSWER IS PASSED THROUGH RATHER THAN REBUILT.
-// The row is what the caller asked for; the proof of what the click hit belongs to the click.
-// Rebuilding the answer here threw that proof away - measured live, a tap reported its row and its point while a dialog owned that point and took the click, and the answer could not say so.
-// Anything the click measured now travels with the row it was aimed at.
+
+
+
+
+
+
+
 
 export type SessionDriver = Omit<Driver, 'open' | 'tabs'>;
 
 export function asDriver(session: JsonRecord): SessionDriver {
-  // THE GUARD IS PER SESSION NOW.
-  // The machine read used to be one OS shell for the whole process.
-  // A CDP session can answer the same question in under a millisecond, so the guard is built over this session's window methods and the OS shell stays only as the fallback inside them.
+
+
+
   const focusGuard = createFocusGuard({
     read: () => session.windowState(),
     focus: (match) => session.focusWindow(match)
   });
 
-  // THE READ'S OPTIONS ARE THE READ'S. This adapter used to call session.read() with nothing, so consent, the character cap and the selector a caller passed were dropped here - the same loss the entry-point wrapper had.
-  // A session is the object every local tool drives, so an option dropped here is dropped for every read on the local road.
+
+
   return {
     read: (options?: unknown) => session.read(options),
     surfaceProfile: () => session.surfaceProfile(),
@@ -138,15 +138,15 @@ export function createSessionStore({ openSession, port, browserId, viaBridge = n
     const { url: targetUrl, targetId: named, background, ...rest } = options;
     const key = targetUrl ?? named ?? '';
     if (!sessions.has(key)) {
-      // The full Driver also names open and tabs, which belong to the entry point rather than one tab; the map is where the two shapes meet.
+
       const session = await openSession({ port, id: browserId, launch: false, tabUrl: targetUrl ?? null, targetId: named ?? null, viaBridge, ...rest });
       sessions.set(key, asDriver(session) as unknown as Driver);
     }
     const driver = sessions.get(key);
     if (!driver) throw new Error(`the session for ${String(key)} was not opened`);
-    // A SEARCH OPENS ITS TAB WITHOUT FRONTING IT.
-    // The local search opens and closes its own background tab in one call, and bringing that tab forward for its brief life is the one focus jump the caller did not ask for.
-    // The tab is closed before the answer returns, so no window is left in a state the person did not choose; everything else keeps the front-on-switch rule.
+
+
+
     if (background !== true && key !== fronted) {
       fronted = key;
       await driver.front().catch(() => null);

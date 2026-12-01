@@ -1,9 +1,9 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: consent-banner.test - the cookie bar is a compact bar, not a sheet over the first screen.
-// @state: the copy shares the row with the buttons on a wide screen, the small screen stacks tighter, and the facts stay.
-// @dependencies: node:test, strict, node:fs.
 
-// The bar was a fixed sheet that covered the bottom 141 px of a 1440 px first screen and 192 px of a 390 px one, so it hid the price on /harga and the five-run proof on /.
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

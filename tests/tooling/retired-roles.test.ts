@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: retired roles - no agent role files, role gates or peer-lane config remain.
-// @state: failing before the role system is removed, passing after the cleanup.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

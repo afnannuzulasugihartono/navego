@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: checkout-feedback.test - a plan click answers where the buyer is looking.
-// @state: sign-in, pending, warning and quiet states each produce one message for the clicked plan.
-// @dependencies: node:test, strict, ../../site/app/lib/checkout-feedback.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

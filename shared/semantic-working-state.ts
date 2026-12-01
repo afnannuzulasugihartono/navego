@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: semantic-working-state — the working state of the semantic engine, kept between observations.
-// @state: the entities, the views and the change classifications it holds, with the bounds on each.
-// @dependencies: node:crypto, canonical-order.
+
+
+
+
 
 import { createHash } from 'node:crypto';
 import { codeUnitCompare } from './canonical-order.js';

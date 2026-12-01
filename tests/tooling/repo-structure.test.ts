@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: repo structure - no lane-prefixed artifacts remain and proof files follow one date convention.
-// @state: failing before the lane folders are removed, passing after the naming cleanup.
-// @dependencies: node:test, node:assert, node:child_process.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

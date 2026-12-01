@@ -1,40 +1,40 @@
-// @last-edited: 2026-10-15 UTC+7.
-// @title: menu-tree — what an app can do, read from the page's own menu markup.
-// @state: four node states, branch disclosure, path walking with a failure report.
-// @dependencies: ./types.js.
+
+
+
+
 
 import type { AxRow } from './types.js';
 
-// THIS FILE EXISTS
 
-// An agent that cannot see what an application can do, guesses.
-// Guessing at a menu is expensive in a way guessing at text is not: a menu item that is not there costs a click that dismisses whatever was open, and the next click lands somewhere else — measured live on this product's own author, where a menu row resolved and clicked a second later landed on the button underneath it.
 
-// FOUR STATES AND NOT TWO.
-// "Visible" and "absent" is the shape that makes a tree lie: an item one hover away is reported as not there, and the agent concludes the application cannot do it.
-// So a node is a leaf, a branch, disabled, or unrevealed — and unrevealed carries how it would be revealed, so an agent knows the difference between "this app has no such command" and "one hover away".
 
-// THE DOCUMENT IS NOT A MENU.
-// Google Docs renders the document's own headings as role=menuitem, so a walk that trusts roles alone descends into the document: measured live, a menu probe on an open Docs menu returned "BAB I PENDAHULUAN" and every paragraph as menu items.
-// The reader here walks only what hangs off a menubar or a menu that a menu item owns, and a branch that grows into document text is reported as refused rather than walked to the end of the document.
+
+
+
+
+
+
+
+
+
 
 const MENU_LIMIT = 200;
 
-// THE REACH IS 360 AND NOT "ADJACENT".
-// A submenu sits beside its parent's menu, not beside its own item: measured on Google Docs, the item is 320 pixels wide, so its submenu opens a full item-width away from the item's right edge and never overlaps it.
-// A rule that measures from the item alone misses every submenu; the number is a reach, and a miss here costs a wrong answer about what an application can do.
 
-// THE ROUNDS ARE CAPPED.
-// A round that changes nothing ends the walk; this cap is what ends a page that keeps opening menus into itself.
+
+
+
+
+
 
 const MENU_ROUNDS = 8;
 
 const SUBMENU_REACH_PX = 360;
 
-// THE ARROW AND NOT A CLICK.
-// A submenu opens on hover in most applications and on click in some, and clicking to find out costs the menu: the click lands on an item and runs it.
-// Hover opens a submenu without activating anything, so it is the first thing tried, always.
-// The pointer also has to leave the parent and come back — measured live, a submenu that would not open did open once the pointer was sent away first, because the menu had never seen it arrive from outside.
+
+
+
+
 
 const MENU_TREE_EXPRESSION = `(() => {
   const LIMIT = __LIMIT__;
@@ -212,9 +212,9 @@ const MENU_TREE_EXPRESSION = `(() => {
   return rows;
 })()`;
 
-// THE REACH IS INTERPOLATED RATHER THAN NAMED INSIDE.
-// The expression runs in the page, where a module constant does not exist: it came back `SUBMENU_REACH_PX is not defined` and the tree answered with an empty list, which reads exactly like "this menu has no children".
-// A value the page needs has to be written into the expression.
+
+
+
 
 export function menuTreeExpression(limit?: unknown) {
   const asked = limit === undefined || limit === null ? 200 : Number(limit);
@@ -225,9 +225,9 @@ export function menuTreeExpression(limit?: unknown) {
     .replace('__ROUNDS__', String(MENU_ROUNDS));
 }
 
-// THE STATE IS DECIDED HERE AND NOT IN THE CALLER.
-// Three facts decide a node's state and all three are in the page: whether it has a popup, whether it is disabled, and whether it has been rendered at all.
-// Deciding them in one place is what keeps an unrevealed item from being reported as absent — the one way a menu tree can lie to an agent that is trying to learn what an app does.
+
+
+
 
 export function stateOf(node: AxRow) {
   if (node.disabled) return 'disabled';
@@ -236,9 +236,9 @@ export function stateOf(node: AxRow) {
   return 'leaf';
 }
 
-// A NODE CARRIES HOW IT WOULD BE REVEALED.
-// An agent that knows a command exists but not how to reach it can still choose: hover the parent, click the parent, or use the application's own menu search.
-// Naming the three is the difference between a dead end and a decision.
+
+
+
 
 export function revealOf(node: AxRow) {
   if (node.branch && !node.expanded) return 'hover the parent, then read the children';
@@ -246,16 +246,16 @@ export function revealOf(node: AxRow) {
   return 'the children are open';
 }
 
-// SIMILARITY IS A LEVENSON GAP AND NOT A SCORE.
-// When a path fails, the most useful thing an agent can be handed is the nearest thing that exists: the difference in letters between what was asked for and what is really there.
-// "Upload from computer" against "Upload" is one word of difference; against "Break" it is many, and the agent should not be shown that one first.
+
+
+
 
 export function distanceBetween(wanted: unknown, offered: unknown): number {
   const a = String(wanted ?? '').toLowerCase();
   const b = String(offered ?? '').toLowerCase();
   const rows = a.length + 1;
   const cols = b.length + 1;
-  // Every index here is bounded by rows and cols, and the matrix is created locally above; the cost cells that the inner loop reads are all written before they are read.
+
   const cost: number[][] = Array.from({ length: rows }, () => new Array<number>(cols).fill(0));
   const cell = (row: number, col: number) => cost[row]?.[col] ?? 0;
   for (let i = 0; i < rows; i += 1) { const row = cost[i]; if (row !== undefined) row[0] = i; }
@@ -274,13 +274,13 @@ export function distanceBetween(wanted: unknown, offered: unknown): number {
   return lastRow[cols - 1] ?? 0;
 }
 
-// THE WALKER REPORTS THE LEVEL IT BROKE ON.
-// A message like "Upload from computer is not in the menu" sends an agent back to guessing.
-// A message like "the path broke at Insert, and Insert has: Image, Table, Bookmark" hands it a map and lets it choose the next move without a single further click.
 
-// A NAME THAT BEGINS WITH THE ASKED-FOR WORD WINS OVER LETTER COUNT.
-// "Upload" is six edits from "Break" and thirteen from "Upload from computer", so distance alone hands back the wrong row first — and the wrong row here is the one that costs a click.
-// A name that starts with the caller's word is that word with more detail on it, and it wins whatever the count says.
+
+
+
+
+
+
 
 export function nearestNames(wanted: unknown, offered: Iterable<unknown>, count = 3): unknown[] {
   const ask = String(wanted ?? '').toLowerCase();

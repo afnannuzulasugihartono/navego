@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-05 UTC+7.
-// @title: local-gates - a page that asks for a sign-in or a captcha is named, waited for, and never answered with a secret the agent read.
-// @state: the gate classifier, the wait, the sign-in from a credential file, and the opt-in captcha solver.
-// @dependencies: node:test, strict, node:fs, node:os, node:path, ../local/gates.js, ../local/captcha-solver.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,9 +19,9 @@ import {
 } from '../../local/gates.js';
 import { solverSettings, solveImageCaptcha, captchaAllowed } from '../../local/captcha-solver.js';
 
-// THE FAKE PAGE IS A LIST OF FACTS AND NOT A PAGE.
-// The gate probe reads the page once and hands back facts; a test that answered with a fake DOM would only prove the fake DOM answers.
-// So the fake is the list of facts a page can hold, and every test says which page it is.
+
+
+
 
 function facts(overrides = {}) {
   return {
@@ -236,9 +236,9 @@ test('a one-time code is refused before anything is typed', async () => {
   assert.equal(driver.calls.filter((call: any) => call[0] === 'type').length, 0, 'nothing was typed');
 });
 
-// A GET FORM IS REFUSED.
-// Measured live on 2026-11-05: the sign-in form submitted by GET, so the password came back in the address of the page the agent was on - in the answer, in the history, in the server log, and in the referrer of every later request.
-// A secret that travels in a URL is a secret that leaks, so the agent refuses to type into a form that puts it there.
+
+
+
 
 test('a sign-in into a form that submits by GET is refused before anything is typed', async () => {
   const file = credentialFile([{ domain: 'contoh.co.id', username: 'budi@example.com', password: 'rahasia123' }]);

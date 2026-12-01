@@ -1,7 +1,7 @@
-// @last-edited: 2026-12-01 UTC+7.
-// @title: navego-call - one tool, one answer, one exit: the command shape an agent runs like gh and cf.
-// @state: argument parsing, the request writer, the reply reader, and the non-zero exits a shell depends on.
-// @dependencies: node:test, strict, node:fs, node:os, node:path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

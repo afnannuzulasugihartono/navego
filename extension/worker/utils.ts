@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: utils — storage access, tab mutation retry and time helpers.
-// @state: owns STORAGE_KEYS and connectionState; every module that reads pair status imports these from here, and getConfig migrates a stale bridge URL in storage.
-// @dependencies: log, endpoints.
+
+
+
+
 
 import { log } from '../lib/log.js';
 import { DEFAULT_BRIDGE_URL, normalizeBridgeUrl } from '../lib/endpoints.js';
@@ -49,8 +49,8 @@ export function randomToken() {
   return [...bytes].map((b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-// The worker persists the compatibility rewrite so the installed device leaves the stale deployment once.
-// decisions.json -> extension-bridge-url-migration-01
+
+
 
 export async function getConfig() {
   const cfg = await chrome.storage.local.get(STORAGE_KEYS);

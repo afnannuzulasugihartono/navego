@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: predecessor-name - the predecessor product's name survives only where a reason says it must.
-// @state: the files allowed to keep the old name, each with the reason, and the gate that refuses it everywhere else.
-// @dependencies: node:test, strict, node:fs, node:child_process.
 
-// The product was called Opera Agent before it was called Navego, and a name that lingers in a live surface is a name a reader cannot tell apart from the product.
-// The history keeps its words because history is what happened, and the compatibility list keeps the one old name that an install from that era verifies its download against.
-// Everything else is refused here, so the tree cannot drift back into two names.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,11 +16,11 @@ import { fileURLToPath } from 'node:url';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));
 
-// The predecessor's name in every spelling it ever had in the tree.
+
 
 const OLD_NAME = /opera[\s_-]*agent/i;
 
-// The files that may name it, each for one reason.
+
 
 const ALLOWED_FILES: Array<{ path: string; why: string }> = [
   { path: 'hosted/migrations/', why: 'the applied history creates the predecessor schemas and calls its endpoints, and the rename migration is what moved them' },

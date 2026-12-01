@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-05 UTC+7.
-// @title: documents — a paper is planned on disk with tables, images and graphs, and a plan that cannot be checked is refused.
-// @state: JSON in, a docplan with blocks and a figure ledger out, the recheck that catches an edited number, and the Word file the plan becomes.
-// @dependencies: node:fs, node:path, ./office/docx.js.
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -38,7 +38,7 @@ function asArray(value: unknown): unknown[] {
   return Array.isArray(value) ? value : [];
 }
 
-// One graph point as both sides of the comparison hold it.
+
 
 interface GraphPoint {
   label?: unknown;
@@ -291,7 +291,7 @@ export function verifyDocument({ document, doc }: { document?: JsonRecord; doc?:
   const mismatches: JsonRecord[] = [];
   const sections = Array.isArray(doc.sections) ? doc.sections : [];
 
-  // The count comes from the source, not from the artifact: a plan that dropped a figure cannot hide behind a totals line it also dropped.
+
   const expectedGraphs = sections.reduce((count: number, section) => count + (Array.isArray(section.graphs) ? section.graphs.length : 0), 0);
   if (document.figures.length !== expectedGraphs) {
     mismatches.push({ id: null, expected: expectedGraphs, actual: document.figures.length, why: 'the document does not carry every graph its source defines' });
@@ -338,8 +338,8 @@ export function verifyDocument({ document, doc }: { document?: JsonRecord; doc?:
   return { ok: mismatches.length === 0, checked: document.figures.length, mismatches };
 }
 
-// THE SOURCE IS READ ONCE AND BY ONE HELPER.
-// A plan on disk and a Word file from the same plan must refuse the same broken paper the same way, and one helper is where that promise is kept.
+
+
 
 function readPaperSource(source: unknown, toolName: string) {
   if (source === null || source === undefined || String(source).trim() === '') {
@@ -387,12 +387,12 @@ export function documentFromFile({ source, out = null }: { source?: unknown; out
   return { source: from, out: outPath, verified, document: built };
 }
 
-// THE WORD FILE IS WRITTEN FROM THE PLAN AND NOT FROM THE PAPER.
-// The plan is what the recheck just read, so a number that the check would refuse cannot reach the file.
-// The paper is read again only to find the bytes of an image.
 
-// AN IMAGE THAT IS NOT ON THIS DISK IS NAMED INSTEAD OF EMBEDDED.
-// A paper that points at a file the reader cannot open reads as a broken paper, so the file carries the picture's own words where the picture was.
+
+
+
+
+
 
 const IMAGE_EXTENSIONS = new Set(['png', 'jpg', 'jpeg']);
 

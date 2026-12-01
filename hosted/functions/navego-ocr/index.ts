@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: navego-ocr — one image in, its text out.
-// @state: the endpoint the read reaches when neither ax/dom nor a canvas selection mirror could answer; a device token or a user Bearer authenticates; nothing is stored and nothing echoes the image back.
-// @dependencies: edge-runtime, supabase-js, cors, request-body.
+
+
+
+
 
 import "@supabase/edge-runtime";
 import { createClient } from "@supabase/supabase-js";
@@ -77,7 +77,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return json(req, { ok: false, error: "ocr is not configured" }, 503);
   }
 
-  // decisions.json -> hosted-request-body-01
+
   const parsed = await readJsonObject(req);
   if (!parsed.ok) {
     return json(req, { ok: false, error: "body must be JSON" }, 400);

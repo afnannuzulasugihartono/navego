@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: task-contract - the one task shape the graded worker accepts.
-// @state: failing before the validator exists, passing after it is implemented.
-// @dependencies: none at runtime; tests/tooling/task-contract.test.ts pins the contract.
 
-// A task names one surface and the result a person can see or call.
-// The grader reads that result, not the agent's transcript.
+
+
+
+
+
+
 
 export type Surface = 'website' | 'extension' | 'mcp-server' | 'local-cli' | 'hosted-function' | 'shared-core';
 

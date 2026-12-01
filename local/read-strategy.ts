@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: read-strategy — which read to attempt first, decided from evidence rather than from a site name.
-// @state: the harm classes, the strategy names, and one pure function that turns a surface profile into an ordered ladder.
-// @dependencies: none.
+
+
+
+
 
 export const HARM_NONE = 'none';
 export const HARM_CARET_MOVE = 'caret-move';
@@ -48,9 +48,9 @@ const VISION_STEP = {
   why: 'a picture is the last read that still asks nothing of the page'
 };
 
-// decisions.json -> local-read-strategy-01
 
-// The first step that returns text ends the read, so the mirror has to lead for it to run at all.
+
+
 
 export function readLadder(profile: SurfaceProfile = {}): ReadStep[] {
   const canvas = profile.canvas === true;

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: bridge-body-cap.test — the bridge reads a body of unknown length without trusting the header.
-// @state: the chunked body is measured, not assumed, and the cap refuses the body that is too large.
-// @dependencies: node:test, strict, node:fs, node:module, node:vm, request-body.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -18,16 +18,16 @@ import { gateVerdict } from '../../hosted/functions/navego-bridge/plan-gate.ts';
 const source = stripTypeScriptTypes(readFileSync(new URL('../../hosted/functions/navego-bridge/index.ts', import.meta.url), 'utf8')
   .replace(/^import .*;\r?\n/gm, ''));
 
-// THE PROCESS GETS A Deno AND THESE TWO.
-// required-env is the real module the edge bundle uses, not a stand-in; it reads Deno from its own closure, which is this process.
-// The bundle demands the same two vars the deploy demands; everything else unset, so the CORS default path runs.
+
+
+
 
 process.env.SUPABASE_URL ??= 'test';
 process.env.SUPABASE_SERVICE_ROLE_KEY ??= 'test';
 Object.assign(globalThis, { Deno: { env: { get: (key: string) => process.env[key] } } });
 
-// The upgrade path is stripped out of the harness source so a body test cannot be dragged into socket territory, and is supplied here instead.
-// The real symbols are used rather than a stand-in: a fake upgrade detector would pass these tests while the production one still hijacked a normal POST.
+
+
 
 const bodySource = source.replace(/^\/\/ WHY the socket is checked[\s\S]*?^Deno\.serve\(\(req: Request\) => \{/m, 'Deno.serve((req: Request) => {');
 

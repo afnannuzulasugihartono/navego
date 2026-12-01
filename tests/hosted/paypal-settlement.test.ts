@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-25 UTC+7.
-// @title: paypal-settlement.test - one PayPal order is one sale and one plan activation.
-// @state: the settlement table is unique, RLS is closed, the three RPCs claim and activate an order under a lock, and the revenue event is written once.
-// @dependencies: node:test, strict, node:fs.
 
-// The money path needs a database claim, not an application-side hopeful insert.
-// Two requests can carry the same PayPal order: the buyer returns from PayPal while the verified webhook arrives.
-// One order may therefore create two rows, and two activations would extend the plan twice.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-05 00:20 UTC+7.
-// @title: goal-plan-request — the prompt that asks a model for a device-executed plan.
-// @state: The prompt names the allowlist, the refusal path and the page facts, and bounds its own size.
-// @dependencies: test, assert, goal-plan, reactive-vm-contract.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: reactive-vm — the reactive VM's program: what may be written, and what it evaluates to.
-// @state: the program validator, the expression evaluator, and the limits a program must fit in.
-// @dependencies: digest.
+
+
+
+
 
 import { canonicalJson, digestCanonical } from './digest.js';
 import { makeGuards, ReactiveVmError, type Guards } from './reactive-vm-core.js';
@@ -31,8 +31,8 @@ const REACTIVE_VM_LIMITS = Object.freeze({
   runDeadlineMs: 300000,
 });
 
-// WHY A GUARD FACTORY AND NOT A LIBRARY OF NINETY EXPORTS.
-// The collect, control-flow and host modules used to carry these helpers verbatim; the factory hands each module the exact same guards with its own default code, and the semantics stay byte-identical.
+
+
 
 const guards = makeGuards('INVALID_SCHEMA');
 const fail: Guards['fail'] = guards.fail;

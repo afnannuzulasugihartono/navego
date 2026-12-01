@@ -1,14 +1,14 @@
-// @last-edited: 2026-10-04 18:25 UTC+7.
-// @title: popup-events — opener attribution and the bounded background popup log.
-// @state: exports recordPopup, popupsSince and resolvePopupOpener; events key by openerTabId, keep 8 per opener, and an in-flight tab claims misattributed popups.
-// @dependencies: none.
 
-// Popup and redirect follow-through: pure policy helpers for the background popup log.
-// NO DOM and NO chrome dependency: the host supplies tab-creation facts, so the engine stays deterministic and testable in Node (pattern of lib/action-pipeline.js).
 
-// Semantics locked by tests/extension/timeout-retry-popup-parity.test.ts:
-// - events are keyed by openerTabId and bounded per opener (8 kept)
-// - popupsSince filters by timestamp (events at or after sinceMs)
+
+
+
+
+
+
+
+
+
 
 export const POPUP_LOG_LIMIT = 8;
 

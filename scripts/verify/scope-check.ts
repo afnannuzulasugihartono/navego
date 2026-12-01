@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-10 UTC+7.
-// @title: scope-check — a brief declares the files it may touch; this counts what actually moved.
-// @state: reads the Files block of an SDD brief and reports which committed paths were never declared.
-// @dependencies: node:fs, node:path, node:child_process, node:url.
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';

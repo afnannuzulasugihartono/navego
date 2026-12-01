@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: doctor-verdict - a fresh machine and a lapsed session are told to sign in before either is blamed for a stale extension.
-// @state: no login or no device file turns a meter refusal into auth-and-pair advice; a lapsed cloud session with nothing to renew it is no login; a signed-in paired machine still gets the stale-extension advice.
-// @dependencies: node:test, strict, node:fs, node:os, node:path, ../../local/doctor.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -22,7 +22,7 @@ function homeWithDevice(): string {
   return home;
 }
 
-// The login writes the expiry with the token, and the runtime treats a file without one as no session at all.
+
 
 function homeWithLogin(): string {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'navego-doctor-login-'));
@@ -31,7 +31,7 @@ function homeWithLogin(): string {
   return home;
 }
 
-// A machine that carries a token file of its own, so the session under test is the only thing that changes.
+
 
 function homeWithToken(token: Record<string, unknown>): string {
   const home = fs.mkdtempSync(path.join(os.tmpdir(), 'navego-doctor-token-'));

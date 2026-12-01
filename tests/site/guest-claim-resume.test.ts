@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 WIB.
-// @title: guest claim resume - a paid guest order can be claimed from an ordinary visit.
-// @state: failing before the pricing page exposes the pending order, passing after it.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/harga.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

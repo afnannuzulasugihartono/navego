@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: page-map — the rules that name an element and page it out, with no DOM in sight.
-// @state: the seventeen classes in rule order, the field each class adds, the projection, and the pull.
-// @dependencies: none.
+
+
+
+
 
 (() => {
   'use strict';
@@ -44,7 +44,7 @@
   const PAGE_MAP_SIDE_MIN = 24;
   const ACTIONABLE_CLASSES = Object.freeze(['button', 'choice', 'input', 'select', 'link', 'media', 'iframe']);
 
-  // The field a class adds on top of the projection's common ones; `role` is common, so a class never repeats it.
+
 
   const CLASS_FIELDS: Readonly<Record<string, readonly string[]>> = Object.freeze({
     button: Object.freeze([]),
@@ -75,7 +75,7 @@
     'logicalId', 'stableKey'
   ]);
 
-  // The rules run in this order, so the first one that matches is the class; a class may own more than one rule.
+
 
   const RULES = Object.freeze([
     Object.freeze({ class: 'button', tags: ['button'] }),

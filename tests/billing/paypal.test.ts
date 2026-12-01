@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-18 UTC+7.
-// @title: paypal.test — the two HTTP doors to PayPal, pinned before a real account rides them.
-// @state: the environment is env-driven (sandbox default, live via PAYPAL_ENV), the token request is refused without credentials, an order carries the exact amount and custom id, and a webhook is trusted only when PayPal's own verifier says SUCCESS.
-// @dependencies: node:test, strict, ../hosted/functions/_shared/paypal.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

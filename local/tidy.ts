@@ -1,14 +1,14 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: tidy - the shape a model reads: the answer first, the transport gone.
-// @state: the envelope rules, the tab fields, the bridge fields, and one flag that returns the raw envelope.
-// The one shared source, both roads bundle it.
-// @dependencies: none.
 
-// No tool accepts a command id, a run id or a timing block, so a model can never spend them.
+
+
+
+
+
+
 
 const TRANSPORT_KEYS = ["commandId", "runId", "timing"];
 
-// Browser window chrome, not the page the caller asked about.
+
 
 const TAB_KEYS = ["muted", "pinned", "audible", "windowId"];
 
@@ -61,7 +61,7 @@ export function tidyForAi(value: unknown): Json {
     out[key] = item;
   }
 
-  // The answer sits one level down in the envelope; opening it puts the answer at the top.
+
   const result = out.result;
   if (isObject(result)) {
     delete out.result;

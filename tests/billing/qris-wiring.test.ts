@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-04 UTC+7.
-// @title: qris-wiring — the dynamic QRIS rail is env-gated, and the static payload never sits in the tree.
-// @state: the function reads the rail from env, derives the payload at render time, and the qris-self branch writes a local order id instead of a provider link.
-// @dependencies: node:test, node:assert/strict, node:fs.
 
-// THE WIRING IS PINNED AS TEXT.
-// The rail choice is a deploy decision, and a refactor that hardcodes midtrans would silently send every rupiah invoice back to Snap - the exact regression the owner reported.
-// The payload secret must not appear in the tree, so the grep below is the guard, not a review habit.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -86,7 +86,7 @@ test('the public price list is served before any token check and returns only ac
 
 test('the detector matches only qris-self invoices, for any customer', () => {
   assert.match(fn, /\.eq\("provider", "qris-self"\)/, 'a Midtrans invoice is closed by its signed notification, not by the feed');
-  assert.match(fn, /AtmoRouter included/, 'the match is by amount and customer, not by a customer list');
+  assert.match(fn, /matchOpenInvoices\(/, 'the match is by amount and customer, not by a customer list');
 });
 
 test('the detector never spends one transaction twice', () => {

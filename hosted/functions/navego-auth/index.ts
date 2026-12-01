@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: navego-auth — the OAuth configuration the site and the extension read.
-// @state: the public config the consent page needs, and the CORS answer every edge function gives.
-// @dependencies: edge-runtime.
+
+
+
+
 
 import "@supabase/edge-runtime";
 import { CORS_DEFAULT_ORIGINS, resolveAllowedOrigin } from "../_shared/cors.ts";

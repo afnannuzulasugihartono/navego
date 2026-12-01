@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: surface grader - the final artifact decides, not the worker's message.
-// @state: failing before grade-website.ts exists, passing after the graders are implemented.
-// @dependencies: node:test, node:assert, ../../scripts/dev/agent-fleet/task-contract.ts, ../../scripts/dev/agent-fleet/grade-website.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

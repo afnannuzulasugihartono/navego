@@ -1,25 +1,25 @@
-// @last-edited: 2026-10-11 UTC+7.
-// @title: cdp — a minimal Chrome DevTools Protocol client whose transport is injected.
-// @state: correlates replies by id, rejects CDP errors, dispatches events, and refuses to send once closed.
-// @dependencies: none.
 
-// A CDP client is a request/response multiplexer over one socket.
-// Chrome keys every reply on the id that was sent, so matching by id is the only correct rule: matching by arrival order breaks the moment two commands are in flight, which is exactly what driving a page does.
 
-// The transport is injected rather than opened here.
-// That is what makes this testable without a browser installed, which in turn means the concurrency rule is checked on every machine that runs the suite rather than only on one that happens to have Chrome.
-// The real socket lives in transport.js.
 
-// Nothing in this file knows about Navego.
-// It speaks CDP and nothing else, so it stays small enough to read in one sitting.
+
+
+
+
+
+
+
+
+
+
+
 
 const CLOSED = 'CDP client is closed';
 
-// The result object a CDP method resolves with.
-// Only the fields the local road reads are named; the rest of a method's answer is reachable through the index signature.
 
-// A method result is the envelope CDP sends: the remote object for an evaluation, the bytes for a capture, the node for a describe.
-// Only the fields the local road reads are named; every other answer is reachable through the index signature.
+
+
+
+
 
 export interface CdpRemoteObject {
   value?: unknown;
@@ -61,7 +61,7 @@ export function createCdpClient(transport: CdpTransport) {
   let nextId = 0;
   let closed = false;
 
-  // A malformed frame from the debugging socket must not kill the server.
+
   const dispatch = (raw: unknown) => {
     let message: CdpMessage;
     try {
@@ -80,7 +80,7 @@ export function createCdpClient(transport: CdpTransport) {
         failure.data = message.error.data;
         settle.reject(failure);
       } else {
-        // CDP resolves every method with a result object; a method that sends none is answered with an empty one.
+
         const result = message.result;
         settle.resolve(typeof result === 'object' && result !== null ? (result as CdpResult) : {});
       }

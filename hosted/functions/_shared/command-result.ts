@@ -1,11 +1,11 @@
-// @last-edited: 2026-10-14 UTC+7.
-// @title: command-result - one verdict over a workflow command outcome, transport and device.
-// @state: commandFailure null-or-failure; runner fails fast on it, continueOnError opts out.
-// @dependencies: none.
 
-// one helper for two levels.
-// The runner used to judge a command by its transport envelope alone, so a burst that failed in-page - recorded transport-ok with { ok: false } inside - walked every workflow past the miss.
-// A read or find carries no ok field at all, so only an explicit false fails; anything else passes through untouched.
+
+
+
+
+
+
+
 
 interface UnknownError {
   code?: unknown;

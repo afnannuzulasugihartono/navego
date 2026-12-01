@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: FAQ matches the checkout that actually ships - no account wall, and a claim path when a plan is not active.
-// @state: failing while the FAQ still asks for an account to buy, passing after it is corrected.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/faq.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

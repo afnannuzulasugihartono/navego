@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-10 UTC+7.
-// @title: task-bar - the suite witnesses, the objective decides.
-// @state: the hub carries the task-shaped completion rule, so a green suite can never stand in for the job done.
-// @dependencies: node:test, node:assert, node:fs.
 
-// THIS GATE EXISTS: the owner's ruling - every job is tested by its job, never by the suite's green; a website means reading the structure, fixing the weakness and seeing the page; a bug fix means reproducing, fixing and driving the artefact.
-// A constitution nobody can edit silently is a gate; the hub is the file that carries the rule, so the rule is what this locks.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

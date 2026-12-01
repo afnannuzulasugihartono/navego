@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: capture-page — element and tab capture driven through the debugger.
-// @state: owns MAX_SCREENSHOT_BYTES and the tile ladder a full page falls back to when one image cannot be read; deliberately separate from capture.js — merging them would close the cycle capture -> private-tabs -> capture.
-// @dependencies: utils, tab-content, private-tabs, capture, protocol.
+
+
+
+
 
 import { clamp } from '../lib/protocol.js';
 import { RESULT_BUDGET_BYTES } from '../lib/serialize.js';

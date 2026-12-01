@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the /harga decision point states verifiable proof in two short sentences a scanner can catch.
-// @state: failing while the proof line above the buy grid still carries implementation jargon.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/harga.tsx, docs/proof/2026-11-27-engineer.md.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -14,9 +14,9 @@ const REPO = 'https://github.com/afnannuzulasugihartono/navego';
 const NPM = 'https://www.npmjs.com/package/navego';
 const NOTE = `${REPO}/blob/main/docs/proof/2026-11-27-engineer.md`;
 
-// The three artifacts already published on the homepage proof rail are reused at the decision point.
-// The npm version comes from the site's one VERSION clock, never a second literal a release would forget.
-// The two named defects were cut from the primary line, not retired: they stay reachable behind the note link.
+
+
+
 
 const proofLine = () => page.split('\n').find((line) => line.includes('Bukti yang bisa dicek:'))?.trim() ?? '';
 const plainWords = () => proofLine().replace(/<[^>]*>/g, '').trim();

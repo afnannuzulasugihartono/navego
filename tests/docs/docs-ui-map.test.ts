@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: docs-ui-map.test — every menu label workflows use resolves in the map.
-// @state: locks EN+ID coverage and verify selectors per path.
-// @dependencies: node:test, strict, node:fs, ../hosted/functions/_shared/docs-ui-map.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

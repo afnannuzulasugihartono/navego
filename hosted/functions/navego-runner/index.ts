@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: navego-runner — the runner: the edge that waits for one command to finish.
-// @state: the enqueue it makes, the command result it returns, and the CORS answer it gives.
-// @dependencies: edge-runtime, supabase-js, edge-log, request-body.
+
+
+
+
 
 import "@supabase/edge-runtime";
 import { createClient } from "@supabase/supabase-js";
@@ -669,7 +669,7 @@ async function handle(req: Request) {
   if (req.method !== "POST") return json({ ok: false, error: "POST required." }, 405);
 
   try {
-    // decisions.json -> hosted-request-body-01
+
     const parsed = await readJsonObject(req);
     if (!parsed.ok) {
       return json({ ok: false, error: "Invalid runner request." }, 400);

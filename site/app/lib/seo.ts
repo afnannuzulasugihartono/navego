@@ -1,8 +1,8 @@
-// @last-edited: 2026-11-28 UTC+7.
-// decisions.json -> site-canonical-01 (a rel="canonical" signal must be a link element)
-// @title: seo - the shared answer for link previews, social cards and the search engine.
-// @state: every route asks through this helper; nothing here is hand-typed twice.
-// @dependencies: none.
+
+
+
+
+
 
 const SITE = 'https://navego.pages.dev';
 const OG_IMAGE = `${SITE}/og-cover.png`;

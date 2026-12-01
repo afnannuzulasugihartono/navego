@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: bridge-plan-gate.test — refuse who cannot pay, name the plan when refusing, and let the firm through.
-// @state: paused plans cannot connect, the account profile quota overrides the bundled plan table, the quota refuses at the last command, the firm-only page keeps the firm, and everything else passes.
-// @dependencies: node:test, strict, ../hosted/functions/navego-bridge/plan-gate.ts, ../hosted/functions/_shared/plans.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -28,8 +28,8 @@ test('an account with no active plan cannot connect, and the refusal names the p
   assert.equal(handshakeVerdict(pilot).ok, true);
 });
 
-// THE QUOTA COMES FROM THE PROFILE, AND THE BUNDLED TABLE IS THE FALLBACK.
-// One table carries every case, so the rule is proven once and each row only names its own account.
+
+
 
 const QUOTA_CASES = [
   { name: 'a profile quota admits below its limit and refuses at it', profile: { plan: 'plan.usd-17', status: 'active', dailyQuota: 17000 }, quota: 17000 },

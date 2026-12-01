@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-18 UTC+7.
-// @title: paypal - order creation and webhook signature checking for the PayPal REST API.
-// @state: env-driven environment (sandbox default, live via PAYPAL_ENV=live), three operations exposed for the billing function, and one verifier PayPal itself signs.
-// @dependencies: edge runtime fetch.
 
-// THIS IS A MODULE AND NOT A STRING INSIDE navego-billing.
-// The HTTP surface here is small but the signature care is not: a wrong header, a stale transmission, a mismatched webhook id, or a timing-broken comparison are all ways to make a forged USD claim look like a real one.
-// One module houses one authority about how PayPal's endpoints answer so test harnesses can drive them and the rest does not re-implement token acquisition or the header names.
+
+
+
+
+
+
+
 
 export interface PaypalEnvironment {
   base: string;
@@ -15,9 +15,9 @@ export interface PaypalEnvironment {
   webhookId: string;
 }
 
-// globalThis AND NOT `Deno` OR `process` BY NAME.
-// This module runs in Deno (the edge function) and in Node (the test suite), and referencing either runtime's global directly makes the other's type-check fail.
-// Reading both through globalThis keeps one file that compiles in both and costs one cast.
+
+
+
 
 const processEnv = (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env;
 const denoEnv = (globalThis as { Deno?: { env?: { get(key: string): string | undefined } } }).Deno?.env;
@@ -151,7 +151,7 @@ export async function readPaypalOrder(env: PaypalEnvironment, orderId: string): 
   return await response.json() as Record<string, unknown>;
 }
 
-// A capture is a POST, never a GET for order details: an approved order that is never captured is not a sale, and the activation that follows it must not be claimed either.
+
 
 export async function capturePaypalOrder(env: PaypalEnvironment, orderId: string): Promise<Record<string, unknown>> {
   const token = await paypalAccessToken(env);
@@ -173,9 +173,9 @@ export interface PaypalSettlement {
   currency: string;
 }
 
-// A COMPLETED ORDER IS THE SALE.
-// An approved order is a promise to pay, and a capture response without a price is not money either.
-// decisions.json -> hosted-paypal-revenue-01
+
+
+
 
 export function settlementFromPaypalOrder(orderId: string, order: Record<string, unknown>): PaypalSettlement | null {
   if (!orderId || String(order.status ?? '').toUpperCase() !== 'COMPLETED') return null;

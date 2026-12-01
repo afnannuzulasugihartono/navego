@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: the first screen shows proof as one line, not four explanatory cards.
-// @state: failing while the four trust cards restate the lede, passing after the compact proof line.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

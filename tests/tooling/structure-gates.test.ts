@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-09 UTC+7.
-// @title: structure-gates — the split's rules are enforced, not remembered.
-// @state: chrome-free lib with one written exception, size ceilings, and a complete worker module set.
-// @dependencies: node:test, strict, node:fs/promises.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -36,9 +36,9 @@ function chromeCodeLines(text: any) {
   return hits;
 }
 
-// WHY THE SCAN READS SOURCES, NOT EMITS.
-// The migration emits beside the sources, with the CR line endings of the compiler, and a .js beside a .ts is an artefact, not the source.
-// The gates below read the .ts the author wrote.
+
+
+
 
 const CHROME_FREE_EXCEPTIONS = new Set(['debugger-session.ts']);
 

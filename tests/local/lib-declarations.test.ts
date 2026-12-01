@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: lib-declarations - the .d.ts stubs for the generated copies match the copies' exports, or the suite says so.
-// @state: every name the library copies export is named in its declaration file; nothing claims a name that is not there.
-// @dependencies: node:test, assert, fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

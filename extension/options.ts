@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-09 UTC+7.
-// @title: options — MV3 runtime.
-// @state: Indonesian copy; bridge URL, log level, and model settings.
-// @dependencies: endpoints, options-store, error-messages, protocol.
+
+
+
+
 
 import { DEFAULT_BRIDGE_URL } from './lib/endpoints.js';
 import { loadOptions, saveBridgeUrl, saveLogLevel, saveModelEndpoint, saveModelName, MODEL_PROVIDERS } from './lib/options-store.js';
@@ -9,7 +9,7 @@ import { userErrorMessage } from './lib/error-messages.js';
 import { PROTOCOL_VERSION } from './lib/protocol.js';
 import { isRecord } from './lib/guards.js';
 
-// The page ships every id below in options.html; a missing or mis-typed element is a broken build, so refuse loudly instead of crashing on a null access later.
+
 
 const $ = <T extends HTMLElement>(id: string, ctor: new () => T): T => {
   const element = document.getElementById(id);

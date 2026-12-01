@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: env-validation — the hosted functions validate the environment and request body before feeding typed code.
-// @state: the hosted functions read their required environment through requiredEnv before feeding typed code; navego-billing's request body is an object before any action reads it.
-// @dependencies: node:test, strict, node:fs, node:path, node:url.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

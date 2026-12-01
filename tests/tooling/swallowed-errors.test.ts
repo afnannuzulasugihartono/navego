@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-20 UTC+7.
-// @title: swallowed-errors - every failure the product ignores is named, counted and frozen.
-// @state: the known sites in tests/tooling/swallowed-errors.lock, one line each with the reason the failure is ignored.
-// @dependencies: node:test, strict, node:fs, node:path, node:child_process.
 
-// A caught-and-ignored failure is sometimes the right thing to do: a socket that is already closed, a recorder that already stopped, a stylesheet the page does not let us read.
-// What is not acceptable is doing it silently, where the next reader cannot tell a deliberate choice from an oversight.
-// So every empty catch in product code is listed here with the reason it exists, and the list can only shrink.
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -24,8 +24,8 @@ interface Site {
   reason: string;
 }
 
-// The key is the code the catch belongs to, not its line number: a line number moves with every edit above it, a statement does not.
-// The enclosing function is part of the key because one file can guard the same statement in two places.
+
+
 
 const enclosingName = (lines: string[], index: number): string => {
   for (let i = index; i >= 0; i -= 1) {

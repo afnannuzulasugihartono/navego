@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 UTC+7.
-// @title: canonical link test - Google needs a link element, not a meta element.
-// @state: failing before the seoMeta fix, passing after it.
-// @dependencies: node:test, node:assert, site/app/lib/seo.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

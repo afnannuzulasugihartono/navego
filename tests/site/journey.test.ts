@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: journey — the paths a real person takes through the site hold their promises.
-// @state: the return path keeps its intent, a failed read is not an empty list, and the plan answers the shape the server sends.
-// @dependencies: node:test, ../../site/app/lib/auth.ts, ../../site/app/lib/dashboardApi.ts, ../../site/worker/_worker.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

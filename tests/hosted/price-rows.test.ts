@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-24 UTC+7.
-// @title: price-rows — the deployed price list must name every kind the code can invoice.
-// @state: the restore migration carries the wallet top-up price, and the public price list served to the invoice page carries no unpriced kind.
-// @dependencies: node:test, node:assert/strict, node:fs.
 
-// THE LEAK THIS FILE CLOSES: the wallet migration priced its top-up, but a deployed database without that insert produced a Rp 0 invoice — a buyer with an open QR and nothing to pay.
-// The pin has two teeth: the migration text exists and names the kind at the tested price, and the served price list exposes the same kinds the billing function can invoice, so page and invoice cannot disagree again.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -26,8 +26,8 @@ test('the restore migration prices the wallet top-up at the tested amount', () =
 });
 
 test('every kind the invoice page prices is one the billing function can quote', () => {
-  // The public list is what the deposit handler reads; the fixture in tests/billing/wallet-quote.test.ts is what the quote arithmetic tests.
-  // Their kind sets must agree, or a kind is sellable on one side and unpriced on the other.
+
+
   const wallet = readFileSync(path.join(root, 'hosted/functions/_shared/wallet.ts'), 'utf8');
   assert.match(wallet, /DEPOSIT_KIND = 'wallet\.deposit'/, 'the deposit kind is the one the migration prices');
   const quote = readFileSync(path.join(root, 'tests/billing/wallet-quote.test.ts'), 'utf8');

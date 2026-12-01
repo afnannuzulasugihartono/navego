@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-09 UTC+7.
-// @title: extension-source — the bundle order keeps every slice anchor valid.
-// @state: pins background.ts as the first FILES entry and the bundle's byte-identical prefix - a claim that survives a second file.
-// @dependencies: node:test, strict, node:fs/promises, helpers/extension-source.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-18 UTC+7.
-// @title: region.test - the two pricing bands, pinned so a region cannot drift into the wrong one.
-// @state: the premium band is exactly the owner's cohort, everything else is affordable, and a bad country code answers null, never a coin toss.
-// @dependencies: node:test, strict, ../../site/app/lib/region.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

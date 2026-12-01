@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-24 UTC+7.
-// @title: conversion - the page answers why a visitor should try, trust and buy Navego.
-// @state: plan periods are explicit, downloadable proof is real, onboarding uses npx, and an English route is deployed.
-// @dependencies: node:test, strict, fs, path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

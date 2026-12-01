@@ -25,7 +25,7 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function Root() {
-  // Every route reports the page it opened, once per session: the funnel starts where the visitor arrived.
+
   const location = useLocation();
   useEffect(() => {
     trackView(location.pathname);

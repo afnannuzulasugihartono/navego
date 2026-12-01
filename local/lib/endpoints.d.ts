@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: endpoints — the deployment truth, imported by the local stdio server, exported as plain constants.
-// @state: compiles against the generated endpoints copy; names mirror extension/lib/endpoints.js exactly.
-// @dependencies: none.
+
+
+
+
 
 export const SUPABASE_PROJECT_REF: string;
 export const DEFAULT_BRIDGE_URL: string;

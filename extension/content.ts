@@ -1,17 +1,17 @@
-// @last-edited: 2026-11-08 UTC+7.
-// @title: content — the content script: the page half of every browser primitive.
-// @state: marks documentElement so a page can detect the extension, even when the document is not ready yet; page.action_state reports expired, detached or unresolvable for a ref that cannot act; view=map scans every meaningful element into seventeen classes with document coordinates, cached until the page mutates.
-// @dependencies: none.
 
-// WHY THIS MAY NOT IMPORT.
-// The manifest loads content.js as a classic script before any other content module: an import statement is a SyntaxError at parse time, and it would take the whole page half with it.
-// The guard is a local copy of the same check lib/guards.ts owns.
+
+
+
+
+
+
+
 
 const isRecord = (value: unknown): value is Record<string, unknown> => typeof value === 'object' && value !== null && !Array.isArray(value);
 
-// WHY THIS FILE DECLARES ITS OWN PAYLOAD SHAPES.
-// The content script receives every payload from chrome messaging, where nothing is checked at the boundary.
-// These interfaces name the shapes the code already assumes, and the message handler accepts them as unknown before narrowing.
+
+
+
 
 declare global {
   interface Window {
@@ -204,11 +204,11 @@ interface ListenCaptureState {
   scheduleEnd?: (() => void) | undefined;
 }
 
-// WHY the page helpers degrade rather than throw.
-// A throw at module scope takes down every capability on the page at once: no read, no find, no click, nothing.
-// Observed live on a Google Docs tab after a reload, where the extension reported "Role reconcile runtime is unavailable" and the whole content script was gone from that document.
-// A missing helper is a missing feature, so it is recorded in semanticRuntime and the rest of the page keeps working.
-// Each helper then falls back to a shape that answers rather than one that throws: implicitRole returns an empty role, and the hover planner reports that it is off instead of breaking the call.
+
+
+
+
+
 
 (() => {
   'use strict';
@@ -315,7 +315,7 @@ interface ListenCaptureState {
     return String(value ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
   }
 
-  // WHY THE CLASS RANGES ARE MERGED: one character class, one pass, no alternation, no backtracking.
+
   const PUA_GLYPH_RE = /[\uE000-\uF8FF\u200B-\u200D\uFEFF]/g;
   function normalizeObservableText(value: unknown, max = 500): string {
     const text = clean(value, max + 40).replace(PUA_GLYPH_RE, ' ').replace(/\s+/g, ' ').trim();
@@ -727,9 +727,9 @@ interface ListenCaptureState {
     return `${(first >>> 0).toString(16).padStart(8, '0')}${(second >>> 0).toString(16).padStart(8, '0')}`;
   }
 
-  // WHY AN ELEMENT IS NAMED BY THE STRONGEST THING IT HAS.
-  // A key has to survive the page redrawing the same element, so it is built from what is most stable about it: a link's address, then its id, then what it says.
-  // The order is a ranking rather than a formula, and a reader checking that the ranking is right should not have to parse a ternary inside a ternary inside a template literal.
+
+
+
   function stableElementIdentity(el: Element): { stableKey: string; stableKeySource: string } {
     const tag = String(el.tagName || '').toLowerCase();
     const href = el instanceof HTMLAnchorElement ? clean(el.href, 1200) : '';
@@ -1125,7 +1125,7 @@ interface ListenCaptureState {
   const PAGE_MAP_TEXT_FREE = new Set(['region', 'form', 'table', 'list']);
   const PAGE_MAP_SENSITIVE_SURFACE = 'input,textarea,select,button,[contenteditable="true"],[contenteditable=""]';
 
-  // A container's own text repeats the text of everything inside it, so the map carries text where it says something new.
+
 
   function pageMapLabel(el: Element): string {
     return clean(el.getAttribute?.('aria-label'), 300)
@@ -2123,8 +2123,8 @@ interface ListenCaptureState {
     return settleScroll({ before, beforeMutationVersion, x: args.x, y: args.y, maxWaitMs: 600, stableRounds: 3 });
   }
 
-  // WHY A SCROLL POSITION IS SANITIZED RATHER THAN PASSED THROUGH.
-  // args comes from the bridge, where a value can be any string; scrollIntoView types the block/inline parameters as a closed union and the browser throws on anything else.
+
+
   const scrollPos = (value: unknown): ScrollLogicalPosition => (value === 'start' || value === 'nearest' || value === 'end' ? value : 'center');
 
   async function scroll(args: ContentArgs) {

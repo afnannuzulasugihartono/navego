@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: orchestrator - a task advances through gates and stops after three failures.
-// @state: failing before orchestrator.ts exists, passing after advance is implemented.
-// @dependencies: node:test, node:assert, ../../scripts/dev/agent-fleet/task-contract.ts, ../../scripts/dev/agent-fleet/orchestrator.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: ui-surface.test — the popup and the find results, as the person sees them.
-// @state: the controls that stay usable in a narrow panel, and the descriptors a candidate carries back.
-// @dependencies: node:test, strict, node:fs, promises.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: copy - the one voice every site surface imports.
-// @state: failing before copy.ts exists, passing after the canonical strings are defined.
-// @dependencies: tests/site/copy-single-source.test.ts.
 
-// One sentence per idea.
-// A route that needs the sentence imports it instead of restating it.
+
+
+
+
+
+
 
 export const COPY = {
   productLine: 'Agent AI di Chrome yang sudah masuk: satu perintah, satu berkas.',

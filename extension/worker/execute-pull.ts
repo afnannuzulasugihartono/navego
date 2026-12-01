@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-11 UTC+7.
-// @title: execute-pull — command execution, pairing and the device socket.
-// @state: owns WAKE_ALARM and socketClient; every statement here that runs at load time is listed in tests/extension/background-load.test.ts.
-// @dependencies: utils, tab-content, private-tabs, listen, action-focus, watch-registry, capture, serialize, background, log, protocol, options-store, model-client, external-origins, deadline-race, socket-client, socket-protocol, browser-id.
+
+
+
+
 
 import { log } from '../lib/log.js';
 import { browserFamily, deviceNameFor } from '../lib/browser-id.js';
@@ -100,8 +100,8 @@ async function pair(code: unknown) {
   const token = randomToken();
   const identity = await pairIdentity();
   const family = browserFamily();
-  // A DEVICE TAKES THE BROWSER'S NAME: a list of devices is how a person tells two browsers apart, and "opera-13" names neither of them.
-  // The browser's own family wins over the name this profile happens to have stored, so a browser paired under an older name is renamed by its next pairing.
+
+
   const wanted = deviceNameFor(family);
   const data = await fetchJson(cfg.bridgeUrl, {
     action: 'pair',
@@ -167,21 +167,21 @@ async function flushPendingCompletion(_cfg?: WorkerConfig | null) {
   if (sent) await chrome.storage.local.remove('pendingCompletion');
 }
 
-// the poll loop is gone.
-// It asked the bridge whether work existed, then asked again to report the result, and every action paid two round trips plus a blocking wait inside each.
-// Measured here, a six step burst spent 238 ms in the browser and 496 ms in transport.
-// One socket carries work down and completions back up, so nothing on the hot path asks a question.
 
-// there is no poll underneath to fall back to.
-// A quiet fallback would restore exactly the latency this replaces while looking perfectly healthy, which is worse than an outage because it is invisible.
 
-// a stored completion is only cleared once the frame is written.
-// A disconnect between finishing a command and reporting it would otherwise lose the result silently, and the caller would wait out its timeout for a device that had already finished.
-// Reconnecting is also the moment that owed completion is resent.
 
-// there is one way to start, and no generation counter.
-// The old loop was generation guarded so a restart could not fight an in-flight poll, and that guard lost a wake-up: bumping the generation made the in-flight loop exit without connecting and made its own reschedule refuse, so after a pairing nothing ever started.
-// A socket that owns its own reconnect needs no guard, only one true shape: no client, then start one.
+
+
+
+
+
+
+
+
+
+
+
+
 
 async function ensureSocket() {
   if (socketClient) return;
@@ -228,18 +228,18 @@ function restartSocket() {
   ensureSocket().catch((error) => { log.debug('SOCKET_START_FAILED', error instanceof Error ? error.message : String(error)); });
 }
 
-// the heartbeat no longer reports a connection status.
-// It used to, back when it was the poll loop's status writer as well as its keepalive, and it went on doing that job after the socket took ownership of it: every thirty seconds it stamped lastConnectedAt over the socket's own state, and a heartbeat that failed set the status to reconnecting while the socket was healthy and connected.
-// Observed live against the deployed bridge.
-// The heartbeat's job is to keep the device row's last_seen_at fresh, and that is all it does now.
+
+
+
+
 
 async function heartbeat() {
   const cfg = await getConfig();
   if (!cfg.paired || !cfg.deviceToken) return;
 
   try {
-    // THE HEARTBEAT NAMES THE BROWSER: the chip on the dashboard was written once, at pairing, and a browser that changed since then kept the old name.
-    // The heartbeat already comes every thirty seconds, so it is the honest place to say which browser this is.
+
+
     await fetchJson(cfg.bridgeUrl, {
       action: 'heartbeat',
       deviceName: cfg.deviceName,
@@ -273,9 +273,9 @@ async function localSelfTest() {
   };
 }
 
-// THE DASHBOARD SENDS THE CODE AS A MESSAGE AND NEVER SHOWS IT: a code the person has to read and retype is a code the person can lose or share.
-// The dashboard mints it (same one-time RPC), hands it straight to the extension, which redeems it, and it never lands in a clipboard.
-// The same security gates the popup: a caller from outside the site origins is refused before anything is looked at.
+
+
+
 
 chrome.runtime.onMessageExternal?.addListener((message, sender, sendResponse) => {
   if (!message || (message.type !== 'applyModelConfig' && message.action !== 'pair')) return false;
@@ -362,9 +362,9 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
 chrome.runtime.onInstalled.addListener(async (details) => {
   await chrome.alarms.create(WAKE_ALARM, { periodInMinutes: 0.5 });
-  // THE FIRST RUN OPENS THE DASHBOARD: an extension a person installed in silence does not know what to do next.
-  // The dashboard's pair flow answers exactly one question - how this browser ties itself to the account - in one click.
-  // Only install reason fires it; an update must never hijack a tab.
+
+
+
   if (details.reason === 'install') {
     await chrome.tabs.create({ url: `${SITE_ORIGIN}/dashboard.html?pair=1#pairing` }).catch(() => {});
   }

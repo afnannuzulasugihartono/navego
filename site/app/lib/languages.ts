@@ -1,6 +1,6 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the default language set - the owner asked for many widely used languages, not just English.
-// @state: every locale names the same product promise and the same next action; no invented customer or rating.
+
+
+
 
 export type Locale = 'id' | 'en' | 'ar' | 'es' | 'fr' | 'de' | 'pt';
 

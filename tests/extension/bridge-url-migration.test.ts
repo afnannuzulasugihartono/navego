@@ -1,9 +1,9 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: bridge-url-migration.test — a paired device leaves the predecessor bridge deployment once.
-// @state: the worker config reader's bridge URL migration and its persistence in local storage.
-// @dependencies: node:test, strict, worker/utils, bridge-url-fixture.
 
-// The worker owns the one-time persistence of the compatibility rewrite; the Options page only reads the normalized value.
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

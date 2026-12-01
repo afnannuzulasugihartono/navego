@@ -1,9 +1,9 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: board - the single owner-facing row per task after the fleet was retired.
-// @state: failing before board.ts exists, passing after the renderer is implemented.
-// @dependencies: ../../scripts/dev/agent-fleet/task-contract.ts, tests/tooling/board.test.ts.
 
-// The owner reads one row, not a conversation.
+
+
+
+
+
 
 import type { Gate } from './orchestrator.ts';
 import type { Surface } from './task-contract.ts';

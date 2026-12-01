@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: tool-failures - the append-only failure log: roundtrip, rotation, skip-corrupt, summarize.
-// @state: a corrupt line never breaks a read; an unwritable home never breaks a caller; the cap keeps the newest lines.
-// @dependencies: node:test, strict, node:fs, node:path, node:os, ../../local/tool-failures.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -83,7 +83,7 @@ test('the envelope fields are forced to the right types, hostile lines are dropp
 
 test('secrets in a failure message are redacted before they reach the file', () => {
   const home = tempHome();
-  // Built by concatenation so no literal in the tree matches gitleaks' jwt shape; the runtime string is the documented example token and nothing real.
+
   const fakeJwt = ['eyJhbGciOiJIUzI1NiJ9', 'eyJzdWIiOiIxMjM0NTY3ODkwIn0', 'abcdefghijklmnop'].join('.');
   const message = `POST refused Authorization: Bearer abc123def456ghi; password=hunter2; url https://budi:rahasia@example.com/x?token=qwerty123; key sk-live-1234567890; jwt ${fakeJwt}`;
   recordFailure({ tool: 'browser_click', code: 'HTTP_401', message }, { home });

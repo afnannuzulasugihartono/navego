@@ -1,4 +1,4 @@
-// decisions.json -> site-install-cta-01, site-install-cta-02
+
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { createCopyCommand, type CopyFeedback } from '../lib/copy-command.js';

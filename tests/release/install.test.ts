@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-12 UTC+7.
-// @title: install - the trusted path from "npm install -g" to a verified backup of the build.
-// @state: everything verified before it touches the disk; the registry, not the file, is the install.
-// @dependencies: test, assert, node:crypto, node:http, node:fs/promises, node:os, node:path, ../local/install.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

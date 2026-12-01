@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-28 WIB.
-// @title: checkout-guest.test - the guest checkout token is remembered, sent once, and dies with the claim.
-// @state: one guest record is kept in browser-local storage, the claim posts the order, the token, the plan, the amount and the currency to the claim RPC, and a refusal comes back as a refusal.
-// @dependencies: node:test, strict, ../../site/app/lib/checkout-guest.ts, ../../site/app/lib/auth.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

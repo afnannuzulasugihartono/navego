@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-27 UTC+7.
-// @title: action-strategy — grounding an action on a surface, decided from the same evidence the read used.
-// @state: one table of profiles against the grounding ladder each produces.
-// @dependencies: node:test, node:assert/strict, ../local/action-strategy.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

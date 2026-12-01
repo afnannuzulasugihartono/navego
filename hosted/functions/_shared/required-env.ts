@@ -1,11 +1,11 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: required-env - the environment edge functions read at boot, without the non-null assertion gamble.
-// @state: fails loud at import time when a required variable is missing; the alternative to deploying a function that silently crashes on its first request.
-// @dependencies: none.
 
-// A SHARED HELPER AND NOT SPRINKLED GUARDS.
-// Every edge function used to write `Deno.env.get("X")!` at module scope, the non-null assertion telling the typechecker what deploy already knows.
-// The helper names the same invariant once, with the message a deployer actually needs.
+
+
+
+
+
+
+
 
 declare const Deno: { env: { get(name: string): string | undefined } };
 

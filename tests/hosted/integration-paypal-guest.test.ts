@@ -1,13 +1,13 @@
-// @last-edited: 2026-11-28 WIB.
-// @title: integration-paypal-guest - the guest checkout proven against a disposable database.
-// @state: asserts against the live database only when NAVEGO_TEST_DATABASE_URL is set - the ci.yml postgres job sets it after applying every migration; without it the test skips.
-// @dependencies: node:test, strict, pg.
 
-// The guest checkout is a promise the database keeps, not a promise the browser makes.
-// A buyer may pay before there is an account, so the quote is stored without an owner and one account binds itself to it after signing in.
-// The token that proves the claim is stored as a hash, so a leaked row cannot be replayed, and the settlement still refuses a mismatch.
 
-// decisions.json -> hosted-paypal-guest-checkout-01
+
+
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

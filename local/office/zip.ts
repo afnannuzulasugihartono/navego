@@ -1,16 +1,16 @@
-// @last-edited: 2026-11-05 UTC+7.
-// @title: zip - the container every Office file is: entries in, one archive out.
-// @state: entries are stored, not compressed, and the same entries always give the same bytes.
-// @dependencies: none.
 
-// THE ARCHIVE IS STORED AND NOT COMPRESSED.
-// An Office file is a zip, and a zip may hold its entries uncompressed.
-// Compression would save a few kilobytes on a file the customer opens in Excel, and cost a dependency and a source of drift.
-// The bytes stay the same for the same entries, so a hash of the artifact means the same thing every time it is taken.
 
-// THE DATE INSIDE THE FILE IS FIXED.
-// A file that carries the clock inside it hashes differently on every run, and a delivery is settled by the hash of its bytes.
-// A fixed date keeps one report one hash.
+
+
+
+
+
+
+
+
+
+
+
 
 const CRC_TABLE: Uint32Array = (() => {
   const table = new Uint32Array(256);
@@ -47,8 +47,8 @@ export interface ZipEntry {
   data?: unknown;
 }
 
-// The bytes are whatever the writers handed us: a Buffer, a Uint8Array, or a UTF-8 string.
-// crc32 reads any of the three through their unindexed byte view.
+
+
 
 export function zipBytes(entries: unknown) {
   const list: ZipEntry[] = Array.isArray(entries) ? entries as ZipEntry[] : [];

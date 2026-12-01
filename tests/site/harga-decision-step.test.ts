@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the price page records the decision step between viewing a plan and paying.
-// @state: failing until /harga records the declared ui.click step at its plan cards and proof links.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/harga.tsx, site/app/lib/funnel.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

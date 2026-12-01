@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-07 UTC+7.
-// @title: mcp-output-tidy — the shape a model reads: the answer first, the transport gone.
-// @state: the envelope rules, the tab fields, the bridge fields, and the raw escape hatch.
-// @dependencies: node:test, strict, node:fs, node:module.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

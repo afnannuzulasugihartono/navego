@@ -1,4 +1,4 @@
-// decisions.json -> D35, D36, D37 (no eyebrows, h1 first, commas not middle dots)
+
 
 import { useEffect, useState } from 'react';
 import { seoMeta } from '../lib/seo.js';
@@ -38,7 +38,7 @@ export function meta() {
 type View = 'ringkasan' | 'device' | 'riwayat' | 'tabel' | 'dengar' | 'saldo' | 'pairing' | 'aksi' | 'akun';
 const OPERATOR_VIEWS: View[] = ['tabel', 'dengar'];
 
-// The funnel reads top to bottom, so the labels are listed in the order a stranger walks them.
+
 
 const FUNNEL_STEPS: Array<[string, string]> = [
   ['page.view', 'Halaman dilihat'],
@@ -93,8 +93,8 @@ function duration(from?: string, to?: string): string {
 const isDeviceLive = (device: Device) => /online|active|live|awake/i.test(String(device.status || ''));
 const deviceStatusText = (device: Device) => String(device.status || 'tidak diketahui');
 
-// THE PAIR INTENT SURVIVES LOGIN because the popup one-click door deep-links with ?pair=1 - a freshly installed, not-logged-in browser hits the login gate first, and dropping the intent here would strand the pairing.
-// Dropping the intent here would send pair=1 users to a logged-out dashboard and leave the pairing unfinished.
+
+
 
 const wantPairIntent = (): boolean => {
   try {
@@ -104,8 +104,8 @@ const wantPairIntent = (): boolean => {
   }
 };
 
-// One-click pair deep-link from the extension popup: ?pair=1 fires the same flow once.
-// The identity cookie is seeded here for the same reason: the extension mirrors it into its own storage, and pairing adopts the legacy identity in place so a reinstall keeps its device.
+
+
 
 export default function Dashboard() {
   const [ready, setReady] = useState(false);
@@ -192,7 +192,7 @@ export default function Dashboard() {
             announceSession(account);
           }
         }
-      } catch { /* the line is a comfort, not the decision */ }
+      } catch {  }
       setReady(true);
       await loadAll();
     })();
@@ -240,7 +240,7 @@ export default function Dashboard() {
     if (view === 'pairing') track('pair.view');
   }, [view]);
 
-  // The funnel spans every account, so it is loaded only once the operator group is open.
+
   useEffect(() => {
     if (!ready || !operatorOpen || funnel) return;
     let dropped = false;
@@ -268,7 +268,7 @@ export default function Dashboard() {
 
   async function runPairQuick() {
     if (pairPending) return;
-    // The device takes the browser family's name; the server adds the number when a second device of the same family appears.
+
     const name = (pairName.trim() || 'browser').slice(0, 64);
     track('pair.start', { name });
     setPairOk(false);
@@ -732,7 +732,7 @@ export default function Dashboard() {
                     <div className="hero-cta mt-3">
                       <Link className="btn btn-ghost" to="/akun">Kelola akun</Link>
                       <Link className="btn btn-ghost" to="/unduh">Pasang di device lain</Link>
-                      <button className="btn btn-ghost text-danger" type="button" onClick={async () => { const token = await ensureSession(); try { if (token) await fetch(`${AUTH_HOST}/logout`, { method: 'POST', headers: headersFor(token) }); } catch { /* best effort */ } clearSession(); window.location.replace('/'); }}>Keluar</button>
+                      <button className="btn btn-ghost text-danger" type="button" onClick={async () => { const token = await ensureSession(); try { if (token) await fetch(`${AUTH_HOST}/logout`, { method: 'POST', headers: headersFor(token) }); } catch {  } clearSession(); window.location.replace('/'); }}>Keluar</button>
                     </div>
                   </div>
                 </>

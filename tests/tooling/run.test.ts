@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: run - drive one task contract through validation, grading and the board.
-// @state: failing before run.ts exists, passing after the one-shot runner is implemented.
-// @dependencies: node:test, node:assert, ../../scripts/dev/agent-fleet/run.ts, ../../scripts/dev/agent-fleet/task-contract.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

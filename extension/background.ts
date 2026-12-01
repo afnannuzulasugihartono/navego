@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-13 UTC+7.
-// @title: background — the thin MV3 entry: dispatch's own state and dispatch.
-// @state: holds two constants dispatch reads, the role-reconcile bridge, and the one load-time listener; every other region of the original 2646-line file moved to worker/ and lib/.
-// @dependencies: protocol, watch, role-reconcile, log, popup-events, debugger-session, serialize, utils, capture, tab-content, listen, capture-page, action-focus, burst, watch-registry, execute-pull.
+
+
+
+
 
 import {
   PRODUCT_VERSION,
@@ -70,8 +70,8 @@ const SEMANTIC_RUNTIME_EPOCH = crypto.randomUUID();
 
 const AX_SUMMARY_TEXT_POVERTY_CHARS = 400;
 
-// WHY EVERY FIELD IS UNKNOWN: the bridge speaks JSON the boundary cannot vouch for; each reader narrows before it reads.
-// The optional-chain readers (params?.foo) stay valid for a missing key, and the index signature keeps a plain Record<string, unknown> assignable.
+
+
 
 interface DispatchParams {
   action?: unknown;
@@ -98,13 +98,13 @@ interface DispatchParams {
   [key: string]: unknown;
 }
 
-// WHY A HELPER: waitTabReady takes a plain number and already owns the default and the clamp; undefined means "the default", exactly what passing the parameter through would have done.
 
-// WHY INLINE: the one call site needs no named binding.
+
+
 
 const waitTimeoutMsOf = (value: unknown): number | undefined => (value == null ? undefined : Number(value));
 
-// WHY THE BLOCK IS HERE AND INLINE: eligibility is one cheap check chain (URL, private flag, chip flag); the chip itself refuses on sensitive surfaces, so this never carries credential logic beyond what is already here.
+
 
 async function markAgentTab(params: unknown): Promise<number | null> {
   const tabId = agentTabFor(params);
@@ -159,7 +159,7 @@ export async function dispatch(method: string, params: DispatchParams = {}, cont
       const globalCount = w.watchers.length;
       if (globalCount >= MAX_WATCHERS_GLOBAL) throw new Error(`Watcher cap reached (${MAX_WATCHERS_GLOBAL} global).`);
       if (tabCount >= MAX_WATCHERS_PER_TAB) throw new Error(`Watcher cap reached (${MAX_WATCHERS_PER_TAB} per tab).`);
-      // WHY THE ASSERTION: the rule is JSON the bridge cannot vouch for; validateRule is the runtime gate that proves the shape (it throws otherwise), so the type only has to be honest about the boundary, not pre-approve it.
+
       const rawRule = isRecord(params.rule) ? params.rule : undefined;
       const candidate = { ...rawRule, ruleId: rawRule?.ruleId || watchRuleId('w') } as WatchRule & { trigger?: WatchTrigger };
       const v = validateRule(candidate);
@@ -221,7 +221,7 @@ export async function dispatch(method: string, params: DispatchParams = {}, cont
     case 'tabs.open': {
       const url = safeUrl(params.url || 'https://www.google.com/');
       if (!url) throw new Error('Only http/https URLs are allowed.');
-      // decisions.json -> extension-tabs-open-contract-01
+
       const tab = await mutateTabs(() => chrome.tabs.create({ url, active: params.background === true ? false : params.active !== false }));
       const ready = params.wait === false ? publicTab(tab) : await waitTabReady(requireTabId(tab.id), waitTimeoutMsOf(params.waitTimeoutMs));
       return { ok: true, tab: ready };
@@ -241,12 +241,12 @@ export async function dispatch(method: string, params: DispatchParams = {}, cont
         const window = await chrome.windows.get(tab.windowId);
         const update = windowUpdateFor(window, { focus: params.focusWindow !== false });
 
-        // WHY A MINIMIZED WINDOW IS RESTORED AND NOT ONLY FOCUSED.
-        // Measured live on this machine: chrome.windows.update with focused:true alone leaves a window on the taskbar minimized, and chrome.debugger serves no Browser domain on a bridge session, so nothing else in the tree can bring it back.
-        // A drive that typed after that went nowhere, which is the one failure the focus gate refuses rather than guessing about.
-        // state:'normal' is the only call that takes a window off the taskbar, so the rule is one pure decision and the window is read again to say what actually happened.
+
+
+
+
         if (update) {
-          // WHY THE NARROWING: windowUpdateFor widens 'normal' to string; only the literal member survives an UpdateInfo, and the value IS that literal.
+
           const { focused, state } = update;
           await chrome.windows.update(tab.windowId, state === 'normal' ? { focused, state } : { focused });
           reused = false;
@@ -285,7 +285,7 @@ export async function dispatch(method: string, params: DispatchParams = {}, cont
       let result = await contentCall(tabId, method, { ...params, __semanticRuntimeEpoch: SEMANTIC_RUNTIME_EPOCH });
 
       if (result?.page && oversized(result)) {
-        // WHY THE LOCAL: the page payload is a boundary object from the content bridge; isRecord narrows it once instead of asserting it.
+
         const page = isRecord(result.page) ? result.page : {};
         const isMapPull = (typeof page.class === 'string' || page.all === true) && Array.isArray(page.elements);
         if (isMapPull) {

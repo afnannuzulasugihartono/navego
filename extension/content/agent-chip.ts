@@ -1,19 +1,19 @@
-// @last-edited: 2026-11-14 UTC+7.
-// @title: agent-chip - the small mark that tells a tab the agent has it.
-// @state: renders only while the worker says it should; refuses on sensitive surfaces; removes itself on command; this file is injected into the held tab on demand and is idempotent.
-// @dependencies: none.
 
-// THIS MAY NOT IMPORT.
-// The manifest pipeline loads content modules as classic scripts; an import statement is a SyntaxError.
-// Everything here is inline.
+
+
+
+
+
+
+
 
 (function () {
   'use strict';
   var CHIP_ID = 'oa-agent-chip';
   if (document.getElementById(CHIP_ID)) return;
 
-  // THE REFUSAL IS FIRST AND INLINE.
-  // No badge on a password page, no chip on an OTP, no chip on a payment surface: the marker never lies about a page that carries a credential.
+
+
   function isSensitiveSurface() {
     try {
       var nodes = document.querySelectorAll('input[type="password"], input[autocomplete="one-time-code"], input[autocomplete="cc-number"], input[autocomplete="cc-csc"], [name*="cvv" i], [name*="otp" i]');
@@ -88,7 +88,7 @@
     if (message.scope === 'navego-content' && message.method === 'chip.hide') removeChip();
   });
 
-  // If the page turns into a sensitive surface while the agent is in it, the mark goes away.
+
   var observer = new MutationObserver(function () {
     if (isSensitiveSurface()) {
       removeChip();

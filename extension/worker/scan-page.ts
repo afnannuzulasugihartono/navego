@@ -1,12 +1,7 @@
-/*
- * @last-edited: 2026-11-12 UTC+7.
- * @title: scan-page - scan a page into one self-contained html file in Downloads: live DOM harvest, assets fetched by the worker (CORS-free by host permission), rewritten on a parsed copy inside the page.
- * @state: page.scan primitive; sensitive-surface refusal first; phases collect -> fetch (bytes budget) -> inline -> one file; returns a manifest, never the page's own bytes twice.
- * @dependencies: tab-content, private-tabs, capture.js helpers, protocol constants.
- */
 
-// THE FETCH LIVES IN THE WORKER: a content script shares the page's CORS restrictions, so the one place that may read any host the user asked about is the worker - the page only parses, it never sends.
-// THE LIVE DOM IS NEVER MUTATED: the rewrite happens on a DOMParser copy; the open page keeps its state and its scroll, and the mirror never re-executes itself on import.
+
+
+
 
 import { nowIso } from './utils.js';
 import { HTTP_URL_RE, contentCall, recordScanCall, resolveTabId } from './tab-content.js';
@@ -107,8 +102,8 @@ function utf8(bytes: Uint8Array): string {
   return new TextDecoder().decode(bytes);
 }
 
-// NO REGEX.
-// Super-linear CSS-URL backtracking is gone when the walk is a character scanner: find "url(", skip whitespace, honor an optional quote, then take everything up to the closing paren.
+
+
 
 function cssUrlTargets(css: string): Array<{ raw: string; start: number; end: number }> {
   const urls: Array<{ raw: string; start: number; end: number }> = [];
@@ -300,9 +295,9 @@ export async function scanPage(tabId: unknown, params: Record<string, unknown> |
     });
   }
 
-  // THE DOWNLOAD IS WRITTEN FROM THE WORKER: a page-initiated download goes through the browser's user-driven "ask where to save each file" flow, so the caller was stopped by a Save dialog that no amount of silent timing would have avoided.
-  // The service worker may call chrome.downloads.download with saveAs:false, which bypasses that dialog and writes to the default downloads folder straight away; the filename is ours to choose here.
-  // The data URL is assembled in-memory; the browser may not amend the filename or fail through an assister's heuristic.
+
+
+
   await new Promise<void>((resolve, reject) => {
     const bytes = new TextEncoder().encode(out.html);
     let binary = '';

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-23 UTC+7.
-// @title: navbar - one ordinary navigation bar, no chevron mega-panel.
-// @state: product links stay inline on wide screens and one Menu button opens a scrollable list on small screens.
-// @dependencies: node:test, strict, fs, path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

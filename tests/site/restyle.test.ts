@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-23 UTC+7.
-// @title: restyle - one 2026 visual system across every Navego route.
-// @state: the shared tokens, the dark product hero, and the same surface rules reach marketing, docs, auth and dashboard.
-// @dependencies: node:test, strict, fs, path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

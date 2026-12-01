@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: reactive-vm-control-flow — the reactive VM's control flow: one step, one transition, one state.
-// @state: the state machine that advances a program, and the budget, tenant and secret rules it obeys.
-// @dependencies: digest, reactive-vm.
+
+
+
+
 
 import { canonicalJson, digestCanonical } from './digest.js';
 import {
@@ -49,8 +49,8 @@ const INVALID_ERRORS = new Set(['INVALID_INPUT', 'INVALID_ARGUMENT', 'INVALID_SC
 const CONTRADICTION_ERRORS = new Set(['CONTRADICTION']);
 
 
-// WHY A GUARD FACTORY AND NOT A LIBRARY OF NINETY EXPORTS.
-// The collect, control-flow and host modules used to carry these helpers verbatim; the factory hands each module the exact same guards with its own default code, and the semantics stay byte-identical.
+
+
 
 const guards: Guards = makeGuards('INVALID_SEMANTICS');
 const untypedFail: Guards['fail'] = guards.fail;
@@ -60,7 +60,7 @@ const assertExactKeys: Guards['assertExactKeys'] = guards.assertExactKeys;
 const byteLength: Guards['byteLength'] = guards.byteLength;
 const assertSafeInteger: Guards['assertSafeInteger'] = guards.assertSafeInteger;
 
-// The factory's cloneJson returns unknown; the JSON it produced is by construction the same value T was before serialization.
+
 
 function cloneJson<T>(value: unknown, path?: string): T {
   return guards.cloneJson(value, path) as T;
@@ -68,14 +68,14 @@ function cloneJson<T>(value: unknown, path?: string): T {
 const deepFreeze: Guards['deepFreeze'] = guards.deepFreeze;
 const assertNoSensitive: Guards['assertNoSensitive'] = guards.assertNoSensitive;
 
-// WHY `fail` IS RE-TYPED.
-// The factory's `fail` is inferred with a required details parameter, so every two-argument call in this module reads as an arity error; the alias names the same function with details optional and changes nothing at runtime.
+
+
 
 const fail: (code: string, message: string, details?: unknown) => never = untypedFail;
 
-// WHY THE SHAPES ARE STRUCTURAL.
-// Every value here arrives as JSON the guards above already checked, so these types name the checked shape and the checks stay the runtime truth.
-// The program is a type alias rather than an interface so the cursor walk can hold it in a JSON object slot; each frame carries `never` on the fields its kind does not use, so the control vector can read every optional field off the union.
+
+
+
 
 type JsonObject = Record<string, unknown>;
 type VmPathSegment = string | number;
@@ -311,7 +311,7 @@ function assertBindings(bindings: Record<string, unknown>, maximum: number, path
   cloneJson<Record<string, unknown>>(bindings, path);
 }
 
-// The cursor walks plain JSON whose segments are each checked to exist before the step, so the casts here name verified facts: the segment lookup, and the instruction type the plain-object check demanded.
+
 
 function nodeAtPath(program: ReactiveProgram, path: readonly VmPathSegment[] | null): ReactiveNode {
   if (!Array.isArray(path) || path.length < 1 || path[0] !== 'root') fail('INVALID_SEMANTICS', 'VM cursor path is invalid.');
@@ -399,7 +399,7 @@ function analyze7CNode(node: ReactiveNode, budgets: ProgramBudgets, path = 'prog
 }
 
 export async function validateControlFlowProgram(programInput: unknown): Promise<ReactiveProgram> {
-  // validateReactiveProgram returns the program it produced; this cast names that.
+
   const program = (await validateReactiveProgram(programInput)) as unknown as ReactiveProgram;
   const analysis = analyze7CNode(program.root, program.budgets);
   if (analysis.commands > program.budgets.browserCommandLeavesPerRun) {
@@ -624,7 +624,7 @@ function validateEffectResult(program: ReactiveProgram, pending: VmPendingEffect
   }
   if (typeof effectResult.ok !== 'boolean') fail('INVALID_SEMANTICS', 'Effect result ok must be boolean.');
   assertPlainObject(effectResult.provenance, 'input.effectResult.provenance');
-  // The plain-object check above, plus the tenant, device, tab and generation comparisons below, is the runtime truth that names this shape.
+
   const provenance = effectResult.provenance as unknown as EffectProvenance;
   if (provenance.tenantId !== program.tenantId) fail('CROSS_TENANT', 'Effect result belongs to another tenant.');
   if (provenance.deviceId !== program.target.deviceId) fail('CROSS_DEVICE', 'Effect result belongs to another device.');
@@ -734,13 +734,13 @@ function startIteration(program: ReactiveProgram, state: VmState, frame: LoopFra
 function completeInstruction(program: ReactiveProgram, state: VmState): InstructionCompletion {
   const next: VmState = cloneJson<VmState>(state, 'state');
   while (next.frames.length) {
-    // WHY the cast: the loop condition already proved a frame exists, so the pop is never undefined.
+
     const frame = next.frames.pop() as ControlFrame;
 
     if (frame.kind === 'IF') continue;
 
     if (frame.kind === 'SEQUENCE') {
-      // The frame kind was validated against the program node before it was pushed, so the node is the kind the frame names.
+
       const sequence = nodeAtPath(program, frame.parentPath) as SequenceNode;
       if (frame.nextIndex < sequence.children.length) {
         const childIndex = frame.nextIndex;
@@ -753,7 +753,7 @@ function completeInstruction(program: ReactiveProgram, state: VmState): Instruct
     }
 
     if (frame.kind === 'LOOP') {
-      // The frame kind was validated against the program node before it was pushed, so the node is the kind the frame names.
+
       const loop = nodeAtPath(program, frame.parentPath) as LoopNode;
       if (frame.iteration < loop.maxIterations) {
         if (next.counters.totalIterations >= program.budgets.totalIterationsPerRun) {
@@ -776,7 +776,7 @@ function completeInstruction(program: ReactiveProgram, state: VmState): Instruct
     }
 
     if (frame.kind === 'UNTIL') {
-      // The frame kind was validated against the program node before it was pushed, so the node is the kind the frame names.
+
       const until = nodeAtPath(program, frame.parentPath) as UntilNode;
       const met = Boolean(evaluateReactiveExpression(until.predicate, next.bindings));
       if (met) continue;
@@ -888,7 +888,7 @@ async function issueEffect(program: ReactiveProgram, state: VmState, spec: Effec
 }
 
 async function issueWaitObservation(program: ReactiveProgram, state: VmState): Promise<VmStep> {
-  // The cursor is only on a WAIT_EVENT when this is issued, and a non-terminal state carries an array cursorPath.
+
   const nodePath = state.cursorPath;
   if (nodePath === null) fail('INVALID_SEMANTICS', 'wait observation requires a non-terminal cursor path.');
   const node = nodeAtPath(program, nodePath) as WaitEventNode;
@@ -913,10 +913,10 @@ function waitTimeoutSuspension(node: WaitEventNode, state: VmState): LimitContex
   });
 }
 
-// WHY THE SUSPENSION IS BUILT IN ONE PLACE.
-// A failed effect that cannot be retried suspends the run, and the context of that suspension says what failed, how, and under which request.
-// The same transition was written twice - once where a wait effect failed, once where a command effect failed - and two copies of one answer drift: the second one names the request of the first.
-// It is built once here.
+
+
+
+
 
 function suspendOnFailure(program: ReactiveProgram, state: VmState, disposition: FailureDisposition, errorCode: unknown): Promise<VmStep> {
   const pending = state.pendingEffect;
@@ -936,7 +936,7 @@ function suspendOnFailure(program: ReactiveProgram, state: VmState, disposition:
 }
 
 async function handleWaitEffectResult(program: ReactiveProgram, state: VmState, input: VmStepInput): Promise<VmStep> {
-  // A wait handler only runs with an effect result in hand, and the cursor only sits on a WAIT_EVENT while its wait state exists.
+
   const effectResult = input.effectResult;
   if (effectResult === undefined) fail('INVALID_SEMANTICS', 'wait effect requires a result.');
   const pending = state.pendingEffect;
@@ -994,7 +994,7 @@ async function handleCommandFailure(program: ReactiveProgram, state: VmState, in
   const retryIndex = findRetryFrameIndex(state.frames);
 
   if (disposition.kind === 'TRANSIENT' && retryIndex >= 0) {
-    // findRetryFrameIndex only returns an index whose frame kind is RETRY.
+
     const retryFrame = state.frames[retryIndex] as RetryFrame;
     const retryNode = nodeAtPath(program, retryFrame.parentPath) as RetryNode;
 
@@ -1012,7 +1012,7 @@ async function handleCommandFailure(program: ReactiveProgram, state: VmState, in
 
     const next: VmState = cloneJson<VmState>(state, 'state');
     next.frames = next.frames.slice(0, retryIndex + 1);
-    // The frame at retryIndex is the RETRY frame found above, cloned.
+
     const frame = next.frames[retryIndex] as RetryFrame;
     frame.attempt += 1;
     frame.notBeforeMs = input.logicalNowMs + retryNode.policy.delayMs;
@@ -1047,7 +1047,7 @@ async function handleCommandEffectResult(program: ReactiveProgram, state: VmStat
   const pending = next.pendingEffect;
   const statePending = state.pendingEffect;
   if (pending === null || statePending === null) fail('INVALID_SEMANTICS', 'command effect requires a pending effect.');
-  // A COMMAND pending effect carries the string resultBinding its program node declared; the WAIT_EVENT branch never reaches here.
+
   const binding = pending.resultBinding as string;
   if (!Object.prototype.hasOwnProperty.call(next.bindings, binding)
       && Object.keys(next.bindings).length >= program.budgets.bindings) {
@@ -1162,7 +1162,7 @@ export async function advanceControlFlowVm(programInput: unknown, stateInput: un
 
   const retryDelay = activeRetryDelay(state.frames);
   if (retryDelay !== null) {
-    // activeRetryDelay only returns a frame whose notBeforeMs is a number.
+
     const notBeforeMs = retryDelay.frame.notBeforeMs;
     if (typeof notBeforeMs !== 'number') fail('INVALID_SEMANTICS', 'retry delay requires a scheduled notBeforeMs.');
     if (input.logicalNowMs < notBeforeMs) {
@@ -1181,7 +1181,7 @@ export async function advanceControlFlowVm(programInput: unknown, stateInput: un
   }
 
   if (state.waitState !== null) {
-    // The wait state's node path was validated to reference a WAIT_EVENT before it was recorded.
+
     const waitNode = nodeAtPath(program, state.waitState.nodePath) as WaitEventNode;
     if (input.logicalNowMs >= state.waitState.deadlineAtMs) {
       return terminalTransition(program, state, 'LIMIT_REACHED', {

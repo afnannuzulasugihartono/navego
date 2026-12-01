@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: task contract - every task names one surface, its first-use result and its grader.
-// @state: failing before task-contract.ts exists, passing after the validator is implemented.
-// @dependencies: node:test, node:assert, ../../scripts/dev/agent-fleet/task-contract.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

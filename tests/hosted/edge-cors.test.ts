@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: edge-cors.test — every edge function answers the same origin rule, and nothing else.
-// @state: the allowlist, the fail-closed answer for an unknown origin, and the function that must use it.
-// @dependencies: node:test, strict, fs, module, vm, cors, request-body.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -15,9 +15,9 @@ import { parseJsonObject } from '../../hosted/functions/_shared/request-body.ts'
 import { isUpgradeRequest, serveDeviceSocket } from '../../hosted/functions/navego-bridge/bridge-socket.ts';
 import { gateVerdict } from '../../hosted/functions/navego-bridge/plan-gate.ts';
 
-// THE PROCESS GETS A Deno AND THESE TWO.
-// required-env is the real module the edge bundle uses, not a stand-in; it reads Deno from its own closure, which is this process.
-// The bundle demands the same two vars the deploy demands; everything else unset, so the CORS default path runs.
+
+
+
 
 process.env.SUPABASE_URL ??= 'test';
 process.env.SUPABASE_SERVICE_ROLE_KEY ??= 'test';

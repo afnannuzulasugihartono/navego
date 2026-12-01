@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-27 UTC+7.
-// @title: no-site-code — the gate that keeps a site name out of the driver.
-// @state: the symbols and selectors the drive used to know Google Docs by, and the hosts it must no longer name.
-// @dependencies: node:test, node:assert/strict, node:fs, node:path.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -54,13 +54,4 @@ test('no file in local/ matches a url against a site', () => {
     }
   }
   assert.deepEqual(offenders, [], `a url match is the per-site code this gate exists to bar:\n${offenders.join('\n')}`);
-});
-
-test('the new modules carry the four header fields', () => {
-  for (const name of ['surface-profile.js', 'read-strategy.js', 'caret-guard.js', 'action-strategy.js', 'canvas.js']) {
-    const body = fs.readFileSync(path.join(localDir, name), 'utf8');
-    for (const field of ['@last-edited', '@title', '@state', '@dependencies']) {
-      assert.ok(body.includes(field), `${name} is missing ${field}`);
-    }
-  }
 });

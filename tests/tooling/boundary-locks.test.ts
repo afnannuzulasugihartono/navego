@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-09 UTC+7.
-// @title: boundary-locks — every frozen hash is checked, not just the public surface.
-// @state: pins the three lock arrays exported by helpers/boundary-locks.ts; a stale hash fails here instead of drifting silently.
-// @dependencies: node:test, strict, node:crypto, promises, helpers/boundary-locks.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

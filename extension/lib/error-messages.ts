@@ -1,15 +1,15 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: error-messages — the Indonesian labels the popup and the options page show.
-// @state: the English source string and its Indonesian label live here, so the mapper and the store cannot drift apart.
-// @dependencies: none.
 
-// User-facing error mapping for the popup and options page (page lang `id`).
 
-// Background-supplied strings can carry raw internals (fetch TypeErrors, `HTTP <status>`, gateway `data.error`, chrome tab errors, truncated `lastError` payloads).
-// Only exact static source strings are mapped; every dynamic, unknown, or token-shaped input falls back to GENERIC so raw internals never reach the popup label.
-// The two options-page keys below are client-side settings validation literals thrown by `lib/options-store.js` (static, authored here, safe to surface), not backend internals.
 
-// Source strings stay English because that is what the background throws; the shown strings are Indonesian because that is what the reader reads.
+
+
+
+
+
+
+
+
+
 
 const KNOWN = new Map([
   ['Pairing failed.', 'Pairing gagal. Periksa kode lalu coba lagi.'],

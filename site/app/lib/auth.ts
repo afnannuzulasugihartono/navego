@@ -1,7 +1,7 @@
-// Navego's client-side auth + API helpers.
-// No SDK, no secrets: the publishable key is public by design, the session lives in this browser's localStorage, and every call that carries identity goes to the project's Auth or REST host only.
 
-// decisions.json -> site-auth-01, site-session-state-01
+
+
+
 
 export const PUBLISHABLE_KEY = 'sb_publishable_jAbS_QIQsmXQA-Rj8RWPcg_JVeBedJ6';
 export const REST = 'https://nenmkmtvjremqphfqnfw.supabase.co/rest/v1';
@@ -16,10 +16,10 @@ const SESSION_EVENT = 'navego:session';
 const RETURNABLE = /^\.\/[A-Za-z0-9._~/?=&%#-]*$/;
 const SAME_SITE_RETURNABLE = /^\/(?!\/)[A-Za-z0-9._~/?=&%#-]*$/;
 
-// ?next is attacker-controllable, so only same-site paths pass: a relative path, or a root-relative path on this origin.
-// The dashboard and the OAuth consent page hand each other root-relative paths such as /dashboard?pair=1#pairing, so a rule that accepted only ./... silently turned every pairing and consent request into "open the dashboard".
 
-// decisions.json -> site-auth-return-path-01
+
+
+
 
 export function safeReturnPath(asked: string): string | null {
   const value = String(asked || '').trim();
@@ -29,7 +29,7 @@ export function safeReturnPath(asked: string): string | null {
   return null;
 }
 
-// The site runs in a browser, and this module is also read by the Node test project, which has no DOM lib; the cast names the globals it needs.
+
 
 type LockManagerLike = { request: (name: string, run: () => Promise<string | null>) => Promise<string | null> };
 type EventTargetLike = {
@@ -87,8 +87,8 @@ export function clearSession() {
   announceSession(null);
 }
 
-// The email is a comfort, not the authority: the token is proved against the auth host before it counts.
-// A remembered email without a token is a leftover, not a session: the browser that lost the token lost the session with it.
+
+
 
 export function getStoredEmail(): string | null {
   try {
@@ -107,7 +107,7 @@ export function storeEmail(email: string | null) {
   }
 }
 
-// Every tab learns the change, so a sign-in in one tab flips the header in the others without a reload.
+
 
 export function announceSession(email: string | null) {
   try {
@@ -119,7 +119,7 @@ export function announceSession(email: string | null) {
 export function onSessionChange(run: (email: string | null) => void): () => void {
   const handler = (event: Event) => {
     const detail = (event as CustomEvent<string | null>).detail;
-    // A storage event from another tab carries the key that changed, not the account; the stored email answers it.
+
     if (typeof detail !== 'string') {
       run(getStoredEmail());
       return;
@@ -148,15 +148,15 @@ export async function proveSession(accessToken: string): Promise<{ email?: strin
   return { email: user.email };
 }
 
-// offline and refusal differ here: a network failure says nothing about the account and must not clear a stored session; only a refused refresh token is death.
 
-// decisions.json -> site-auth-01
 
-// A refresh token rotates, so two refreshes at once turn the second one into a stolen-token refusal that clears the session.
+
+
+
 
 const REFRESH_LOCK = 'navego-token-refresh';
 
-// The renewal answer carries the account; storing it keeps the header honest without a second round trip.
+
 
 async function renewOnce(): Promise<string | null> {
   const refreshToken = getRefreshToken();
@@ -195,7 +195,7 @@ export function renewAccessToken(): Promise<string | null> {
   if (renewal) return renewal;
   const seen = getStoredToken();
   renewal = withRefreshLock(async () => {
-    // Another tab may have renewed while this one waited for the lock; its token is the fresh one, and rotating again would refuse the refresh token it just stored.
+
     const current = getStoredToken();
     if (current && current !== seen) return current;
     return renewOnce();
@@ -205,7 +205,7 @@ export function renewAccessToken(): Promise<string | null> {
   return renewal;
 }
 
-// Prove the stored session, renewing once via the refresh token when the access token aged out.
+
 
 export async function ensureSession(): Promise<string | null> {
   const stored = getStoredToken();
@@ -216,8 +216,8 @@ export async function ensureSession(): Promise<string | null> {
   return renewAccessToken();
 }
 
-// The account behind the stored session.
-// The header asks this on every page, so it must answer only for a session that still works: a remembered email with a dead token is not a session, and claiming one would send the visitor to a dashboard that refuses them.
+
+
 
 export async function sessionAccount(): Promise<string | null> {
   const stored = getStoredToken();

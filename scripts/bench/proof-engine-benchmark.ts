@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: proof-engine-benchmark — how long a proof takes, measured over a replay.
-// @state: the replay fixture, the run count, and the percentiles it prints.
-// @dependencies: node:fs, node:perf_hooks, goal-ledger, proof-engine.
+
+
+
+
 
 import fs from 'node:fs';
 import { performance } from 'node:perf_hooks';

@@ -1,14 +1,14 @@
-// @last-edited: 2026-11-11 UTC+7.
-// @title: zip-read - the archive the update service serves, read into the files it holds.
-// @state: the entries of a zip archive, each with its bytes, read without a dependency.
-// @dependencies: none.
 
-// THE EXTENSION READS THE ARCHIVE ITSELF.
-// A build that updates itself has to know what it is writing, and the browser can only be asked to write files it already holds.
-// The update service serves the extension tree as a zip, so the extension reads that zip and writes the entries over its own folder; nothing else in the tree needs a zip reader, and the office writers only ever write.
 
-// THE READER IS HERE AND NOT BORROWED.
-// The tree has a zip writer for the office files, and it writes entries stored and uncompressed; the build the update service serves is packed by Chrome and deflated, so it is read with the browser's own decompressor instead of a second implementation.
+
+
+
+
+
+
+
+
+
 
 const END_SIGNATURE = 0x06054b50;
 const CENTRAL_SIGNATURE = 0x02014b50;

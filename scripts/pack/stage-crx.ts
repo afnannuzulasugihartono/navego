@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-13 UTC+7.
-// @title: stage-crx - the CRX staging folder carries exactly what the browser needs and no TypeScript source.
-// @state: copies extension/ minus every .ts into a destination directory; verifies the emitted set is complete against the manifest, and refuses to produce a staging folder that would ship a type source.
-// @dependencies: node:fs, node:path, node:url, node:assert.
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,18 +12,18 @@ const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const source = path.join(repo, 'extension');
 const destination = path.join(repo, 'extension-stage');
 
-// THE DESTINATION IS A CONSTANT.
-// The script deletes its destination before it writes to it, so any argument routed to this path would let a typo (or an LLM) delete arbitrary directories on the machine that runs it.
-// The staging folder is always the same directory inside the repository; there is no input to abuse.
+
+
+
 
 fs.rmSync(destination, { recursive: true, force: true });
 fs.mkdirSync(destination, { recursive: true });
 
 const copied = [];
 
-// THERE IS NO ASSERT ON skipped.
-// Since the migration the tree carries a TypeScript source beside every emitted .js, so walking extension/ always meets sources; refusing them is the job, not a failure.
-// The destination never receives a .ts (this branch only), which is the invariant the CRX ships on; the manifest check below proves the emitted set is complete.
+
+
+
 
 const walk = (dir: string): void => {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

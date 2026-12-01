@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-25 UTC+7.
-// @title: document-job — a paper is planned on disk with tables, images and graphs, and a plan that cannot be checked is refused.
-// @state: the parser, the validators, the docplan and the recheck, each pinned by one behaviour.
-// @dependencies: node:test, strict, ../local/documents.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -69,8 +69,8 @@ test('a table with the wrong number of cells is refused', () => {
   assert.throws(() => buildDocument({ doc: bad }), /cells/);
 });
 
-// THE GRAPH DATA HERE IS OUT OF TABLE ORDER.
-// The artifact must carry the rows it recomputed, not the caller's array; keeping the fixture reversed makes the difference visible to the test below.
+
+
 
 type SumDoc = {
   title: string;

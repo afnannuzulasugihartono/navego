@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 
-// @last-edited: 2026-12-01 UTC+7.
-// @title: navego-call - one tool, one answer, one exit: the command shape an agent uses like gh and cf.
-// @state: the argument parser, the request writer, the reply reader, and the one-shot runner that spawns the local or cloud server.
-// @dependencies: node:child_process, node:fs, node:path, node:url.
 
-// A COMMAND IS A PROCESS AND NOT A SESSION.
-// The MCP server lives for the life of the client, so a package updated under it is not the code the client runs until the client restarts.
-// A call spawns the server, asks one question, prints one answer and exits, so the next call is always the installed code.
 
-// STDOUT IS THE ANSWER AND NOTHING ELSE.
-// A caller pipes it into jq or JSON.parse; the server's own chatter goes to stderr, where a shell can ignore it.
+
+
+
+
+
+
+
+
+
 
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
@@ -46,10 +46,10 @@ async function bridgeLinked(port: number): Promise<boolean> {
   }
 }
 
-// THE BRIDGE OUTLIVES THE CALL.
-// The extension re-discovers a bridge only when it goes away, so a bridge per call makes every call race the discovery.
-// One detached bridge is started on the first call and adopted by every call after it; a bridge already on the port is simply used.
-// Its working directory is the user's home and never the caller's, because a detached process holds the directory it started in and a project folder must stay removable.
+
+
+
+
 
 export async function ensureBridge(timeoutMs = 20000): Promise<boolean> {
   const port = bridgePort();
@@ -130,9 +130,9 @@ export interface Reply {
   error?: string;
 }
 
-// THE ENVELOPE IS FOR THE PROTOCOL AND NOT FOR THE SHELL.
-// MCP wraps a tool's answer in content parts; a person piping stdout to jq wants the answer itself, so the text part is parsed back into the JSON it is.
-// A picture is named by its bytes and not printed: a base64 dump is not an answer a shell can read.
+
+
+
 
 export function plainResult(result: unknown): unknown {
   const record = result as { content?: Array<{ type?: string; text?: string; data?: string; mimeType?: string }> } | null;
@@ -161,8 +161,8 @@ function parseJson(text: string): unknown {
   }
 }
 
-// A TOOL ERROR IS AN ERROR AND SO IS A REFUSED CALL.
-// The server answers a refused tool with result.isError and the reason in the text; both exit non-zero so a shell `&&` stops where the work stopped.
+
+
 
 export function readReply(line: string): Reply {
   let message: Record<string, unknown>;

@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: check — the gate that runs before anything is shipped.
-// @state: the version, the primitive allowlist, the runtime safety scan and the secret-pattern check, in one verdict.
-// @dependencies: node:fs, node:path, node:crypto, node:url, strict, node:child_process, protocol, extension-source.
+
+
+
+
 
 import fs from 'node:fs';
 import path from 'node:path';
@@ -49,21 +49,21 @@ function collectRuntimeFiles(relativeDir: string, extensions: Set<string>): stri
 }
 
 const files = [
-  // The browser half compiles into bespoke .js beside each .ts; the emitted twin is always present after pretest, but the scan judges the source, never the copy.
+
   ...collectRuntimeFiles('extension', new Set(['.js', '.ts'])).filter((file) => !/^extension[\/\\].*\.js$/.test(file)),
-  // Untracked build artifacts are copies of the .ts sources; the scan judges the source, not the copy.
+
   ...collectRuntimeFiles('shared', new Set(['.js', '.ts'])).filter((file) => !/^shared[\/\\][^\/\\]+\.js$/.test(file)),
-  // Same rule for the npm product: the emitted twins under local/ are copies of the .ts sources, and the .d.ts under local/lib/ are declarations, never runtime code; the scan judges the sources.
+
   ...collectRuntimeFiles('local', new Set(['.js', '.ts'])).filter((file) => !/^local[\/\\].*\.js$/.test(file) && !file.endsWith('.d.ts')),
   ...collectRuntimeFiles('hosted/functions', new Set(['.js', '.ts'])),
   ...collectRuntimeFiles('hosted/migrations', new Set(['.sql'])),
 ].sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
 
-// WHY THIS FLAG EXISTS.
-// The census is the one thing a human cannot see from green alone; --list prints the files exactly as the scans read them, so a test can assert the census and an operator can audit one.
 
-// WHY writeSync AND NOT console.log + process.exit: on a pipe, process.exit(0) can cut off bytes that console.log still had buffered; fresh runners lost the tail of the list (local/ and shared/) between the build step and the test.
-// writeSync is synchronous; exit happens after the bytes are in the pipe.
+
+
+
+
 
 if (process.argv.includes('--list')) {
   fs.writeSync(1, files.join('\n') + '\n');
@@ -86,9 +86,9 @@ for (const file of files) {
 }
 const background = await extensionSource();
 
-// `completeWithRetry` used to be pinned here.
-// It is gone because it is dead: the device no longer POSTs completions, so the retry ladder had no caller left and only pretended to be a safety net.
-// What must be pinned instead is that a completion still has somewhere to go, and that it goes out on the socket.
+
+
+
 
 for (const marker of ['pendingCompletion', 'flushPendingCompletion', 'createSocketClient', 'completionFrame']) {
   assert.ok(background.includes(marker), marker);

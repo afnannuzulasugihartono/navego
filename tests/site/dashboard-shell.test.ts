@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-30 UTC+7.
-// @title: dashboard stays an app shell - state first, no marketing paragraphs.
-// @state: failing before the funnel note is shortened, passing after.
-// @dependencies: node:test, node:assert, node:fs.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

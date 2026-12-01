@@ -1,10 +1,10 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the first-screen price-details link emits the pricing ui.click decision step.
-// @state: failing until the existing "Rincian ada di harga" link carries trackUiClick('pricing', '/').
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/index.tsx, site/app/lib/funnel.ts.
 
-// A stranger who reads the visible starting price and follows "Rincian ada di harga" leaves the first decision step unobserved unless that exact link is tracked.
-// The hero CTA is already measured; this pins the inline link beside it, without changing the price, its one source, the renewal wording or the proof links.
+
+
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

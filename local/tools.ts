@@ -1,26 +1,26 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: tools - the MCP tool surface of the local driver, with the schema each call is answered against.
-// @state: every tool name, its description and its input schema, frozen in one table.
-// @dependencies: ./burst.js.
 
-// THE SURFACE IS A TABLE AND NOT A SWITCH.
-// A tool the agent can call is a promise made in writing, and the promise is read far more often than the code behind it is.
-// Kept as data, the whole surface can be read from top to bottom, and a tool added without its schema is a diff a reviewer can see.
 
-// THE NAMES ARE UNDERSCORED AND NOT DOTTED OR HYPHENATED.
-// A dot already means something in this tree: it is the namespace separator of the wire protocol underneath, where tabs.list and page.click name the method a tool ends up calling.
-// A tool called page.click would be the transport wearing the product's name, and one log line would not say which layer had answered.
-// A hyphen is refused by every identifier this tree writes - Postgres function names, workflow names in the migrations, and the plugin manifest's name_for_model are all read as bare identifiers, and a hyphen forces quoting in every one of them.
-// An underscore survives JavaScript, TypeScript and SQL unquoted, so it is the one separator that never has to be escaped, and the wire protocol uses it the same way inside a name: page.wait_for.
+
+
+
+
+
+
+
+
+
+
+
+
 
 const stringArg = (name: string) => ({ type: 'string', description: name });
 const numberArg = (name: string) => ({ type: 'number', description: name });
 
 import { BURST_ACTIONS, BURST_MAX_STEPS } from './burst.js';
 
-// The surface is only what the driver does well.
-// It has a local burst for dependent moves on one tab, but no reusable element refs beyond a handle that a row-find step hands to a later step, and no cross-tab steps: those are the cloud server's affordances, and pretending a local stdio process has them would advertise something it cannot honour.
-// Coordinates and a fresh read per action stay honest; the burst is the one call that spends its page read once, at the end, instead of after every step.
+
+
+
 
 
 
@@ -73,7 +73,7 @@ export const TOOLS = Object.freeze([
     description: 'Close one tab by id and drop its cached session, so abandoned drives do not pile tabs in the browser and stale input cannot answer the next one.',
     inputSchema: { type: 'object', properties: { tabId: tabArg }, required: ['tabId'] }
   },
-  // decisions.json -> local-native-tools-01
+
   {
     name: 'browser_reload_tab',
     description: 'Reload one tab and wait for it to settle. The url is not retyped: the page asks the server again, which is what a reload means when the server answers differently.',
@@ -89,7 +89,7 @@ export const TOOLS = Object.freeze([
     description: 'Go forward one entry in this tab\'s own history. Refused with the size of the history when there is no page ahead of the current one.',
     inputSchema: { type: 'object', properties: { tabId: tabArg }, required: ['tabId'] }
   },
-  // decisions.json -> local-tools-bounds-01
+
   {
     name: 'browser_read_page',
     description: 'Read one tab automatically: the server profiles the surface and tries the selection mirror on a canvas editor, then ax, dom and a vision/OCR fallback in the order that surface warrants, answering with whichever produced text - the strategy and any skipped steps ride in the answer. The answer is the whole surface, not only the words: headings are the document outline, controls are what the page shows, hiddenControls are what it keeps until a pointer goes over it (with the reason), and every control carries a kind (button, link, field, control). Every top-level menu is opened, its tree read and closed again, so items a page builds only on open are in the answer without a second call; pass menus:false to skip that. A canvas document that mirrors nothing in the DOM is copied through the clipboard and the answer carries clipboardUsed; allowCaretMove set false declines that caret-moving copy; allowVision: true permits the OCR fallback, which sends one screenshot of this page to the hosted edge (default false, because the picture leaves this machine); maxChars caps the answer with originalChars and truncatedChars reported; selector scopes the DOM read to the first matching subtree, or refuses with the reason.',
@@ -122,7 +122,7 @@ export const TOOLS = Object.freeze([
     name: 'browser_find_element',
     description: 'Locate on one page: one interactive row by role and name (element, default; exact first, substring after; the handle is never stale - the box is measured from the node at the click) or visible text anywhere (mode: text; returns viewport rects in the same space a screenshot uses). Pass a role without a name to list every row of that role up to limit.',
     inputSchema: { type: 'object', properties: { tabId: tabArg, role: stringArg('row role, e.g. menuitem, button, option, link; required unless mode is text'), name: stringArg('if given, the one row; exact first, substring after'), limit: { type: 'integer', minimum: 1, maximum: 500, description: 'rows to return when no name is given; default 120, cap 500' }, mode: { type: 'string', enum: ['element', 'text'], description: 'element (default): locate rows by role and name; text: locate visible text and return rects' }, text: stringArg('with mode text: the text to look for') } }
-  },  // decisions.json -> local-find-surface-01
+  },
   {
     name: 'browser_find_text',
     description: 'Find text anywhere on the page and select the first match. It walks text nodes, open shadow roots and same-origin frames, searches the aria labels a canvas editor uses as its hidden text, and falls back to the application\'s own find (Ctrl+F) when the DOM holds nothing. The answer names the source (dom, aria or app), the matches with their boxes, and whether the match is selected; found:false lists what was tried instead of guessing.',

@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-29 UTC+7.
-// @title: the pre-purchase /docs page states the confirmation rule a buyer can actually expect.
-// @state: failing while the "Paket dan pembayaran" note promises instant activation.
-// @dependencies: node:test, node:assert, node:fs, site/app/routes/docs.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -9,7 +9,7 @@ import fs from 'node:fs';
 
 const page = fs.readFileSync(new URL('../../site/app/routes/docs.tsx', import.meta.url), 'utf8');
 
-// The docs summary keeps its price list and /harga link; only the activation claim changes.
+
 
 const PAKET = 'Sekali beli. Aktif setelah pembayaran dikonfirmasi. $1–$9 per bulan, $17 Business (6 bulan), $33 Enterprise (1 tahun). Detail di <Link to="/harga">Harga</Link>.';
 

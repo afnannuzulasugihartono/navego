@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-16 UTC+7.
-// @title: site-headers - the site's header policy, read from the file Cloudflare Pages serves it with.
-// @state: one shape for every test that asks what policy a path carries; reads the deployed build output when present, the build-time template otherwise.
-// @dependencies: node:fs.
+
+
+
+
 
 import fs from 'node:fs';
 

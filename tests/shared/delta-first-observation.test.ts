@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-04 18:58 UTC+7.
-// @title: delta-first-observation - changed-fact and view patches.
-// @state: Proven contiguous updates emit compact patches with canonical state retained.
-// @dependencies: node:test, strict, node:crypto, promises, boundary-locks, delta-first-observation.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

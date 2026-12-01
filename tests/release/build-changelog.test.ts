@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-22 UTC+7.
-// @title: build-changelog - the site's release list is generated, and the generation is proven.
-// @state: reads the committed release notes and the committed site data, then proves they agree.
-// @dependencies: node:test, node:assert/strict, node:fs, scripts/release/build-changelog.ts.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

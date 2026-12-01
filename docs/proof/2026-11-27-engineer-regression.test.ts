@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: engineer-regression - the file-kind failure the five-run Drive eval found, now proved absent.
-// @state: a .pdf-named ZIP is refused as a delivery and a real PDF is still recorded.
-// @dependencies: node:test, strict, node:fs, node:os, node:path, ../../local/statements.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

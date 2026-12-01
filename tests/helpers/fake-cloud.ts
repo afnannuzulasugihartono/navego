@@ -1,13 +1,13 @@
-// @last-edited: 2026-11-09 UTC+7.
-// @title: fake-cloud — the cloud the loopback bridge asks about the plan, answered in-process.
-// @state: a granted USD-1 session, a spent day, and a dead socket, each named by the question the bridge asks.
-// @dependencies: none.
 
-// THIS FILE EXISTS
 
-// The loopback bridge asks the cloud exactly twice a session: once when the session opens, once when it closes.
-// The local suite proves the bridge's side of that conversation with answers that arrive in the same process, so no suite ever reaches the network.
-// One helper answers every question the bridge asks, and records the close reports, so a test asserts what was reported rather than what was hoped for.
+
+
+
+
+
+
+
+
 
 import http from 'node:http';
 
@@ -38,9 +38,9 @@ export function fakeCloud({ open = pilotSession(), reports = [] as Array<Record<
   };
 }
 
-// AN HTTP FAKE AND NOT ONLY AN IN-PROCESS ONE.
-// The driver builds its bridge inside local/bridge.js, which has no argument to receive a cloud.
-// Pointing NAVEGO_CLOUD_URL at a loopback HTTP server exercises the exact call the production meter makes, so the driver path is proven without a test-only hook in production code.
+
+
+
 
 export async function startFakeCloud({ open = pilotSession() } = {}) {
   const requests: Array<Record<string, unknown>> = [];

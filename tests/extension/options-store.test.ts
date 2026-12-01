@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-21 UTC+7.
-// @title: options-store.test — the options the person set are the options the extension uses.
-// @state: the stored defaults, the provider list, the reset that returns them, and the predecessor bridge URL migration.
-// @dependencies: node:test, strict, options-store, endpoints.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

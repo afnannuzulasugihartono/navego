@@ -1,21 +1,21 @@
-// @last-edited: 2026-11-06 UTC+7.
-// @title: xlsx - a workbook Excel opens: named sheets, numbers that stay numbers, and a ledger of where each figure came from.
-// @state: sheets in, one workbook out, and nothing on a sheet that was not put there.
-// @dependencies: ./zip.js, ./xml.js, ./palette.js.
 
-// THE CELLS HOLD NUMBERS AND NOT TEXT.
-// A bookkeeper opens the total, adds it to another sheet, and expects it to be a number.
-// Money written as "Rp 1.250.000" is a sentence in a spreadsheet, and every formula that touches it fails.
 
-// THE FILL AND THE FONT ARE DECLARED.
-// Excel refuses a workbook whose styles part is missing, and it fills the missing fonts with its own idea of a typeface.
 
-// THE SHEET NAME IS CHECKED.
-// Excel forbids a name longer than thirty-one characters or one holding a bracket, a colon or a slash, and it refuses the whole file when it finds one.
 
-// THE SHEET CARRIES A TITLE, A HEADER, A FROZEN ROW AND A WIDTH.
-// A sheet of bare cells is a dump; a sheet that names its report, marks its header, keeps that header in view while the rows scroll and gives every column the width of its content is a page a bookkeeper can read.
-// The money column needs its own width, because a column too narrow for the number shows hashes instead of the number.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 import { zipBytes } from './zip.js';
 import { cellAddress, escapeXml } from './xml.js';
@@ -46,7 +46,7 @@ const STYLE = {
   totalMoney: 8
 };
 
-// A cell is either a bare value or a value with the two flags that choose its style; both shapes are legal input.
+
 
 interface SheetCell {
   value?: unknown;
@@ -70,7 +70,7 @@ function sheetName(name: unknown, index: number, taken: Set<string>): string {
   return text;
 }
 
-// A cell object is the caller's own shape; a bare value is wrapped so every later read has one form.
+
 
 function cellOf(raw: unknown): SheetCell {
   return raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as SheetCell) : { value: raw };
@@ -107,8 +107,8 @@ function cellXml(column: number, row: number, cell: SheetCell, style: number): s
   return `<c r="${address}"${styleAttribute} t="inlineStr"><is><t xml:space="preserve">${escapeXml(value)}</t></is></c>`;
 }
 
-// THE WIDTH FOLLOWS THE CONTENT.
-// A column wider than its content wastes the page, and a column narrower than its content hides the number behind hashes, so the width is the longest line in the column plus a little air.
+
+
 
 function columnWidths(rows: unknown[]): number[] {
   const widths: number[] = [];

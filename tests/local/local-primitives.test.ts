@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-23 UTC+7.
-// @title: local-primitives — the assembled driver keeps navigation, focus and the raw escape hatch.
-// @state: window state, focus window and bringing the tab forward, asked through the browser before the machine.
-// @dependencies: node:test, strict, ../local/primitives.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

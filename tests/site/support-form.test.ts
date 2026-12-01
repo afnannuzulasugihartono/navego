@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-27 UTC+7.
-// @title: support form - the declared support inbox has a front door.
-// @state: pins that /dukungan posts to navego-feedback and no longer asks for a personal Gmail.
-// @dependencies: node:test, node:assert, site/app/routes/dukungan.tsx, site/app/components/FeedbackForm.tsx.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

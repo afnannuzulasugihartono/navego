@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-12 UTC+7.
-// @title: detect-browsers - one truth, two answers: what detectBrowsers finds, and what the installer does with it.
-// @state: the package's one browser list, asked through its own detectBrowsers; no second path table anywhere.
-// @dependencies: test, assert, ../local/browsers.js.
+
+
+
+
 
 import test from 'node:test';
 import assert from 'node:assert/strict';

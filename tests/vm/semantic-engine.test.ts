@@ -1,7 +1,7 @@
-// @last-edited: 2026-10-21 UTC+7.
-// @title: semantic-engine.test — the semantic engine: identity, views, relevance and the delta it sends.
-// @state: the identity rules, the view bounds, the relevance decision, and the digest of the MCP surface it locks.
-// @dependencies: strict, node:fs, node:test, canonical-source-hash.
+
+
+
+
 
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

@@ -1,8 +1,8 @@
-// @last-edited: 2026-10-25 UTC+7.
-// @title: model-client — device-local model compiler over the owner's endpoint.
-// @state: The plan call streams (stream:true) and assembles the SSE deltas; a server that answers plain JSON instead is accepted too.
-// The key travels only in the Authorization header to the configured endpoint; failures name codes, never credentials.
-// @dependencies: options-store, goal-plan.
+
+
+
+
+
 
 import { readModelConfig, type StorageAreaLike } from './options-store.js';
 import { buildPlanRequest, compileGoalPlan } from './goal-plan.js';
@@ -35,7 +35,7 @@ export async function composeModelPlan({ storage, fetchImpl }: { storage: Storag
     const missing = Array.isArray(cfg.missing) ? cfg.missing : [];
     return { ok: false, code: 'MODEL_NOT_CONFIGURED', message: `Model not configured: missing ${missing.join(', ')}.`, missing };
   }
-  // readModelConfig's inferred union still allows the unconfigured arm members; after the early return they carry strings.
+
   const endpoint = typeof cfg.endpoint === 'string' ? cfg.endpoint : '';
   const model = typeof cfg.model === 'string' ? cfg.model : '';
   const key = typeof cfg.key === 'string' ? cfg.key : '';
@@ -76,9 +76,9 @@ async function jsonContent(res: Response): Promise<string | undefined> {
   return typeof content === 'string' ? content : undefined;
 }
 
-// The stream is OpenAI-compatible SSE: one JSON object per data: line, [DONE] last.
-// Deltas are assembled into the one text the plan gate needs; a server that ignored stream:true is answered by jsonContent instead, so both shapes stay supported.
-// A keep-alive or unparsable line is skipped, never fatal.
+
+
+
 
 async function streamContent(body: ReadableStream<Uint8Array> | null): Promise<string> {
   const reader = body?.getReader?.();

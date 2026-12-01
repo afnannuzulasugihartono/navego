@@ -1,7 +1,7 @@
-// @last-edited: 2026-11-19 UTC+7.
-// @title: canvas — the reads a surface that is not a page full of text can answer, and the guard in front of the one that moves a caret.
-// @state: the ladder walk for read, the caret line read, and the generic selection copy they share.
-// @dependencies: ./page-expressions.js, ./surface-profile.js, ./caret-guard.js, ./read-strategy.js.
+
+
+
+
 
 import { SELECTION_STATE_EXPRESSION } from './page-expressions.js';
 import { probeSurface, measureAx, buildProfile, describeProfile } from './surface-profile.js';
@@ -17,7 +17,7 @@ import {
   readLadder
 } from './read-strategy.js';
 
-// The borrow scrolls the view to the selection end, and nothing here scrolls it back; only the caret is restored.
+
 
 const scopedExpression = (selector: string): string => `(() => {
   const el = document.querySelector(${JSON.stringify(selector)});
@@ -41,7 +41,7 @@ const truncateTo = (text: string, maxChars: number | undefined): { text: string;
 const VIEW_WHY = 'the borrow selected the whole document, so the view is left where the selection ended;'
   + ' the caret verdict says whether the caret itself came back';
 
-// Only the DOM read samples twice; the tree and the copy sample once, so they answer settled:null and name the proof the caller can run instead.
+
 
 const SETTLED_WHY_AX = 'this read sampled the accessibility tree once, so it can say what the text is and not that it stopped moving; wait() is the proof of that';
 const SETTLED_WHY_COPY = 'the text came from a selection copy; a second copy would move the caret twice, so read again after wait() or take shot() as the proof';
@@ -50,12 +50,12 @@ const EMPTY_COPY_WHY = 'the selection answered no text, which is not the same as
 const NO_MARK_WHY = 'the caret could not be remembered, so the borrow was refused';
 const VISION_CONSENT_WHY = 'the OCR fallback sends one screenshot of this page off the machine, and no consent was recorded on the call - pass allowVision: true to permit it';
 
-// Page answers are computed in the page and read back whole, so each crosses as the open record its interface owns.
+
 
 export type OcrReader = () => Promise<{ text: string } | { why: string }>;
 
 export function createCanvasMethods({ primitives, readState, ocr = null }: { primitives: JsonRecord; readState: () => Promise<{ title?: unknown; url?: unknown; text?: unknown; ready?: unknown }>; ocr?: OcrReader | null }) {
-  // SELECTION_STATE_EXPRESSION is the same read the caret guard uses, so the text and the caret verdict come from one frame.
+
 
   const copySelection = async () => {
     const state = await primitives.evaluate(SELECTION_STATE_EXPRESSION);
@@ -68,9 +68,9 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
     return typeof text === 'string' ? text : '';
   };
 
-  // decisions.json -> local-canvas-02
 
-  // An unfocused tab cannot write the sentinel and leaves the previous clipboard readable, so focus is checked first.
+
+
   const copyThroughClipboard = async (): Promise<{ text: string } | { why: string }> => {
     const focused = await primitives.evaluate('document.hasFocus() === true').catch(() => false);
     if (focused !== true) return { why: 'the page is not focused, so a copy would read whatever was on the clipboard instead of this page - focus the tab and read again' };
@@ -93,7 +93,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
 
   const guard = createCaretGuard({ evaluate: primitives.evaluate });
 
-  // decisions.json -> hosted-navego-ocr-01
+
   const OCR_ENDPOINT = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-ocr';
   const defaultOcrFromShot: OcrReader = async () => {
     let held: { deviceName: string; token: string } | null = null;
@@ -119,16 +119,16 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
   };
   const ocrFromShot = ocr ?? defaultOcrFromShot;
 
-  // One read, one snapshot.
-  // Measured live on a Google Doc: the first read cached the accessibility tree for the life of the driver, so every later read answered with the document as it stood minutes earlier - 17,310 characters while the page had grown well past it, and a fresh section typed into the page was invisible to the read that should have proven it.
-  // The snapshot is therefore asked for again at the start of every read and reused only inside that one ladder walk.
+
+
+
   let measured: JsonRecord | null = null;
   const axOf = async () => {
     if (!measured) measured = await measureAx({ ask: primitives.ask });
     return measured;
   };
 
-  // A thin AX region on a canvas page is chrome, not the document; on a page with no canvas it is the only text left.
+
   const textOf = (value: unknown): string => (typeof value === 'string' ? value : String(value ?? ''));
   const readAxText = (ax: JsonRecord | null, surface: { canvas?: boolean }) => {
     if (ax === null) return null;
@@ -138,9 +138,9 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
     return null;
   };
 
-  // decisions.json -> local-canvas-01
 
-  // End collapses the selection after the copy; left open, the next keystroke would replace the document.
+
+
   const guardedSelectAll = async (allowCaretMove: boolean) => {
     const mark = await guard.remember();
     if (mark.restorable !== true && allowCaretMove !== true) return null;
@@ -159,7 +159,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
     };
   };
 
-  // The caret fields a read that never borrowed carries, and the ones a read that did carries, kept in one place so no answer can claim more than it measured.
+
   const untouched = { caretMoved: false, caretRestored: true, viewRestored: true, caretWhy: '', viewWhy: '' };
   const afterBorrow = (borrow: { caret: { restored: boolean; why?: unknown }; text?: string } | null) => borrow === null
     ? untouched
@@ -253,7 +253,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
         const limited = axFull ? truncateTo(axFull, maxChars) : { text: '' as string, truncatedChars: 0, originalChars: 0 };
         const text = limited.text;
         if (text) {
-          // The title and url are one cheap call the caller expects; one sample of the tree cannot say the text stopped moving.
+
           const state = await readState();
           return {
             title: state.title,
@@ -281,7 +281,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
           borrow = { caret: answer.caret, text: answer.text, clipboardUsed: answer.clipboardUsed };
           if (answer.text.length > 0) {
             const limited = truncateTo(answer.text, maxChars);
-            // The title and url are one cheap read the caller expects on every answer.
+
             const state = await readState();
             return {
               title: state.title,
@@ -310,9 +310,9 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
       }
 
       if (step.strategy === STRATEGY_VISION) {
-        // decisions.json -> local-canvas-03
 
-        // The screenshot leaves the machine; the caret step only touches this page.
+
+
         if (!allowVision) {
           return {
             title: '',
@@ -327,7 +327,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
             ...afterBorrow(borrow)
           };
         }
-        // The OCR edge holds the paired key, so the driver never handles it.
+
         const ocr = await ocrFromShot();
         if ('text' in ocr) {
           const limited = truncateTo(ocr.text, maxChars);
@@ -376,7 +376,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
     };
   }
 
-  // The selection is cheaper than the clipboard and answers wherever the page holds its text; the copy is the fallback.
+
   async function caretLine() {
     const mark = await guard.remember();
     await primitives.key('Home');
