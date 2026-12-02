@@ -74,13 +74,35 @@ test('every page carries exactly one h1', () => {
   }
 });
 
-test('no i18n machinery ships in the build', () => {
+test('no i18n machinery ships in the build, and each page declares its own language', () => {
   buildSite();
+  const expectedLang: Record<string, string> = {
+    '/en.html': 'en',
+    '/ar.html': 'ar',
+    '/de.html': 'de',
+    '/es.html': 'es',
+    '/fr.html': 'fr',
+    '/pt.html': 'pt'
+  };
   for (const route of ROUTES) {
     const html = readBuilt(route);
     assert.equal(html.includes('data-i18n'), false, `${route} has no data-i18n`);
     assert.equal(html.includes('i18n.js'), false, `${route} does not reference i18n.js`);
-    assert.equal(/<html[^>]*lang="id"/.test(html), true, `${route} is Indonesian`);
+    const lang = expectedLang[route] ?? 'id';
+    assert.equal(new RegExp(`<html[^>]*lang="${lang}"`).test(html), true, `${route} declares lang="${lang}"`);
+  }
+  for (const route of ['/ar.html']) {
+    const html = readBuilt(route);
+    assert.equal(/<html[^>]*dir="rtl"/.test(html), true, `${route} is right to left`);
+  }
+  for (const route of ['/', '/en.html', '/ar.html', '/de.html', '/pt.html']) {
+    const html = readBuilt(route);
+    const alternates = (html.match(/rel="alternate"/g) || []).length;
+    assert.equal(alternates, 8, `${route} names every locale plus x-default for search engines`);
+  }
+  for (const route of ROUTES) {
+    const html = readBuilt(route);
+    assert.equal(html.includes('id="main"'), true, `${route} carries the skip-link target`);
   }
 });
 

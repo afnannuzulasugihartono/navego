@@ -97,7 +97,7 @@ export default function Masuk() {
   return (
     <>
       <SiteHeader current="/masuk" />
-      <main className="auth-stage">
+      <main id="main" className="auth-stage">
         <section className="auth-shell" aria-labelledby="masuk-title">
           <div className="card">
             <h1 id="masuk-title">Masuk.</h1>

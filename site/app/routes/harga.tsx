@@ -5,6 +5,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { readConsent, readRegionCookie, storeRegionCookie } from '../lib/consent.js';
 import { seoMeta } from '../lib/seo.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
 import { BILLING, PUBLISHABLE_KEY, REST, ensureSession, getStoredToken, headersFor } from '../lib/auth';
@@ -330,7 +331,7 @@ export default function Harga() {
       <h2 id={`usd-${slot}-${plan.id}`} className="plan-price">{plan.price}<small> sekali bayar, {plan.id === 'plan.usd-17' ? 'berlaku 6 bulan' : plan.id === 'plan.usd-33' ? 'berlaku 1 tahun' : 'berlaku 1 bulan'}</small></h2>
       <ul>
         <li>{plan.quota}</li>
-        <li>{plan.premium ? '40 tool MCP + prioritas dukungan' : '40 tool MCP, 36 primitive'}</li>
+        <li>{plan.premium ? `${TOOL_COUNT} tool MCP + prioritas dukungan` : `${TOOL_COUNT} tool MCP, 36 primitive`}</li>
       </ul>
       <button className="btn btn-solid btn-sm w-full" type="button" disabled={buyPending !== null} onClick={() => buy(plan.id, planKey)}>{buyPending === planKey ? 'Menyiapkan…' : 'Beli dengan PayPal'}</button>
       {feedback ? (
@@ -347,7 +348,7 @@ export default function Harga() {
   return (
     <>
       <SiteHeader current="/harga" />
-      <main>
+      <main id="main">
         <p className="plan-announcer" role="status">{announcement}</p>
         <section className="page-hero">
           <div className="wrap">

@@ -27,6 +27,18 @@
         "Tutup tab berdasarkan id; lepas cache sesi tab itu."
       ],
       [
+        "browser_reload_tab",
+        "Muat ulang satu tab lalu tunggu sampai halaman tenang. URL tidak diketik ulang - server meminta halaman yang sama lagi, itu artinya reload."
+      ],
+      [
+        "browser_go_back",
+        "Mundur satu entri di riwayat tab itu sendiri. Ditolak dengan ukuran riwayat bila tidak ada halaman di belakang, jadi percobaan kedua tidak menebak."
+      ],
+      [
+        "browser_go_forward",
+        "Maju satu entri di riwayat tab itu sendiri. Ditolak dengan ukuran riwayat bila tidak ada halaman di depan."
+      ],
+      [
         "browser_get_guide",
         "Bacaan ringkas tentang server ini, ditulis sebagai tugas: panggilan yang dikenal bekerja untuk tiap pekerjaan."
       ]
@@ -46,6 +58,18 @@
       [
         "browser_find_element",
         "Lokasi, dua jalan: mode element (baris berdasar role dan nama) atau mode text (teks terlihat, kotak viewport yang bisa diklik). Handle tidak pernah basi."
+      ],
+      [
+        "browser_find_text",
+        "Temukan teks di mana pun pada halaman lalu pilih kecocokan pertama. Menelusuri text node, shadow root terbuka, dan frame same-origin."
+      ],
+      [
+        "browser_select_text",
+        "Pilih teks supaya gaya bisa diterapkan. Seleksi DOM dicoba lebih dulu lewat fitur find bawaan browser yang melintasi batas elemen."
+      ],
+      [
+        "browser_apply_style",
+        "Terapkan gaya paragraf atau karakter pada seleksi memakai pintasan aplikasi itu sendiri: heading 1-6, normal, bold, italic, underline."
       ],
       [
         "browser_screenshot",

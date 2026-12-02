@@ -60,7 +60,7 @@ test('device geolocation is allowed only on the pricing origin', () => {
 
 test('an English landing page is routable, linked, and covered by the same policy', () => {
   const en = read('app/routes/en.tsx');
-  assert.match(en, /<main lang="en">/);
+  assert.match(en, /<main id="main" lang="en">/);
   assert.match(en, /real browser/);
   assert.match(en, /\/contoh\/laporan-keuangan-2026-09\.xlsx/);
   assert.match(read('app/routes.ts'), /\['en', '\.\/routes\/en\.tsx', 'en'\]/);

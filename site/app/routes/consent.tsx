@@ -155,7 +155,7 @@ export default function Consent() {
   return (
     <>
       <SiteHeader current="/oauth/consent" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Izin aplikasi.</h1>

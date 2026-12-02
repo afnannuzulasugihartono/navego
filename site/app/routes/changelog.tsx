@@ -22,7 +22,7 @@ export default function Changelog() {
   return (
     <>
       <SiteHeader current="/changelog" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Setiap rilis, tercatat.</h1>

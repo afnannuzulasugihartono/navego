@@ -31,7 +31,7 @@ export default function Keamanan() {
   return (
     <>
       <SiteHeader current="/keamanan" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Keamanan, disebutkan satu per satu.</h1>

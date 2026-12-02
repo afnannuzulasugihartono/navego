@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { SiteHeader, SiteFooter } from '../components/Chrome';
 
 export function meta() {
@@ -7,7 +8,8 @@ export function meta() {
     title: 'Navego — Your AI agent in a real browser',
     description: 'Websites without APIs. Navego opens portals, fills forms, downloads data, and saves Excel, Word, or PowerPoint files in your own browser. Local, no scripts, no eval.',
     path: '/en',
-    locale: 'en_US'
+    locale: 'en_US',
+    alternates: true
   });
 }
 
@@ -35,7 +37,7 @@ export default function English() {
   return (
     <>
       <SiteHeader />
-      <main lang="en">
+      <main id="main" lang="en">
         <section className="hero" aria-labelledby="english-title">
           <div className="wrap hero-grid">
             <div className="hero-copy">
@@ -49,7 +51,7 @@ export default function English() {
               </div>
               <div className="hero-proof" aria-label="Product proof">
                 <span>Local browser</span>
-                <span>40 MCP tools</span>
+                <span>{TOOL_COUNT} MCP tools</span>
                 <span>SHA-256 per file</span>
               </div>
               <p className="microcopy">An extension and a local driver you can inspect and remove. <Link to="/">Bahasa Indonesia →</Link></p>
@@ -93,7 +95,7 @@ export default function English() {
               ))}
             </div>
             <div className="stat-strip mt-6">
-              <div className="stat"><b>40</b><span>MCP tools</span></div>
+              <div className="stat"><b>{TOOL_COUNT}</b><span>MCP tools</span></div>
               <div className="stat"><b>36</b><span>browser primitives</span></div>
               <div className="stat"><b>6</b><span>permissions, no more</span></div>
             </div>

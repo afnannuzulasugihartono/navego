@@ -25,7 +25,7 @@ export default function NotFound() {
   return (
     <>
       <SiteHeader current="/404" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Halaman ini tidak ada.</h1>

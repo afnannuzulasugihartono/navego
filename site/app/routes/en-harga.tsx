@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 
 const PLANS = [
@@ -23,7 +24,7 @@ export default function EnglishPricing() {
   return (
     <>
       <SiteHeader current="/en/harga" />
-      <main lang="en">
+      <main id="main" lang="en">
         <section className="page-hero">
           <div className="wrap">
             <h1>Prices you can calculate.</h1>
@@ -42,7 +43,7 @@ export default function EnglishPricing() {
                   <ul>
                     <li>{plan.quota}</li>
                     <li>36 browser primitives</li>
-                    <li>All 40 MCP tools</li>
+                    <li>All {TOOL_COUNT} MCP tools</li>
                   </ul>
                   <Link className="btn btn-solid btn-sm w-full" to="/en/unduh">Install free</Link>
                 </section>

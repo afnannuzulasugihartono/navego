@@ -38,7 +38,7 @@ export default function Metodologi() {
   return (
     <>
       <SiteHeader current="/metodologi" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Diukur, bukan diklaim.</h1>

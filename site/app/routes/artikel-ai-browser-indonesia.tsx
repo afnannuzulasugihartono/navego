@@ -59,8 +59,9 @@ export default function AiBrowserIndonesia() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ) }} />
       <SiteHeader current="/artikel" />
-      <article>
-        <header className="article-hero">
+      <main id="main">
+        <article>
+          <header className="article-hero">
           <div className="wrap">
             <h1>AI yang mengenal browser Anda, dalam bahasa Indonesia.</h1>
             <p className="lede lede--article">Asisten AI yang mengambil alih browser bukan hal baru. Yang jarang dibicarakan: di mana asisten itu seharusnya berjalan.</p>
@@ -122,7 +123,8 @@ export default function AiBrowserIndonesia() {
             </div>
           </div>
         </div>
-      </article>
+        </article>
+      </main>
       <SiteFooter />
     </>
   );

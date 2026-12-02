@@ -2149,6 +2149,16 @@
         "kind": "user",
         "ref": "user 2026-12-01: 'pastikan read page membaca semua surface jangan pakai opsi ... dibuat struktur misalnya textnya itu murni text atau tombol atau apa ... yang contoh tombol download itu sama find text juga harus bisa baca semua text terus yang tidak terbaca dan tidak pernah ada di dom cari solusinya di internet lalu implementasi sama implementasi select text juga'"
       }
+    },
+    {
+      "id": "site-hreflang-01",
+      "scope": "site",
+      "file": "site/app/lib/seo.ts",
+      "decision": "Each page declares its own language on the html element and, on the landing pages, names every locale with rel=\"alternate\" hreflang plus an x-default. Before this, every prerendered page shipped lang=\"id\" - /ar included - and /ar, /de, /es, /fr and /pt all pointed their canonical at /en, so a crawler saw one Indonesian page and five duplicates of the English one. The locale is read from the path in the layout, so the static HTML a crawler receives carries the right lang and dir, and Arabic ships dir=\"rtl\".",
+      "source": {
+        "kind": "internet",
+        "ref": "https://developers.google.com/search/docs/specialty/international/localized-versions (hreflang tells Google which language and region each version targets; without it translated pages compete as duplicates)"
+      }
     }
   ]
 }

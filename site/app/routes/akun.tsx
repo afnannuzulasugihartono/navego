@@ -131,7 +131,7 @@ export default function Akun() {
   return (
     <>
       <SiteHeader current="/akun" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Akun Anda.</h1>

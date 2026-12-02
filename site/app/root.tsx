@@ -1,12 +1,16 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect } from 'react';
 import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, useLocation, useRouteError } from 'react-router';
+import type { ReactNode } from 'react';
 import { trackDwell, trackScroll, trackView } from './lib/funnel';
+import { localeFromPath, COPY } from './lib/languages';
 import './tokens.css';
 import './brand.css';
 
 export function Layout({ children }: { children: ReactNode }) {
+  const location = useLocation();
+  const locale = localeFromPath(location.pathname);
   return (
-    <html lang="id">
+    <html lang={locale} dir={COPY[locale].dir}>
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -16,6 +20,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <Links />
       </head>
       <body>
+        <a className="skip-link" href="#main">Langsung ke isi</a>
         {children}
         <ScrollRestoration />
         <Scripts />
@@ -25,8 +30,14 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function Root() {
-
   const location = useLocation();
+  const locale = localeFromPath(location.pathname);
+
+  useEffect(() => {
+    document.documentElement.lang = locale;
+    document.documentElement.dir = COPY[locale].dir;
+  }, [locale]);
+
   useEffect(() => {
     trackView(location.pathname);
   }, [location.pathname]);

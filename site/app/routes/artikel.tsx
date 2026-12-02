@@ -29,7 +29,7 @@ export default function Artikel() {
   return (
     <>
       <SiteHeader current="/artikel" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Artikel.</h1>

@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { seoMeta } from '../lib/seo.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { COPY } from '../data/copy';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
@@ -11,7 +12,7 @@ import { SiteFooter, SiteHeader } from '../components/Chrome';
 export function meta() {
   return seoMeta({
     title: 'Fitur — Navego',
-    description: '40 tool MCP di atas 36 primitive browser, enam izin, empat berkas contoh.',
+    description: `${TOOL_COUNT} tool MCP di atas 36 primitive browser, enam izin, empat berkas contoh.`,
     path: '/fitur'
   });
 }
@@ -94,7 +95,7 @@ export default function Fitur() {
   return (
     <>
       <SiteHeader current="/fitur" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Yang bisa dikerjakan Navego.</h1>
@@ -131,7 +132,7 @@ export default function Fitur() {
               <div>
                 <h2 id="kemampuanTitle" className="section-title">Enam hal, satu mesin.</h2>
               </div>
-              <p className="section-note">40 tool MCP di atas 36 primitive browser.</p>
+              <p className="section-note">{TOOL_COUNT} tool MCP di atas 36 primitive browser.</p>
             </div>
             <div className="card-row">
               {KEMAMPUAN.map(([icon, title, body]) => (

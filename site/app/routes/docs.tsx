@@ -4,19 +4,17 @@
 
 import { useState } from 'react';
 import { seoMeta } from '../lib/seo.js';
-import catalog from '../data/tools.json';
+import { TOOLS, TOOL_COUNT } from '../lib/tool-count.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 
 export function meta() {
   return seoMeta({
     title: 'Docs — Navego',
-    description: 'Pasang, pair, jalankan, hubungkan. 40 tool MCP di atas 36 primitive browser — langkah yang bisa diikuti.',
+    description: `Pasang, pair, jalankan, hubungkan. ${TOOL_COUNT} tool MCP di atas 36 primitive browser — langkah yang bisa diikuti.`,
     path: '/docs'
   });
 }
-
-const TOOLS = catalog as Array<{ group: string; items: Array<[string, string]> }>;
 
 const CONFIGS: Array<{ id: string; title: string; body: string }> = [
   { id: 'cfg-opencode', title: 'OpenCode', body: '{\n  "mcp": {\n    "navego": {\n      "type": "local",\n      "command": "navego",\n      "args": ["local"]\n    }\n  }\n}' },
@@ -63,7 +61,7 @@ export default function Docs() {
   return (
     <>
       <SiteHeader current="/docs" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Docs.</h1>
@@ -134,7 +132,7 @@ export default function Docs() {
               <p>Sekali beli. Aktif setelah pembayaran dikonfirmasi. $1–$9 per bulan, $17 Business (6 bulan), $33 Enterprise (1 tahun). Detail di <Link to="/harga">Harga</Link>.</p>
 
               <h2 id="tools">Tools MCP</h2>
-              <p>40 tool dalam empat keluarga — <code>browser_</code>, <code>artifact_</code>, <code>delivery_</code>, <code>wallet_</code> — di atas 36 primitive browser.</p>
+              <p>{TOOL_COUNT} tool dalam empat keluarga — <code>browser_</code>, <code>artifact_</code>, <code>delivery_</code>, <code>wallet_</code> — di atas 36 primitive browser.</p>
               {TOOLS.map(({ group, items }) => (
                 <div key={group}>
                   <h3 className="docs-group-title">{group}</h3>

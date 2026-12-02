@@ -5,6 +5,7 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
 import { CopyCommand } from '../components/CopyCommand';
@@ -27,7 +28,8 @@ export function meta() {
   return seoMeta({
     title: 'Navego - agent AI di Chrome yang sudah Anda masuki',
     description: 'Server MCP lokal yang memakai sesi Chrome Anda sendiri: satu perintah, lalu tugas selesai sebagai berkas di komputer Anda. Bukti lima kali jalan tersedia di halaman ini.',
-    path: '/'
+    path: '/',
+    alternates: true
   });
 }
 
@@ -72,7 +74,7 @@ export default function Index() {
           }
         }, null, 2) }} />
       <SiteHeader current="/" />
-      <main>
+      <main id="main">
         <section className="page-hero landing-hero" aria-labelledby="value-title">
           <div className="wrap landing-grid">
             <div className="landing-copy">
@@ -130,7 +132,7 @@ export default function Index() {
             <div className="stat-strip">
               <div className="stat"><b>5</b><span>uji, satu tugas</span></div>
               <div className="stat"><b>2</b><span>PDF terverifikasi</span></div>
-              <div className="stat"><b>40</b><span>tool MCP, MIT</span></div>
+              <div className="stat"><b>{TOOL_COUNT}</b><span>tool MCP, MIT</span></div>
             </div>
             <div className="tile-grid mt-6">
               <article className="tile">

@@ -53,7 +53,7 @@ export default function Unduh() {
   return (
     <>
       <SiteHeader current="/unduh" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Mulai dari Chrome Anda.</h1>

@@ -17,7 +17,7 @@ export default function Syarat() {
   return (
     <>
       <SiteHeader current="/syarat" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Syarat Layanan</h1>

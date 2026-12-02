@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router';
 import { NavegoMark, NavegoWordmark } from './NavegoMark';
 import { readConsent, storeConsent, type ConsentChoice } from '../lib/consent.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { onSessionChange, sessionAccount } from '../lib/auth';
 import './consent-banner.css';
 
@@ -70,7 +71,7 @@ export function SiteHeader({ current }: { current?: string }) {
   }, []);
 
   return (
-    <header className={menuOpen ? 'site-header nav-open' : 'site-header'} data-version={VERSION}>
+    <header className={menuOpen ? 'site-header nav-open' : 'site-header'} data-version={VERSION} lang="id" dir="ltr">
       <div className="site-header-row site-header-bleed header-inner">
         <Link className="brand" to="/" aria-label="Navego — beranda">
           <NavegoMark size={24} />
@@ -133,7 +134,7 @@ function CookieConsent() {
   };
 
   return (
-    <div className="consent-banner" role="region" aria-label="Persetujuan cookie">
+    <div className="consent-banner" role="region" aria-label="Persetujuan cookie" lang="id" dir="ltr">
       <div className="wrap consent-inner">
         <p className="consent-copy">Tiga cookie first-party. Tidak ada analytics, iklan, atau pelacakan. <Link to="/privasi#cookie">Detail di Kebijakan Privasi</Link></p>
         <details className="consent-details">
@@ -152,7 +153,7 @@ function CookieConsent() {
 export function SiteFooter() {
   return (
     <>
-    <footer className="site-footer">
+    <footer className="site-footer" lang="id" dir="ltr">
       <div className="wrap">
         <div className="footer-cols">
           <div>
@@ -160,7 +161,7 @@ export function SiteFooter() {
               <NavegoMark size={36} />
               <NavegoWordmark size={16} />
             </Link>
-            <p className="footer-tag">40 tool MCP di atas 36 primitive browser. Berjalan lokal di Chrome Anda.</p>
+            <p className="footer-tag">{TOOL_COUNT} tool MCP di atas 36 primitive browser. Berjalan lokal di Chrome Anda.</p>
           </div>
           <nav aria-label="Produk">
             <h3>Produk</h3>

@@ -60,7 +60,7 @@ export default function PanduanMcpChromeLogin() {
         }, null, 2) }} />
       <SiteHeader current="/panduan-mcp-chrome-login" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ) }} />
-      <main>
+      <main id="main">
         <section className="page-hero" aria-labelledby="answer-title">
           <div className="wrap">
             <h1 id="answer-title">Pakai MCP di Chrome yang sudah Anda masuki.</h1>

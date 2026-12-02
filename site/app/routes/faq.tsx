@@ -33,7 +33,7 @@ export default function Faq() {
   return (
     <>
       <SiteHeader current="/faq" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Pertanyaan yang wajar diajukan.</h1>

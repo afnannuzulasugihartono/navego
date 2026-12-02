@@ -18,7 +18,7 @@ export default function EnglishDownload() {
   return (
     <>
       <SiteHeader current="/en/unduh" />
-      <main lang="en">
+      <main id="main" lang="en">
         <section className="page-hero">
           <div className="wrap">
             <h1>Start with your own Chrome.</h1>

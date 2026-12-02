@@ -4,6 +4,7 @@
 
 import { useState } from 'react';
 import { seoMeta } from '../lib/seo.js';
+import { TOOL_COUNT } from '../lib/tool-count.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 
@@ -48,7 +49,7 @@ export default function Mcp() {
   return (
     <>
       <SiteHeader current="/mcp" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Dari npx ke tab pertama.</h1>
@@ -86,7 +87,7 @@ export default function Mcp() {
               <div>
                 <h2 id="harnessTitle" className="section-title">Daftarkan ke AI Anda.</h2>
               </div>
-              <p className="section-note">Server lokal menambah 40 tool MCP di atas 36 primitive browser.</p>
+              <p className="section-note">Server lokal menambah {TOOL_COUNT} tool MCP di atas 36 primitive browser.</p>
             </div>
             <div className="value-grid value-grid--single">
               {HARNESS.map(({ id, title, body }) => (

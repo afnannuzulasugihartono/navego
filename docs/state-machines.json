@@ -573,6 +573,24 @@
       "rank": 2
     },
     {
+      "id": "site-locale-render",
+      "kind": "site",
+      "where": "site/app/root.tsx",
+      "states": [
+        "path-declares-locale",
+        "html-lang-set",
+        "html-dir-set",
+        "canonical-own-page",
+        "alternates-named"
+      ],
+      "writers": "the route path (localeFromPath), the layout that renders the html element, seoMeta on the landing pages",
+      "readers": "a crawler reading the prerendered HTML, a screen reader choosing a voice, the browser bidi algorithm",
+      "wrongIfConfused": "every prerendered page shipped lang=\"id\" while /ar, /de, /es, /fr and /pt each pointed their canonical at /en, so five translations read as duplicates of the English page and Arabic rendered left to right inside an RTL document; a client-only fix leaves the static HTML a crawler receives wrong, which is why the language is read in the layout, not in an effect",
+      "decision": "model",
+      "why": "the path is the one answer to which language a page is in, and the layout is the one place that answer becomes the html element; the canonical follows the same answer so a translation is never its sibling",
+      "rank": 2
+    },
+    {
       "id": "wallet-reservation-lifecycle",
       "kind": "billing",
       "where": "hosted/migrations/20261104120000_opera_wallet.sql:28",

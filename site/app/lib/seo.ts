@@ -1,25 +1,40 @@
-// decisions.json -> site-canonical-01 (a rel="canonical" signal must be a link element)
-
-
-
-
-
-
+// decisions.json -> site-canonical-01 (a rel="canonical" signal must be a link element), site-hreflang-01
 
 const SITE = 'https://navego.pages.dev';
 const OG_IMAGE = `${SITE}/og-cover.png`;
 const TWITTER = '@navego';
+
+const LOCALE_TAGS: Record<string, string> = {
+  id: 'id-ID',
+  en: 'en-US',
+  ar: 'ar',
+  es: 'es-ES',
+  fr: 'fr-FR',
+  de: 'de-DE',
+  pt: 'pt-BR'
+};
+
+const LOCALE_PATHS: Record<string, string> = {
+  id: '/',
+  en: '/en',
+  ar: '/ar',
+  es: '/es',
+  fr: '/fr',
+  de: '/de',
+  pt: '/pt'
+};
 
 interface SeoInput {
   title: string;
   description: string;
   path: string;
   locale?: string;
+  alternates?: boolean;
 }
 
-export function seoMeta({ title, description, path, locale = 'id_ID' }: SeoInput) {
+export function seoMeta({ title, description, path, locale = 'id_ID', alternates = false }: SeoInput) {
   const url = `${SITE}${path}`;
-  return [
+  const tags: Array<Record<string, string>> = [
     { title },
     { name: 'description', content: description },
     { property: 'og:site_name', content: 'Navego' },
@@ -39,4 +54,11 @@ export function seoMeta({ title, description, path, locale = 'id_ID' }: SeoInput
     { name: 'twitter:site', content: TWITTER },
     { tagName: 'link', rel: 'canonical', href: url },
   ];
+  if (alternates) {
+    for (const [code, tag] of Object.entries(LOCALE_TAGS)) {
+      tags.push({ tagName: 'link', rel: 'alternate', hrefLang: tag, href: `${SITE}${LOCALE_PATHS[code]}` });
+    }
+    tags.push({ tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: `${SITE}/` });
+  }
+  return tags;
 }

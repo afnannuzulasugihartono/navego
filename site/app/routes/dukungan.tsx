@@ -52,7 +52,7 @@ export default function Dukungan() {
   return (
     <>
       <SiteHeader current="/dukungan" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Ada yang macet?</h1>

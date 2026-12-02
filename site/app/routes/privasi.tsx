@@ -18,7 +18,7 @@ export default function Privasi() {
   return (
     <>
       <SiteHeader current="/privasi" />
-      <main>
+      <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Kebijakan Privasi</h1>

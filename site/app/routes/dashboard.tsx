@@ -419,7 +419,7 @@ export default function Dashboard() {
   return (
     <>
       <SiteHeader current="/dashboard" />
-      <main className="wrap">
+      <main id="main" className="wrap">
         {!ready ? (
           <p className="empty empty--tall">Memeriksa sesi…</p>
         ) : (
