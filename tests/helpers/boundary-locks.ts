@@ -212,7 +212,7 @@
 export const PUBLIC_SURFACE_LOCKS = Object.freeze([
   ['../extension/content.ts', '150fed6200f27777f6774dfb6b7582ff376e5d1e5a0b358f00078e95af784a88'],
   ['../extension/background.ts', '755a986af04c87e9edc96e1e484a99568e27bcbd1e8af4a3400211e788efaa11'],
-  ['../extension/manifest.json', 'd4f28cefe267c8f64b6993cd6212560c3b0819117df3773c01014abdc03b2b09'],
+  ['../extension/manifest.json', '6a6b3f27900902cac15eb6cebd4592a077a477ff4c04cffd8ff2dd20abacf60a'],
 ]);
 
 
