@@ -156,12 +156,12 @@
 #    tests/helpers/canonical-source-hash.ts strips the comment lines and collapses
 #    the whitespace before hashing a tool schema, so the pin holds the tool's
 #    contract and not its indentation.
-scripts/verify/check.ts 32787e249b704eab34a2961e9c01dc40be23863aa5135c4f6cd1e32bb03de589
+scripts/verify/check.ts ca4437882a8476a432957c6e397b783d785e5401a7a20097748506c6ccd0debb
 scripts/verify/scope.ts 7d95c6b7d511236542b5ee468c60842232cbd494c97e16da7199946897a6f9cb
 scripts/verify/scope-check.ts 683fb2a95a69b6b3b9d9fe0375b7429078ea5cbec648b2c824015dea4dd931a9
 
 # --- the pins themselves: editing these is how a drift goes unnoticed ---
-tests/helpers/boundary-locks.ts 21f09c0bb1cd9d91b09a295f40d15ef3f465c529681c82679dc8e55e686e25d9
+tests/helpers/boundary-locks.ts 2993b3204340bf37e2fa9100e620aa24e708842ca51f14f645fae8e0d5059ed7
 tests/helpers/canonical-source-hash.ts d1ffea702eeac516bb280da9f4486ff5b00cf93bd37425977ad2ef21d8bf857f
 tests/helpers/comment-format.ts a960429b51ddd98d2cc4706205f4277b1d654c0ccf487cc2fac432864279a375
 
@@ -173,7 +173,7 @@ tests/tooling/boundary-locks.test.ts b192cfff1c6088136378bdaf90c6a040aa7c75c2682
 tests/tooling/survival-economy.test.ts f8c4e5dc23967c864f7e1cba4a89821041a9d8b45faf01a2e2d736d004f90d42
 
 # --- controls that decide what the product accepts at runtime ---
-extension/lib/protocol.ts 8629692f8d39404d4244fb1244b5cd7907cf51f0c4bf3b335f3521ceb605dcde
+extension/lib/protocol.ts 794c083e4672b5672da43e305b1a14b7ec0de6a4a7fc47c88434590fc2a10651
 # The runtime-safety scan moved from shared/secret-pattern.js to shared/secret-pattern.ts when the core became strict TypeScript; the artifact is tsc output and is never committed, so the criterion pins the source.
 shared/secret-pattern.ts bdf1b83f4058e88fde98aedcbc1dd90a4e830d998adf610afbc67da049e4b1d9
 # The one pinned shared edge module moved from .js to .ts unchanged; same bytes, same criterion, new path.
@@ -181,7 +181,7 @@ hosted/functions/_shared/cors.ts bbee3a7baaaaf387cb38ceabd9013d35e41f393da7e47c4
 
 # --- surfaces an owner, not an agent, should have to look at ---
 # The merge took main's Kemudi manifest for the file and this branch's .gitleaks.toml bytes; both pins match what the merged tree actually holds.
-extension/manifest.json 1b6b9e065fa5774ddbf78a5e577afb57e14c9c866dba002d062693c3d635fce1
+extension/manifest.json 3e8c4ae69aa92aae1338c10fafb9d47993b80f2e7b8bbd52b2fc52190f6d7b02
 .gitleaks.toml 1ed5cc48be59cc0ae08a1fcec8d8e503fc688e24461d2a56831abc871d4a4bc9
 .github/CODEOWNERS 3cb57783d6bc4c8feb45b0a0651b8e84144ab11cc2d1677f4b8e5894e32b4dca
 .github/workflows/ci.yml 199c3ac6d7494c80692d42c469365e5bff1f3a372f2747c3b059dfcee8f3a796

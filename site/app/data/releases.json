@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "1.8.4",
+      "date": "2026-12-02",
+      "title": "the installed package can actually load the browser it installs into.",
+      "points": [
+        "The published package can load the module that installs the extension. The 1.8.3 package listed its files one by one, and the module that talks to the browser's debugging protocol was not in that list, so the installed CLI answered Cannot find module ... cdp-extensions.js and fell back to the older road. The module is in the list now, and a new gate reads every import in the local tree and fails when a module the CLI needs is not published - the class of bug that would have shipped again on the next release.",
+        "The install says every reason, not the last one. When the policy write is refused and the debugging-protocol install also fails, both reasons are printed; before, the policy reason replaced the other and the person could not see why the install had not worked.",
+        "The browser the agent installs is the everyday browser. Chrome answered the browser-level debugging method that loads an unpacked extension, and the agent-installed browser paired itself from the bridge and answered calls with its tabs."
+      ]
+    },
+    {
       "version": "1.8.3",
       "date": "2026-12-02",
       "title": "the agent installs the extension itself, on the everyday browser, with no person at the keyboard.",

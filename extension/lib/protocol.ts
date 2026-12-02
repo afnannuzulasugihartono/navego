@@ -1,4 +1,4 @@
-export const PRODUCT_VERSION = '1.8.3';
+export const PRODUCT_VERSION = '1.8.4';
 export const PROTOCOL_VERSION = 1;
 
 import { resolveKeyInput } from './keyboard.js';
