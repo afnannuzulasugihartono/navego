@@ -1318,6 +1318,28 @@
       }
     },
     {
+      "id": "local-install-idempotent-01",
+      "scope": "local/install",
+      "file": "local/install.ts",
+      "decision": "A second `navego install` on a machine that already carries the install reads %LOCALAPPDATA%\\Navego\\install-state.json, asks the recorded debugging port for its extension list, and reports the extension already installed instead of starting a second browser. When the recorded browser answers but the extension is gone, the install loads the staged build into that same browser instead of starting another one, because a second process on the same profile hands its command line to the first and exits, so every later wait would pay the timeout for a browser that was never going to answer. A successful debugging-protocol install is a success even when the registry refused the policy entry: the extension is installed, and the policy is only the fallback for the person's own browser.",
+      "source": {
+        "kind": "internet",
+        "ref": "https://chromium.googlesource.com/chromium/src/+/HEAD/third_party/blink/public/devtools_protocol/browser_protocol.pdl (Extensions.getExtensions lists the extensions the browser has loaded)",
+        "also": "tests/release/install-cdp-agent.test.ts (a second install starts nothing, a recorded browser that lost the extension is reused, and a refused policy write still reports ok) and the live cycle on 2026-12-02: the second install answered in 100 ms, a browser whose extension had been removed over CDP took the build back on the same port in 2.7 s, and a fresh install after a clean uninstall exited 0 in 4.7 s"
+      }
+    },
+    {
+      "id": "local-uninstall-npm-self-01",
+      "scope": "local/install",
+      "file": "local/install.ts",
+      "decision": "The uninstall removes the global npm package through cmd.exe /d /s /c npm uninstall -g navego kemudi navego-mcp, detached with stdio ignored, because npm on Windows is npm.cmd and a bare spawn('npm') fails while the CLI is still running; the removal starts after the command exits so the running shim is not deleted under its own feet. The step reports a start, not a finish, and a spawn that cannot start is reported with the command to run by hand.",
+      "source": {
+        "kind": "internet",
+        "ref": "https://nodejs.org/api/child_process.html#spawning-bat-and-cmd-files-on-windows (a .cmd file needs a shell or cmd.exe; npm is not an executable image on Windows)",
+        "also": "tests/release/uninstall.test.ts (the call is cmd.exe with the npm arguments and detached, and a throw is reported as a removal that could not start) and the live cycle on 2026-12-02: after the fix the global navego shim and package were gone 20 seconds after the uninstall exited 0, where the previous build had crashed with spawn ENOENT and left both in place"
+      }
+    },
+    {
       "id": "local-cdp-extension-install-01",
       "scope": "local/install",
       "file": "local/install.ts",

@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "1.8.6",
+      "date": "2026-12-02",
+      "title": "the second install is cheap, and the uninstall removes the package it says it removes.",
+      "points": [
+        "A second install answers instead of starting a second browser. navego install reads %LOCALAPPDATA%\\Navego\\install-state.json, asks the recorded debugging port for its extension list, and prints Navego 1.8.5 (ofgemipoobcnbjkfanmofjbdonjapmgl) is already installed in the browser on port 52453; nothing to do. The live run answered in 100 ms. When the recorded port answers but the extension list does not carry the id, the install loads the staged build into that same browser: the live run removed the extension over CDP and the next install put it back on the same port in 2.7 seconds. Before this release the same command started another browser on a profile the first one already held, the new process handed its command line to the first and exited, and the install paid a 20-second wait for every detected browser: 72 seconds, exit 1, no install.",
+        "A successful debugging-protocol install exits 0. The registry refuses HKCU\\Software\\Policies on this machine, and that refusal used to turn the whole command red even though the extension was installed. The exit code now follows the extension, not the fallback policy; the policy failure is still printed in the same line.",
+        "The uninstall's npm removal actually starts. spawn('npm') on Windows failed with spawn npm ENOENT after the report had already said the removal was spawned, and the unhandled error exited 1; the global package and its shim stayed in place. The removal now goes through cmd.exe /d /s /c npm uninstall -g navego kemudi navego-mcp, detached, and the step reports a start. In the live run the shim and the package were gone 20 seconds after the uninstall exited 0."
+      ]
+    },
+    {
       "version": "1.8.5",
       "date": "2026-12-02",
       "title": "the agent uninstalls what it installed, with no click.",

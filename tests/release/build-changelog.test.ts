@@ -20,7 +20,7 @@ test('every release note becomes one row, newest first by semver', () => {
     .filter((file) => /^\d+\.\d+\.\d+\.md$/.test(file))
     .map((file) => file.replace(/\.md$/, ''));
   assert.equal(entries.length, notes.length, 'one row per release note');
-  assert.equal(entries[0]?.version, '1.8.5');
+  assert.equal(entries[0]?.version, '1.8.6');
   assert.equal(entries.at(-1)?.version, '1.6.22');
   for (let index = 1; index < entries.length; index += 1) {
     const previous = entries[index - 1]?.version;
@@ -34,7 +34,7 @@ test('the newest row carries the release note title and date as plain text', () 
   const newest = buildReleases(root)[0];
   assert.ok(newest);
   assert.equal(newest.date, '2026-12-02');
-  assert.equal(newest.title, 'the agent uninstalls what it installed, with no click.');
+  assert.equal(newest.title, 'the second install is cheap, and the uninstall removes the package it says it removes.');
   assert.equal(newest.points.length, 3);
   for (const point of newest.points) {
     assert.equal(point.includes('`'), false, 'release points carry no Markdown backticks');

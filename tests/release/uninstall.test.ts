@@ -120,7 +120,7 @@ test('deletes the paired device file by default', async () => {
   });
 });
 
-test('spawns npm uninstall -g with both names, new and legacy, detached:true', async () => {
+test('spawns the npm removal through cmd.exe with both names, new and legacy, detached:true', async () => {
   await withRoots(async ({ root, home }) => {
     const calls: (string | SpawnOptions)[][] = [];
     await uninstall({
@@ -131,7 +131,7 @@ test('spawns npm uninstall -g with both names, new and legacy, detached:true', a
       root,
       home,
     });
-    assert.deepEqual(calls, [['npm', 'uninstall', '-g', 'navego', 'kemudi', 'navego-mcp', { detached: true, stdio: 'ignore' }]]);
+    assert.deepEqual(calls, [['cmd.exe', '/d', '/s', '/c', 'npm', 'uninstall', '-g', 'navego', 'kemudi', 'navego-mcp', { detached: true, stdio: 'ignore' }]]);
   });
 });
 
@@ -146,7 +146,7 @@ test('spawn failure is reported and the command still exits ok', async () => {
       home,
     });
     assert.equal(result.ok, true);
-    assert.match(result.message, /could not spawn/);
+    assert.match(result.message, /could not start the removal/);
     assert.match(result.message, /npm uninstall -g navego kemudi navego-mcp/);
   });
 });

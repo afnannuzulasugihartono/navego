@@ -143,6 +143,7 @@ export interface InstallOptions {
   launch?: boolean;
   agentInstall?: boolean;
   loadUnpacked?: (input: { port: number; path: string }) => Promise<{ loaded: boolean; id: string; name: string; version: string; error?: string }>;
+  listExtensionsImpl?: typeof listExtensions;
   waitForBrowserImpl?: (port: number) => Promise<void>;
   freePortImpl?: () => Promise<number>;
 }
@@ -171,6 +172,7 @@ export async function install({
   launch = true,
   agentInstall = false,
   loadUnpacked,
+  listExtensionsImpl = listExtensions,
   waitForBrowserImpl = waitForBrowser,
   freePortImpl = freePort,
 }: InstallOptions = {}) {
@@ -178,8 +180,30 @@ export async function install({
   const found = detectBrowsers({ platform: 'win32', exists: existsAt, env }).filter((entry) => ['chrome', 'brave', 'edge', 'chromeForTesting'].includes(entry.id));
   if (found.length === 0) return { ok: false, browsers: [], message: NO_BROWSER };
 
+  let reusePort: number | null = null;
+  let reuseBrowser: string | null = null;
+  if (agentInstall && launch) {
+    const state = await readInstallState(root);
+    if (state) {
+      try {
+        const installed = await listExtensionsImpl({ port: state.port, fetchImpl });
+        const match = installed.find((entry) => entry.id === state.extensionId);
+        if (match) {
+          const message = `${match.name} ${match.version} (${match.id}) is already installed in the browser on port ${state.port}; nothing to do.`;
+          print(message);
+          return { ok: true, browsers: [], message };
+        }
+        reusePort = state.port;
+        reuseBrowser = state.browser;
+      } catch {
+        reusePort = null;
+      }
+    }
+  }
+
   const results: BrowserInstallRow[] = [];
   let agentDone = false;
+  let agentAttempted = false;
 
   for (const browser of found) {
     const key = browser.id === 'chromeForTesting'
@@ -214,9 +238,12 @@ export async function install({
         const exe = resolveBrowserExe(browser, { platform: 'win32', env, exists: existsAt });
         if (exe) {
           const load = loadUnpacked ?? loadUnpackedExtension;
-          const port = await freePortImpl();
+          const reuse = reusePort !== null && browser.id === reuseBrowser;
+          const port = reuse && reusePort !== null ? reusePort : await freePortImpl();
+          reusePort = null;
           const userDataDir = profileDir ?? path.join(root, 'profile');
-          spawnImpl(exe, cdpLaunchArgs({ port, userDataDir }), { detached: true, stdio: 'ignore' });
+          if (!reuse) spawnImpl(exe, cdpLaunchArgs({ port, userDataDir }), { detached: true, stdio: 'ignore' });
+          agentAttempted = true;
           try {
             await waitForBrowserImpl(port);
             const answer = await load({ port, path: staged });
@@ -250,9 +277,10 @@ export async function install({
       error = installed ? `${key.error}; the extension is installed over the debugging protocol anyway` : (error ? `${key.error}; ${error}` : key.error);
     }
     results.push({ id: browser.id, keyWritten: key.ok, crx, destination, staged, launched, installed, error });
+    if (agentAttempted) break;
   }
 
-  const ok = results.every((entry) => entry.crx === 'written' && (entry.id === 'chromeForTesting' || entry.keyWritten));
+  const ok = results.every((entry) => Boolean(entry.installed) || (entry.crx === 'written' && (entry.id === 'chromeForTesting' || entry.keyWritten)));
   const message = [
     ...results.map((entry) => {
       const parts: string[] = [];
@@ -280,7 +308,7 @@ import { existsSync } from 'node:fs';
 import { rm, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { deleteExtensionKey } from './registry.js';
-import { EXTENSION_ID, loadUnpackedExtension, uninstallExtension, closeBrowser } from './cdp-extensions.js';
+import { EXTENSION_ID, listExtensions, loadUnpackedExtension, uninstallExtension, closeBrowser } from './cdp-extensions.js';
 
 export { EXTENSION_ID };
 
@@ -431,11 +459,25 @@ export async function uninstall({
 
 
 
+  const npmCommand = platform === 'win32' ? 'cmd.exe' : 'npm';
+  const npmArgs = platform === 'win32'
+    ? ['/d', '/s', '/c', 'npm', 'uninstall', '-g', 'navego', 'kemudi', 'navego-mcp']
+    : ['uninstall', '-g', 'navego', 'kemudi', 'navego-mcp'];
+  let spawnError = '';
   try {
-    spawnImpl('npm', ['uninstall', '-g', 'navego', 'kemudi', 'navego-mcp'], { detached: true, stdio: 'ignore' });
-    steps.push({ step: 'npm package', result: 'uninstall spawned in its own process (both names, new and legacy); it finishes after this command exits' });
+    const child = spawnImpl(npmCommand, npmArgs, { detached: true, stdio: 'ignore' });
+    spawnError = await new Promise<string>((resolve) => {
+      if (typeof child.once !== 'function') { resolve(''); return; }
+      child.once('error', (error: Error) => resolve(String(error.message)));
+      child.once('spawn', () => resolve(''));
+    });
   } catch (error: unknown) {
-    steps.push({ step: 'npm package', result: `could not spawn the uninstall (${String((error as Error)?.message ?? error)}); run \`npm uninstall -g navego kemudi navego-mcp\` yourself` });
+    spawnError = String((error as Error)?.message ?? error);
+  }
+  if (spawnError) {
+    steps.push({ step: 'npm package', result: `could not start the removal (${spawnError}); run \`npm uninstall -g navego kemudi navego-mcp\` yourself` });
+  } else {
+    steps.push({ step: 'npm package', result: 'removal started in its own process (both names, new and legacy); it finishes after this command exits' });
   }
   const instructions = [
     policyRemoved

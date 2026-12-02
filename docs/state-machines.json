@@ -292,6 +292,24 @@
       "rank": 2
     },
     {
+      "id": "agent-install-lifecycle",
+      "kind": "local",
+      "where": "local/install.ts (install, uninstall)",
+      "states": [
+        "not-installed",
+        "installed",
+        "extension-gone",
+        "browser-gone",
+        "removed"
+      ],
+      "writers": "install (spawn, Extensions.loadUnpacked, writeInstallState), uninstall (Extensions.uninstall, Browser.close, rm), the person closing the browser",
+      "readers": "install's fast path (readInstallState + Extensions.getExtensions), uninstall (readInstallState), the release note and docs/install.md",
+      "wrongIfConfused": "a second install starts a browser on a profile another browser already holds; the new process hands off and exits, so the install pays a 20-second wait per detected browser while the extension sits in the browser the state file already named; an uninstall that trusts a stale state closes nothing and deletes the folder the running browser still reads",
+      "decision": "model",
+      "why": "the state file is the one answer to which browser the install started, and the port plus the extension list is the one answer to whether it is still installed; install reads both before it starts anything, uninstall reads the same record before it removes anything, and the two states the file cannot see (browser gone, extension gone) each have a written answer",
+      "rank": 2
+    },
+    {
       "id": "alarms-vs-interactive-flows",
       "kind": "extension",
       "where": "extension/worker/execute-pull.ts:32",
