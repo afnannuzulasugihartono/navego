@@ -20,6 +20,42 @@ export function unpackedLaunchArgs(extensionDir: string, profileDir?: string | n
   return args;
 }
 
+export function cdpLaunchArgs({ port, userDataDir }: { port: number; userDataDir: string }): string[] {
+  return [
+    `--remote-debugging-port=${port}`,
+    `--user-data-dir=${userDataDir}`,
+    '--no-first-run',
+    '--no-default-browser-check',
+    'about:blank'
+  ];
+}
+
+export async function freePort(): Promise<number> {
+  const { createServer } = await import('node:net');
+  return new Promise<number>((resolve, reject) => {
+    const server = createServer();
+    server.on('error', reject);
+    server.listen(0, '127.0.0.1', () => {
+      const address = server.address();
+      const port = typeof address === 'object' && address ? address.port : 0;
+      server.close(() => resolve(port));
+    });
+  });
+}
+
+export async function waitForBrowser(port: number, { timeoutMs = 20000, fetchImpl = globalThis.fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetchImpl(`http://127.0.0.1:${port}/json/version`);
+      if (response.ok) return true;
+    } catch {
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  return false;
+}
+
 export async function fetchVerifiedZip({ url = ZIP_URL, sha256Header = SHA256_HEADER, fetchImpl = globalThis.fetch }: { url?: string; sha256Header?: string; fetchImpl?: typeof fetch } = {}): Promise<Buffer> {
   if (!url) throw new Error('fetchVerifiedZip: url is required');
   const head = await fetchImpl(url, { method: 'HEAD' });
@@ -89,6 +125,10 @@ export interface InstallOptions {
   spawnImpl?: (cmd: string, args: string[], opts: import('node:child_process').SpawnOptions) => import('node:child_process').ChildProcess;
   profileDir?: string | null;
   launch?: boolean;
+  agentInstall?: boolean;
+  loadUnpacked?: (input: { port: number; path: string }) => Promise<{ loaded: boolean; id: string; name: string; version: string; error?: string }>;
+  waitForBrowserImpl?: (port: number) => Promise<boolean>;
+  freePortImpl?: () => Promise<number>;
 }
 
 export interface BrowserInstallRow {
@@ -99,6 +139,7 @@ export interface BrowserInstallRow {
   error?: string | undefined;
   staged?: string | undefined;
   launched?: string | undefined;
+  installed?: string | undefined;
 }
 
 export async function install({
@@ -112,27 +153,29 @@ export async function install({
   spawnImpl = defaultSpawn,
   profileDir = null,
   launch = true,
+  agentInstall = false,
+  loadUnpacked,
+  waitForBrowserImpl = waitForBrowser,
+  freePortImpl = freePort,
 }: InstallOptions = {}) {
   if (platform !== 'win32') return { ok: false, browsers: [], message: NON_WINDOWS };
   const found = detectBrowsers({ platform: 'win32', exists: existsAt, env }).filter((entry) => ['chrome', 'brave', 'edge', 'chromeForTesting'].includes(entry.id));
   if (found.length === 0) return { ok: false, browsers: [], message: NO_BROWSER };
 
   const results: BrowserInstallRow[] = [];
+  let agentDone = false;
 
   for (const browser of found) {
     const key = browser.id === 'chromeForTesting'
       ? { ok: false, error: 'the test binary reads no policy path; it runs with the unpacked build instead' }
       : writeExtensionKey({ vendor: browser.id, exec });
-    if (!key.ok && browser.id !== 'chromeForTesting') {
-      results.push({ id: browser.id, keyWritten: false, crx: 'failed', error: key.error });
-      continue;
-    }
 
     let crx: 'written' | 'failed' = 'written';
     let error: string | undefined;
     let destination: string | undefined;
     let staged: string | undefined;
     let launched: string | undefined;
+    let installed: string | undefined;
     try {
       const bytes = await fetchVerifiedZip({ fetchImpl });
       const written = await installCrxInto(root, browser.id, bytes);
@@ -144,32 +187,62 @@ export async function install({
       } catch {
         staged = undefined;
       }
-      if (browser.id === 'chromeForTesting') {
+      if (browser.id === 'chromeForTesting' && staged && !agentDone && launch) {
         const exe = resolveBrowserExe(browser, { platform: 'win32', env, exists: existsAt });
-        if (staged && exe && launch) {
+        if (exe) {
           spawnImpl(exe, unpackedLaunchArgs(staged, profileDir), { detached: true, stdio: 'ignore' });
           launched = exe;
+        }
+      }
+      if (agentInstall && staged && !agentDone && launch) {
+        const exe = resolveBrowserExe(browser, { platform: 'win32', env, exists: existsAt });
+        if (exe) {
+          const load = loadUnpacked ?? (await import('./cdp-extensions.js')).loadUnpackedExtension;
+          const port = await freePortImpl();
+          const userDataDir = profileDir ?? path.join(root, 'profile');
+          spawnImpl(exe, cdpLaunchArgs({ port, userDataDir }), { detached: true, stdio: 'ignore' });
+          const awake = await waitForBrowserImpl(port);
+          if (awake) {
+            const answer = await load({ port, path: staged });
+            if (answer.loaded) {
+              installed = `${answer.name} ${answer.version} (${answer.id})`;
+              launched = exe;
+              agentDone = true;
+            } else {
+              error = answer.error ?? 'the browser refused the extension over the debugging protocol';
+            }
+          } else {
+            error = `the browser did not answer on port ${port}`;
+          }
         }
       }
     } catch (caught: unknown) {
       crx = 'failed';
       error = String((caught as Error)?.message || caught);
     }
-    results.push({ id: browser.id, keyWritten: key.ok, crx, destination, staged, launched, error });
+    if (!key.ok && browser.id !== 'chromeForTesting') {
+      crx = 'failed';
+      error = installed ? `${key.error}; the extension is installed over the debugging protocol anyway` : key.error;
+    }
+    results.push({ id: browser.id, keyWritten: key.ok, crx, destination, staged, launched, installed, error });
   }
 
   const ok = results.every((entry) => entry.crx === 'written' && (entry.id === 'chromeForTesting' || entry.keyWritten));
   const message = [
     ...results.map((entry) => {
-      if (entry.crx === 'failed' && !entry.keyWritten) return `${entry.id}: policy entry not written (${entry.error})`;
-      if (entry.crx === 'failed') return `${entry.id}: the backup ZIP failed (${entry.error})`;
-      const parts = [`${entry.id}: verified build at ${entry.destination}`];
-      if (entry.staged) parts.push(`unpacked build at ${entry.staged}`);
-      if (entry.keyWritten) parts.push('policy entry written');
-      if (entry.launched) parts.push(`started ${entry.launched} with the extension loaded and no clicks`);
+      const parts: string[] = [];
+      if (entry.crx === 'failed' && !entry.keyWritten) parts.push(`${entry.id}: policy entry not written (${entry.error})`);
+      else if (entry.crx === 'failed') parts.push(`${entry.id}: the backup ZIP failed (${entry.error})`);
+      else {
+        parts.push(`${entry.id}: verified build at ${entry.destination}`);
+        if (entry.staged) parts.push(`unpacked build at ${entry.staged}`);
+        if (entry.keyWritten) parts.push('policy entry written');
+      }
+      if (entry.installed) parts.push(`installed ${entry.installed} over the debugging protocol with no clicks`);
+      else if (entry.launched) parts.push(`started ${entry.launched} with the extension loaded and no clicks`);
       else if (entry.staged) parts.push(`start it with --load-extension="${entry.staged}"`);
-      else parts.push('the unpacked build could not be staged, so only the policy path remains');
-      if (entry.error) parts.push(entry.error);
+      else if (entry.crx === 'written') parts.push('the unpacked build could not be staged, so only the policy path remains');
+      if (entry.error && entry.crx === 'written') parts.push(entry.error);
       return parts.join('; ');
     }),
     'The bridge serves this machine\'s paired device at http://127.0.0.1:9451/pairing, so the extension pairs itself when it starts.'
@@ -269,7 +342,7 @@ export async function uninstall({
 
 
 export async function installFromCli() {
-  const report = await install();
+  const report = await install({ agentInstall: true });
   if (report.message) process.stdout.write(report.message + '\n');
   if (report.ok) return 0;
   if (report.browsers.length === 0) return 0;

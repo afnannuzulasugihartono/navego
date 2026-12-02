@@ -1307,6 +1307,27 @@
       }
     },
     {
+      "id": "local-cdp-extension-install-01",
+      "scope": "local/install",
+      "file": "local/install.ts",
+      "decision": "The agent installs the extension into the everyday browser over the debugging protocol: `navego install` starts the browser with a remote debugging port and an agent-owned profile, then calls the browser-level CDP method Extensions.loadUnpacked with the staged build. Chrome removed the --load-extension switch from branded builds in 137 and hardcoded the block in 142, and the enterprise force-install policy only covers extensions outside the Chrome Web Store on a device joined to a domain or enrolled in Chrome Enterprise Core, so neither road installs an extension on an ordinary personal machine; the CDP method is the one road Chrome still answers on a branded build.",
+      "source": {
+        "kind": "internet",
+        "ref": "https://chromium.googlesource.com/chromium/src/+/refs/heads/main/components/policy/resources/templates/policy_definitions/Extensions/ExtensionInstallForcelist.yaml (on Windows, extensions outside the Chrome Web Store can only be force installed if the instance is joined to an AD domain, joined to Azure AD or enrolled in Chrome Enterprise Core)",
+        "also": "https://chromium.googlesource.com/chromium/src/+/04f6233ce5be7e5e420418b5286f3b0f87ffc28f%5E%21/ (the --load-extension block became hardcoded for branded builds in Chrome 142), https://stackoverflow.com/questions/79657438/how-to-load-extensions-programmatically-in-chrome-version-137 (the DisableLoadExtensionCommandLineSwitch escape hatch stopped working in Chrome 142), and the live proof on this machine: Chrome 153 answered Extensions.loadUnpacked with Navego 1.8.2 under the extension id ofgemipoobcnbjkfanmofjbdonjapmgl"
+      }
+    },
+    {
+      "id": "local-profile-copy-limits-01",
+      "scope": "local/install",
+      "file": "local/install.ts",
+      "decision": "The browser the agent installs runs on an agent-owned profile directory, and that profile starts without the person's sessions. A copied profile keeps its cookie rows on disk but Chrome discards them on open, because the cookie encryption is bound to the machine and the browser it was written by, so the agent never claims a session it did not get. The person's daily browser keeps driving the pages that need their login, and the agent-installed browser is the one that is available without a person at the keyboard.",
+      "source": {
+        "kind": "recorded",
+        "ref": "docs/proof/2026-12-02-agent-install.md (the measured copy: 76 google.com cookie rows before Chrome opened the copied profile, 0 after, and the signed-out Drive page that followed)"
+      }
+    },
+    {
       "id": "local-bridge-pairing-01",
       "scope": "local/bridge",
       "file": "local/bridge-ws.ts",
