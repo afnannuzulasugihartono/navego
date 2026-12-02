@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "1.8.5",
+      "date": "2026-12-02",
+      "title": "the agent uninstalls what it installed, with no click.",
+      "points": [
+        "The agent takes the extension back out. The install records the browser it started, the debugging port, the profile folder and the extension id; the uninstall reads that record, calls the browser's Extensions.uninstall with that id over the same debugging protocol that installed it, asks the browser to close, waits until it stops answering, and only then deletes the folder. The live cycle on the owner's machine printed removed ofgemipoobcnbjkfanmofjbdonjapmgl from the browser on port 60690 with no click, and afterwards the folder, the state file and the browser were all gone.",
+        "The uninstall tells the truth in both directions. A machine with no recorded install says the browser is not recorded instead of claiming it removed something; a policy write the registry refused is reported as a refusal, and the closing line says the browser may still force the extension on a managed machine.",
+        "The browser is closed before the folder is deleted. The first version of this path deleted the folder while the browser was still shutting down and failed with a locked file; the uninstall now waits for the port to stop answering and retries the delete."
+      ]
+    },
+    {
       "version": "1.8.4",
       "date": "2026-12-02",
       "title": "the installed package can actually load the browser it installs into.",

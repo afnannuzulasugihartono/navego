@@ -8,7 +8,7 @@ import { readConsent, storeConsent, type ConsentChoice } from '../lib/consent.js
 import { onSessionChange, sessionAccount } from '../lib/auth';
 import './consent-banner.css';
 
-export const VERSION = '1.8.4';
+export const VERSION = '1.8.5';
 
 
 
