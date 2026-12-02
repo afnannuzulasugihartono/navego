@@ -89,3 +89,7 @@ ${rePinReason}
 ${recentCommits}
 `;
 }
+
+export function releaseNoteFor(existing: string | null, version: string, today: string, recentCommits: string, rePinReason: string): string {
+  return existing ?? buildReleaseNote(version, today, recentCommits, rePinReason);
+}

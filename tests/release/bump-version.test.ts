@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { applyEntries, buildEnumeration, countOccurrences } from '../../scripts/release/bump-version-lib.ts';
+import { applyEntries, buildEnumeration, countOccurrences, releaseNoteFor } from '../../scripts/release/bump-version-lib.ts';
 
 const root = new URL('../../', import.meta.url);
 const current = JSON.parse(fs.readFileSync(new URL('extension/manifest.json', root), 'utf8')).version;
@@ -98,4 +98,9 @@ test('a file with several clocks moves them all in one pass', () => {
   const out = applyEntries(script, entries);
   assert.equal(countOccurrences(out, '4.5.6'), 3);
   assert.equal(countOccurrences(out, '1.2.3'), 0);
+});
+
+test('a release note already written for the version is kept, not replaced', () => {
+  assert.equal(releaseNoteFor('# mine\n', '9.9.9', '2026-01-01', '- abc', 'reason'), '# mine\n');
+  assert.match(releaseNoteFor(null, '9.9.9', '2026-01-01', '- abc', 'reason'), /the release note is written in the PR that carries this file/);
 });

@@ -14,7 +14,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { buildEnumeration, applyEntries, buildRePinReason, buildChangelogRow, buildReleaseNote } from './bump-version-lib.ts';
+import { buildEnumeration, applyEntries, buildRePinReason, buildChangelogRow, releaseNoteFor } from './bump-version-lib.ts';
 import { buildReleasesJson } from './build-changelog.ts';
 
 const GIT_CANDIDATES = process.platform === 'win32'
@@ -86,7 +86,8 @@ if (!arg || !/^\d+\.\d+\.\d+$/.test(arg)) fail('pass one version, e.g. node scri
   const changelog = fs.readFileSync(changelogPath, 'utf8');
   if (changelog.includes(`releases/${newVersion}.md`)) fail(`CHANGELOG.md already lists ${newVersion}`);
   const releaseNote = `docs/releases/${newVersion}.md`;
-  if (fs.existsSync(path.join(repo, releaseNote))) fail(`${releaseNote} already exists`);
+  const releaseNotePath = path.join(repo, releaseNote);
+  const existingNote = fs.existsSync(releaseNotePath) ? fs.readFileSync(releaseNotePath, 'utf8') : null;
   const changelogLines = changelog.split('\n');
   const firstRow = changelogLines.findIndex((line) => line.startsWith('| ') && /^\| \d+\.\d+\.\d+ /.test(line));
   if (firstRow === -1) fail('CHANGELOG.md: no release row to anchor the insert');
@@ -94,9 +95,10 @@ if (!arg || !/^\d+\.\d+\.\d+$/.test(arg)) fail('pass one version, e.g. node scri
   writes.set('CHANGELOG.md', changelogLines.join('\n'));
 
   const recentCommits = execFileSync(GIT_BIN, ['log', '--oneline', '-12'], { cwd: repo, encoding: 'utf8' }).trim().split('\n').map((line) => `- ${line}`).join('\n');
-  writes.set(releaseNote, buildReleaseNote(newVersion, today, recentCommits, buildRePinReason(today, newVersion)));
+  const noteText = releaseNoteFor(existingNote, newVersion, today, recentCommits, buildRePinReason(today, newVersion));
+  writes.set(releaseNote, noteText);
 
-  const releaseOverrides = new Map<string, string>([[path.join(repo, releaseNote), writes.get(releaseNote) ?? '']]);
+  const releaseOverrides = new Map<string, string>([[releaseNotePath, noteText]]);
   const changelogOverrides = new Map<string, string>([[changelogPath, writes.get('CHANGELOG.md') ?? changelog]]);
   writes.set('site/app/data/releases.json', buildReleasesJson(repo, new Map([...releaseOverrides, ...changelogOverrides])));
 
