@@ -1,6 +1,6 @@
 # @last-edited: 2026-12-02 UTC+7.
 # @title: the agent installs the extension itself, on the everyday browser, with no person at the keyboard.
-# @state: the measurement behind release 1.8.3; every number here was read on the owner's machine on 2026-12-02.
+# @state: the measurement behind the release that carries it; every number here was read on the owner's machine on 2026-12-02.
 # @dependencies: the bridge pairing answer (1.8.2) and the published CRX 1.8.2.
 
 # WHAT WAS MEASURED
@@ -22,4 +22,4 @@ Publishing to the Chrome Web Store still needs a developer account, and on an un
 
 # THE RE-PIN
 
-The public-surface pins in tests/helpers/boundary-locks.ts were re-pinned on 2026-12-02: the 1.8.3 release moved the version constants and nothing about the public contract moved with them. The reason for the re-pin lives in the release note and in the commit that carries it, because that file carries no comment.
+The public-surface pins in tests/helpers/boundary-locks.ts were re-pinned on 2026-12-02: that release moved the version constants and nothing about the public contract moved with them. The reason for the re-pin lives in the release note and in the commit that carries it, because that file carries no comment.

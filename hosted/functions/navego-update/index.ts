@@ -133,7 +133,7 @@ Deno.serve(async (req: Request) => {
       await logUpdateEvent("update_xml", req, releases[0], url);
       const apps = releases.map((release) => `  <app appid="${release.extension_id}">\n    <updatecheck codebase="${base}/navego-${release.extension_id}-${release.version}.crx" version="${release.version}" />\n  </app>`).join("\n");
       const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<gupdate xmlns="http://www.google.com/update2/response" protocol="2.0">\n${apps}\n</gupdate>\n`;
-      return response(req, req.method === "HEAD" ? null : new Blob([xml], { type: "application/xml; charset=utf-8" }), 200, {
+      return response(req, req.method === "HEAD" ? null : new Blob([xml], { type: "application/xml" }), 200, {
         "Content-Type": "application/xml; charset=utf-8",
         "Cache-Control": "no-store, max-age=0"
       });

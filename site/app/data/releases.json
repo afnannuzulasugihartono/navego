@@ -1,6 +1,16 @@
 {
   "entries": [
     {
+      "version": "1.8.3",
+      "date": "2026-12-02",
+      "title": "the agent installs the extension itself, on the everyday browser, with no person at the keyboard.",
+      "points": [
+        "The extension installs itself into the everyday browser. navego install starts the browser with a remote debugging port and an agent-owned profile, then calls the browser-level debugging method that loads an unpacked extension. Chrome 153 answered with the extension id and version, the extension paired itself from the bridge, and the agent drove the browser's tabs with no popup and no dashboard. Chrome removed the command-line switch for unpacked extensions from branded builds in 137 and hardcoded the block in 142, and the enterprise force-install policy only covers extensions outside the Chrome Web Store on a device joined to a domain or enrolled in Chrome Enterprise Core, so the debugging protocol is the one road a branded browser still answers on an ordinary machine.",
+        "The install says what happened, including the failure. The registry write still goes where the vendor documents it, but on a personal machine it can be refused, and the command prints that refusal next to the line that says the extension was installed anyway. The browser it starts runs on an agent-owned profile, so it begins without the person's sessions; the person's daily browser keeps driving the pages that need their login, and the agent-installed browser is the one that is available without a person at the keyboard.",
+        "The evidence is on disk. The measurement behind this release - the browser's own protocol list, the extension id it answered with, the cookie rows a copied profile loses on open - is in docs/proof/2026-12-02-agent-install.md, and the decision and its sources are in the register."
+      ]
+    },
+    {
       "version": "1.8.2",
       "date": "2026-12-01",
       "title": "the extension installs and pairs itself, so an agent needs no person at the keyboard.",

@@ -62,7 +62,7 @@ test('the agent path installs the extension over the debugging protocol with no 
         assert.ok(port > 0, 'the browser answers on the port the launch opened');
         return { loaded: true, id: 'ofgemipoobcnbjkfanmofjbdonjapmgl', name: 'Navego', version: '1.8.2' };
       },
-      waitForBrowserImpl: async () => true,
+      waitForBrowserImpl: async () => {},
       freePortImpl: async () => 9333,
       root
     });

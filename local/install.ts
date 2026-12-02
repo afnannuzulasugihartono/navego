@@ -43,17 +43,20 @@ export async function freePort(): Promise<number> {
   });
 }
 
-export async function waitForBrowser(port: number, { timeoutMs = 20000, fetchImpl = globalThis.fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}): Promise<boolean> {
+export async function waitForBrowser(port: number, { timeoutMs = 20000, fetchImpl = globalThis.fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}): Promise<void> {
   const deadline = Date.now() + timeoutMs;
+  let lastError = 'no answer';
   while (Date.now() < deadline) {
     try {
       const response = await fetchImpl(`http://127.0.0.1:${port}/json/version`);
-      if (response.ok) return true;
-    } catch {
+      if (response.ok) return;
+      lastError = `HTTP ${response.status}`;
+    } catch (cause: unknown) {
+      lastError = String((cause as Error)?.message ?? cause);
     }
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
-  return false;
+  throw new Error(`the browser did not answer on port ${port}: ${lastError}`);
 }
 
 export async function fetchVerifiedZip({ url = ZIP_URL, sha256Header = SHA256_HEADER, fetchImpl = globalThis.fetch }: { url?: string; sha256Header?: string; fetchImpl?: typeof fetch } = {}): Promise<Buffer> {
@@ -127,7 +130,7 @@ export interface InstallOptions {
   launch?: boolean;
   agentInstall?: boolean;
   loadUnpacked?: (input: { port: number; path: string }) => Promise<{ loaded: boolean; id: string; name: string; version: string; error?: string }>;
-  waitForBrowserImpl?: (port: number) => Promise<boolean>;
+  waitForBrowserImpl?: (port: number) => Promise<void>;
   freePortImpl?: () => Promise<number>;
 }
 
@@ -201,8 +204,8 @@ export async function install({
           const port = await freePortImpl();
           const userDataDir = profileDir ?? path.join(root, 'profile');
           spawnImpl(exe, cdpLaunchArgs({ port, userDataDir }), { detached: true, stdio: 'ignore' });
-          const awake = await waitForBrowserImpl(port);
-          if (awake) {
+          try {
+            await waitForBrowserImpl(port);
             const answer = await load({ port, path: staged });
             if (answer.loaded) {
               installed = `${answer.name} ${answer.version} (${answer.id})`;
@@ -211,8 +214,8 @@ export async function install({
             } else {
               error = answer.error ?? 'the browser refused the extension over the debugging protocol';
             }
-          } else {
-            error = `the browser did not answer on port ${port}`;
+          } catch (cause: unknown) {
+            error = String((cause as Error)?.message ?? cause);
           }
         }
       }
