@@ -1307,6 +1307,17 @@
       }
     },
     {
+      "id": "local-cdp-extension-uninstall-01",
+      "scope": "local/install",
+      "file": "local/install.ts",
+      "decision": "The uninstall removes the extension the install put into the browser it started, over the same debugging protocol that installed it, and closes that browser. The install records what it started - browser, port, profile folder, extension id - in %LOCALAPPDATA%\\Navego\\install-state.json, and the uninstall reads that record, calls the browser's Extensions.uninstall with the extension id, waits for the browser to stop answering, and only then deletes the folder. A copy the person loaded in their everyday browser is not touched, because that browser answers no debugging port on its default profile, and the uninstall says so instead of claiming it removed everything.",
+      "source": {
+        "kind": "internet",
+        "ref": "https://chromium.googlesource.com/chromium/src/+/HEAD/third_party/blink/public/devtools_protocol/browser_protocol.pdl (the Extensions domain: loadUnpacked, getExtensions, uninstall)",
+        "also": "tests/release/uninstall-agent.test.ts (the extension id is removed over the debugging protocol and the browser is closed) and the live cycle on the owner's machine on 2026-12-02: install reported the extension id and version, uninstall reported the removal with no click, and the folder, the state file and the browser were all gone afterwards"
+      }
+    },
+    {
       "id": "local-cdp-extension-install-01",
       "scope": "local/install",
       "file": "local/install.ts",

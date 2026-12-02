@@ -6,7 +6,6 @@ import path from 'node:path';
 
 export const ZIP_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/download/navego.zip?for=chrome';
 export const SHA256_HEADER = 'x-opera-sha256';
-export const EXTENSION_ID = 'ofgemipoobcnbjkfanmofjbdonjapmgl';
 export const UNPACKED_FOLDER = 'extension';
 
 export function stageUnpackedArgs(zipPath: string, folder: string): string[] {
@@ -57,6 +56,20 @@ export async function waitForBrowser(port: number, { timeoutMs = 20000, fetchImp
     await new Promise((resolve) => setTimeout(resolve, 250));
   }
   throw new Error(`the browser did not answer on port ${port}: ${lastError}`);
+}
+
+export async function waitForBrowserClosed(port: number, { timeoutMs = 10000, fetchImpl = globalThis.fetch }: { timeoutMs?: number; fetchImpl?: typeof fetch } = {}): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  while (Date.now() < deadline) {
+    try {
+      const response = await fetchImpl(`http://127.0.0.1:${port}/json/version`);
+      if (!response.ok) return true;
+    } catch {
+      return true;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 250));
+  }
+  return false;
 }
 
 export async function fetchVerifiedZip({ url = ZIP_URL, sha256Header = SHA256_HEADER, fetchImpl = globalThis.fetch }: { url?: string; sha256Header?: string; fetchImpl?: typeof fetch } = {}): Promise<Buffer> {
@@ -200,7 +213,7 @@ export async function install({
       if (agentInstall && staged && !agentDone && launch) {
         const exe = resolveBrowserExe(browser, { platform: 'win32', env, exists: existsAt });
         if (exe) {
-          const load = loadUnpacked ?? (await import('./cdp-extensions.js')).loadUnpackedExtension;
+          const load = loadUnpacked ?? loadUnpackedExtension;
           const port = await freePortImpl();
           const userDataDir = profileDir ?? path.join(root, 'profile');
           spawnImpl(exe, cdpLaunchArgs({ port, userDataDir }), { detached: true, stdio: 'ignore' });
@@ -211,6 +224,15 @@ export async function install({
               installed = `${answer.name} ${answer.version} (${answer.id})`;
               launched = exe;
               agentDone = true;
+              await writeInstallState(root, {
+                browser: browser.id,
+                exe,
+                port,
+                profileDir: userDataDir,
+                extensionId: answer.id || EXTENSION_ID,
+                version: answer.version,
+                installedAt: new Date().toISOString()
+              });
             } else {
               error = answer.error ?? 'the browser refused the extension over the debugging protocol';
             }
@@ -255,9 +277,49 @@ export async function install({
 }
 
 import { existsSync } from 'node:fs';
-import { rm } from 'node:fs/promises';
+import { rm, readFile } from 'node:fs/promises';
 import { spawn } from 'node:child_process';
 import { deleteExtensionKey } from './registry.js';
+import { EXTENSION_ID, loadUnpackedExtension, uninstallExtension, closeBrowser } from './cdp-extensions.js';
+
+export { EXTENSION_ID };
+
+export interface AgentInstallState {
+  browser: string;
+  exe: string;
+  port: number;
+  profileDir: string;
+  extensionId: string;
+  version: string;
+  installedAt: string;
+}
+
+export const installStateFile = (root: string): string => path.join(root, 'install-state.json');
+
+export async function readInstallState(root: string): Promise<AgentInstallState | null> {
+  try {
+    const raw = JSON.parse(await readFile(installStateFile(root), 'utf8')) as Partial<AgentInstallState>;
+    if (typeof raw.port !== 'number' || typeof raw.exe !== 'string') return null;
+    return {
+      browser: String(raw.browser ?? 'browser'),
+      exe: raw.exe,
+      port: raw.port,
+      profileDir: String(raw.profileDir ?? ''),
+      extensionId: String(raw.extensionId ?? EXTENSION_ID),
+      version: String(raw.version ?? ''),
+      installedAt: String(raw.installedAt ?? '')
+    };
+  } catch {
+    return null;
+  }
+}
+
+export async function writeInstallState(root: string, state: AgentInstallState): Promise<string> {
+  const file = installStateFile(root);
+  await mkdir(root, { recursive: true });
+  await writeFile(file, JSON.stringify(state, null, 2));
+  return file;
+}
 
 export const deviceFile = (home: string): string => path.join(home, '.navego', 'device.json');
 
@@ -276,6 +338,9 @@ export interface UninstallOptions {
   home?: string;
   keepPair?: boolean;
   print?: (message: string) => void;
+  uninstallOverCdp?: (input: { port: number; id: string }) => Promise<{ removed: boolean; error?: string }>;
+  closeBrowserImpl?: (input: { port: number }) => Promise<{ closed: boolean; error?: string }>;
+  waitForClosedImpl?: (port: number) => Promise<boolean>;
 }
 
 export async function uninstall({
@@ -287,23 +352,64 @@ export async function uninstall({
   home = env.NAVEGO_HOME || os.homedir(),
   keepPair = false,
   print = () => {},
+  uninstallOverCdp = uninstallExtension,
+  closeBrowserImpl = closeBrowser,
+  waitForClosedImpl = waitForBrowserClosed,
 }: UninstallOptions = {}) {
   const steps: Array<{ step: string; result: string }> = [];
+  let policyRemoved = true;
   for (const vendor of ['chrome', 'brave', 'edge']) {
     const result = deleteExtensionKey({ vendor, exec });
+    if (!result.ok) policyRemoved = false;
     steps.push({ step: `policy entry for ${vendor}`, result: result.ok ? `deleted ${result.deleted ?? 0} entr${(result.deleted ?? 0) === 1 ? 'y' : 'ies'}; the browser stops forcing it and will not reinstall it` : `not removed (${result.error})` });
   }
   steps.push({ step: 'chromeForTesting', result: 'not force-installed - no verified policy path for the test binary; use Load unpacked there' });
+
+  const state = await readInstallState(root);
+  let agentRemoved = false;
+  if (!state) {
+    steps.push({ step: 'extension in the browser this install started', result: 'not recorded - no install state was found, so nothing could be removed over the debugging protocol' });
+  } else {
+    const removal = await uninstallOverCdp({ port: state.port, id: state.extensionId });
+    agentRemoved = removal.removed;
+    steps.push({
+      step: 'extension in the browser this install started',
+      result: removal.removed
+        ? `removed ${state.extensionId} from the browser on port ${state.port} with no click`
+        : `not removed (${removal.error ?? 'the browser did not answer'})`
+    });
+    const closing = await closeBrowserImpl({ port: state.port });
+    const gone = closing.closed ? await waitForClosedImpl(state.port) : false;
+    steps.push({
+      step: 'browser this install started',
+      result: closing.closed
+        ? (gone ? `closed the browser on port ${state.port}` : `asked the browser on port ${state.port} to close; it was still answering a moment later`)
+        : `left running (${closing.error ?? 'the browser did not answer'})`
+    });
+    await rm(installStateFile(root), { force: true });
+    steps.push({ step: 'install state', result: 'deleted' });
+  }
+
   if (platform === 'win32') {
-    try {
-      if (existsSync(root)) {
-        await rm(root, { recursive: true, force: true });
+    let deleted = false;
+    let failure = '';
+    for (let attempt = 0; attempt < 3 && !deleted; attempt++) {
+      try {
+        if (!existsSync(root)) {
+          deleted = true;
+          steps.push({ step: 'Navego folder', result: 'not found' });
+          break;
+        }
+        await rm(root, { recursive: true, force: true, maxRetries: 3, retryDelay: 300 });
+        deleted = true;
         steps.push({ step: 'Navego folder', result: `deleted ${root}` });
-      } else {
-        steps.push({ step: 'Navego folder', result: 'not found' });
+      } catch (error: unknown) {
+        failure = String((error as Error)?.message ?? error);
+        await new Promise((resolve) => setTimeout(resolve, 800));
       }
-    } catch (error: unknown) {
-      steps.push({ step: 'Navego folder', result: `could not delete: ${String((error as Error)?.message ?? error)}` });
+    }
+    if (!deleted) {
+      steps.push({ step: 'Navego folder', result: `could not delete: ${failure}` });
     }
   } else {
     steps.push({ step: 'Navego folder', result: 'not applicable (the folder is Windows-only)' });
@@ -332,8 +438,13 @@ export async function uninstall({
     steps.push({ step: 'npm package', result: `could not spawn the uninstall (${String((error as Error)?.message ?? error)}); run \`npm uninstall -g navego kemudi navego-mcp\` yourself` });
   }
   const instructions = [
-    'The policy entries are gone; the browser no longer forces the extension.',
-    'The installed copy stays until you remove it yourself: chrome://extensions, brave://extensions, edge://extensions -> Remove (Chrome for Testing: chrome://extensions in the testing browser).',
+    policyRemoved
+      ? 'The policy entries are gone; the browser no longer forces the extension.'
+      : 'The policy entries could not be removed (the registry refused the write); the browser may still force the extension on a managed machine.',
+    agentRemoved
+      ? 'The extension this install put into the browser it started is removed over the debugging protocol, with no click, and that browser is closed.'
+      : 'The extension in the browser this install started was not removed over the debugging protocol; it is still there until that browser is closed.',
+    'A copy you loaded yourself in your everyday browser stays until you remove it: chrome://extensions, brave://extensions, edge://extensions -> Remove (Chrome for Testing: chrome://extensions in the testing browser).',
     'Copies installed the manual developer-mode way (Load unpacked) stay until you remove them the same way.',
   ].join('\n');
   const message = [...steps.map((entry) => `${entry.step}: ${entry.result}`), instructions].join('\n');
