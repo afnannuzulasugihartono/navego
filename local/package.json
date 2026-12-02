@@ -32,6 +32,7 @@
     "captcha-solver.js",
     "caret-guard.js",
     "cdp.js",
+    "cdp-extensions.js",
     "cloud.js",
     "install.js",
     "oauth.js",

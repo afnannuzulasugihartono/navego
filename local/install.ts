@@ -225,7 +225,7 @@ export async function install({
     }
     if (!key.ok && browser.id !== 'chromeForTesting') {
       crx = 'failed';
-      error = installed ? `${key.error}; the extension is installed over the debugging protocol anyway` : key.error;
+      error = installed ? `${key.error}; the extension is installed over the debugging protocol anyway` : (error ? `${key.error}; ${error}` : key.error);
     }
     results.push({ id: browser.id, keyWritten: key.ok, crx, destination, staged, launched, installed, error });
   }
