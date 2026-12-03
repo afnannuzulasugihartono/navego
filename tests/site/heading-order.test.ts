@@ -1,19 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import fs from 'node:fs';
-import path from 'node:path';
-import { fileURLToPath } from 'node:url';
-
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const client = path.join(root, 'site', 'build', 'client');
+import { readBuilt } from '../helpers/built-site.ts';
 
 const pages = ['index.html', 'en.html', 'ar.html', 'de.html', 'pt.html', 'harga.html', 'docs.html', 'mcp.html', 'faq.html'];
-
-const readBuilt = (file: string): string => {
-  const target = path.join(client, file);
-  assert.ok(fs.existsSync(target), `${file} is built before this test reads it`);
-  return fs.readFileSync(target, 'utf8');
-};
 
 test('every page starts at h1 and never skips a level on the way down', () => {
   for (const page of pages) {
