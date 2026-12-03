@@ -1,11 +1,11 @@
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 import { siteRules } from '../helpers/site-headers.ts';
+import { ensureBuilt } from '../helpers/built-site.ts';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const site = path.join(root, 'site');
@@ -24,27 +24,15 @@ const toFile = (route: string) => {
   return route.replace(/^\//, '');
 };
 
-const npm = process.platform === 'win32' ? 'npm.cmd' : 'npm';
 let built: boolean | null = null;
-const siteDir = path.join(root, 'site');
 
 function buildSite() {
   if (built) return built;
-
-  const quiet = (args: string[]) => {
-    try {
-      execFileSync(npm, args, { cwd: siteDir, stdio: ['ignore', 'pipe', 'pipe'], shell: process.platform === 'win32' });
-    } catch (error) {
-      const failure = error as { stdout?: unknown; stderr?: unknown };
-      const out = [failure.stdout, failure.stderr].filter(Boolean).map((b) => String(b)).join('\n');
-      assert.fail(`npm ${args.join(' ')} failed:\n${out}`);
-    }
-  };
-  if (!fs.existsSync(path.join(siteDir, 'node_modules'))) {
-    quiet(['ci', '--ignore-scripts', '--no-audit', '--no-fund']);
+  try {
+    ensureBuilt();
+  } catch (error) {
+    assert.fail(`the site build failed:\n${String((error as Error).message)}`);
   }
-  quiet(['run', 'typecheck']);
-  quiet(['run', 'build']);
   built = true;
   return built;
 }
