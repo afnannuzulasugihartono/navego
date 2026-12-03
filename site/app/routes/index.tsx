@@ -160,7 +160,7 @@ export default function Index() {
             <p className="note mt-6">Batas jujur: belum Firefox atau Safari, belum di Chrome Web Store. Password, OTP, dan CVV selalu ditolak. <a href={FIVE_RUN_NOTE} rel="noreferrer">Baca catatan lima kali jalan, termasuk yang gagal →</a> · <Link to="/panduan-mcp-chrome-login">Panduan MCP di Chrome yang sudah masuk →</Link></p>
             <details className="note-details mt-4">
               <summary>Tangkapan layar popup extension</summary>
-              <img className="proof-shot" src={popupProof} alt="Popup ekstensi Navego dengan tombol Pair this browser" width={1280} height={800} loading="lazy" decoding="async" />
+              <img className="proof-shot" src={popupProof} alt="Popup ekstensi Navego dengan tombol Pair this browser" width={1280} height={800} decoding="async" />
             </details>
           </div>
         </section>
