@@ -404,7 +404,7 @@
   font-size: var(--text-xs);
   color: #8fa8d8;
 }
-.footer-bar a { color: #d8e4fb; }
+.footer-bar a { color: #d8e4fb; display: inline-flex; align-items: center; min-block-size: 1.5rem; }
 
 @media (max-width: 860px) {
   .footer-cols { grid-template-columns: 1fr; gap: var(--s-5); }

@@ -11,6 +11,12 @@
 
 .consent-banner .hero-cta { margin-top: 0; }
 
+.consent-banner .consent-copy a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+}
+
 @media (max-width: 640px) {
   .consent-banner .consent-copy { flex: 1 1 100%; }
   .consent-banner .consent-inner { gap: var(--s-2); padding-block: var(--s-2); }

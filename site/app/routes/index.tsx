@@ -15,6 +15,8 @@ import { announceSession, getReturnTo, proveSession, storeEmail, storeRefreshTok
 import popupProof from '../../../docs/store/screenshots/popup-pair-1280x800.png';
 import portalProof from '../../../docs/proof/extension-portal.jpg';
 import '../components/proof-shot.css';
+import '../components/hero.css';
+import { jsonLd } from '../lib/json-ld.js';
 
 
 
@@ -60,7 +62,7 @@ export default function Index() {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           "name": "Navego",
@@ -72,14 +74,19 @@ export default function Index() {
             "price": STARTING_PRICE_USD,
             "priceCurrency": "USD"
           }
-        }, null, 2) }} />
+        }) }} />
       <SiteHeader current="/" />
       <main id="main">
         <section className="page-hero landing-hero" aria-labelledby="value-title">
           <div className="wrap landing-grid">
             <div className="landing-copy">
+              <p className="eyebrow">{COPY.eyebrow}</p>
               <h1 id="value-title">Dari prompt jadi berkas.</h1>
               <p className="lede">{COPY.productLine}</p>
+              <p className="outcome">{COPY.outcome}</p>
+              <ul className="guardrails">
+                {COPY.guardrails.map((item) => <li key={item}>{item}</li>)}
+              </ul>
               <p className="price-line"><strong>{COPY.priceLine(STARTING_PRICE_USD)}</strong> Rincian di <Link to="/harga" onClick={() => trackUiClick('pricing', '/')}>harga</Link>.</p>
               <div className="hero-cta">
                 <Link className="btn btn-solid" to="/harga" onClick={() => trackUiClick('hero-primary', '/')}>Lihat harga</Link>
@@ -146,14 +153,14 @@ export default function Index() {
               </article>
               <article className="tile">
                 <h3>Halaman tempat berkas diambil</h3>
-                <img className="proof-shot" src={portalProof} alt="Portal contoh dengan tombol Unduh CSV yang ditandai" />
+                <img className="proof-shot" src={portalProof} alt="Portal contoh dengan tombol Unduh CSV yang ditandai" width={1280} height={800} loading="lazy" decoding="async" />
                 <p><a href={PORTAL_SHOT} rel="noreferrer">Tangkapan layar asli</a></p>
               </article>
             </div>
             <p className="note mt-6">Batas jujur: belum Firefox atau Safari, belum di Chrome Web Store. Password, OTP, dan CVV selalu ditolak. <a href={FIVE_RUN_NOTE} rel="noreferrer">Baca catatan lima kali jalan, termasuk yang gagal →</a> · <Link to="/panduan-mcp-chrome-login">Panduan MCP di Chrome yang sudah masuk →</Link></p>
             <details className="note-details mt-4">
               <summary>Tangkapan layar popup extension</summary>
-              <img className="proof-shot" src={popupProof} alt="Popup ekstensi Navego dengan tombol Pair this browser" />
+              <img className="proof-shot" src={popupProof} alt="Popup ekstensi Navego dengan tombol Pair this browser" width={1280} height={800} loading="lazy" decoding="async" />
             </details>
           </div>
         </section>

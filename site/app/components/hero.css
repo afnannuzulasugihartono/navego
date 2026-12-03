@@ -1,0 +1,93 @@
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.landing-copy .eyebrow {
+  color: #8a5316;
+  padding: 0.3rem 0.65rem 0.3rem 0.5rem;
+  border: 1px solid var(--line-dark);
+  border-radius: 999px;
+  background: var(--paper);
+  letter-spacing: 0.08em;
+}
+
+.landing-copy .eyebrow::before {
+  content: '';
+  inline-size: 0.45rem;
+  block-size: 0.45rem;
+  border-radius: 999px;
+  background: var(--amber-deep);
+  box-shadow: 0 0 0 3px rgb(216 146 63 / 0.2);
+}
+
+.outcome {
+  margin: 0;
+  font-size: var(--text-lg);
+  font-weight: 600;
+  color: var(--navy-deep);
+  max-inline-size: 34ch;
+}
+
+.guardrails {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guardrails li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: var(--text-sm);
+  color: var(--muted-2);
+}
+
+.guardrails li::before {
+  content: '';
+  inline-size: 0.9em;
+  block-size: 0.9em;
+  flex: none;
+  background: currentColor;
+  color: var(--good);
+  clip-path: polygon(14% 47%, 0 61%, 39% 100%, 100% 23%, 86% 9%, 38% 71%);
+}
+
+.landing-copy h1 {
+  text-wrap: balance;
+  max-inline-size: 18ch;
+}
+
+.landing-hero .landing-copy > .price-line { margin-top: var(--s-1); }
+
+.hero-cta { display: flex; flex-wrap: wrap; gap: var(--s-3); align-items: center; }
+
+/* The footer and the proof links are the quiet navigation of the page; each link carries a 24px target so a finger on a phone can hit one without aiming - decisions.json -> site-hero-hierarchy-01 */
+.site-footer ul { gap: 0; }
+.site-footer li a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.75rem;
+}
+
+.proof-chips .chip { min-block-size: 1.75rem; }
+.note a,
+.tile a,
+.landing-art a { display: inline-flex; align-items: center; min-block-size: 1.5rem; }
+
+@media (max-width: 860px) {
+  .landing-copy h1 { max-inline-size: none; }
+  .guardrails { gap: 0.35rem 0.85rem; }
+}
+
+.locale-languages { margin-top: var(--s-6); font-family: var(--font-mono); font-size: var(--text-xs); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted-2); }

@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
 
 export function meta() {
   return seoMeta({
@@ -57,7 +58,7 @@ const FAQ = {
 export default function AiBrowserIndonesia() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ) }} />
       <SiteHeader current="/artikel" />
       <main id="main">
         <article>

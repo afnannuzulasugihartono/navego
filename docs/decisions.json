@@ -2159,6 +2159,17 @@
         "kind": "internet",
         "ref": "https://developers.google.com/search/docs/specialty/international/localized-versions (hreflang tells Google which language and region each version targets; without it translated pages compete as duplicates)"
       }
+    },
+    {
+      "id": "site-hero-hierarchy-01",
+      "scope": "site",
+      "file": "site/app/components/hero.css",
+      "decision": "The first screen is built as a layer cake instead of a wall of text: a small label names the product, the h1 carries the promise, one sentence states the artifact, three guardrails answer the objection before the price, and the price and the primary action sit above the fold. The measured reason is the F-pattern research: when a page offers no formatting cues the eye runs down the left edge and skips the right side, so the most important words are placed where scanning starts and every block is short enough to be scanned. The label colour was moved to #8a5316 because the decorative amber measured 3.35:1 on the page background, below the 4.5:1 that WCAG AA asks for body-size text.",
+      "source": {
+        "kind": "internet",
+        "ref": "https://www.nngroup.com/articles/f-shaped-pattern-reading-web-content/ (people scan in an F-shape when a page offers no formatting; headings, bold, and grouping are the antidotes, and the pattern mirrors in right-to-left languages)",
+        "also": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html (4.5:1 for text below 18.66px bold or 24px regular) and https://web.dev/articles/vitals (LCP 2.5s, INP 200ms, CLS 0.1 at the 75th percentile)"
+      }
     }
   ]
 }

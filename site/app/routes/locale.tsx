@@ -59,6 +59,7 @@ export default function LocalePage() {
               <Link className="btn btn-solid" to={locale === 'id' ? '/unduh' : '/en/unduh'}>{copy.install}</Link>
               <Link className="btn btn-ghost" to={locale === 'id' ? '/harga' : '/en/harga'}>{copy.explore}</Link>
             </div>
+            <h2 className="locale-languages">{locale === 'id' ? 'Bahasa' : 'Language'}</h2>
             <nav aria-label="Languages" className="hero-cta mt-2">
               {LOCALES.map((code) => (
                 <Link key={code} className="btn btn-ghost btn-sm" to={`/${code}`} aria-current={code === locale ? 'page' : undefined} hrefLang={code}>

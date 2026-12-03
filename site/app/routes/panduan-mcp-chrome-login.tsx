@@ -6,6 +6,7 @@ import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
 
 const FAQ = {
   '@context': 'https://schema.org',
@@ -45,7 +46,7 @@ export function meta() {
 export default function PanduanMcpChromeLogin() {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
           "name": "Navego",
@@ -57,9 +58,9 @@ export default function PanduanMcpChromeLogin() {
             "price": 1,
             "priceCurrency": "USD"
           }
-        }, null, 2) }} />
+        }) }} />
       <SiteHeader current="/panduan-mcp-chrome-login" />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ) }} />
       <main id="main">
         <section className="page-hero" aria-labelledby="answer-title">
           <div className="wrap">
