@@ -1,6 +1,5 @@
 import { useState } from 'react';
-
-const FEEDBACK = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-feedback';
+import { FEEDBACK } from '../lib/environment.ts';
 
 export function FeedbackForm() {
   const [status, setStatus] = useState('');

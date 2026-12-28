@@ -89,6 +89,10 @@ drifts fails the suite instead of ageing in the file.
 
 The map of every entry, every import rule, and the rules for what may be created where: [`ARCHITECTURE.md`](ARCHITECTURE.md), enforced by `tests/tooling/architecture.test.ts`.
 
+## Environments
+
+Production is the default for the local driver, the site build and the extension endpoints. Development requires explicit configuration and fails closed rather than falling back to production: `NAVEGO_ENV=development` with `NAVEGO_SUPABASE_URL` for the local driver, `VITE_NAVEGO_ENV=development` with `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the site build, and `NAVEGO_BILLING_URL` on the development Pages worker. The deploy workflows take an `environment` input (`production` or `development`); the development GitHub environment supplies its own `SUPABASE_PROJECT_REF`, `SUPABASE_URL` and `SUPABASE_ANON_KEY` variables. Copy the names from [`.env.example`](.env.example).
+
 ## Commands
 
 ```bash

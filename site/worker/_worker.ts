@@ -1,4 +1,6 @@
-const FUNCTION_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-billing';
+const PRODUCTION_FUNCTION_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-billing';
+const PRODUCTION_HOST = 'navego.pages.dev';
+const DEVELOPMENT_HOST = 'dev.navego.pages.dev';
 const PAGE_PATH = '/invoice';
 const PAGE_POLICY = "default-src 'none'; style-src 'unsafe-inline'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'";
 
@@ -16,14 +18,38 @@ interface PagesEnv {
   ASSETS: {
     fetch(request: Request): Promise<Response>;
   };
+  NAVEGO_ENV?: string;
+  NAVEGO_BILLING_URL?: string;
+}
+
+interface WorkerConfig {
+  readonly development: boolean;
+  readonly functionUrl: string;
+  readonly siteOrigin: string;
+  readonly missing: string;
+}
+
+function configFor(request: Request, env: PagesEnv): WorkerConfig {
+  const url = new URL(request.url);
+  const development = url.hostname === DEVELOPMENT_HOST || env?.NAVEGO_ENV === 'development';
+  if (!development) {
+    return { development: false, functionUrl: PRODUCTION_FUNCTION_URL, siteOrigin: `https://${PRODUCTION_HOST}`, missing: '' };
+  }
+  const functionUrl = String(env?.NAVEGO_BILLING_URL ?? '').trim();
+  return {
+    development: true,
+    functionUrl,
+    siteOrigin: url.origin,
+    missing: functionUrl ? '' : 'the development site needs NAVEGO_BILLING_URL; it will not fall back to the production project'
+  };
 }
 
 
 
 
 
-async function askFunction(request: Request): Promise<Response> {
-  const target = new URL(FUNCTION_URL);
+async function askFunction(request: Request, functionUrl: string): Promise<Response> {
+  const target = new URL(functionUrl);
   target.search = new URL(request.url).search;
   const headers = new Headers();
   for (const name of ['accept', 'content-type']) {
@@ -44,15 +70,15 @@ async function askFunction(request: Request): Promise<Response> {
 
 
 
-function pageLocation(location: string | null): string {
+function pageLocation(location: string | null, functionUrl: string): string {
   if (!location) return '';
   let at: URL;
   try {
-    at = new URL(location, FUNCTION_URL);
+    at = new URL(location, functionUrl);
   } catch {
     return '';
   }
-  const fn = new URL(FUNCTION_URL);
+  const fn = new URL(functionUrl);
   const ours = location.startsWith('/') || at.origin === fn.origin;
   if (!ours) return '';
   return `${PAGE_PATH}${at.search}`;
@@ -73,10 +99,14 @@ function failure(): Response {
   return new Response(html, { status: 502, headers: PAGE_HEADERS });
 }
 
-async function serveInvoice(request: Request): Promise<Response> {
+async function serveInvoice(request: Request, config: WorkerConfig): Promise<Response> {
+  if (config.missing) {
+    console.error('INVOICE_PROXY_REFUSED', config.missing);
+    return failure();
+  }
   let upstream: Response;
   try {
-    upstream = await askFunction(request);
+    upstream = await askFunction(request, config.functionUrl);
   } catch (error) {
     console.error('INVOICE_PROXY_FAILED', error instanceof Error ? error.message : String(error));
     return failure();
@@ -84,7 +114,7 @@ async function serveInvoice(request: Request): Promise<Response> {
   if (upstream.status >= 300 && upstream.status < 400) {
     const location = upstream.headers.get('location') || '';
     const headers = new Headers({ 'cache-control': 'no-store' });
-    const rewritten = pageLocation(location);
+    const rewritten = pageLocation(location, config.functionUrl);
     if (rewritten) headers.set('location', rewritten);
     else if (location) headers.set('location', location);
     return new Response(null, { status: upstream.status, headers });
@@ -127,21 +157,21 @@ function regionFrom(request: Request): string | null {
 
 
 
-const CANONICAL_HOST = 'navego.pages.dev';
 const LEGACY_HOSTS = new Set(['opera-agent.pages.dev']);
 
-function canonicalRedirect(request: Request): Response {
+function canonicalRedirect(request: Request, siteOrigin: string): Response {
   const asked = new URL(request.url);
   return new Response(null, {
     status: 301,
-    headers: { location: `https://${CANONICAL_HOST}${asked.pathname}${asked.search}${asked.hash}` }
+    headers: { location: `${siteOrigin}${asked.pathname}${asked.search}${asked.hash}` }
   });
 }
 
 export default {
   async fetch(request: Request, env: PagesEnv): Promise<Response> {
     const url = new URL(request.url);
-    if (LEGACY_HOSTS.has(url.hostname)) return canonicalRedirect(request);
+    const config = configFor(request, env);
+    if (LEGACY_HOSTS.has(url.hostname)) return canonicalRedirect(request, config.siteOrigin);
     const path = url.pathname;
     if (path === '/index' || path === '/index.html') return new Response(null, { status: 301, headers: { location: '/' } });
     if (path === '/404.html') return env.ASSETS.fetch(request);
@@ -163,7 +193,7 @@ export default {
       const suffix = `${asked.search}${asked.hash}`;
       return new Response(null, { status: 301, headers: { location: `${pretty}${suffix}` } });
     }
-    if (path === PAGE_PATH || path === `${PAGE_PATH}/`) return serveInvoice(request);
+    if (path === PAGE_PATH || path === `${PAGE_PATH}/`) return serveInvoice(request, config);
     const asset = await env.ASSETS.fetch(request);
     if (asset.status !== 404) return asset;
     const notFound = await env.ASSETS.fetch(new Request(new URL('/404.html', request.url)));

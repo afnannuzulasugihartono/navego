@@ -69,6 +69,7 @@ export interface PaypalOrderRequest {
 
 export async function createPaypalOrder(env: PaypalEnvironment, input: PaypalOrderRequest): Promise<{ id: string; approvalUrl?: string }> {
   const token = await paypalAccessToken(env);
+  const site = (readEnv('SITE_URL').trim() || 'https://navego.pages.dev').replace(/\/+$/, '');
   const response = await fetch(`${env.base}/v2/checkout/orders`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}`, 'content-type': 'application/json' },
@@ -84,8 +85,8 @@ export async function createPaypalOrder(env: PaypalEnvironment, input: PaypalOrd
       }],
       application_context: {
         brand_name: 'Navego',
-        return_url: 'https://navego.pages.dev/harga?checkout=success',
-        cancel_url: 'https://navego.pages.dev/harga?checkout=cancelled'
+        return_url: `${site}/harga?checkout=success`,
+        cancel_url: `${site}/harga?checkout=cancelled`
       }
     })
   });

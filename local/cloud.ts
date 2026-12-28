@@ -1,7 +1,8 @@
 import readline from 'node:readline';
 
-import { HOSTED_MCP_URL, accessToken, loginInstructions } from './oauth.js';
+import { accessToken, loginInstructions } from './oauth.js';
 import { readDevice } from './wallet-client.js';
+import { localEnvironment } from './environment.js';
 
 
 
@@ -10,7 +11,7 @@ import { readDevice } from './wallet-client.js';
 const PROVIDER = process.env.NAVEGO_MCP_PROVIDER || 'navego-mcp';
 
 export function hostedBase(env: NodeJS.ProcessEnv = process.env): string {
-  return String(env.NAVEGO_MCP_BASE_URL || HOSTED_MCP_URL).trim();
+  return String(env.NAVEGO_MCP_BASE_URL || localEnvironment(env).hostedMcpUrl).trim();
 }
 
 export function pinnedDeviceName(env: NodeJS.ProcessEnv = process.env, { home = null }: { home?: string | null } = {}): string {

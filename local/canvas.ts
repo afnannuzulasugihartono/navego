@@ -12,6 +12,7 @@ import { SELECTION_STATE_EXPRESSION } from './page-expressions.js';
 import { probeSurface, measureAx, buildProfile, describeProfile } from './surface-profile.js';
 import { createCaretGuard, gateRead } from './caret-guard.js';
 import { readDevice } from './wallet-client.js';
+import { localEnvironment } from './environment.js';
 import type { JsonRecord } from './types.js';
 import {
   HARM_NONE,
@@ -99,7 +100,7 @@ export function createCanvasMethods({ primitives, readState, ocr = null }: { pri
   const guard = createCaretGuard({ evaluate: primitives.evaluate });
 
 
-  const OCR_ENDPOINT = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-ocr';
+  const OCR_ENDPOINT = localEnvironment().ocrUrl;
   const defaultOcrFromShot: OcrReader = async () => {
     let held: { deviceName: string; token: string } | null = null;
     try { held = readDevice({}); } catch { held = null; }

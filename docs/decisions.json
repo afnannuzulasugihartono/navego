@@ -2172,6 +2172,39 @@
       }
     },
     {
+      "id": "local-environment-01",
+      "scope": "mcp/config",
+      "file": "local/environment.ts",
+      "decision": "The local driver selects production by default and development only when NAVEGO_ENV is development or dev with an explicit https NAVEGO_SUPABASE_URL; every bridge, OAuth, billing, update, hosted MCP and OCR URL is derived from that one base, and an unknown NAVEGO_ENV or missing development URL throws instead of falling back to the production project.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"bagi antara dev dan production supaya oke soalnya sekarang masih gabung jadi satu\" and \"sama ekstensinya dan mcpnya pokoknya yang rapih\"",
+        "also": "tests/local/local-environment.test.ts"
+      }
+    },
+    {
+      "id": "site-environment-01",
+      "scope": "web/environment",
+      "file": "site/app/lib/environment.ts",
+      "decision": "The site reads one environment config: production names the project URL once, while a development build requires VITE_NAVEGO_ENV=development plus VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, points at https://dev.navego.pages.dev, emits noindex robots, and never silently reuses production credentials; the Pages worker requires NAVEGO_BILLING_URL on the development host and returns 502 without it.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"bagi antara dev dan production supaya oke soalnya sekarang masih gabung jadi satu\" then \"termasuk sitenya juga\"",
+        "also": "tests/site/environment.test.ts"
+      }
+    },
+    {
+      "id": "extension-environment-01",
+      "scope": "extension/endpoints",
+      "file": "extension/lib/endpoints.ts",
+      "decision": "The extension keeps the production bridge, auth, billing and update URLs as defaults and names https://dev.navego.pages.dev beside https://navego.pages.dev in its allowed message origins, pair-cookie mirror and manifest externally_connectable list, so a development site can pair the same extension while production stays the default.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"sama ekstensinya dan mcpnya pokoknya yang rapih\"",
+        "also": "tests/extension/endpoint-source.test.ts"
+      }
+    },
+    {
       "id": "local-bridge-allowance-01",
       "scope": "mcp/bridge",
       "file": "local/bridge.ts",

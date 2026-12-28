@@ -3,8 +3,9 @@ import crypto from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { PRODUCTION_ENVIRONMENT, localEnvironment } from './environment.js';
 
-export const ZIP_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/download/navego.zip?for=chrome';
+export const ZIP_URL = `${PRODUCTION_ENVIRONMENT.updateBaseUrl}/download/navego.zip?for=chrome`;
 export const SHA256_HEADER = 'x-opera-sha256';
 export const UNPACKED_FOLDER = 'extension';
 
@@ -72,14 +73,14 @@ export async function waitForBrowserClosed(port: number, { timeoutMs = 10000, fe
   return false;
 }
 
-export async function fetchVerifiedZip({ url = ZIP_URL, sha256Header = SHA256_HEADER, fetchImpl = globalThis.fetch }: { url?: string; sha256Header?: string; fetchImpl?: typeof fetch } = {}): Promise<Buffer> {
-  if (!url) throw new Error('fetchVerifiedZip: url is required');
-  const head = await fetchImpl(url, { method: 'HEAD' });
-  if (!head?.ok) throw new Error(`HEAD ${url} answered ${head?.status ?? 'no response'}`);
+export async function fetchVerifiedZip({ url = '', sha256Header = SHA256_HEADER, fetchImpl = globalThis.fetch, env = process.env }: { url?: string; sha256Header?: string; fetchImpl?: typeof fetch; env?: NodeJS.ProcessEnv } = {}): Promise<Buffer> {
+  const target = url || `${localEnvironment(env).updateBaseUrl}/download/navego.zip?for=chrome`;
+  const head = await fetchImpl(target, { method: 'HEAD' });
+  if (!head?.ok) throw new Error(`HEAD ${target} answered ${head?.status ?? 'no response'}`);
   const expected = head.headers?.get?.(sha256Header);
-  if (!expected) throw new Error(`HEAD ${url} carries no ${sha256Header} header`);
-  const body = await fetchImpl(url, { method: 'GET' });
-  if (!body?.ok) throw new Error(`GET ${url} answered ${body?.status ?? 'no response'}`);
+  if (!expected) throw new Error(`HEAD ${target} carries no ${sha256Header} header`);
+  const body = await fetchImpl(target, { method: 'GET' });
+  if (!body?.ok) throw new Error(`GET ${target} answered ${body?.status ?? 'no response'}`);
   const bytes = Buffer.from(await body.arrayBuffer());
   const actual = crypto.createHash('sha256').update(bytes).digest('hex');
   if (actual.toLowerCase() !== String(expected).toLowerCase()) throw new Error(`sha256 mismatch: expected ${expected}, got ${actual}`);
@@ -176,9 +177,9 @@ export async function install({
   waitForBrowserImpl = waitForBrowser,
   freePortImpl = freePort,
 }: InstallOptions = {}) {
-  if (platform !== 'win32') return { ok: false, browsers: [], message: NON_WINDOWS };
+  if (platform !== 'win32') return { ok: false, browsers: [], message: NON_WINDOWS.replace('https://navego.pages.dev', localEnvironment(env).siteOrigin) };
   const found = detectBrowsers({ platform: 'win32', exists: existsAt, env }).filter((entry) => ['chrome', 'brave', 'edge', 'chromeForTesting'].includes(entry.id));
-  if (found.length === 0) return { ok: false, browsers: [], message: NO_BROWSER };
+  if (found.length === 0) return { ok: false, browsers: [], message: NO_BROWSER.replace('https://navego.pages.dev', localEnvironment(env).siteOrigin) };
 
   let reusePort: number | null = null;
   let reuseBrowser: string | null = null;
@@ -208,7 +209,7 @@ export async function install({
   for (const browser of found) {
     const key = browser.id === 'chromeForTesting'
       ? { ok: false, error: 'the test binary reads no policy path; it runs with the unpacked build instead' }
-      : writeExtensionKey({ vendor: browser.id, exec });
+      : writeExtensionKey({ vendor: browser.id, exec, env });
 
     let crx: 'written' | 'failed' = 'written';
     let error: string | undefined;
@@ -217,7 +218,7 @@ export async function install({
     let launched: string | undefined;
     let installed: string | undefined;
     try {
-      const bytes = await fetchVerifiedZip({ fetchImpl });
+      const bytes = await fetchVerifiedZip({ fetchImpl, env });
       const written = await installCrxInto(root, browser.id, bytes);
       destination = written.folder;
       const unpacked = path.join(written.folder, UNPACKED_FOLDER);

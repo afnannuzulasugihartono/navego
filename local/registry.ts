@@ -1,9 +1,9 @@
 import { execFileSync } from 'node:child_process';
+import { PRODUCTION_ENVIRONMENT, localEnvironment } from './environment.js';
 
 export const EXTENSION_ID = 'ofgemipoobcnbjkfanmofjbdonjapmgl';
-export const UPDATE_URL = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/update.xml?id=ofgemipoobcnbjkfanmofjbdonjapmgl';
+export const UPDATE_URL = `${PRODUCTION_ENVIRONMENT.updateBaseUrl}/update.xml?id=${EXTENSION_ID}`;
 const EXTENSION_PREFIX = `${EXTENSION_ID};`;
-const EXTENSION_ENTRY = `${EXTENSION_ID};${UPDATE_URL}`;
 
 
 
@@ -46,9 +46,10 @@ function queryEntries(key: string, exec: Exec): ForcelistEntry[] {
   }
 }
 
-export function writeExtensionKey({ vendor, exec = defaultExec }: { vendor: string; exec?: Exec }): { ok: boolean; error?: string; value?: string } {
+export function writeExtensionKey({ vendor, exec = defaultExec, env = process.env }: { vendor: string; exec?: Exec; env?: NodeJS.ProcessEnv }): { ok: boolean; error?: string; value?: string } {
   const key = policyKeys[vendor];
   if (!key) return { ok: false, error: `unknown vendor: ${vendor}` };
+  const value = `${EXTENSION_PREFIX}${localEnvironment(env).updateBaseUrl}/update.xml?id=${EXTENSION_ID}`;
   try {
     const entries = queryEntries(key, exec);
     const taken = new Set<number>();
@@ -61,7 +62,7 @@ export function writeExtensionKey({ vendor, exec = defaultExec }: { vendor: stri
     }
     let number = 1;
     while (taken.has(number)) number++;
-    exec('reg', ['add', key, '/v', String(number), '/t', 'REG_SZ', '/d', EXTENSION_ENTRY, '/f']);
+    exec('reg', ['add', key, '/v', String(number), '/t', 'REG_SZ', '/d', value, '/f']);
     return { ok: true, value: String(number) };
   } catch (error: unknown) {
     return { ok: false, error: String((error as Error)?.message || error) };

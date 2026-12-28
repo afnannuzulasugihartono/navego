@@ -8,6 +8,7 @@ import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 import { CopyCommand } from '../components/CopyCommand';
 import { WINDOWS_INSTALL_COMMAND } from '../lib/install-command';
+import { EXTENSION_ID, UPDATE_BASE } from '../lib/environment.ts';
 
 export function meta() {
   return seoMeta({
@@ -17,8 +18,8 @@ export function meta() {
   });
 }
 
-const DOWNLOAD = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/download/navego';
-const MANIFEST = 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/update.xml?id=ofgemipoobcnbjkfanmofjbdonjapmgl';
+const DOWNLOAD = `${UPDATE_BASE}/download/navego`;
+const MANIFEST = `${UPDATE_BASE}/update.xml?id=${EXTENSION_ID}`;
 
 const BROWSERS = [
   { key: 'chrome', name: 'Chrome', letter: 'C' },
@@ -46,7 +47,7 @@ const BROWSER_SUPPORT: Array<[string, string, string]> = [
   ['Firefox', 'ditolak — tidak ada izin debugger', 'ditolak']
 ];
 
-const CURL = 'curl.exe -sI https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/download/navego.zip | findstr /i x-opera-sha256';
+const CURL = `curl.exe -sI ${UPDATE_BASE}/download/navego.zip | findstr /i x-opera-sha256`;
 const LOCAL = 'Get-FileHash .\\navego-*.zip -Algorithm SHA256';
 
 export default function Unduh() {

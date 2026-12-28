@@ -6,7 +6,7 @@ import { readDevice } from './wallet-client.js';
 import { EventEmitter } from 'node:events';
 
 import { parseFrame } from './lib/socket-protocol.js';
-import { DEFAULT_BRIDGE_URL } from './lib/endpoints.js';
+import { localEnvironment } from './environment.js';
 import { BridgeSocket, acceptKey, encodeText, isOriginAllowed, isWebSocketUpgrade } from './ws-server.js';
 import { createLeaseTable } from './leases.js';
 import { DEVICE_PROTOCOL_VERSION } from './lib/socket-protocol.js';
@@ -110,7 +110,7 @@ export interface BridgeServer {
 const CLOUD_TIMEOUT_MS = 10000;
 const METER_WINDOW_MS = 60000;
 
-export function createCloudMeter({ url = process.env.NAVEGO_CLOUD_URL || DEFAULT_BRIDGE_URL, fetchImpl = fetch, timeoutMs = CLOUD_TIMEOUT_MS }: CloudMeterOptions = {}): CloudMeter {
+export function createCloudMeter({ url = process.env.NAVEGO_CLOUD_URL || localEnvironment().bridgeUrl, fetchImpl = fetch, timeoutMs = CLOUD_TIMEOUT_MS }: CloudMeterOptions = {}): CloudMeter {
   const post = async (body: Record<string, unknown>): Promise<CloudMeterOpenAnswer> => {
     const response = await fetchImpl(url, {
       method: 'POST',

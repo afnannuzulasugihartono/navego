@@ -161,7 +161,7 @@ scripts/verify/scope.ts 7d95c6b7d511236542b5ee468c60842232cbd494c97e16da71999468
 scripts/verify/scope-check.ts 683fb2a95a69b6b3b9d9fe0375b7429078ea5cbec648b2c824015dea4dd931a9
 
 # --- the pins themselves: editing these is how a drift goes unnoticed ---
-tests/helpers/boundary-locks.ts e1a86f933f3902fc2095515a8fb8face558335f3dcdad7a503a456f0e0eaceb7
+tests/helpers/boundary-locks.ts 1c6c8a600e436d66dc6d64f19205f07da4005de1de32c46af964eeb909fa90f9
 tests/helpers/canonical-source-hash.ts d1ffea702eeac516bb280da9f4486ff5b00cf93bd37425977ad2ef21d8bf857f
 tests/helpers/comment-format.ts a960429b51ddd98d2cc4706205f4277b1d654c0ccf487cc2fac432864279a375
 
@@ -181,7 +181,7 @@ hosted/functions/_shared/cors.ts bbee3a7baaaaf387cb38ceabd9013d35e41f393da7e47c4
 
 # --- surfaces an owner, not an agent, should have to look at ---
 # The merge took main's Kemudi manifest for the file and this branch's .gitleaks.toml bytes; both pins match what the merged tree actually holds.
-extension/manifest.json 6a6b3f27900902cac15eb6cebd4592a077a477ff4c04cffd8ff2dd20abacf60a
+extension/manifest.json 77887772da153478b63ee338c0af4963536a5c83add612843cd26b6fb0d186a3
 .gitleaks.toml 1ed5cc48be59cc0ae08a1fcec8d8e503fc688e24461d2a56831abc871d4a4bc9
 .github/CODEOWNERS 3cb57783d6bc4c8feb45b0a0651b8e84144ab11cc2d1677f4b8e5894e32b4dca
 .github/workflows/ci.yml 199c3ac6d7494c80692d42c469365e5bff1f3a372f2747c3b059dfcee8f3a796

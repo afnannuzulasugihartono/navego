@@ -24,12 +24,9 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
+import { PRODUCTION_ENVIRONMENT, localEnvironment } from './environment.js';
 
-const PROJECT_REF = 'nenmkmtvjremqphfqnfw';
-export const HOSTED_MCP_URL = `https://${PROJECT_REF}.supabase.co/functions/v1/navego-mcp`;
-const AUTHZ_ENDPOINT = `https://${PROJECT_REF}.supabase.co/auth/v1/oauth/authorize`;
-const TOKEN_ENDPOINT = `https://${PROJECT_REF}.supabase.co/auth/v1/oauth/token`;
-const CLIENT_ID = 'bbc5eb76-f385-435b-8b13-8e339b45e633';
+export const HOSTED_MCP_URL = PRODUCTION_ENVIRONMENT.hostedMcpUrl;
 const REDIRECT_PORT = 19876;
 const REDIRECT_PATH = '/mcp/oauth/callback';
 const REDIRECT_URI = `http://127.0.0.1:${REDIRECT_PORT}${REDIRECT_PATH}`;
@@ -82,10 +79,11 @@ function writeStoredToken(token: StoredToken, env: NodeJS.ProcessEnv = process.e
   return file;
 }
 
-export function authorizeUrl(verifier: string, state: string): string {
+export function authorizeUrl(verifier: string, state: string, env: NodeJS.ProcessEnv = process.env): string {
+  const config = localEnvironment(env);
   const challenge = b64url(crypto.createHash('sha256').update(verifier).digest());
   const query = new URLSearchParams({
-    client_id: CLIENT_ID,
+    client_id: config.oauthClientId,
     redirect_uri: REDIRECT_URI,
     response_type: 'code',
     scope: SCOPE,
@@ -93,7 +91,7 @@ export function authorizeUrl(verifier: string, state: string): string {
     code_challenge: challenge,
     code_challenge_method: 'S256'
   });
-  return `${AUTHZ_ENDPOINT}?${query.toString()}`;
+  return `${config.authorizeUrl}?${query.toString()}`;
 }
 
 function personalBrowserCommand(url: string): { command: string; args: string[] } {
@@ -158,15 +156,16 @@ export function waitForCode({ url, state, open, port = REDIRECT_PORT, timeoutMs 
   });
 }
 
-export async function exchangeCode({ code, verifier, fetchImpl = fetch }: { code: string; verifier: string; fetchImpl?: typeof fetch }): Promise<StoredToken> {
+export async function exchangeCode({ code, verifier, fetchImpl = fetch, env = process.env }: { code: string; verifier: string; fetchImpl?: typeof fetch; env?: NodeJS.ProcessEnv }): Promise<StoredToken> {
+  const config = localEnvironment(env);
   const body = new URLSearchParams({
     grant_type: 'authorization_code',
-    client_id: CLIENT_ID,
+    client_id: config.oauthClientId,
     code,
     redirect_uri: REDIRECT_URI,
     code_verifier: verifier
   });
-  const response = await fetchImpl(TOKEN_ENDPOINT, {
+  const response = await fetchImpl(config.tokenUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body,
@@ -177,9 +176,10 @@ export async function exchangeCode({ code, verifier, fetchImpl = fetch }: { code
   return persistentToken(payload);
 }
 
-export async function refreshAccessToken(refreshToken: string, fetchImpl: typeof fetch = fetch): Promise<StoredToken> {
-  const body = new URLSearchParams({ grant_type: 'refresh_token', client_id: CLIENT_ID, refresh_token: refreshToken });
-  const response = await fetchImpl(TOKEN_ENDPOINT, {
+export async function refreshAccessToken(refreshToken: string, fetchImpl: typeof fetch = fetch, env: NodeJS.ProcessEnv = process.env): Promise<StoredToken> {
+  const config = localEnvironment(env);
+  const body = new URLSearchParams({ grant_type: 'refresh_token', client_id: config.oauthClientId, refresh_token: refreshToken });
+  const response = await fetchImpl(config.tokenUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/x-www-form-urlencoded' },
     body,
@@ -230,7 +230,7 @@ export async function accessToken({ env = process.env, fetchImpl = fetch, now = 
   const session = cloudSession(stored, now);
   if (session.live) return stored.access_token;
   if (!session.renewable) return null;
-  const refreshed = await refreshAccessToken(String(stored.refresh_token ?? ''), fetchImpl).catch(() => null);
+  const refreshed = await refreshAccessToken(String(stored.refresh_token ?? ''), fetchImpl, env).catch(() => null);
   if (!refreshed) return null;
   writeStoredToken(refreshed, env);
   return refreshed.access_token;
@@ -241,20 +241,21 @@ export async function accessToken({ env = process.env, fetchImpl = fetch, now = 
 export async function login({ env = process.env, fetchImpl = fetch, open = openBrowser, write = writeStoredToken }: { env?: NodeJS.ProcessEnv; fetchImpl?: typeof fetch; open?: (url: string) => unknown; write?: (token: StoredToken, env?: NodeJS.ProcessEnv) => string } = {}) {
   const verifier = b64url(crypto.randomBytes(32));
   const state = b64url(crypto.randomBytes(16));
-  const url = authorizeUrl(verifier, state);
+  const url = authorizeUrl(verifier, state, env);
   const code = await waitForCode({ url, state, open });
-  const token = await exchangeCode({ code, verifier, fetchImpl });
+  const token = await exchangeCode({ code, verifier, fetchImpl, env });
   const file = write(token, env);
   return { ok: true, file, scope: token.scope, expiresAt: token.expires_at };
 }
 
-export function loginInstructions(_env?: unknown): string {
+export function loginInstructions(env: NodeJS.ProcessEnv = process.env): string {
+  const config = localEnvironment(env);
   return [
     'No Navego token yet. Sign in once with a browser:',
     '  navego auth',
     '',
     'which opens this URL and stores the token beside this install:',
-    `  ${AUTHZ_ENDPOINT}?client_id=${CLIENT_ID}&redirect_uri=${REDIRECT_URI}&response_type=code&scope=${encodeURIComponent(SCOPE)}`,
+    `  ${config.authorizeUrl}?client_id=${config.oauthClientId}&redirect_uri=${REDIRECT_URI}&response_type=code&scope=${encodeURIComponent(SCOPE)}`,
     '',
     'On a machine without a browser, set NAVEGO_MCP_TOKEN instead.'
   ].join('\n');

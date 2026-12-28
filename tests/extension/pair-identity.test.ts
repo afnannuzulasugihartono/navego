@@ -48,6 +48,7 @@ test('the cookie identity is exactly the mirrored cookie value, nothing else', a
 test('the mirror only fires on the paired site and only reads the one cookie', () => {
   const source = fs.readFileSync(new URL('../../extension/worker/pair-cookie.js', import.meta.url), 'utf8');
   assert.match(source, /navego\.pages\.dev/);
+  assert.match(source, /dev\.navego\.pages\.dev/);
   assert.match(source, /oa_device_id/);
   assert.match(source, /oaDeviceCookieId/);
   assert.doesNotMatch(source, /localStorage|sessionStorage|indexedDB/, 'the mirror never touches page storage');

@@ -2,4 +2,6 @@
 
 
 
-export const WINDOWS_INSTALL_COMMAND = 'irm https://navego.pages.dev/install.ps1 | iex';
+import { SITE_ORIGIN } from './environment.ts';
+
+export const WINDOWS_INSTALL_COMMAND = `irm ${SITE_ORIGIN}/install.ps1 | iex`;

@@ -23,6 +23,18 @@ test('fresh machine: writes value 1 for each vendor, nothing deleted', () => {
   }
 });
 
+test('a development key points the browser at the development update service', () => {
+  const calls: string[][] = [];
+  const result = writeExtensionKey({
+    vendor: 'chrome',
+    exec: (cmd, args) => { calls.push([cmd, ...args]); if (args[0] === 'query') absent(); return ''; },
+    env: { NAVEGO_ENV: 'development', NAVEGO_SUPABASE_URL: 'https://devproject.supabase.co' }
+  });
+  assert.equal(result.ok, true);
+  const add = calls.find(([, op]) => op === 'add');
+  assert.ok(add?.includes(`${EXTENSION_ID};https://devproject.supabase.co/functions/v1/navego-update/update.xml?id=${EXTENSION_ID}`));
+});
+
 test('a foreign entry keeps its number; ours takes the next free one', () => {
   const calls: string[][] = [];
   const result = writeExtensionKey({

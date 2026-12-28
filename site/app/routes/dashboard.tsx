@@ -8,6 +8,7 @@ import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 import { NavegoMark } from '../components/NavegoMark';
 import { AUTH_HOST, announceSession, clearSession, ensureSession, headersFor, storeEmail } from '../lib/auth';
+import { EXTENSION_ID } from '../lib/environment.ts';
 import { track } from '../lib/funnel';
 import {
   type Device,
@@ -135,8 +136,6 @@ export default function Dashboard() {
   const [runResult, setRunResult] = useState<{ method: string; status: string; totalMs?: number; deviceName?: string } | null>(null);
 
   const [wallet, setWallet] = useState<{ balance?: number; available?: number; entries: Array<{ at?: string; kind?: string; amountCents?: number; note?: string | null }>; prices: Array<{ kind: string; amount_cents: number }> | null; status: string }>({ entries: [], prices: null, status: '' });
-
-  const EXTENSION_ID = 'ofgemipoobcnbjkfanmofjbdonjapmgl';
 
   async function loadDevices() {
     const answer = await fetchDevices();

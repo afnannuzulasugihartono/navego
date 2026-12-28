@@ -15,7 +15,9 @@ test('the support page offers the feedback form instead of a private email', () 
 
 test('the feedback form posts the fields the edge function accepts', () => {
   const form = read('site/app/components/FeedbackForm.tsx');
-  assert.match(form, /navego-feedback/, 'the form targets the edge function');
+  const environment = read('site/app/lib/environment.ts');
+  assert.match(form, /import \{ FEEDBACK \} from '\.\.\/lib\/environment\.ts'/, 'the form reads the support endpoint from the environment source');
+  assert.match(environment, /\/functions\/v1\/navego-feedback/, 'the environment names the edge function');
   for (const field of ['name', 'contact', 'firm', 'portal', 'clients', 'pain']) {
     assert.ok(form.includes(`name="${field}"`), `the form sends ${field}`);
   }

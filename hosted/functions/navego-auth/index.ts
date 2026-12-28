@@ -4,6 +4,7 @@ import { requiredEnv } from "../_shared/required-env.ts";
 
 const SUPABASE_URL = requiredEnv("SUPABASE_URL");
 const ANON_KEY = requiredEnv("SUPABASE_ANON_KEY");
+const SITE_URL = (Deno.env.get("SITE_URL") || "https://navego.pages.dev").trim().replace(/\/+$/, "");
 
 const headers = {
   "Cache-Control": "no-store",
@@ -35,7 +36,7 @@ function handle(req: Request) {
   return new Response(JSON.stringify({
     ok: true,
     service: "navego-auth-config",
-    consentUrl: "https://navego.pages.dev/oauth/consent"
+    consentUrl: `${SITE_URL}/oauth/consent`
   }), { headers: { ...headers, "Cache-Control": "no-store" } });
 }
 

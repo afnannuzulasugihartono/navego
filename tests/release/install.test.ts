@@ -31,6 +31,24 @@ test('fetchVerifiedZip returns the bytes when the header hash matches', async ()
   }
 });
 
+test('fetchVerifiedZip defaults to the update service of the selected environment', async () => {
+  const bytes = makeZip();
+  const sha = crypto.createHash('sha256').update(bytes).digest('hex');
+  const calls: string[] = [];
+  const fetchImpl = (async (url: unknown, init?: RequestInit) => {
+    calls.push(`${init?.method ?? 'GET'} ${String(url)}`);
+    return init?.method === 'HEAD'
+      ? new Response(null, { headers: { 'x-opera-sha256': sha } })
+      : new Response(bytes);
+  }) as typeof fetch;
+  const got = await fetchVerifiedZip({ env: { NAVEGO_ENV: 'development', NAVEGO_SUPABASE_URL: 'https://devproject.supabase.co' }, fetchImpl });
+  assert.deepEqual([...got], [...bytes]);
+  assert.deepEqual(calls, [
+    'HEAD https://devproject.supabase.co/functions/v1/navego-update/download/navego.zip?for=chrome',
+    'GET https://devproject.supabase.co/functions/v1/navego-update/download/navego.zip?for=chrome'
+  ]);
+});
+
 test('fetchVerifiedZip throws when the sha256 header disagrees', async () => {
   const bytes = makeZip();
   const wrong = crypto.createHash('sha256').update('different').digest('hex');

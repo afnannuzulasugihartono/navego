@@ -3,6 +3,14 @@ name: Deploy functions
 on:
   workflow_dispatch:
     inputs:
+      environment:
+        description: 'Target environment (development uses vars.SUPABASE_PROJECT_REF from the development GitHub environment)'
+        required: true
+        default: 'production'
+        type: choice
+        options:
+          - production
+          - development
       functions:
         description: "Edge functions to deploy, comma-separated (default: navego-bridge)."
         required: false
@@ -24,7 +32,7 @@ on:
         type: string
 
 concurrency:
-  group: deploy-functions
+  group: deploy-functions-${{ inputs.environment || 'production' }}
   cancel-in-progress: false
 
 permissions:
@@ -35,9 +43,26 @@ jobs:
     name: Deploy the edge functions
     runs-on: ubuntu-24.04
     timeout-minutes: 15
-    environment: production
+    environment: ${{ inputs.environment || 'production' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+
+      - name: Resolve the target project
+        id: target
+        env:
+          DEPLOY_ENV: ${{ inputs.environment || 'production' }}
+          DEV_PROJECT_REF: ${{ vars.SUPABASE_PROJECT_REF }}
+        shell: bash
+        run: |
+          if [ "$DEPLOY_ENV" = "development" ]; then
+            if [ -z "$DEV_PROJECT_REF" ]; then
+              echo "::error::development deploy needs vars.SUPABASE_PROJECT_REF in the development GitHub environment"
+              exit 1
+            fi
+            echo "project_ref=$DEV_PROJECT_REF" >> "$GITHUB_OUTPUT"
+          else
+            echo "project_ref=nenmkmtvjremqphfqnfw" >> "$GITHUB_OUTPUT"
+          fi
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1
         with:
@@ -67,6 +92,7 @@ jobs:
         if: ${{ inputs.migrations != '' }}
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_REF: ${{ steps.target.outputs.project_ref }}
           MIGRATION_INPUTS: ${{ inputs.migrations }}
         shell: bash
         run: |
@@ -88,7 +114,7 @@ jobs:
         working-directory: hosted
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
-          PROJECT_ID: nenmkmtvjremqphfqnfw
+          PROJECT_ID: ${{ steps.target.outputs.project_ref }}
           FUNCTIONS: ${{ inputs.functions }}
           NO_VERIFY_JWT: ${{ inputs.no_verify_jwt }}
         shell: bash
@@ -110,8 +136,10 @@ jobs:
 
       - name: Confirm the update service answers
         shell: bash
+        env:
+          PROJECT_ID: ${{ steps.target.outputs.project_ref }}
         run: |
           curl --fail --silent --show-error --retry 5 --retry-delay 5 \
             --proto '=https' --proto-redir '=https' \
             --output /dev/null --write-out 'status %{http_code}\n' \
-            https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update/health
+            "https://${PROJECT_ID}.supabase.co/functions/v1/navego-update/health"

@@ -21,8 +21,9 @@
 
 
 
-export const FUNNEL_ENDPOINT = 'https://nenmkmtvjremqphfqnfw.supabase.co/rest/v1/rpc/opera_funnel_record';
-export const FUNNEL_KEY = 'sb_publishable_jAbS_QIQsmXQA-Rj8RWPcg_JVeBedJ6';
+import { FUNNEL_ENDPOINT, FUNNEL_KEY } from './environment.ts';
+
+export { FUNNEL_ENDPOINT, FUNNEL_KEY };
 
 export type FunnelStep =
   | 'page.view'

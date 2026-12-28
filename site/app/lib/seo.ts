@@ -1,6 +1,8 @@
 // decisions.json -> site-canonical-01 (a rel="canonical" signal must be a link element), site-hreflang-01
 
-const SITE = 'https://navego.pages.dev';
+import { SITE_ENVIRONMENT, SITE_ORIGIN } from './environment.ts';
+
+const SITE = SITE_ORIGIN;
 const OG_IMAGE = `${SITE}/og-cover.png`;
 const TWITTER = '@navego';
 
@@ -60,5 +62,6 @@ export function seoMeta({ title, description, path, locale = 'id_ID', alternates
     }
     tags.push({ tagName: 'link', rel: 'alternate', hrefLang: 'x-default', href: `${SITE}/` });
   }
+  if (SITE_ENVIRONMENT === 'development') tags.push({ name: 'robots', content: 'noindex, nofollow' });
   return tags;
 }

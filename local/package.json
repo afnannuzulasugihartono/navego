@@ -22,6 +22,7 @@
     "bin/navego-local-dev.js",
     "bin/navego-chrome.cmd",
     "doctor.js",
+    "environment.js",
     "bridge-token.js",
     "bridge-ws.js",
     "bridge.js",

@@ -3,7 +3,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { randomBytes } from 'node:crypto';
 
-import { BILLING_URL, DEFAULT_BRIDGE_URL } from './lib/endpoints.js';
+import { localEnvironment } from './environment.js';
 
 const DEVICE_FILE = path.join(os.homedir(), '.navego', 'device.json');
 
@@ -44,11 +44,11 @@ export function saveDevice({ deviceName, token }: { deviceName: string; token: s
 
 
 
-export async function pairDevice({ code, deviceName, home = null, bridgeUrl = DEFAULT_BRIDGE_URL, fetchImpl = fetch, version = '0.0.0' }: { code?: unknown; deviceName?: string; home?: string | null; bridgeUrl?: string; fetchImpl?: typeof fetch; version?: string | undefined }) {
+export async function pairDevice({ code, deviceName, home = null, bridgeUrl = '', fetchImpl = fetch, version = '0.0.0' }: { code?: unknown; deviceName?: string; home?: string | null; bridgeUrl?: string; fetchImpl?: typeof fetch; version?: string | undefined }) {
   const name = String(deviceName || '').trim();
   if (!name) throw new Error('a device name is required: it is the name the dashboard will show');
   const token = randomBytes(32).toString('hex');
-  const response = await fetchImpl(bridgeUrl, {
+  const response = await fetchImpl(bridgeUrl || localEnvironment().bridgeUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ action: 'pair', code: String(code || '').trim(), token, deviceName: name, extensionVersion: version, protocolVersion: 1 })
@@ -61,10 +61,10 @@ export async function pairDevice({ code, deviceName, home = null, bridgeUrl = DE
   return { deviceName: name, deviceId: answer.deviceId ?? null };
 }
 
-async function call(action: string, body: Record<string, unknown> = {}, { home = null, billingUrl = BILLING_URL, fetchImpl = fetch, device = null }: WalletCallOptions = {}): Promise<Record<string, unknown>> {
+async function call(action: string, body: Record<string, unknown> = {}, { home = null, billingUrl = '', fetchImpl = fetch, device = null }: WalletCallOptions = {}): Promise<Record<string, unknown>> {
   const held = device || readDevice({ home });
   if (!held) throw new Error('this machine is not paired: run pair with the code from the dashboard');
-  const response = await fetchImpl(billingUrl, {
+  const response = await fetchImpl(billingUrl || localEnvironment().billingUrl, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ action, ...body, device_name: held.deviceName, device_token: held.token })

@@ -60,3 +60,5 @@ export function socketUrl(bridgeUrl: string | undefined) {
 }
 
 export const SITE_ORIGIN = 'https://navego.pages.dev';
+export const DEVELOPMENT_SITE_ORIGIN = 'https://dev.navego.pages.dev';
+export const SITE_ORIGINS = Object.freeze([SITE_ORIGIN, DEVELOPMENT_SITE_ORIGIN]);

@@ -5,5 +5,7 @@ export const LISTEN_BASE_URL: string;
 export const UPDATE_BASE_URL: string;
 export const CONSENT_CONFIG_URL: string;
 export const SITE_ORIGIN: string;
+export const DEVELOPMENT_SITE_ORIGIN: string;
+export const SITE_ORIGINS: readonly string[];
 export function normalizeBridgeUrl(bridgeUrl: string): string;
 export function socketUrl(bridgeUrl: string): string;
