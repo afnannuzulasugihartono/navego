@@ -1,10 +1,13 @@
 // decisions.json -> D35, D36 (no eyebrows, h1 first)
+// decisions.json -> site-structured-data-01, site-answer-first-01
 
 
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { faqPage } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -32,12 +35,14 @@ const QA = [
 export default function Faq() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqPage(QA.map(([, q, a]) => ({ q, a })))) }} />
       <SiteHeader current="/faq" />
       <main id="main">
         <section className="page-hero">
           <div className="wrap">
             <h1>Pertanyaan yang wajar diajukan.</h1>
             <p className="lede">Dua belas jawaban, apa adanya — termasuk yang tidak menguntungkan kami.</p>
+            <p className="note"><strong>Jawaban singkat:</strong> Navego menghubungkan asisten AI Anda ke Chrome yang sudah Anda masuki lewat server MCP lokal; ia membaca halaman, mengisi formulir, dan menyimpan hasilnya sebagai berkas di komputer Anda.</p>
           </div>
         </section>
 

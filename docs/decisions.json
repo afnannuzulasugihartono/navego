@@ -2236,6 +2236,61 @@
         "ref": "user 2026-12-28: \"terus buat navego jadi akurat dan cepat\"",
         "also": "tests/local/local-file.test.ts"
       }
+    },
+    {
+      "id": "site-structured-data-01",
+      "scope": "site/seo",
+      "file": "site/app/lib/structured-data.ts",
+      "decision": "Every public page emits one schema.org Organization and WebSite graph, product pages emit SoftwareApplication or Product with real USD offers, FAQ sections emit FAQPage from the same visible question and answer arrays, setup pages emit HowTo from their visible steps, and the article emits BlogPosting with published and modified dates. The shared meta helper adds an indexable robots directive with max-image-preview:large, og:image:type, twitter:image:alt, author, and article times; the 404 page is noindex.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"sama tolong upgrade websitenya supaya seo geo aeo friendly\"",
+        "also": "tests/site/seo-geo-aeo.test.ts"
+      }
+    },
+    {
+      "id": "site-answer-first-01",
+      "scope": "site/content",
+      "file": "site/app/routes/faq.tsx",
+      "decision": "FAQ, comparison, guide, and article pages open with a short direct answer before the supporting detail, and visible question-and-answer blocks are the single source of their FAQPage structured data so the answer engines and a reader see the same claims.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"sama tolong upgrade websitenya supaya seo geo aeo friendly\"",
+        "also": "tests/site/seo-geo-aeo.test.ts"
+      }
+    },
+    {
+      "id": "site-llms-index-01",
+      "scope": "site/seo",
+      "file": "site/public/llms.txt",
+      "decision": "The public llms.txt is a complete answer-engine index: tool counts and the release-history link, the npx -y navego local setup with the local MCP JSON snippet, canonical page links, prices, limitations, measured proof, and agent ground rules, with no stale tool count, pinned version, or global-install command.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"sama tolong upgrade websitenya supaya seo geo aeo friendly\"",
+        "also": "tests/site/seo-geo-aeo.test.ts"
+      }
+    },
+    {
+      "id": "site-sitemap-hreflang-01",
+      "scope": "site/seo",
+      "file": "site/public/sitemap.xml",
+      "decision": "The sitemap declares every language landing URL's seven locale alternates and x-default with xhtml:link hreflang entries matching the meta tags, while keeping the same public-only URL list that excludes the signed-in app screens and 404.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"sama tolong upgrade websitenya supaya seo geo aeo friendly\"",
+        "also": "tests/site/seo-geo-aeo.test.ts"
+      }
+    },
+    {
+      "id": "site-robots-ai-01",
+      "scope": "site/seo",
+      "file": "site/public/robots.txt",
+      "decision": "robots.txt allows every crawler including answer engines, keeps /dashboard, /akun, /invoice and /api/ out, and points to both the sitemap and the AI index at /llms.txt so a language model can find the canonical answer surface.",
+      "source": {
+        "kind": "user",
+        "ref": "user 2026-12-28: \"sama tolong upgrade websitenya supaya seo geo aeo friendly\"",
+        "also": "tests/site/seo-geo-aeo.test.ts"
+      }
     }
   ]
 }

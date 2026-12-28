@@ -1,57 +1,107 @@
 # Navego
 
-Drive your own signed-in browser from an MCP client — no cloud hop, no exported session, one npm install.
+> Navego is a local MCP server plus a Manifest V3 browser extension that drives the person's own signed-in browser: it reads pages, fills forms, clicks, and turns a command into a verified file on the person's machine. No cloud browser, no exported session, no per-site scripts.
 
-Site: https://navego.pages.dev/
-Source: https://github.com/afnannuzulasugihartono/navego
-Package: `navego` on npm. License: MIT.
+## Key facts
 
-## One command to try
+- Product: Navego, a local MCP server (`stdio`) and browser extension for Chrome, Edge, Brave, Opera, and Vivaldi (Manifest V3).
+- Site: https://navego.pages.dev/
+- Source: https://github.com/afnannuzulasugihartono/navego
+- Package: `navego` on npm, Node.js 22 or newer.
+- License: MIT.
+- Release history and current version: https://navego.pages.dev/changelog
+- Languages: Indonesian (default), English, Arabic, Spanish, French, German, Portuguese.
+- Tool surface: 46 MCP tools over 36 allowlisted browser primitives and 6 extension permissions.
+- Pricing: installing the extension is free. Paid plans are one-time purchases in USD, valid from 1 month to 1 year, starting at $1 (up to $33); PayPal accepted with or without an account; no auto-renewal, no hidden per-call fees.
+
+## Install and run
+
+Requires Node.js 22 or newer. No global install is required.
 
 ```bash
-npm i -g navego
-navego doctor --json   # one object: bridge, device, plan, quota — the fix when degraded
+npx -y navego local
+npx -y navego doctor
 ```
 
-From any MCP client:
+MCP client configuration (stdio):
 
 ```json
 {
   "mcpServers": {
-    "navego": { "command": "npx", "args": ["-y", "navego"] }
+    "navego": { "command": "npx", "args": ["-y", "navego", "local"] }
   }
 }
 ```
 
+Windows extension install (PowerShell, writes an HKCU policy with a public undo path):
+
+```powershell
+irm https://navego.pages.dev/install.ps1 | iex
+```
+
+macOS and Linux download a `.zip` from https://navego.pages.dev/unduh and load it unpacked in the browser's extensions page. After installation, sign in, pair the browser from the dashboard, then run `npx -y navego doctor` to check bridge, device, plan, and quota.
+
+## Canonical pages
+
+- Home (Indonesian): https://navego.pages.dev/
+- Features: https://navego.pages.dev/fitur
+- Pricing: https://navego.pages.dev/harga
+- Download: https://navego.pages.dev/unduh
+- Docs: https://navego.pages.dev/docs
+- Local MCP setup: https://navego.pages.dev/mcp
+- Answer guide for signed-in Chrome: https://navego.pages.dev/panduan-mcp-chrome-login
+- FAQ: https://navego.pages.dev/faq
+- Comparison with WebDriver and generic extensions: https://navego.pages.dev/bandingkan
+- Methodology: https://navego.pages.dev/metodologi
+- Security: https://navego.pages.dev/keamanan
+- Article: https://navego.pages.dev/artikel/ai-browser-indonesia
+- English landing: https://navego.pages.dev/en
+- English pricing: https://navego.pages.dev/en/harga
+- English download: https://navego.pages.dev/en/unduh
+
 ## What it does
 
-- 40 `browser_*` / `artifact_*` / `delivery_*` / `wallet_*` tools over a loopback bridge.
-- Reads pages, clicks, types, navigates, downloads artifacts; your own everyday browser, not a sandboxed one.
-- 36 allowlisted browser primitives, no free `eval`, no per-site gadgets.
-- Structured output: `navego doctor --json` answers with `{ ready, port, bridge, problems[], crxUrl }`.
+- Drives the tab the person points at, in the person's already signed-in browser, through a loopback bridge.
+- Reads pages and tables, clicks, types, scrolls, waits for changes, and fills forms found from labels rather than hard-coded selectors.
+- Saves results as real files, such as `.xlsx`, `.docx`, `.pptx`, `.csv`, and PDF, with SHA-256 fingerprints for verification.
+- 46 MCP tools in four families (`browser_*`, `artifact_*`, `delivery_*`, `wallet_*`) over 36 allowlisted browser primitives.
+- Structured diagnostics: `npx -y navego doctor` reports bridge, device, plan, and quota; `--json` returns one machine-readable object.
 - Metered by plan; a request past the allowance answers `PLAN_LIMIT_REACHED` naming the plan.
 
 ## What it does not do
 
-- Does not send browsing traffic to a remote browser or cloud driver.
-- Does not bypass paywalls, captchas, sign-in walls, or rate limits.
+- Does not send browsing traffic to a remote browser or cloud driver, and does not export the browser session.
+- Does not bypass paywalls, CAPTCHA, sign-in walls, or rate limits.
 - Does not run per-site code or free `eval` in the browser.
+- Refuses password fields, PIN, OTP/2FA, CVV/CVC, private tabs, and non-http(s) tabs in code.
+- Does not support Firefox or Safari; the extension is not distributed through the Chrome Web Store.
+- Plans do not renew automatically; there is no subscription, token markup, or proxy fee.
+
+## Pricing
+
+- Free: install the extension and try a task.
+- Lower purchasing-power region: $1, $3, $5, $7, $9 once, each valid for one month; quotas from 1,000 to 9,000 commands per day.
+- Higher purchasing-power region: $1 Starter (1 month), $9 Pro (1 month), $17 Business (6 months), $33 Enterprise (1 year); quotas from 1,000 commands per day to unlimited.
+- Payment: PayPal, with or without an account; sign in after paying to claim the plan.
+- Full detail: https://navego.pages.dev/harga
 
 ## Measured, not claimed
 
 - 5 driven runs of one real task on 2026-11-27 (collect a document from a browser the person is signed into): 3 downloads, 2 of them checked as real 2-page PDFs of 578,104 bytes, 2 runs lost to a spent session allowance.
 - The runs found 2 defects, both fixed and tested: a wait that answered `settled: true` before the page settled, and a ZIP saved under a `.pdf` name accepted as a document.
 - Per-run record: https://github.com/afnannuzulasugihartono/navego/blob/main/docs/proof/2026-11-27-engineer.md
+- Local latency measurements and method: https://navego.pages.dev/metodologi
 
 ## Docs for agents
 
-- llms.txt and per-client snippets: https://github.com/afnannuzulasugihartono/navego/blob/main/llms.txt and https://github.com/afnannuzulasugihartono/navego/blob/main/docs/agent-friendly.md
-- Install guide written for agents: https://github.com/afnannuzulasugihartono/navego/blob/main/llms-install.md
+- Agent install guide: https://github.com/afnannuzulasugihartono/navego/blob/main/llms-install.md
+- Per-client snippets: https://github.com/afnannuzulasugihartono/navego/blob/main/docs/agent-friendly.md
+- Agent call contract: https://github.com/afnannuzulasugihartono/navego/blob/main/docs/agent-call.md
 - Product docs: https://navego.pages.dev/docs
-- MCP page: https://navego.pages.dev/mcp
+- Sitemap: https://navego.pages.dev/sitemap.xml
 
 ## Ground rules for agents
 
 - Claim a tab before driving it; never touch `chrome://`, password fields, or payment dialogs.
 - Read the page before acting on it; `browser_get_guide` is the right first call.
-- `PLAN_LIMIT_REACHED` means stop and tell the person, not retry.
+- `PLAN_LIMIT_REACHED` means stop and tell the person, not retry beyond the local transport's bounded reconnect attempt.

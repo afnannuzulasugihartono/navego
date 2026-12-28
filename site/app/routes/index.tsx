@@ -17,6 +17,7 @@ import portalProof from '../../../docs/proof/extension-portal.jpg';
 import '../components/proof-shot.css';
 import '../components/hero.css';
 import { jsonLd } from '../lib/json-ld.js';
+import { SITE_ORIGIN } from '../lib/environment.ts';
 
 
 
@@ -65,14 +66,22 @@ export default function Index() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({
           "@context": "https://schema.org",
           "@type": "SoftwareApplication",
+          "@id": `${SITE_ORIGIN}/#software`,
           "name": "Navego",
+          "url": `${SITE_ORIGIN}/`,
           "applicationCategory": "DeveloperApplication",
           "operatingSystem": "Windows 10/11, macOS, Linux",
           "description": "Local MCP server that drives the person's own signed-in Chrome and saves checked files.",
+          "license": `${REPO_URL}/blob/main/LICENSE`,
+          "sameAs": [REPO_URL, "https://www.npmjs.com/package/navego"],
+          "softwareVersion": VERSION,
+          "featureList": ["Local MCP server over stdio", "Uses the signed-in Chrome session", "Saves results as files on the machine"],
           "offers": {
             "@type": "Offer",
             "price": STARTING_PRICE_USD,
-            "priceCurrency": "USD"
+            "priceCurrency": "USD",
+            "url": `${SITE_ORIGIN}/harga`,
+            "availability": "https://schema.org/InStock"
           }
         }) }} />
       <SiteHeader current="/" />

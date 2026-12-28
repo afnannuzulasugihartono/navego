@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36 (no eyebrows, h1 first)
+// decisions.json -> site-structured-data-01
 
 
 
@@ -7,6 +8,8 @@ import { seoMeta } from '../lib/seo.js';
 import { TOOLS, TOOL_COUNT } from '../lib/tool-count.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { howToPage } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -28,6 +31,12 @@ const MULAI = [
   { title: 'Perintah', body: 'Satu kalimat. Satu pekerjaan. Satu hasil.' },
   { title: 'Berkas', body: 'Hasilnya .xlsx, .docx, .pptx, atau .csv di folder Anda.' }
 ];
+
+const HOWTO_SCHEMA = howToPage({
+  name: 'Memasang dan memakai Navego',
+  description: 'Empat langkah: pasang extension, pair device, jalankan tugas pertama, ambil berkasnya.',
+  steps: MULAI.map((item) => `${item.title}: ${item.body}`)
+});
 
 const SECTIONS = [
   ['#pasang', 'Pasang extension'],
@@ -60,6 +69,7 @@ export default function Docs() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOWTO_SCHEMA) }} />
       <SiteHeader current="/docs" />
       <main id="main">
         <section className="page-hero">

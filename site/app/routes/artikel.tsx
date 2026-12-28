@@ -1,10 +1,13 @@
 // decisions.json -> D35, D36, D37 (no eyebrows, h1 first, commas not middle dots)
+// decisions.json -> site-structured-data-01
 
 
 
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { blogPage } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -25,9 +28,21 @@ const ARTIKEL = [
   }
 ] as const;
 
+const BLOG = blogPage({
+  name: 'Artikel Navego',
+  description: 'Tulisan pendek tentang browser yang digerakkan satu perintah teks: cara kerja, alasan di balik keputusan, dan batasan yang dijaga.',
+  posts: ARTIKEL.map((item) => ({
+    headline: item.title,
+    path: item.href,
+    datePublished: item.date,
+    description: item.dek
+  }))
+});
+
 export default function Artikel() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(BLOG) }} />
       <SiteHeader current="/artikel" />
       <main id="main">
         <section className="page-hero">

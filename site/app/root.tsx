@@ -3,6 +3,8 @@ import { isRouteErrorResponse, Links, Meta, Outlet, Scripts, ScrollRestoration, 
 import type { ReactNode } from 'react';
 import { trackDwell, trackScroll, trackView } from './lib/funnel';
 import { localeFromPath, COPY } from './lib/languages';
+import { jsonLd } from './lib/json-ld';
+import { siteGraph } from './lib/structured-data';
 import './tokens.css';
 import './brand.css';
 
@@ -18,6 +20,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <link rel="icon" type="image/svg+xml" href="/icon.svg" />
         <Meta />
         <Links />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph()) }} />
       </head>
       <body>
         <a className="skip-link" href="#main">Langsung ke isi</a>

@@ -2,4 +2,8 @@ User-agent: *
 Allow: /
 Disallow: /dashboard
 Disallow: /akun
+Disallow: /invoice
+Disallow: /api/
+
+# AI index: https://navego.pages.dev/llms.txt
 Sitemap: https://navego.pages.dev/sitemap.xml

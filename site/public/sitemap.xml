@@ -1,12 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://navego.pages.dev/</loc></url>
-  <url><loc>https://navego.pages.dev/en</loc></url>
-  <url><loc>https://navego.pages.dev/pt</loc></url>
-  <url><loc>https://navego.pages.dev/de</loc></url>
-  <url><loc>https://navego.pages.dev/fr</loc></url>
-  <url><loc>https://navego.pages.dev/es</loc></url>
-  <url><loc>https://navego.pages.dev/ar</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://navego.pages.dev/</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://navego.pages.dev/en</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://navego.pages.dev/pt</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://navego.pages.dev/de</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://navego.pages.dev/fr</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://navego.pages.dev/es</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://navego.pages.dev/ar</loc>
+    <xhtml:link rel="alternate" hreflang="id-ID" href="https://navego.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="en-US" href="https://navego.pages.dev/en"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://navego.pages.dev/ar"/>
+    <xhtml:link rel="alternate" hreflang="es-ES" href="https://navego.pages.dev/es"/>
+    <xhtml:link rel="alternate" hreflang="fr-FR" href="https://navego.pages.dev/fr"/>
+    <xhtml:link rel="alternate" hreflang="de-DE" href="https://navego.pages.dev/de"/>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://navego.pages.dev/pt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://navego.pages.dev/"/>
+  </url>
   <url><loc>https://navego.pages.dev/en/harga</loc></url>
   <url><loc>https://navego.pages.dev/en/unduh</loc></url>
   <url><loc>https://navego.pages.dev/unduh</loc></url>

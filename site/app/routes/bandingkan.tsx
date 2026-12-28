@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36 (no eyebrows, h1 first)
+// decisions.json -> site-structured-data-01
 
 
 
@@ -6,6 +7,8 @@ import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { TOOL_COUNT } from '../lib/tool-count.js';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { faqPage } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -28,9 +31,16 @@ const ROWS: Array<[dimensi: string, navego: string, webdriver: string, generik: 
   ['Verifikasi', 'Angka settle/read/click tersedia di Metodologi; klaim dipin tes', 'Deterministik kalau Anda menulis tesnya', 'Rata-rata tidak dipublikasikan']
 ];
 
+const QA = [
+  ['regresi', 'Apakah Navego menggantikan WebDriver untuk tes regresi?', 'Tidak. Untuk regresi UI yang identik setiap malam, WebDriver lebih tepat; Navego untuk pekerjaan berantakan sehari-hari seperti formulir, portal, dan berkas.'],
+  ['password', 'Apakah Navego bisa membaca kata sandi saya?', 'Tidak. Kolom password, PIN, OTP/2FA, dan CVV selalu ditolak di kode, bukan hanya disembunyikan.'],
+  ['cloud', 'Apakah Navego menjalankan browser di cloud?', 'Tidak. Navego memakai browser Anda sendiri yang sudah masuk; isi halaman tidak dikirim ke browser cloud.']
+] as const;
+
 export default function Bandingkan() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqPage(QA.map(([, q, a]) => ({ q, a })))) }} />
       <SiteHeader current="/bandingkan" />
       <main id="main">
         <section className="page-hero">
@@ -69,6 +79,20 @@ export default function Bandingkan() {
               Kalau Anda butuh regresi UI yang identik setiap malam, WebDriver lebih tepat. Kalau Anda butuh asisten yang bisa diajak bicara
               untuk pekerjaan berantakan sehari-hari — formulir, portal, berkas — itu wilayah Navego.
             </p>
+          </div>
+        </section>
+
+        <section className="band band-soft" aria-labelledby="bandingkanFaqTitle">
+          <div className="wrap">
+            <h2 id="bandingkanFaqTitle" className="section-title mb-5">Tiga pertanyaan yang sering muncul.</h2>
+            <div className="faq">
+              {QA.map(([id, q, a]) => (
+                <details key={id} id={id}>
+                  <summary>{q}</summary>
+                  <p>{a}</p>
+                </details>
+              ))}
+            </div>
           </div>
         </section>
 

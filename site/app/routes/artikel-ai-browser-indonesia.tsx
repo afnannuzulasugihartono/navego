@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36, site-seo-01 (no eyebrows, h1 first; answer first for answer engines)
+// decisions.json -> site-structured-data-01, site-answer-first-01
 
 
 
@@ -7,12 +8,19 @@ import { seoMeta } from '../lib/seo.js';
 import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 import { jsonLd } from '../lib/json-ld.js';
+import { blogPosting } from '../lib/structured-data.js';
+
+const PUBLISHED = '2026-11-18';
+const MODIFIED = '2026-12-28';
 
 export function meta() {
   return seoMeta({
     title: 'AI yang mengenal browser Anda, dalam bahasa Indonesia — Navego',
     description: 'Kenapa asisten AI harus dijalankan di browser Anda sendiri — bukan di server orang lain — dan bagaimana Navego bekerja tanpa browser otomatis di cloud.',
-    path: '/artikel/ai-browser-indonesia'
+    path: '/artikel/ai-browser-indonesia',
+    type: 'article',
+    publishedTime: PUBLISHED,
+    modifiedTime: MODIFIED
   });
 }
 
@@ -55,10 +63,19 @@ const FAQ = {
   ]
 };
 
+const ARTICLE = blogPosting({
+  headline: 'AI yang mengenal browser Anda, dalam bahasa Indonesia',
+  description: 'Kenapa asisten AI harus dijalankan di browser Anda sendiri — bukan di server orang lain — dan bagaimana Navego bekerja tanpa browser otomatis di cloud.',
+  path: '/artikel/ai-browser-indonesia',
+  datePublished: PUBLISHED,
+  dateModified: MODIFIED
+});
+
 export default function AiBrowserIndonesia() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(ARTICLE) }} />
       <SiteHeader current="/artikel" />
       <main id="main">
         <article>
@@ -66,8 +83,9 @@ export default function AiBrowserIndonesia() {
           <div className="wrap">
             <h1>AI yang mengenal browser Anda, dalam bahasa Indonesia.</h1>
             <p className="lede lede--article">Asisten AI yang mengambil alih browser bukan hal baru. Yang jarang dibicarakan: di mana asisten itu seharusnya berjalan.</p>
+            <p><strong>Jawaban singkat:</strong> jalankan asisten di browser yang sudah Anda masuki, karena di situlah sesi, portal, dan berkas kerja Anda sudah ada; Navego bekerja di sana sebagai server MCP lokal, tanpa browser cloud.</p>
             <p>{COPY.productLine}</p>
-            <p className="article-meta"><span>18 November 2026</span><span>8 menit baca</span><span>Navego</span></p>
+            <p className="article-meta"><span>18 November 2026</span><span>Diperbarui 28 Desember 2026</span><span>8 menit baca</span><span>Navego</span></p>
           </div>
         </header>
 

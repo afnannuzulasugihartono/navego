@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36 (no eyebrows, h1 first)
+// decisions.json -> site-structured-data-01
 
 
 
@@ -7,6 +8,8 @@ import { seoMeta } from '../lib/seo.js';
 import { TOOL_COUNT } from '../lib/tool-count.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { howToPage } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -21,6 +24,12 @@ const BLOCKS = [
   { id: 'local', title: 'Jalankan driver lokal', body: 'npx -y navego local', note: 'Biarkan proses ini hidup. Stdio di mesin Anda. Tidak perlu install global, tidak ada biaya per panggilan.' },
   { id: 'doctor', title: 'Buktikan koneksinya', body: 'npx -y navego doctor', note: 'Di terminal kedua, selagi local berjalan: doctor membaca device, plan, dan sisa kuota. Kalau gagal, pesannya menyebut langkah perbaikan.' }
 ];
+
+const HOWTO_SCHEMA = howToPage({
+  name: 'Daftarkan Navego sebagai server MCP lokal',
+  description: 'Pair browser, jalankan npx -y navego local, dan buktikan koneksinya dengan npx -y navego doctor.',
+  steps: BLOCKS.map((block) => `${block.title}: ${block.body}. ${block.note}`)
+});
 
 const HARNESS: Array<{ id: string; title: string; body: string }> = [
   { id: 'cfg-opencode', title: 'OpenCode — opencode.json atau ~/.config/opencode/opencode.json', body: '{\n  "mcp": {\n    "navego": {\n      "type": "local",\n      "command": "npx",\n      "args": ["-y", "navego", "local"]\n    }\n  }\n}' },
@@ -48,6 +57,7 @@ export default function Mcp() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOWTO_SCHEMA) }} />
       <SiteHeader current="/mcp" />
       <main id="main">
         <section className="page-hero">

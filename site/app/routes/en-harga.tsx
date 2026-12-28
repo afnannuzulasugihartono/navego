@@ -1,7 +1,11 @@
+// decisions.json -> site-structured-data-01
+
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { TOOL_COUNT } from '../lib/tool-count.js';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { productPage } from '../lib/structured-data.js';
 
 const PLANS = [
   { name: 'Starter', price: '$1', quota: '1,000 commands/day' },
@@ -20,9 +24,18 @@ export function meta() {
   });
 }
 
+const PLAN_PRICES_USD = PLANS.map((plan) => Number(plan.price.slice(1)));
+const PRODUCT_SCHEMA = productPage({
+  description: 'Navego pricing: one-time payment, no subscription, no auto-renewal, PayPal accepted. Starter to Advanced from $1 to $9 per month; Business $17 for six months; Enterprise $33 for one year.',
+  lowPrice: Math.min(...PLAN_PRICES_USD),
+  highPrice: Math.max(...PLAN_PRICES_USD, 17, 33),
+  path: '/en/harga'
+});
+
 export default function EnglishPricing() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRODUCT_SCHEMA) }} />
       <SiteHeader current="/en/harga" />
       <main id="main" lang="en">
         <section className="page-hero">

@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36 (no eyebrows, h1 first)
+// decisions.json -> site-structured-data-01
 
 
 
@@ -6,6 +7,8 @@ import { useEffect, useRef, useState } from 'react';
 import { readConsent, readRegionCookie, storeRegionCookie } from '../lib/consent.js';
 import { seoMeta } from '../lib/seo.js';
 import { TOOL_COUNT } from '../lib/tool-count.js';
+import { jsonLd } from '../lib/json-ld.js';
+import { faqPage, productPage } from '../lib/structured-data.js';
 import { Link } from 'react-router';
 import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
 import { BILLING, PUBLISHABLE_KEY, REST, ensureSession, getStoredToken, headersFor } from '../lib/auth';
@@ -46,6 +49,16 @@ const QA = [
   ['biaya', 'Biaya di luar plan', 'Tidak ada markup token atau biaya proxy. Provider AI Anda menagih sesuai tarifnya.'],
   ['gagal', 'Pekerjaan gagal, kuota tidak dikembalikan', 'Kuota dihitung per hari; pekerjaan yang gagal tidak mengembalikannya. Ada kendala? Kirim lewat Dukungan.']
 ] as const;
+
+const PLAN_PRICES_USD = [...ASIA_PLANS, ...EUROPE_PLANS].map((plan) => Number(plan.price.slice(1)));
+const LOW_PRICE_USD = Math.min(...PLAN_PRICES_USD);
+const HIGH_PRICE_USD = Math.max(...PLAN_PRICES_USD);
+const FAQ_SCHEMA = faqPage(QA.map(([, q, a]) => ({ q, a })));
+const PRODUCT_SCHEMA = productPage({
+  description: 'Navego: sekali beli, aktif setelah pembayaran dikonfirmasi, tanpa perpanjangan otomatis, bayar lewat PayPal.',
+  lowPrice: LOW_PRICE_USD,
+  highPrice: HIGH_PRICE_USD
+});
 
 export default function Harga() {
   const [note, setNote] = useState('');
@@ -347,6 +360,8 @@ export default function Harga() {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(PRODUCT_SCHEMA) }} />
       <SiteHeader current="/harga" />
       <main id="main">
         <p className="plan-announcer" role="status">{announcement}</p>

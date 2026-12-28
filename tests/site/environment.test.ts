@@ -2,7 +2,7 @@ import test, { after } from 'node:test';
 import assert from 'node:assert/strict';
 
 import { SITE_ENVIRONMENT, SITE_ORIGIN, REST, AUTH_HOST, BILLING, UPDATE_FN, FEEDBACK, siteConfigFor } from '../../site/app/lib/environment.ts';
-import { seoMeta } from '../../site/app/lib/seo.ts';
+import { INDEX_ROBOTS, NOINDEX_ROBOTS, robotsFor, seoMeta } from '../../site/app/lib/seo.ts';
 
 interface PagesWorker {
   fetch(request: Request, env: Record<string, unknown>): Promise<Response>;
@@ -30,7 +30,13 @@ test('the site defaults to production and never reads the development project', 
   assert.equal(BILLING, 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-billing');
   assert.equal(UPDATE_FN, 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-update');
   assert.equal(FEEDBACK, 'https://nenmkmtvjremqphfqnfw.supabase.co/functions/v1/navego-feedback');
-  assert.equal(seoMeta({ title: 'T', description: 'D', path: '/harga' }).some((tag) => tag.name === 'robots'), false);
+  const robots = seoMeta({ title: 'T', description: 'D', path: '/harga' }).find((tag) => tag.name === 'robots');
+  assert.equal(robots?.content, INDEX_ROBOTS);
+  assert.equal(robotsFor('production'), INDEX_ROBOTS);
+  assert.match(INDEX_ROBOTS, /\bindex\b/);
+  assert.doesNotMatch(INDEX_ROBOTS, /noindex/);
+  assert.equal(robotsFor('development'), NOINDEX_ROBOTS);
+  assert.equal(robotsFor('production', true), NOINDEX_ROBOTS);
 });
 
 test('a development site build requires its own Supabase credentials and never falls back to production', () => {

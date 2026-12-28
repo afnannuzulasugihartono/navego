@@ -1,4 +1,5 @@
 // decisions.json -> site-answer-01 (one page answers one real query with first-hand evidence)
+// decisions.json -> site-structured-data-01, site-answer-first-01
 
 
 
@@ -7,6 +8,7 @@ import { seoMeta } from '../lib/seo.js';
 import { COPY } from '../data/copy';
 import { SiteFooter, SiteHeader } from '../components/Chrome';
 import { jsonLd } from '../lib/json-ld.js';
+import { howToPage } from '../lib/structured-data.js';
 
 const FAQ = {
   '@context': 'https://schema.org',
@@ -35,6 +37,17 @@ const FAQ = {
   ]
 };
 
+const HOWTO = howToPage({
+  name: 'Cara pakai MCP di Chrome yang sudah login',
+  description: 'Pasang extension Navego, masuk dan pair browser, jalankan npx -y navego local, lalu daftarkan server itu ke klien MCP.',
+  steps: [
+    'Pasang extension dari halaman Unduh.',
+    'Masuk dan pair browser dari dashboard.',
+    'Jalankan npx -y navego local di terminal.',
+    'Daftarkan server navego dengan perintah npx -y navego local ke klien MCP Anda.'
+  ]
+});
+
 export function meta() {
   return seoMeta({
     title: 'Cara pakai MCP di Chrome yang sudah login — Navego',
@@ -61,11 +74,13 @@ export default function PanduanMcpChromeLogin() {
         }) }} />
       <SiteHeader current="/panduan-mcp-chrome-login" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOWTO) }} />
       <main id="main">
         <section className="page-hero" aria-labelledby="answer-title">
           <div className="wrap">
             <h1 id="answer-title">Pakai MCP di Chrome yang sudah Anda masuki.</h1>
             <p className="lede">{COPY.productLine}</p>
+            <p className="note"><strong>Jawaban singkat:</strong> pasang extension Navego, masuk dan pair browser, jalankan <code>npx -y navego local</code>, lalu daftarkan perintah itu sebagai server MCP di klien Anda.</p>
             <p className="note">Ditulis oleh pemelihara Navego, 28 November 2026. Ini berasal dari perangkat yang benar-benar dijalankan, bukan dari daftar fitur yang belum diukur.</p>
           </div>
         </section>

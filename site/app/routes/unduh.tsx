@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36, D37 (no eyebrows, h1 first, commas not middle dots) decisions.json -> site-install-cta-01, site-install-cta-02
+// decisions.json -> site-structured-data-01
 
 
 
@@ -9,6 +10,8 @@ import { SiteFooter, SiteHeader } from '../components/Chrome';
 import { CopyCommand } from '../components/CopyCommand';
 import { WINDOWS_INSTALL_COMMAND } from '../lib/install-command';
 import { EXTENSION_ID, UPDATE_BASE } from '../lib/environment.ts';
+import { jsonLd } from '../lib/json-ld.js';
+import { howToPage } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -50,9 +53,20 @@ const BROWSER_SUPPORT: Array<[string, string, string]> = [
 const CURL = `curl.exe -sI ${UPDATE_BASE}/download/navego.zip | findstr /i x-opera-sha256`;
 const LOCAL = 'Get-FileHash .\\navego-*.zip -Algorithm SHA256';
 
+const HOWTO_SCHEMA = howToPage({
+  name: 'Memasang Navego dan pairing browser',
+  description: 'Pasang extension di Chrome, Edge, Brave, Opera, atau Vivaldi, masuk, lalu pair browser dari dashboard.',
+  steps: [
+    'Pasang extension: Windows jalankan perintah PowerShell, macOS dan Linux ekstrak .zip lalu Load unpacked.',
+    'Masuk lewat halaman Masuk dengan Google, GitHub, atau tautan email.',
+    'Pair browser dari Dashboard, lalu jalankan tabs.list untuk membuktikan device online.'
+  ]
+});
+
 export default function Unduh() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(HOWTO_SCHEMA) }} />
       <SiteHeader current="/unduh" />
       <main id="main">
         <section className="page-hero">

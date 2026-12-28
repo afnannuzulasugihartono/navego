@@ -10,7 +10,8 @@ export function meta() {
   return seoMeta({
     title: 'Halaman tidak ditemukan — Navego',
     description: 'Alamatnya mungkin salah ketik, atau halaman itu sudah dipindahkan. Lima jalan keluar.',
-    path: '/404'
+    path: '/404',
+    noindex: true
   });
 }
 

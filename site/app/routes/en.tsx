@@ -1,7 +1,13 @@
+// decisions.json -> site-structured-data-01
+
 import { Link } from 'react-router';
 import { seoMeta } from '../lib/seo.js';
 import { TOOL_COUNT } from '../lib/tool-count.js';
-import { SiteHeader, SiteFooter } from '../components/Chrome';
+import { SiteHeader, SiteFooter, VERSION } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { faqPage, softwareApplication } from '../lib/structured-data.js';
+
+const STARTING_PRICE_USD = 1;
 
 export function meta() {
   return seoMeta({
@@ -33,9 +39,20 @@ const FAQ = [
   { q: 'What does it cost beyond the plan?', a: 'Navego adds no token markup or proxy fee. Your AI provider charges you at their own rates.' }
 ];
 
+const FAQ_SCHEMA = faqPage(FAQ);
+const APP_SCHEMA = softwareApplication({
+  price: STARTING_PRICE_USD,
+  version: VERSION,
+  description: 'Navego is an AI agent in a real browser: it opens portals, fills forms, downloads data, and saves Excel, Word, or PowerPoint files in your own browser.',
+  offerPath: '/en/harga',
+  featureList: ['Local MCP server', 'Uses the signed-in browser session', 'Saves Excel, Word, PowerPoint and PDF files', 'No per-site scripts and no eval']
+});
+
 export default function English() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(APP_SCHEMA) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(FAQ_SCHEMA) }} />
       <SiteHeader />
       <main id="main" lang="en">
         <section className="hero" aria-labelledby="english-title">

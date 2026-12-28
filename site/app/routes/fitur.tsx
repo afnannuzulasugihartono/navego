@@ -1,4 +1,5 @@
 // decisions.json -> D35, D36, D37 (no eyebrows, h1 first, commas not middle dots)
+// decisions.json -> site-structured-data-01
 
 
 
@@ -7,7 +8,9 @@ import { seoMeta } from '../lib/seo.js';
 import { TOOL_COUNT } from '../lib/tool-count.js';
 import { COPY } from '../data/copy';
 import { Link } from 'react-router';
-import { SiteFooter, SiteHeader } from '../components/Chrome';
+import { SiteFooter, SiteHeader, VERSION } from '../components/Chrome';
+import { jsonLd } from '../lib/json-ld.js';
+import { softwareApplication } from '../lib/structured-data.js';
 
 export function meta() {
   return seoMeta({
@@ -91,9 +94,17 @@ function RoleTabs() {
   );
 }
 
+const APP_SCHEMA = softwareApplication({
+  price: 1,
+  version: VERSION,
+  description: 'Server MCP lokal yang memakai sesi Chrome Anda sendiri dan menyimpan hasil kerja sebagai berkas di komputer Anda.',
+  featureList: [...KEMAMPUAN.map(([, title]) => title), ...KENDALI.map(([title]) => title)]
+});
+
 export default function Fitur() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(APP_SCHEMA) }} />
       <SiteHeader current="/fitur" />
       <main id="main">
         <section className="page-hero">
