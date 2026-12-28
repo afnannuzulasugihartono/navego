@@ -558,6 +558,21 @@ test('a file still being written is not a delivered file', async () => {
 });
 
 
+test('a stale partial from an earlier download is not reported as this download still being written', async () => {
+  const disk = fakeDisk();
+  const dir = path.resolve('opera-download-test-stale-partial');
+  disk.put(path.join(dir, 'old-statement.pdf.crdownload'), 10);
+  const cdp = downloadCdp(disk);
+  const p = createPrimitives(cdp, { fs: disk, sleep: async () => {} });
+
+  const out = await p.download({ x: 5, y: 5, dir, timeoutMs: 500, settleMs: 0 });
+
+  assert.equal(out.downloaded, false);
+  assert.match(out.why, /no file appeared/);
+  assert.doesNotMatch(out.why, /still being written/);
+  assert.equal(out.partial, null);
+});
+
 test('download refuses to guess what to click', async () => {
   const p = createPrimitives(downloadCdp(fakeDisk()), { sleep: async () => {} });
   await assert.rejects(() => p.download({}), /exactly one of/);

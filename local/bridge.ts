@@ -5,6 +5,9 @@ import type { BridgeTransport } from './bridge-ws.js';
 const DEFAULT_BRIDGE_PORT = 9451;
 const PROOF_TIMEOUT_MS = 2000;
 const REPLY_TIMEOUT_MS = 10000;
+const ALLOWANCE_RETRIES = 2;
+const ALLOWANCE_RECONNECT_MS = 10000;
+const ALLOWANCE_POLL_MS = 50;
 
 
 
@@ -134,29 +137,57 @@ function meterRefusalOf(srv: BridgeTransport | null): string | null {
 
 
 
-async function attempt(method: string, params: Record<string, unknown>, timeoutMs: number, takeover = true): Promise<Record<string, unknown>> {
-  const srv = await ensureServer();
-  if (!srv.linked?.()) {
-    const alive = srv.adopted ? await (srv.probe ?? (async () => false))().catch(() => false) : false;
-    const refusal = meterRefusalOf(srv);
-    if (!alive) throw new Error(refusal ? `bridge: the meter refused this device (${refusal})` : LINK_ERROR);
+const planLimitReached = (answer: Record<string, unknown>): boolean => {
+  const failure = answer.error;
+  return typeof failure === 'object' && failure !== null && (failure as { code?: unknown }).code === 'PLAN_LIMIT_REACHED';
+};
+
+async function waitForFreshLink(srv: BridgeTransport, timeoutMs: number): Promise<boolean> {
+  const deadline = Date.now() + timeoutMs;
+  for (;;) {
+    if (srv.adopted) {
+      if (await (srv.probe ?? (async () => false))().catch(() => false)) return true;
+    } else if (srv.linked()) {
+      const devices = srv.state().devices;
+      if (!Array.isArray(devices) || devices.length > 0) return true;
+    }
+    if (Date.now() >= deadline) return false;
+    await new Promise((resolve) => setTimeout(resolve, ALLOWANCE_POLL_MS));
   }
-  if (!trustedRecently() && !(await prove(srv))) {
-    throw new Error(`bridge: no answer for the liveness proof in ${PROOF_TIMEOUT_MS} ms`);
+}
+
+async function attempt(method: string, params: Record<string, unknown>, timeoutMs: number, takeover = true, retriesLeft = ALLOWANCE_RETRIES): Promise<Record<string, unknown>> {
+  let mayTakeover = takeover;
+  let retries = retriesLeft;
+  for (;;) {
+    const srv = await ensureServer();
+    if (!srv.linked?.()) {
+      const alive = srv.adopted ? await (srv.probe ?? (async () => false))().catch(() => false) : false;
+      const refusal = meterRefusalOf(srv);
+      if (!alive) throw new Error(refusal ? `bridge: the meter refused this device (${refusal})` : LINK_ERROR);
+    }
+    if (!trustedRecently() && !(await prove(srv))) {
+      throw new Error(`bridge: no answer for the liveness proof in ${PROOF_TIMEOUT_MS} ms`);
+    }
+    let answer: Record<string, unknown>;
+    try {
+      answer = (await srv.send(method, params, { timeoutMs })) as Record<string, unknown>;
+    } catch (error: unknown) {
+      if (!srv.adopted || !mayTakeover) throw error;
+      server = null;
+      mayTakeover = false;
+      continue;
+    }
+    if (!answer.ok) {
+      if (planLimitReached(answer) && retries > 0) {
+        retries -= 1;
+        if (await waitForFreshLink(srv, ALLOWANCE_RECONNECT_MS)) continue;
+      }
+      const unavailable = answer as { error?: { message?: unknown } };
+      throw new Error(String(unavailable.error?.message ?? `${label(method)} failed`));
+    }
+    return (answer.result ?? {}) as Record<string, unknown>;
   }
-  let answer: Record<string, unknown>;
-  try {
-    answer = (await srv.send(method, params, { timeoutMs })) as Record<string, unknown>;
-  } catch (error: unknown) {
-    if (!srv.adopted || !takeover) throw error;
-    server = null;
-    return attempt(method, params, timeoutMs, false);
-  }
-  if (!answer.ok) {
-    const unavailable = answer as { error?: { message?: unknown } };
-    throw new Error(String(unavailable.error?.message ?? `${label(method)} failed`));
-  }
-  return (answer.result ?? {}) as Record<string, unknown>;
 }
 
 function request(method: string, params: Record<string, unknown>, { timeoutMs = REPLY_TIMEOUT_MS }: { timeoutMs?: number | undefined } = {}) {

@@ -343,6 +343,24 @@
       "rank": 2
     },
     {
+      "id": "bridge-allowance-retry",
+      "kind": "local",
+      "where": "local/bridge.ts:159",
+      "states": [
+        "sending",
+        "allowance-refused",
+        "waiting-for-reconnect",
+        "retrying",
+        "failed"
+      ],
+      "writers": "attempt(), waitForFreshLink()",
+      "readers": "every tool call that goes through local/bridge.ts",
+      "wrongIfConfused": "a command refused because the session allowance is spent fails while the extension reconnects by itself; the caller sees an error and retries by hand, or a retry re-runs a command that already executed",
+      "decision": "model",
+      "why": "the bridge closes the device socket on refusal, so the refused command never ran; waiting for a fresh ready device and retrying twice hides the reconnect without repeating work",
+      "rank": 2
+    },
+    {
       "id": "bridge-socket-handshake",
       "kind": "edge",
       "where": "hosted/functions/navego-bridge/bridge-socket.ts:193",

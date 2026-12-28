@@ -932,7 +932,6 @@ export function controlsExpression(limit: number): string {
       return '';
     };
     const out = [];
-    const seen = new Set();
     for (const el of document.querySelectorAll(SELECTOR)) {
       if (out.length >= LIMIT) break;
       const hidden = hiddenWhy(el);
@@ -956,9 +955,6 @@ export function controlsExpression(limit: number): string {
         row.w = Math.round(rect.width);
         row.h = Math.round(rect.height);
       }
-      const key = row.role + '|' + row.name + '|' + row.tag;
-      if (seen.has(key)) continue;
-      seen.add(key);
       out.push(row);
     }
     return out;

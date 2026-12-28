@@ -396,7 +396,10 @@ export function filePrimitives(primitives: import('./types.js').JsonRecord, { cd
           }
 
           if (Date.now() >= deadline) {
-            const partial = watched.map((dir) => listDir(dir).find((file) => file.endsWith('.crdownload'))).find(Boolean);
+            const partial = watched
+              .flatMap((dir) => listDir(dir)
+                .filter((file) => file.endsWith('.crdownload') && !before.has(path.join(dir, file))))
+              .find(Boolean);
             const after = await readState().catch(() => ({ url: pageBefore.url }));
             const navigated = after.url && after.url !== pageBefore.url;
             const why = partial

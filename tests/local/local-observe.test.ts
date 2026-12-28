@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  controlsExpression,
   scrollExpression,
   snapshotExpression
 } from '../../local/page-expressions.js';
@@ -85,6 +86,33 @@ test('an exhausted scroller is not a page that is finished', async () => {
 
 
 
+
+test('two buttons with the same name both survive the controls list', () => {
+  const specs = [
+    { x: 10, y: 20, label: 'Add URI', role: '' },
+    { x: 300, y: 400, label: 'Add URI', role: '' },
+    { x: 50, y: 60, label: 'Cancel', role: 'button' }
+  ];
+  const dom = specs.map((spec) => ({
+    tagName: 'BUTTON',
+    disabled: false,
+    innerText: spec.label,
+    textContent: spec.label,
+    value: '',
+    getAttribute: (name: string) => (name === 'aria-label' ? spec.label : (spec.role && name === 'role' ? spec.role : null)),
+    querySelector: () => null,
+    closest: () => null,
+    getBoundingClientRect: () => ({ x: spec.x, y: spec.y, left: spec.x, top: spec.y, width: 80, height: 30 })
+  }));
+  const fakeDocument = { querySelectorAll: (selector: string) => (selector.includes('button') ? dom : []) };
+  const fakeWindow = { getComputedStyle: () => ({ display: 'inline-block', visibility: 'visible', opacity: '1' }) };
+  const rows = new Function('window', 'document', `return ${controlsExpression(20)}`)(fakeWindow, fakeDocument) as Array<Record<string, unknown>>;
+
+  const sameName = rows.filter((row) => row.name === 'Add URI');
+  assert.equal(sameName.length, 2, 'a second control with the same name is still a control the page shows');
+  assert.deepEqual(sameName.map((row) => [row.x, row.y]), [[50, 35], [340, 415]], 'each row keeps its own place');
+  assert.equal(rows.length, 3, 'nothing is dropped as a duplicate');
+});
 
 test('the scroll expression prefers the container with the most room over the window', () => {
   const expression = scrollExpression({ y: 900 });

@@ -19,7 +19,8 @@ import {
 import { createCdpClient } from '../../local/cdp.js';
 import { createBridgeServer } from '../../local/bridge-ws.js';
 import type { SocketCommand } from '../../extension/lib/socket-protocol.js';
-import { fakeCloud, startFakeCloud } from '../helpers/fake-cloud.ts';
+import { fakeCloud, pilotSession, startFakeCloud } from '../helpers/fake-cloud.ts';
+import { createSocketClient } from '../../extension/lib/socket-client.js';
 
 process.env.NAVEGO_BRIDGE_PORT = '0';
 
@@ -195,6 +196,47 @@ test('a CDP call is proved before it is sent, like every other command', async (
   assert.equal(device.seen[0].method, 'ping', 'the liveness proof goes first');
   assert.equal(device.seen[1].params.method, 'Runtime.evaluate');
   cdp.close();
+});
+
+test('a command refused for the spent session allowance is retried after the extension reconnects', async () => {
+  const cloud = await startFakeCloud({ open: pilotSession({ sessionAllowance: 1, dailyQuota: 10 }) });
+  const previousCloud = process.env.NAVEGO_CLOUD_URL;
+  process.env.NAVEGO_CLOUD_URL = cloud.url;
+  try {
+    await closeBridge();
+    process.env.NAVEGO_BRIDGE_PORT = '0';
+    const { url } = await bridgeAddress();
+    let runs = 0;
+    const client = createSocketClient({
+      url,
+      token: 'c'.repeat(64),
+      deviceName: 'retry-browser',
+      execute: async (command) => {
+        if (command.method === 'ping') return { pong: true };
+        if (command.method === 'cdp') {
+          runs += 1;
+          return { value: 7 };
+        }
+        return {};
+      }
+    });
+    live.push({ stop: async () => client.stop() });
+    client.start();
+    const deadline = Date.now() + 5000;
+    while (!(await waitForBridgeLink({ timeoutMs: 50 })) && Date.now() < deadline) await sleep(25);
+    assert.equal(await waitForBridgeLink({ timeoutMs: 500 }), true);
+
+    const cdp = createCdpClient(connectBridgeTarget(77));
+    assert.deepEqual(await cdp.send('Runtime.evaluate', { expression: '7' }), { value: 7 });
+    assert.deepEqual(await cdp.send('Runtime.evaluate', { expression: '7' }), { value: 7 });
+    assert.equal(runs, 2, 'the refused command was never run on the spent session; it ran once on the fresh one');
+    cdp.close();
+  } finally {
+    await closeBridge();
+    if (previousCloud === undefined) delete process.env.NAVEGO_CLOUD_URL;
+    else process.env.NAVEGO_CLOUD_URL = previousCloud;
+    await cloud.close();
+  }
 });
 
 
